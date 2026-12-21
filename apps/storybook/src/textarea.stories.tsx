@@ -5,7 +5,14 @@ import { Label, Textarea } from '@tegaki-ui/react';
 const meta = {
   component: Textarea,
   args: { id: 'bio' },
-  argTypes: { rough: { control: 'inline-radio', options: [1, 2, 3] } },
+  argTypes: {
+    rough: { control: 'inline-radio', options: [1, 2, 3] },
+    placeholder: { control: 'text' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    required: { control: 'boolean' },
+    'aria-invalid': { control: 'boolean' },
+  },
   render: (args) => (
     <div style={{ maxWidth: 340 }}>
       <Label htmlFor={args.id}>自我介紹</Label>

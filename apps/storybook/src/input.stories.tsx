@@ -5,7 +5,15 @@ import { Input, Label } from '@tegaki-ui/react';
 const meta = {
   component: Input,
   args: { id: 'email', placeholder: 'you@example.com' },
-  argTypes: { rough: { control: 'inline-radio', options: [1, 2, 3] } },
+  argTypes: {
+    rough: { control: 'inline-radio', options: [1, 2, 3] },
+    placeholder: { control: 'text' },
+    disabled: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+    required: { control: 'boolean' },
+    type: { control: 'select', options: ['text', 'email', 'password', 'number', 'search'] },
+    'aria-invalid': { control: 'boolean' },
+  },
   render: (args) => (
     <div style={{ maxWidth: 340 }}>
       <Label htmlFor={args.id}>電子郵件</Label>

@@ -12,6 +12,8 @@ const meta = {
     },
     size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
     rough: { control: 'inline-radio', options: [1, 2, 3] },
+    children: { control: 'text' },
+    disabled: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
 export default meta;
