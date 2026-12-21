@@ -18,6 +18,7 @@
     serif;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  --sk-cap: 15px;
   --a-l: var(--s1-l);
   --a-m: var(--s1-m);
   --a-r: var(--s1-r);
@@ -39,9 +40,9 @@
   mask-repeat: no-repeat;
   mask-position: left, center, right;
   mask-size:
-    15px 100%,
-    calc(100% - 28px) 100%,
-    15px 100%;
+    var(--sk-cap) 100%,
+    calc(100% - var(--sk-cap) * 2 + 2px) 100%,
+    var(--sk-cap) 100%;
 }
 .sk-btn::before {
   content: none;
@@ -57,8 +58,33 @@
     var(--a-l), var(--a-m), var(--a-r), var(--b-l), var(--b-m), var(--b-r), var(--c-l), var(--c-m),
     var(--c-r);
 }
+.sk-btn--sm {
+  height: 39.6px;
+  padding: 0 18px 5px 15px;
+  font-size: 14px;
+  --sk-cap: 16.5px;
+}
+.sk-btn--lg {
+  height: 47px;
+  padding: 0 28px 7px 22px;
+  font-size: 16px;
+  --sk-cap: 16.8px;
+}
 .sk-btn--primary {
   color: var(--sk-on-ink);
+}
+.sk-btn--destructive {
+  --sk-ink: var(--sk-bad);
+  color: var(--sk-on-bad);
+}
+.sk-btn--ghost::after,
+.sk-btn--link::after {
+  content: none;
+}
+.sk-btn--link {
+  padding-inline: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 [data-rough='1'] .sk-btn,
@@ -128,7 +154,8 @@
   .sk-btn__ring {
     background: CanvasText;
   }
-  .sk-btn--primary {
+  .sk-btn--primary,
+  .sk-btn--destructive {
     color: Canvas;
   }
 }

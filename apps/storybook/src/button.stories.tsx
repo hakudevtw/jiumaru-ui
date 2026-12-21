@@ -6,7 +6,11 @@ const meta = {
   component: Button,
   args: { children: '按鈕', onClick: fn() },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'outline', 'secondary'] },
+    variant: {
+      control: 'inline-radio',
+      options: ['primary', 'outline', 'secondary', 'destructive', 'ghost', 'link'],
+    },
+    size: { control: 'inline-radio', options: ['sm', 'default', 'lg'] },
     rough: { control: 'inline-radio', options: [1, 2, 3] },
   },
 } satisfies Meta<typeof Button>;
@@ -22,6 +26,11 @@ export const Outline: Story = {
 };
 export const Primary: Story = { args: { variant: 'primary' } };
 export const Secondary: Story = { args: { variant: 'secondary' } };
+export const Destructive: Story = { args: { variant: 'destructive' } };
+export const Ghost: Story = { args: { variant: 'ghost' } };
+export const Link: Story = { args: { variant: 'link' } };
+export const Small: Story = { args: { size: 'sm' } };
+export const Large: Story = { args: { size: 'lg' } };
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvas }) => {

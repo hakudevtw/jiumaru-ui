@@ -1,0 +1,136 @@
+/*
+ * Framework-free. DOM:
+ *   span.sk-input > input.sk-input__control
+ *   span.sk-textarea > textarea.sk-textarea__control
+ *   label.sk-label
+ */
+.sk-label {
+  display: inline-block;
+  font:
+    500 14px/1.4 'LXGW WenKai Mono TC',
+    'Kaiti TC',
+    'BiauKai',
+    serif;
+  color: var(--sk-ink);
+}
+
+.sk-input,
+.sk-textarea {
+  position: relative;
+  display: block;
+  color: var(--sk-ink);
+  --a-l: var(--s1-l);
+  --a-m: var(--s1-m);
+  --a-r: var(--s1-r);
+  --b-l: var(--s2-l);
+  --b-m: var(--s2-m);
+  --b-r: var(--s2-r);
+  --c-l: var(--s3-l);
+  --c-m: var(--s3-m);
+  --c-r: var(--s3-r);
+}
+.sk-input {
+  height: 36px;
+}
+[data-rough='1'] :is(.sk-input, .sk-textarea),
+:is(.sk-input, .sk-textarea)[data-rough='1'] {
+  --b-l: none;
+  --b-m: none;
+  --b-r: none;
+  --c-l: none;
+  --c-m: none;
+  --c-r: none;
+}
+[data-rough='2'] :is(.sk-input, .sk-textarea),
+:is(.sk-input, .sk-textarea)[data-rough='2'] {
+  --c-l: none;
+  --c-m: none;
+  --c-r: none;
+}
+
+.sk-input__control,
+.sk-textarea__control {
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-size: 16px;
+}
+.sk-input__control {
+  position: absolute;
+  inset: 0 4px 6px;
+  width: calc(100% - 8px);
+  height: 30px;
+  padding: 0;
+}
+/* grows with its text where field-sizing is supported, so the ruled lines stay under it */
+.sk-textarea__control {
+  display: block;
+  field-sizing: content;
+  min-height: 96px;
+  padding: 0 4px;
+  line-height: 32px;
+  resize: none;
+}
+
+.sk-input::after,
+.sk-textarea::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-image:
+    var(--a-l), var(--a-m), var(--a-r), var(--b-l), var(--b-m), var(--b-r), var(--c-l), var(--c-m),
+    var(--c-r);
+  mask-position:
+    left bottom,
+    center bottom,
+    right bottom;
+}
+.sk-input::after {
+  height: 12px;
+  mask-repeat: no-repeat;
+  mask-size:
+    20px 100%,
+    calc(100% - 38px) 100%,
+    20px 100%;
+}
+.sk-textarea::after {
+  top: 0;
+  mask-repeat: repeat-y;
+  mask-size:
+    20px 32px,
+    calc(100% - 38px) 32px,
+    20px 32px;
+}
+
+/* placeholder until there is a hand-drawn ring for wide elements */
+.sk-input__control:focus-visible,
+.sk-textarea__control:focus-visible {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: 2px;
+}
+
+:is(.sk-input, .sk-textarea):has(> [aria-invalid='true'], > [data-invalid])::after {
+  background: var(--sk-bad);
+}
+:is(.sk-input, .sk-textarea):has(> :disabled) {
+  opacity: 0.5;
+}
+.sk-input__control:disabled,
+.sk-textarea__control:disabled {
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .sk-input::after,
+  .sk-textarea::after {
+    background: CanvasText;
+  }
+}

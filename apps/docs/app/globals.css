@@ -24,3 +24,10 @@ h2 {
   font-size: 14px;
   font-weight: 500;
 }
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+  margin: 0 0 32px;
+}
