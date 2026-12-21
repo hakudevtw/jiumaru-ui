@@ -1,0 +1,108 @@
+/* Framework-free. DOM: div.sk-card > h3.sk-card__title + p.sk-card__description */
+
+.sk-card {
+  position: relative;
+  padding: 26px 28px;
+  color: var(--sk-ink);
+  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  --a-tl: var(--sk-card1-tl);
+  --a-tc: var(--sk-card1-tc);
+  --a-tr: var(--sk-card1-tr);
+  --a-ml: var(--sk-card1-ml);
+  --a-mr: var(--sk-card1-mr);
+  --a-bl: var(--sk-card1-bl);
+  --a-bc: var(--sk-card1-bc);
+  --a-br: var(--sk-card1-br);
+  --b-tl: var(--sk-card2-tl);
+  --b-tc: var(--sk-card2-tc);
+  --b-tr: var(--sk-card2-tr);
+  --b-ml: var(--sk-card2-ml);
+  --b-mr: var(--sk-card2-mr);
+  --b-bl: var(--sk-card2-bl);
+  --b-bc: var(--sk-card2-bc);
+  --b-br: var(--sk-card2-br);
+  --c-tl: var(--sk-card3-tl);
+  --c-tc: var(--sk-card3-tc);
+  --c-tr: var(--sk-card3-tr);
+  --c-ml: var(--sk-card3-ml);
+  --c-mr: var(--sk-card3-mr);
+  --c-bl: var(--sk-card3-bl);
+  --c-bc: var(--sk-card3-bc);
+  --c-br: var(--sk-card3-br);
+}
+.sk-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-image:
+    var(--a-tl, none), var(--a-tc, none), var(--a-tr, none), var(--a-ml, none), var(--a-mr, none),
+    var(--a-bl, none), var(--a-bc, none), var(--a-br, none), var(--b-tl, none), var(--b-tc, none),
+    var(--b-tr, none), var(--b-ml, none), var(--b-mr, none), var(--b-bl, none), var(--b-bc, none),
+    var(--b-br, none), var(--c-tl, none), var(--c-tc, none), var(--c-tr, none), var(--c-ml, none),
+    var(--c-mr, none), var(--c-bl, none), var(--c-bc, none), var(--c-br, none);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom;
+  mask-size:
+    20px 20px,
+    calc(100% - 38px) 20px,
+    20px 20px,
+    20px calc(100% - 38px),
+    20px calc(100% - 38px),
+    20px 20px,
+    calc(100% - 38px) 20px,
+    20px 20px;
+}
+.sk-card__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.sk-card__description {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+[data-rough='1'] .sk-card,
+.sk-card[data-rough='1'] {
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+  --b-ml: none;
+  --b-mr: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+  --c-tl: none;
+  --c-tc: none;
+  --c-tr: none;
+  --c-ml: none;
+  --c-mr: none;
+  --c-bl: none;
+  --c-bc: none;
+  --c-br: none;
+}
+[data-rough='2'] .sk-card,
+.sk-card[data-rough='2'] {
+  --c-tl: none;
+  --c-tc: none;
+  --c-tr: none;
+  --c-ml: none;
+  --c-mr: none;
+  --c-bl: none;
+  --c-bc: none;
+  --c-br: none;
+}
+@media (forced-colors: active) {
+  .sk-card::after {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,50 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent } from 'storybook/test';
+import { Slider } from '@tegaki-ui/react';
+
+const meta = {
+  component: Slider,
+  argTypes: {
+    rough: { control: 'inline-radio', options: [1, 2, 3] },
+    disabled: { control: 'boolean' },
+    min: { control: 'number' },
+    max: { control: 'number' },
+    step: { control: 'number' },
+    largeStep: { control: 'number' },
+    defaultValue: { control: 'number' },
+  },
+  args: {
+    min: 0,
+    max: 100,
+    step: 1,
+    largeStep: 10,
+    disabled: false,
+    defaultValue: 40,
+    'aria-label': '音量',
+  },
+  render: (args) => <Slider {...args} style={{ maxWidth: 340 }} />,
+} satisfies Meta<typeof Slider>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    const slider = canvas.getByRole('slider', { name: '音量' });
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(slider).toHaveAttribute('aria-valuenow', '41');
+  },
+};
+export const Disabled: Story = { args: { disabled: true } };
+export const Stepped: Story = {
+  args: { step: 10 },
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('slider', { name: '音量' })).toHaveAttribute(
+      'aria-valuenow',
+      '50',
+    );
+  },
+};

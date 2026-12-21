@@ -1,0 +1,153 @@
+/* Framework-free. DOM: div.sk-tooltip[data-rough] > text + span.sk-tooltip__arrow[data-side] */
+
+.sk-tooltip {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 260px;
+  padding: 8px 16px 10px;
+  color: var(--sk-on-ink);
+  font:
+    400 13px/1.4 'LXGW WenKai Mono TC',
+    'Kaiti TC',
+    'BiauKai',
+    serif;
+  transition: opacity 0.15s ease-out;
+  --tw: 9px;
+  --th: 16px;
+  --line: var(--sk-tail3);
+  --fill: var(--sk-tail3-fill);
+}
+.sk-tooltip[data-starting-style],
+.sk-tooltip[data-ending-style] {
+  opacity: 0;
+}
+.sk-tooltip::before,
+.sk-tooltip__arrow::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+}
+.sk-tooltip::before {
+  inset: 0;
+  mask-image:
+    var(--sk-tip-tl), var(--sk-tip-tc), var(--sk-tip-tr), var(--sk-tip-ml), var(--sk-tip-mr),
+    var(--sk-tip-bl), var(--sk-tip-bc), var(--sk-tip-br), var(--sk-tipfill-tl),
+    var(--sk-tipfill-tc), var(--sk-tipfill-tr), var(--sk-tipfill-ml), var(--sk-tipfill-mr),
+    var(--sk-tipfill-bl), var(--sk-tipfill-bc), var(--sk-tipfill-br), var(--sk-tipfill-mc);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom,
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom,
+    center center;
+  mask-size:
+    12px 12px,
+    calc(100% - 22px) 12px,
+    12px 12px,
+    12px calc(100% - 22px),
+    12px calc(100% - 22px),
+    12px 12px,
+    calc(100% - 22px) 12px,
+    12px 12px,
+    12px 12px,
+    calc(100% - 22px) 12px,
+    12px 12px,
+    12px calc(100% - 22px),
+    12px calc(100% - 22px),
+    12px 12px,
+    calc(100% - 22px) 12px,
+    12px 12px,
+    calc(100% - 22px) calc(100% - 22px);
+}
+
+/* the tail is drawn pointing down; Base UI places the arrow box, CSS only turns the drawing */
+.sk-tooltip__arrow {
+  width: var(--tw);
+  height: var(--th);
+}
+.sk-tooltip__arrow::before {
+  top: 50%;
+  left: 50%;
+  width: var(--tw);
+  height: var(--th);
+  translate: -50% -50%;
+  mask-image: var(--fill), var(--line);
+  mask-size: 100% 100%;
+}
+.sk-tooltip__arrow[data-side='top'] {
+  top: calc(100% - 6px);
+}
+.sk-tooltip__arrow[data-side='bottom'] {
+  bottom: calc(100% - 6px);
+}
+.sk-tooltip__arrow[data-side='bottom']::before {
+  rotate: 180deg;
+}
+.sk-tooltip__arrow[data-side='left'],
+.sk-tooltip__arrow[data-side='right'] {
+  width: var(--th);
+  height: var(--tw);
+}
+.sk-tooltip__arrow[data-side='left'] {
+  left: calc(100% - 6px);
+}
+.sk-tooltip__arrow[data-side='left']::before {
+  rotate: -90deg;
+}
+.sk-tooltip__arrow[data-side='right'] {
+  right: calc(100% - 6px);
+}
+.sk-tooltip__arrow[data-side='right']::before {
+  rotate: 90deg;
+}
+
+[data-rough='1'] .sk-tooltip,
+.sk-tooltip[data-rough='1'] {
+  --tw: 17px;
+  --th: 16px;
+  --line: var(--sk-tail1);
+  --fill: var(--sk-tail1-fill);
+}
+[data-rough='2'] .sk-tooltip,
+.sk-tooltip[data-rough='2'] {
+  --tw: 19px;
+  --th: 15px;
+  --line: var(--sk-tail2);
+  --fill: var(--sk-tail2-fill);
+}
+.sk-tooltip[data-rough='3'] {
+  --tw: 9px;
+  --th: 16px;
+  --line: var(--sk-tail3);
+  --fill: var(--sk-tail3-fill);
+}
+
+.sk-tooltip-positioner {
+  z-index: 50;
+}
+
+@media (forced-colors: active) {
+  .sk-tooltip {
+    color: Canvas;
+  }
+  .sk-tooltip::before,
+  .sk-tooltip__arrow::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

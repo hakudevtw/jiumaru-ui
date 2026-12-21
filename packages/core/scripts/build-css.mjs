@@ -103,4 +103,144 @@ emit(
   ],
 );
 
+// Frames that grow both ways are cut into nine: fixed corners, stretched edges. The middle is empty
+// unless `middle` asks for it (solid fills).
+const nine = (art, capPx = 20, middle = false) => {
+  const cap = capPx * art.unitsPerPx;
+  const d = art.layers.map((l) => l.d).join('');
+  const cols = [
+    [0, cap],
+    [cap, art.width - 2 * cap],
+    [art.width - cap, cap],
+  ];
+  const rows = [
+    [0, cap],
+    [cap, art.height - 2 * cap],
+    [art.height - cap, cap],
+  ];
+  return rows.flatMap(([y, h], row) =>
+    cols.flatMap(([x, w], col) =>
+      row === 1 && col === 1 && !middle
+        ? []
+        : [
+            [
+              `${'tmb'[row]}${'lcr'[col]}`,
+              `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='${h / art.unitsPerPx}' viewBox='${x} ${y} ${w} ${h}' preserveAspectRatio='none'><path d='${d}'/></svg>`,
+            ],
+          ],
+    ),
+  );
+};
+emit(
+  'card',
+  ['card-1', 'card-1-rough-1', 'card-1-rough-2'].flatMap((name, i) =>
+    nine(read(name)).map(([k, svg]) => `--sk-card${i + 1}-${k}:${uri(svg)};`),
+  ),
+  [],
+);
+
+emit(
+  'separator',
+  ['separator-1', 'separator-2', 'separator-3-thick'].map(
+    (name, i) => `--sk-sep${i + 1}:${uri(toSvg(read(name)))};`,
+  ),
+  [],
+);
+
+// rough picks one of three badge shapes rather than stacking layers; shape 1 has no inner line.
+const badgeShape = (n) =>
+  [
+    set('o', `badge${n}`),
+    set('f', `badge${n}-fill`),
+    // no inner line on the ticket: a transparent layer, because `none` would leave the box unmasked
+    n > 1
+      ? set('i', `badge${n}-inner`)
+      : ['l', 'm', 'r'].map((k) => `--i-${k}:linear-gradient(#0000 0 0)`).join(';'),
+  ].join(';');
+const badgeArt = [1, 2, 3].flatMap((n) =>
+  ['', '-fill', ...(n > 1 ? ['-inner'] : [])].map((kind) => [
+    `badge${n}${kind}`,
+    [read(`badge-${n}${kind}`)],
+  ]),
+);
+emit('badge', vars(Object.fromEntries(badgeArt), 12), [
+  `.sk-badge{${badgeShape(3)}}`,
+  ...[1, 2, 3].map((n) => `[data-rough='${n}'] .sk-badge{${badgeShape(n)}}`),
+  ...[1, 2, 3].map((n) => `.sk-badge[data-rough='${n}']{${badgeShape(n)}}`),
+]);
+
+emit(
+  'avatar',
+  Object.entries({
+    line1: 'avatar-1',
+    line2: 'avatar-1-rough-1',
+    line3: 'avatar-1-rough-2',
+    mask1: 'avatar-1-mask',
+    mask3: 'avatar-1-rough-2-mask',
+  }).map(([name, file]) => `--sk-avatar-${name}:${uri(toSvg(read(file)))};`),
+  [],
+);
+
+// 1 outline, 2 second pass, 3 the solid details (glue strip and folded corner)
+emit(
+  'sticky-note',
+  ['sticky-note-1', 'sticky-note-1-rough-1', 'sticky-note-1-fill'].flatMap((name, i) =>
+    nine(read(name)).map(([k, svg]) => `--sk-note${i + 1}-${k}:${uri(svg)};`),
+  ),
+  [],
+);
+
+emit(
+  'tape',
+  [1, 2, 3].flatMap((n) =>
+    ['paper', 'ink'].map((k) => `--sk-tape${n}-${k}:${uri(toSvg(read(`tape-${n}-${k}`)))};`),
+  ),
+  [],
+);
+
+// The body is one drawing at every roughness; rough picks the tail instead.
+emit(
+  'tooltip',
+  [
+    ...nine(read('tooltip-1'), 12).map(([k, svg]) => `--sk-tip-${k}:${uri(svg)};`),
+    ...nine(read('tooltip-1-fill'), 12, true).map(([k, svg]) => `--sk-tipfill-${k}:${uri(svg)};`),
+    ...[1, 2, 3].flatMap((n) => [
+      `--sk-tail${n}:${uri(toSvg(read(`tooltip-1-tail-${n}`)))};`,
+      `--sk-tail${n}-fill:${uri(toSvg(read(`tooltip-1-tail-${n}-fill`)))};`,
+    ]),
+  ],
+  [],
+);
+
+emit(
+  'progress',
+  [
+    ...vars(
+      {
+        progress1: [read('progress-1')],
+        progress2: [read('progress-1-rough-1')],
+        progress3: [read('progress-1-rough-2')],
+      },
+      10,
+    ),
+    `--sk-progress-fill:${uri(toSvg(read('progress-1-fill-tile')))};`,
+    ...['paper', 'ink'].map(
+      (k) => `--sk-spinner-${k}:${uri(toSvg(read('progress-1-spinner'), k))};`,
+    ),
+  ],
+  [`.sk-progress{${lines(['progress1', 'progress2', 'progress3'])}}`],
+);
+
+emit(
+  'slider',
+  [
+    ...vars({ slider: [read('slider-1')] }, 10),
+    ...['paper', 'ink'].map((k) => `--sk-thumb-${k}:${uri(toSvg(read('slider-1-thumb'), k))};`),
+    `--sk-thumb-rough2:${uri(toSvg(read('slider-1-thumb-rough-1')))};`,
+    `--sk-thumb-rough3:${uri(toSvg(read('slider-1-thumb-rough-2')))};`,
+    `--sk-ring:${uri(toSvg(read('focus-1-bold')))};`,
+  ],
+  [],
+);
+
 writeFileSync(new URL('dist/tokens.css', root), readFileSync(new URL('src/tokens.css', root)));

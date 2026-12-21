@@ -1,0 +1,96 @@
+/* Framework-free. DOM: div.sk-note > h3 + p */
+
+.sk-note {
+  position: relative;
+  box-sizing: border-box;
+  width: 230px;
+  min-height: 230px;
+  padding: 44px 26px 30px;
+  color: var(--sk-ink);
+  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  --a-tl: var(--sk-note1-tl);
+  --a-tc: var(--sk-note1-tc);
+  --a-tr: var(--sk-note1-tr);
+  --a-ml: var(--sk-note1-ml);
+  --a-mr: var(--sk-note1-mr);
+  --a-bl: var(--sk-note1-bl);
+  --a-bc: var(--sk-note1-bc);
+  --a-br: var(--sk-note1-br);
+  --b-tl: var(--sk-note2-tl);
+  --b-tc: var(--sk-note2-tc);
+  --b-tr: var(--sk-note2-tr);
+  --b-ml: var(--sk-note2-ml);
+  --b-mr: var(--sk-note2-mr);
+  --b-bl: var(--sk-note2-bl);
+  --b-bc: var(--sk-note2-bc);
+  --b-br: var(--sk-note2-br);
+  --c-tl: var(--sk-note3-tl);
+  --c-tc: var(--sk-note3-tc);
+  --c-tr: var(--sk-note3-tr);
+  --c-ml: var(--sk-note3-ml);
+  --c-mr: var(--sk-note3-mr);
+  --c-bl: var(--sk-note3-bl);
+  --c-bc: var(--sk-note3-bc);
+  --c-br: var(--sk-note3-br);
+}
+.sk-note::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-image:
+    var(--a-tl, none), var(--a-tc, none), var(--a-tr, none), var(--a-ml, none), var(--a-mr, none),
+    var(--a-bl, none), var(--a-bc, none), var(--a-br, none), var(--b-tl, none), var(--b-tc, none),
+    var(--b-tr, none), var(--b-ml, none), var(--b-mr, none), var(--b-bl, none), var(--b-bc, none),
+    var(--b-br, none), var(--c-tl, none), var(--c-tc, none), var(--c-tr, none), var(--c-ml, none),
+    var(--c-mr, none), var(--c-bl, none), var(--c-bc, none), var(--c-br, none);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom;
+  mask-size:
+    20px 20px,
+    calc(100% - 38px) 20px,
+    20px 20px,
+    20px calc(100% - 38px),
+    20px calc(100% - 38px),
+    20px 20px,
+    calc(100% - 38px) 20px,
+    20px 20px;
+}
+
+/* rough 3 has no drawing of its own, so 2 and 3 match; the solid details stay at every level */
+[data-rough='1'] .sk-note,
+.sk-note[data-rough='1'] {
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+  --b-ml: none;
+  --b-mr: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+}
+
+.sk-note :where(h3) {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.sk-note :where(p) {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+@media (forced-colors: active) {
+  .sk-note::after {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,47 @@
+/* Framework-free. DOM: div.sk-sep.sk-sep--{solid|dashed|dotted}[data-orientation] */
+
+.sk-sep {
+  position: relative;
+  height: 8px;
+  --sk-line: var(--sk-sep1);
+  --sk-line-size: 100% 8px;
+  --sk-line-repeat: no-repeat;
+}
+.sk-sep--dashed {
+  --sk-line: var(--sk-sep2);
+  --sk-line-size: auto 8px;
+  --sk-line-repeat: round no-repeat;
+}
+.sk-sep--dotted {
+  --sk-line: var(--sk-sep3);
+  --sk-line-size: auto 7px;
+  --sk-line-repeat: round no-repeat;
+}
+.sk-sep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sk-ink);
+  mask: var(--sk-line) left center / var(--sk-line-size);
+  mask-repeat: var(--sk-line-repeat);
+}
+/* the drawing is horizontal: lay it out along the height, then turn it */
+.sk-sep[data-orientation='vertical'] {
+  display: inline-block;
+  width: 8px;
+  height: 44px;
+  container-type: size;
+}
+.sk-sep[data-orientation='vertical']::before {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 100cqh;
+  height: 8px;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (forced-colors: active) {
+  .sk-sep::before {
+    background: CanvasText;
+  }
+}

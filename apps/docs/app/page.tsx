@@ -1,4 +1,18 @@
-import { Button, Input, Label, Textarea } from '@tegaki-ui/react';
+import {
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  CardDescription,
+  CardTitle,
+  Input,
+  Label,
+  Separator,
+  StickyNote,
+  Tape,
+  Textarea,
+} from '@tegaki-ui/react';
+import { Demos } from '../components/demos';
 import { ThemePanel } from '../components/theme-panel';
 
 const VARIANTS = [
@@ -8,6 +22,13 @@ const VARIANTS = [
   ['destructive', '刪除'],
   ['ghost', '幽靈'],
   ['link', '連結'],
+] as const;
+
+const BADGES = [
+  ['primary', '新品'],
+  ['secondary', '熱門'],
+  ['outline', '已完成'],
+  ['destructive', '過期'],
 ] as const;
 
 export default function Page() {
@@ -40,8 +61,63 @@ export default function Page() {
             <Label htmlFor={`bio-${rough}`}>自我介紹</Label>
             <Textarea id={`bio-${rough}`} placeholder="寫點什麼" rough={rough} />
           </div>
+          <Card rough={rough} style={{ maxWidth: 340 }}>
+            <CardTitle>週末市集</CardTitle>
+            <CardDescription>星期六下午兩點，公園東側入口。</CardDescription>
+          </Card>
         </section>
       ))}
+      <h2>分隔線</h2>
+      {(['solid', 'dashed', 'dotted'] as const).map((variant) => (
+        <Separator key={variant} variant={variant} style={{ maxWidth: 340, margin: '20px 0' }} />
+      ))}
+      <div className="row">
+        左<Separator orientation="vertical" />中
+        <Separator orientation="vertical" variant="dashed" />右
+      </div>
+      <h2>標籤</h2>
+      {([1, 2, 3] as const).map((rough) => (
+        <div key={rough} className="row">
+          {BADGES.map(([variant, label]) => (
+            <Badge key={variant} variant={variant} rough={rough}>
+              {label}
+            </Badge>
+          ))}
+          <Badge rough={rough}>99+</Badge>
+        </div>
+      ))}
+      <h2>頭像</h2>
+      <div className="row">
+        {([1, 2, 3] as const).map((rough) => (
+          <Avatar key={rough} alt="小明" rough={rough} />
+        ))}
+        <Avatar alt="阿華" />
+      </div>
+      <h2>便利貼與膠帶</h2>
+      <p>
+        膠帶放在 <code>position: relative</code> 的容器裡，用 <code>position</code> 選位置，用{' '}
+        <code>--sk-tape-size</code> 調寬度（預設 76px），用 <code>--sk-tape</code> 換顏色。不放{' '}
+        <code>Tape</code>{' '}
+        就沒有膠帶。膠帶會凸出容器邊緣約三分之一個膠帶寬，容器外要留這個空間，否則窄螢幕可能出現橫向捲動。
+      </p>
+      <div className="row taped">
+        {([1, 2, 3] as const).map((rough) => (
+          <StickyNote key={rough} rough={rough}>
+            <Tape variant={rough} position="top" />
+            <h3>記得</h3>
+            <p>買顏料、回信、整理素材資料夾。</p>
+          </StickyNote>
+        ))}
+      </div>
+      <div className="taped">
+        <Card style={{ maxWidth: 340 }}>
+          <Tape />
+          <Tape variant={2} position="bottom-right" />
+          <CardTitle>週末市集</CardTitle>
+          <CardDescription>星期六下午兩點，公園東側入口。</CardDescription>
+        </Card>
+      </div>
+      <Demos />
     </main>
   );
 }

@@ -1,0 +1,64 @@
+/* Framework-free. DOM: span.sk-avatar[role=img] > (img|span).sk-avatar__content. Size: --sk-avatar-size */
+
+.sk-avatar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--sk-avatar-size, 48px);
+  height: var(--sk-avatar-size, 48px);
+  color: var(--sk-ink);
+  font:
+    400 calc(var(--sk-avatar-size, 48px) * 0.35) / 1 'LXGW WenKai Mono TC',
+    'Kaiti TC',
+    'BiauKai',
+    serif;
+  --a: var(--sk-avatar-line3);
+  --b: none;
+  --clip: var(--sk-avatar-mask3);
+}
+.sk-avatar__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--sk-fill);
+  mask: var(--clip) center / 100% 100% no-repeat;
+}
+.sk-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-image: var(--a), var(--b);
+}
+
+[data-rough='1'] .sk-avatar,
+.sk-avatar[data-rough='1'] {
+  --a: var(--sk-avatar-line1);
+  --b: none;
+  --clip: var(--sk-avatar-mask1);
+}
+[data-rough='2'] .sk-avatar,
+.sk-avatar[data-rough='2'] {
+  --a: var(--sk-avatar-line1);
+  --b: var(--sk-avatar-line2);
+  --clip: var(--sk-avatar-mask1);
+}
+.sk-avatar[data-rough='3'] {
+  --a: var(--sk-avatar-line3);
+  --b: none;
+  --clip: var(--sk-avatar-mask3);
+}
+
+@media (forced-colors: active) {
+  .sk-avatar::after {
+    background: CanvasText;
+  }
+}

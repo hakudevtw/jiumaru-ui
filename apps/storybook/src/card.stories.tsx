@@ -1,0 +1,23 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
+import { Card, CardDescription, CardTitle } from '@tegaki-ui/react';
+
+const meta = {
+  component: Card,
+  argTypes: { rough: { control: 'inline-radio', options: [1, 2, 3] } },
+  render: (args) => (
+    <Card {...args} style={{ maxWidth: 380 }}>
+      <CardTitle>週末市集</CardTitle>
+      <CardDescription>星期六下午兩點，公園東側入口。</CardDescription>
+    </Card>
+  ),
+} satisfies Meta<typeof Card>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { name: '週末市集' })).toBeVisible();
+  },
+};

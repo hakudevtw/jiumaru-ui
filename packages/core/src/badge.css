@@ -1,0 +1,79 @@
+/* Framework-free. DOM: span.sk-badge.sk-badge--{primary|secondary|outline|destructive} > span.sk-badge__label */
+
+.sk-badge {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 29px;
+  padding: 0 15px 2px 17px;
+  color: var(--sk-on-ink);
+  white-space: nowrap;
+  font:
+    400 13px/1 'LXGW WenKai Mono TC',
+    'Kaiti TC',
+    'BiauKai',
+    serif;
+}
+/* fill, then line, then the inner line */
+.sk-badge::before,
+.sk-badge__label::before,
+.sk-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-repeat: no-repeat;
+  mask-position: left, center, right;
+  mask-size:
+    12px 100%,
+    calc(100% - 22px) 100%,
+    12px 100%;
+}
+.sk-badge::before {
+  background: var(--sk-ink);
+  mask-image: var(--f-l), var(--f-m), var(--f-r);
+}
+.sk-badge__label::before {
+  background: var(--sk-ink);
+  mask-image: var(--o-l), var(--o-m), var(--o-r);
+}
+.sk-badge::after {
+  background: var(--sk-on-ink);
+  mask-image: var(--i-l), var(--i-m), var(--i-r);
+}
+.sk-badge--secondary,
+.sk-badge--outline {
+  color: var(--sk-ink);
+}
+.sk-badge--secondary::before {
+  background: var(--sk-fill);
+}
+.sk-badge--destructive {
+  color: var(--sk-on-bad);
+}
+.sk-badge--destructive::before {
+  background: var(--sk-bad);
+}
+.sk-badge--outline::before {
+  content: none;
+}
+.sk-badge:not(.sk-badge--primary)::after {
+  content: none;
+}
+
+@media (forced-colors: active) {
+  .sk-badge {
+    color: CanvasText;
+  }
+  .sk-badge::before,
+  .sk-badge::after {
+    display: none;
+  }
+  .sk-badge__label::before {
+    background: CanvasText;
+  }
+}

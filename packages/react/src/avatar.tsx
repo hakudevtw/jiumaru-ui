@@ -1,0 +1,24 @@
+import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
+import type { ComponentProps } from 'react';
+
+export type AvatarProps = Omit<ComponentProps<typeof BaseAvatar.Root>, 'className' | 'children'> & {
+  alt: string;
+  src?: string;
+  rough?: 1 | 2 | 3;
+  className?: string;
+};
+
+export function Avatar({ alt, src, rough, className, ...props }: AvatarProps) {
+  return (
+    <BaseAvatar.Root
+      {...props}
+      role="img"
+      aria-label={alt}
+      data-rough={rough}
+      className={['sk-avatar', className].filter(Boolean).join(' ')}
+    >
+      {src && <BaseAvatar.Image src={src} alt="" className="sk-avatar__content" />}
+      <BaseAvatar.Fallback className="sk-avatar__content">{Array.from(alt)[0]}</BaseAvatar.Fallback>
+    </BaseAvatar.Root>
+  );
+}

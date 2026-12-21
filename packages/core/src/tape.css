@@ -1,0 +1,72 @@
+/* Framework-free. DOM: span.sk-tape.sk-tape--{1|2|3}.sk-tape--{position}[aria-hidden] inside a
+   position:relative parent. Size: --sk-tape-size (width). Ink colour: --sk-tape. */
+
+.sk-tape {
+  position: absolute;
+  z-index: 1;
+  width: var(--sk-tape-size, 76px);
+  aspect-ratio: 98 / 44;
+  pointer-events: none;
+}
+.sk-tape::before,
+.sk-tape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sk-tape::before {
+  /* the white of the tape stays white in every theme */
+  background: var(--sk-tape-paper, #fff);
+  mask-image: var(--paper);
+}
+.sk-tape::after {
+  background: var(--sk-tape, var(--sk-ink));
+  mask-image: var(--ink);
+}
+.sk-tape--1 {
+  --paper: var(--sk-tape1-paper);
+  --ink: var(--sk-tape1-ink);
+}
+.sk-tape--2 {
+  --paper: var(--sk-tape2-paper);
+  --ink: var(--sk-tape2-ink);
+}
+.sk-tape--3 {
+  --paper: var(--sk-tape3-paper);
+  --ink: var(--sk-tape3-ink);
+}
+
+/* offsets are relative to the tape itself, so it follows a parent of any width */
+.sk-tape--top-left {
+  top: 0;
+  left: 0;
+  transform: translate(-35%, -35%) rotate(-38deg);
+}
+.sk-tape--top-right {
+  top: 0;
+  right: 0;
+  transform: translate(35%, -35%) rotate(38deg);
+}
+.sk-tape--bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: translate(-35%, 35%) rotate(38deg);
+}
+.sk-tape--bottom-right {
+  right: 0;
+  bottom: 0;
+  transform: translate(35%, 35%) rotate(-38deg);
+}
+.sk-tape--top {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -40%) rotate(-5deg);
+}
+
+@media (forced-colors: active) {
+  .sk-tape {
+    display: none;
+  }
+}

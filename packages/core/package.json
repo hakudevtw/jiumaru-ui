@@ -6,7 +6,16 @@
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./button.css": "./dist/button.css",
-    "./input.css": "./dist/input.css"
+    "./input.css": "./dist/input.css",
+    "./card.css": "./dist/card.css",
+    "./separator.css": "./dist/separator.css",
+    "./badge.css": "./dist/badge.css",
+    "./avatar.css": "./dist/avatar.css",
+    "./sticky-note.css": "./dist/sticky-note.css",
+    "./tape.css": "./dist/tape.css",
+    "./tooltip.css": "./dist/tooltip.css",
+    "./progress.css": "./dist/progress.css",
+    "./slider.css": "./dist/slider.css"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"

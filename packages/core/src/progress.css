@@ -1,0 +1,140 @@
+/* Framework-free. DOM: div.sk-progress[style=--v:0..1] >
+   div.sk-progress__track > div.sk-progress__indicator, then span.sk-progress__spinner */
+
+.sk-progress {
+  position: relative;
+  height: 26px;
+  --v: 0;
+  --a-l: var(--s1-l);
+  --a-m: var(--s1-m);
+  --a-r: var(--s1-r);
+  --b-l: var(--s2-l);
+  --b-m: var(--s2-m);
+  --b-r: var(--s2-r);
+  --c-l: var(--s3-l);
+  --c-m: var(--s3-m);
+  --c-r: var(--s3-r);
+}
+.sk-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-position: left, center, right;
+  mask-size:
+    10px 100%,
+    calc(100% - 18px) 100%,
+    10px 100%;
+  mask-image:
+    var(--a-l), var(--a-m), var(--a-r), var(--b-l), var(--b-m), var(--b-r), var(--c-l), var(--c-m),
+    var(--c-r);
+}
+.sk-progress__track {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(2.5px 4px 6px 2px round 9px);
+}
+.sk-progress__indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--sk-ink);
+  mask: var(--sk-progress-fill) 0 0 / 68.375px 100% repeat-x;
+  transition: width 0.3s ease-out;
+}
+/* the spiral rides the front edge of the fill */
+.sk-progress__spinner {
+  position: absolute;
+  z-index: 1;
+  top: 11.3px;
+  left: calc(10.5px + (100% - 23.25px) * var(--v));
+  width: 21px;
+  height: 21px;
+  margin: -10.5px 0 0 -10.5px;
+  transition: left 0.3s ease-out;
+  animation: sk-spin 1.1s linear infinite;
+}
+.sk-progress__spinner::before,
+.sk-progress__spinner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sk-progress__spinner::before {
+  background: var(--sk-bg);
+  mask-image: var(--sk-spinner-paper);
+}
+.sk-progress__spinner::after {
+  background: var(--sk-ink);
+  mask-image: var(--sk-spinner-ink);
+}
+
+.sk-progress[data-indeterminate] .sk-progress__indicator {
+  width: 35%;
+  animation: sk-progress-slide 1.3s ease-in-out infinite alternate;
+}
+.sk-progress[data-indeterminate] .sk-progress__spinner {
+  animation:
+    sk-spin 1.1s linear infinite,
+    sk-progress-ride 1.3s ease-in-out infinite alternate;
+}
+@keyframes sk-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes sk-progress-slide {
+  from {
+    left: 0;
+  }
+  to {
+    left: 65%;
+  }
+}
+@keyframes sk-progress-ride {
+  from {
+    left: 35%;
+  }
+  to {
+    left: calc(100% - 12.75px);
+  }
+}
+
+[data-rough='1'] .sk-progress,
+.sk-progress[data-rough='1'] {
+  --b-l: none;
+  --b-m: none;
+  --b-r: none;
+  --c-l: none;
+  --c-m: none;
+  --c-r: none;
+}
+[data-rough='2'] .sk-progress,
+.sk-progress[data-rough='2'] {
+  --c-l: none;
+  --c-m: none;
+  --c-r: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-progress__spinner {
+    animation-duration: 3s;
+  }
+  .sk-progress[data-indeterminate] .sk-progress__indicator,
+  .sk-progress[data-indeterminate] .sk-progress__spinner {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-progress::after,
+  .sk-progress__indicator,
+  .sk-progress__spinner::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
