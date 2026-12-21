@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瘦身前後對照</title>
+<style>
+body{margin:0;padding:20px;font:14px/1.5 system-ui,sans-serif;color:#111;background:#fff}
+h2{font-size:15px;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;align-items:center}
+.grid b{font-weight:600}
+iframe{width:100%;height:130px;border:1px solid #ddd}
+.cell{overflow:auto;border:1px solid #ddd;max-height:420px}
+canvas{display:block}
+</style>
+<label>放大倍率 <select id="z"><option>1</option><option selected>2</option><option>4</option><option>8</option></select></label>
+<h2>實際按鈕</h2>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+  <b>瘦身前</b><b>瘦身後</b>
+  <iframe src="buttons-before.html"></iframe><iframe src="buttons-after.html"></iframe>
+</div>
+<p>數字會隨放大倍率和螢幕解析度改變，放得越大，邊緣的細微差異算進越多。</p>
+<h2>原始線稿（紅色＝兩邊明顯不同的像素）</h2>
+<div class="grid" id="art"><b>瘦身前</b><b>瘦身後</b><b>差異</b></div>
+<script>
+const names = ['button-1','button-1-rough-1','button-1-rough-2','button-2','button-2-rough-1','button-2-rough-2','button-3','focus-1-bold'];
+const load = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+const art = document.getElementById('art');
+const rows = names.map((n) => {
+  const title = document.createElement('div'); title.style.gridColumn = '1 / -1'; art.append(title);
+  const cells = [0, 1, 2].map(() => { const d = document.createElement('div'); d.className = 'cell'; const c = document.createElement('canvas'); d.append(c); art.append(d); return c; });
+  return { n, title, cells };
+});
+async function draw() {
+  const z = +document.getElementById('z').value;
+  document.querySelectorAll('iframe').forEach((f) => f.contentWindow.postMessage(z, '*'));
+  const dpr = devicePixelRatio;
+  for (const { n, title, cells } of rows) {
+    const [w, h] = n.startsWith('focus') ? [153, 61] : [141, 57];
+    const imgs = await Promise.all(['before', 'after'].map((v) => load(`${n}-${v}.svg`)));
+    const data = [0, 1, 2].map((i) => {
+      const c = cells[i];
+      c.width = w * z * dpr; c.height = h * z * dpr; c.style.width = w * z + 'px';
+      const x = c.getContext('2d');
+      if (i < 2) { imgs[i].width = c.width; imgs[i].height = c.height; x.drawImage(imgs[i], 0, 0, c.width, c.height); }
+      return x.getImageData(0, 0, c.width, c.height);
+    });
+    let ink = 0, bad = 0;
+    const [a, b, d] = data.map((x) => x.data);
+    for (let i = 3; i < a.length; i += 4) {
+      if (!a[i] && !b[i]) continue;
+      ink++;
+      const diff = Math.abs(a[i] - b[i]) > 96;
+      if (diff) bad++;
+      d[i - 3] = diff ? 220 : 0; d[i - 2] = 0; d[i - 1] = 0; d[i] = diff ? 255 : a[i] * 0.15;
+    }
+    cells[2].getContext('2d').putImageData(data[2], 0, 0);
+    title.textContent = `${n}：${(bad / ink * 100).toFixed(2)}% 像素明顯不同`;
+  }
+}
+document.getElementById('z').onchange = draw;
+onload = draw;
+</script>

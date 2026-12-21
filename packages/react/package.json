@@ -1,0 +1,27 @@
+{
+  "name": "@tegaki-ui/react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs"
+  },
+  "scripts": {
+    "build": "vp pack src/index.ts --dts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@tegaki-ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

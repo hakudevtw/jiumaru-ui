@@ -1,0 +1,16 @@
+{
+  "name": "@tegaki-ui/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./button.css": "./dist/button.css"
+  },
+  "scripts": {
+    "build": "node scripts/build-css.mjs"
+  },
+  "devDependencies": {
+    "svgpath": "^2.6.0"
+  }
+}

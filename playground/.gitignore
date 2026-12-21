@@ -1,0 +1,6 @@
+node_modules
+.next
+styles/button.css
+public/sketch.css
+public/compare/*.svg
+public/compare/before.css

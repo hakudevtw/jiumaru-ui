@@ -1,0 +1,28 @@
+{
+  "name": "@tegaki-ui/storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --ci",
+    "build": "storybook build",
+    "test": "vp test --run"
+  },
+  "dependencies": {
+    "@tegaki-ui/core": "workspace:*",
+    "@tegaki-ui/react": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-vitest": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
+    "@types/react": "catalog:",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "^1",
+    "storybook": "11.0.7",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "5.1.2"
+  }
+}
