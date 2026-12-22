@@ -1,6 +1,6 @@
 // Turns the hand-drawn SVGs into CSS mask variables; colour comes from CSS, not the file.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { slim } from './slim.mjs';
+import { clip, slim } from './slim.mjs';
 const root = new URL('..', import.meta.url);
 mkdirSync(new URL('dist', root), { recursive: true });
 const read = (n) => slim(readFileSync(new URL(`assets/${n}.svg`, root), 'utf8'));
@@ -11,7 +11,7 @@ const toSvg = (art, cls, [x, w] = [0, art.width]) => {
     .filter((l) => !cls || l.cls === cls)
     .map((l) => l.d)
     .join('');
-  return `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='${art.height / art.unitsPerPx}' viewBox='${x} 0 ${w} ${art.height}' preserveAspectRatio='none'><path d='${d}'/></svg>`;
+  return `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='${art.height / art.unitsPerPx}' viewBox='${x} 0 ${w} ${art.height}' preserveAspectRatio='none'><path d='${clip(d, x, 0, w, art.height)}'/></svg>`;
 };
 
 // three slices with fixed caps, measured in drawing px
@@ -86,7 +86,7 @@ const tile = (art) => {
   const d = art.layers.map((l) => l.d).join('');
   return Object.entries(slices(art)).map(([k, [x, w]]) => [
     k,
-    `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='32' viewBox='${x} ${art.height - height} ${w} ${height}' preserveAspectRatio='none'><path d='${d}'/></svg>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='32' viewBox='${x} ${art.height - height} ${w} ${height}' preserveAspectRatio='none'><path d='${clip(d, x, art.height - height, w, height)}'/></svg>`,
   ]);
 };
 const inputArt = {
@@ -130,7 +130,7 @@ const nine = (art, capPx = 20, middle = false) => {
         : [
             [
               `${'tmb'[row]}${'lcr'[col]}`,
-              `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='${h / art.unitsPerPx}' viewBox='${x} ${y} ${w} ${h}' preserveAspectRatio='none'><path d='${d}'/></svg>`,
+              `<svg xmlns='http://www.w3.org/2000/svg' width='${w / art.unitsPerPx}' height='${h / art.unitsPerPx}' viewBox='${x} ${y} ${w} ${h}' preserveAspectRatio='none'><path d='${clip(d, x, y, w, h)}'/></svg>`,
             ],
           ],
     ),

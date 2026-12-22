@@ -21,3 +21,36 @@ export function slim(source) {
   if (!layers.length) throw new Error('no path layers found');
   return { width: vbW * k, height: vbH * k, unitsPerPx: UNITS_PER_PX, layers };
 }
+
+// Drops the subpaths that cannot show inside a viewBox. A closed shape whose bounds miss
+// the box adds nothing to any point in it, so the cell renders exactly the same.
+export function clip(d, x, y, w, h) {
+  const subpaths = [];
+  svgpath(d)
+    .abs()
+    .iterate(([command, ...n], _, px, py) => {
+      if (command === 'M') subpaths.push({ segments: [], xs: [], ys: [] });
+      const path = subpaths.at(-1);
+      path.segments.push(command + n.join(' '));
+      path.xs.push(px);
+      path.ys.push(py);
+      if (command === 'H') path.xs.push(n[0]);
+      else if (command === 'V') path.ys.push(n[0]);
+      else n.forEach((v, i) => (i % 2 ? path.ys : path.xs).push(v));
+    });
+  return subpaths
+    .filter(({ segments, xs, ys }) => {
+      // the first point reported for a move is where the previous subpath ended
+      const [, ...restX] = xs;
+      const [, ...restY] = ys;
+      return (
+        segments.length > 1 &&
+        Math.max(...restX) >= x &&
+        Math.min(...restX) <= x + w &&
+        Math.max(...restY) >= y &&
+        Math.min(...restY) <= y + h
+      );
+    })
+    .map(({ segments }) => svgpath(segments.join('')).rel().toString())
+    .join('');
+}
