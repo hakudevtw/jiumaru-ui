@@ -66,7 +66,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         {PLAYGROUNDS.includes(slug) ? (
           <Playground slug={slug} lang={lang} copy={t.copy} copied={t.copied} />
         ) : (
-          <Example slug={slug} name={main} t={t} />
+          <Example slug={slug} name={main} t={t} lang={lang} />
         )}
 
         <h2 id="when">{t.whenUse}</h2>

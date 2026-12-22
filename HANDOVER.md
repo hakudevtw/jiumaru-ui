@@ -144,7 +144,8 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [ ] **字型**：中文 LXGW WenKai Mono TC、日文 Klee One、英文 Shantell Sans；字距中文 0.05em、日文 0.02em。日、英文這樣選可以嗎？
 - [ ] **文件站的中文內文**改用非等寬的 LXGW WenKai TC 了（元件仍是 Mono），這樣可以嗎？
 - [ ] **日文、英文的文案**：網站上的翻譯順不順（`apps/docs/lib/`）。
-- [ ] **韓文**：字型用 Gaegu、字距不加，看起來像不像妳要的感覺？韓文文案是 Claude 翻的、沒有人校過，公開前請懂韓文的人看一次。
+- [ ] **示範元件的中日韓文字**（每個元件頁最上面那一個）：用詞自不自然。
+- [ ] **韓文**：字型用 Gaegu（字面偏小，已放大）、字距不加，看起來像不像妳要的感覺？韓文文案是 Claude 翻的、沒有人校過，公開前請懂韓文的人看一次。
 
 看的時候也想一下：
 
@@ -233,6 +234,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 | 哪張圖用在哪個元件 | `packages/core/scripts/build-css.mjs`                 |
 | 位置、間距、顏色   | `packages/core/src/*.css`                             |
 | Icon               | `packages/icons/assets/<名字>.svg`、`-thin`、`-thick` |
+| 示範元件上的文字   | `apps/docs/lib/demo-words.json`                       |
 
 新圖請用和原本一樣的方式匯出（描圖出來的 SVG）：
 
@@ -252,7 +254,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - 修改保持小範圍，沿用現有寫法。只有使用者要求時才 commit。
 - 改完跑 `pnpm build`、`pnpm check`、`pnpm test`（測試在第一次載入新的 Base UI 元件時可能失敗，再跑一次）。
 - `apps/docs` 用的 Next.js 版本較新，先看 `apps/docs/AGENTS.md`。
-- 文件站顯示的程式碼就是 `apps/docs/examples/` 裡實際執行的檔案。
+- 文件站顯示的程式碼就是 `apps/docs/examples/` 裡實際執行的檔案。`basic.<語言>.tsx` 是產生的，不要手改：改 `basic.tsx` 或 `apps/docs/lib/demo-words.json` 後跑 `node apps/docs/scripts/localize-examples.mjs`，再跑 `pnpm check`。
 - 使用者不是工程背景：用白話說明，要執行的指令一步一步帶。
 
 ## 還沒做、還沒驗證的

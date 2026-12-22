@@ -82,6 +82,6 @@
    */
   :where([lang|='ko']),
   :where([lang|='ko']) * {
-    font-size-adjust: var(--sk-ko-size-adjust, 0.48) !important;
+    font-size-adjust: var(--sk-ko-size-adjust, 0.45) !important;
   }
 }

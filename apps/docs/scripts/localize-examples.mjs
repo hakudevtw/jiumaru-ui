@@ -1,0 +1,40 @@
+// Writes examples/<slug>/basic.<lang>.tsx from basic.tsx and lib/demo-words.json, so the
+// preview and the code shown under it speak the reader's language. Run after editing either:
+//   node apps/docs/scripts/localize-examples.mjs && pnpm exec vp check --fix
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const words = JSON.parse(readFileSync(`${root}lib/demo-words.json`, 'utf8'));
+const playgrounds = readFileSync(`${root}lib/playgrounds.ts`, 'utf8');
+
+for (const slug of readdirSync(`${root}examples`)) {
+  // pages with an adjustable preview look the words up as they render
+  if (playgrounds.includes(`'${slug}'`)) continue;
+  const source = readFileSync(`${root}examples/${slug}/basic.tsx`, 'utf8');
+  const file = ts.createSourceFile('basic.tsx', source, ts.ScriptTarget.Latest, true);
+  const found = [];
+  const visit = (node) => {
+    if (ts.isImportDeclaration(node)) return;
+    if (ts.isStringLiteral(node) || ts.isJsxText(node)) {
+      const raw = node.getText(file);
+      const text = node.text.trim();
+      if (words[text]) found.push({ node, raw, text });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  for (const [i, lang] of ['zh-Hant', 'ja', 'ko'].entries()) {
+    let out = source;
+    for (const { node, raw, text } of found.toReversed()) {
+      const word = words[text][i];
+      const next = ts.isJsxText(node)
+        ? node.text.replace(text, word)
+        : `'${word.replaceAll("'", "\\'")}'`;
+      const start = ts.isJsxText(node) ? node.pos : node.end - raw.length;
+      out = out.slice(0, start) + next + out.slice(node.end);
+    }
+    writeFileSync(`${root}examples/${slug}/basic.${lang}.tsx`, out);
+  }
+}

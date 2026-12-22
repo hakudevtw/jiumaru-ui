@@ -1,16 +1,27 @@
-import type { Strings } from '../lib/i18n';
+import type { Lang, Strings } from '../lib/i18n';
 import { exampleSource } from '../lib/source';
 import { CodeBlock } from './code-block';
 
 /** A live preview with its code folded underneath. */
-export async function Example({ slug, name, t }: { slug: string; name: string; t: Strings }) {
+export async function Example({
+  slug,
+  name,
+  t,
+  lang = 'en',
+}: {
+  slug: string;
+  name: string;
+  t: Strings;
+  /** The language of the file to show; only the top example of a page has other than English. */
+  lang?: Lang;
+}) {
+  const file = lang === 'en' ? name : `${name}.${lang}`;
   // the code shown is the file that renders the preview, so the two cannot drift apart
-  const source = await exampleSource(slug, name);
-  const { default: Preview } = await import(`../examples/${slug}/${name}`);
+  const source = await exampleSource(slug, file);
+  const { default: Preview } = await import(`../examples/${slug}/${file}`);
   return (
     <div className="example">
-      {/* the examples are written in English */}
-      <div className="preview-box" lang="en">
+      <div className="preview-box" lang={lang}>
         <Preview />
       </div>
       <details>
