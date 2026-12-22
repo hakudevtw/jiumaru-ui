@@ -54,7 +54,14 @@ export function PaginationLink({
       },
       // an anchor has no disabled state, so take away what makes it work
       disabled
-        ? { ...props, disabled, 'aria-disabled': true, href: undefined, onClick: undefined }
+        ? {
+            ...props,
+            disabled,
+            'aria-disabled': true,
+            role: 'link',
+            href: undefined,
+            onClick: undefined,
+          }
         : props,
     ),
   });

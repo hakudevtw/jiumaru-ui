@@ -28,7 +28,9 @@ export default function Example() {
           <TableRow>
             <TableHead>Order</TableHead>
             <TableHead>Status</TableHead>
-            <TableHead aria-label="Actions" />
+            <TableHead>
+              <span style={{ position: 'absolute', clipPath: 'inset(50%)' }}>Actions</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

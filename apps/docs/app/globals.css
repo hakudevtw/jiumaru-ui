@@ -202,7 +202,7 @@ main {
 .sidebar p {
   margin: 28px 0 6px;
   font-size: 13px;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 .sidebar__body div > span {
   display: block;
@@ -241,7 +241,7 @@ main {
 }
 .toc p {
   margin: 0;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 .toc a[data-sub] {
   padding-inline-start: 12px;
@@ -264,7 +264,7 @@ main {
 }
 .pager small {
   display: block;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 .hero {
   display: flex;
@@ -361,7 +361,7 @@ main {
 }
 .props th {
   font-weight: 400;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 .props code {
   font:

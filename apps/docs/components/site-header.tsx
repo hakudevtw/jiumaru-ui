@@ -39,7 +39,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <Link href={`/${lang}`} className="site-header__brand">
         tegaki-ui
       </Link>
-      <nav>
+      <nav aria-label="main">
         {sections.map(([section, label]) => (
           <Link
             key={section}
