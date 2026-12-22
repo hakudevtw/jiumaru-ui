@@ -483,3 +483,8 @@ main {
 .doc .lead {
   margin-bottom: 24px;
 }
+/* Chinese prose reads better in the proportional cut; components keep their own font */
+html[lang='zh-Hant'] body {
+  font-family: 'LXGW WenKai TC', var(--sk-font);
+  letter-spacing: 0.02em;
+}
