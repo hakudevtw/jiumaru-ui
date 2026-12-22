@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./dist/tokens.css",
+    "./focus.css": "./dist/focus.css",
     "./button.css": "./dist/button.css",
     "./input.css": "./dist/input.css",
     "./card.css": "./dist/card.css",
@@ -19,7 +20,23 @@
     "./popover.css": "./dist/popover.css",
     "./dropdown-menu.css": "./dist/dropdown-menu.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
-    "./pagination.css": "./dist/pagination.css"
+    "./pagination.css": "./dist/pagination.css",
+    "./toggle.css": "./dist/toggle.css",
+    "./table.css": "./dist/table.css",
+    "./selected.css": "./dist/selected.css",
+    "./tabs.css": "./dist/tabs.css",
+    "./skeleton.css": "./dist/skeleton.css",
+    "./alert-dialog.css": "./dist/alert-dialog.css",
+    "./toast.css": "./dist/toast.css",
+    "./checkbox.css": "./dist/checkbox.css",
+    "./radio.css": "./dist/radio.css",
+    "./switch.css": "./dist/switch.css",
+    "./arrow.css": "./dist/arrow.css",
+    "./select.css": "./dist/select.css",
+    "./accordion.css": "./dist/accordion.css",
+    "./spark.css": "./dist/spark.css",
+    "./close.css": "./dist/close.css",
+    "./dialog.css": "./dist/dialog.css"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"

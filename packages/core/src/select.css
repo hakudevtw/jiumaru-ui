@@ -1,0 +1,58 @@
+/*
+ * Framework-free. Needs input.css (underline), arrow.css, focus.css and dropdown-menu.css (list).
+ * DOM: button.sk-input.sk-select > span.sk-select__value + span.sk-arrow
+ */
+.sk-input.sk-select {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 6px;
+  border: 0;
+  background: none;
+  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+}
+.sk-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sk-select__value[data-placeholder] {
+  opacity: 0.55;
+}
+.sk-input.sk-select[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.sk-card.sk-menu.sk-select__popup {
+  min-width: var(--anchor-width);
+  padding: 14px 16px;
+}
+.sk-select__list {
+  max-height: min(300px, calc(var(--available-height) - 32px));
+  overflow-y: auto;
+}
+.sk-menu__item.sk-select__item {
+  padding: 6px 34px 6px 8px;
+  font-size: 15px;
+}
+.sk-select__tick {
+  position: absolute;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  background: var(--sk-ink);
+  mask: var(--sk-select-tick) 0 0 / 100% 100% no-repeat;
+}
+@media (forced-colors: active) {
+  .sk-select__tick {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

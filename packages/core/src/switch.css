@@ -1,0 +1,93 @@
+/*
+ * Framework-free. Needs focus.css. DOM:
+ *   span.sk-switch.sk-framed > span.sk-switch__track + span.sk-switch__thumb
+ * The three drawings share one canvas, so each layer fills the switch.
+ */
+.sk-switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 47px;
+  height: 26px;
+  color: var(--sk-ink);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  --r2: var(--sk-switch-2);
+  --r3: var(--sk-switch-3);
+  --thumb-fill: var(--sk-bg);
+  --thumb-line: var(--sk-ink);
+}
+/* 48px hit area */
+.sk-switch::before {
+  content: '';
+  position: absolute;
+  inset: -11px 0;
+}
+.sk-switch__track,
+.sk-switch__thumb,
+.sk-switch__thumb::before,
+.sk-switch__thumb::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sk-switch__track {
+  background: var(--sk-ink);
+  mask-image: var(--sk-switch-1), var(--r2), var(--r3);
+}
+.sk-switch__thumb::before,
+.sk-switch__thumb::after {
+  content: '';
+}
+.sk-switch__thumb::before {
+  background: var(--thumb-fill);
+  mask-image: var(--sk-switch-thumb-paper);
+}
+.sk-switch__thumb::after {
+  background: var(--thumb-line);
+  mask-image: var(--sk-switch-thumb-ink);
+}
+.sk-switch__thumb {
+  transition: translate 0.15s ease-out;
+}
+.sk-switch[data-checked] {
+  --thumb-line: var(--sk-bg);
+}
+.sk-switch[data-checked] .sk-switch__track {
+  mask-image: var(--sk-switch-on), var(--r2), var(--r3);
+}
+.sk-switch[data-checked] .sk-switch__thumb {
+  translate: 21px;
+}
+[data-rough='1'] .sk-switch,
+.sk-switch[data-rough='1'] {
+  --r2: linear-gradient(#0000 0 0);
+  --r3: linear-gradient(#0000 0 0);
+}
+[data-rough='2'] .sk-switch,
+.sk-switch[data-rough='2'] {
+  --r3: linear-gradient(#0000 0 0);
+}
+.sk-switch[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-switch__thumb {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-switch__track,
+  .sk-switch__thumb::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .sk-switch__thumb::before {
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+}

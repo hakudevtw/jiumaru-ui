@@ -1,0 +1,97 @@
+import { Toast as Base } from '@base-ui/react/toast';
+import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@tegaki-ui/icons';
+import { Button } from './button';
+import { CloseArt } from './close';
+
+export const ToastProvider = Base.Provider;
+export const useToast = Base.useToastManager;
+export const createToastManager = Base.createToastManager;
+
+const icons: Record<string, typeof InfoIcon | undefined> = {
+  success: CircleCheckIcon,
+  error: CircleXIcon,
+  warning: TriangleAlertIcon,
+  info: InfoIcon,
+};
+
+export type ToastPosition =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
+
+export type ToasterProps = {
+  rough?: 1 | 2 | 3;
+  /** Where the toasts appear. */
+  position?: ToastPosition;
+  /** Keeps every toast spread out instead of stacking until hover or focus. */
+  expand?: boolean;
+  /** Colours the frame and icon by type; everything is ink otherwise. */
+  rich?: boolean;
+  /** Adds a × to every toast. */
+  closeButton?: boolean;
+  closeLabel?: string;
+  className?: string;
+};
+
+/** Renders the toasts of the surrounding ToastProvider. Swipe towards the edge to dismiss. */
+export function Toaster({
+  rough,
+  position = 'top-center',
+  expand,
+  rich,
+  closeButton,
+  closeLabel = '關閉',
+  className,
+}: ToasterProps) {
+  const { toasts } = Base.useToastManager();
+  const [edge, side] = position.split('-') as ['top' | 'bottom', 'left' | 'center' | 'right'];
+  const vertical = edge === 'top' ? 'up' : 'down';
+  return (
+    <Base.Portal>
+      <Base.Viewport
+        data-rough={rough}
+        data-position={position}
+        data-expand={expand || undefined}
+        className={['sk-toast-viewport', className].filter(Boolean).join(' ')}
+      >
+        {toasts.map((toast) => {
+          const Icon = icons[toast.type ?? ''];
+          return (
+            <Base.Root
+              key={toast.id}
+              toast={toast}
+              swipeDirection={side === 'center' ? vertical : [vertical, side]}
+              data-type={toast.type}
+              className={[
+                'sk-card',
+                'sk-toast',
+                Icon && 'sk-toast--icon',
+                rich && 'sk-toast--rich',
+                closeButton && 'sk-toast--closable',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              <Base.Content className="sk-toast__content">
+                {Icon && <Icon className="sk-toast__icon" />}
+                <Base.Title className="sk-card__title" />
+                <Base.Description className="sk-card__description" />
+                {toast.actionProps && (
+                  <Base.Action className="sk-toast__action" render={<Button size="sm" />} />
+                )}
+                {closeButton && (
+                  <Base.Close className="sk-close sk-framed" aria-label={closeLabel}>
+                    <CloseArt />
+                  </Base.Close>
+                )}
+              </Base.Content>
+            </Base.Root>
+          );
+        })}
+      </Base.Viewport>
+    </Base.Portal>
+  );
+}

@@ -1,0 +1,70 @@
+/* Framework-free. Needs card.css, separator.css and selected.css.
+   DOM: div.sk-card.sk-table-frame > div.sk-table-scroll > table.sk-table */
+
+.sk-card.sk-table-frame {
+  padding: 16px 18px;
+}
+.sk-table-scroll {
+  overflow-x: auto;
+}
+.sk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.sk-table th {
+  padding: 6px 8px 12px;
+  font-weight: 500;
+  text-align: start;
+  opacity: 0.65;
+}
+.sk-table td {
+  padding: 10px 8px 14px;
+}
+.sk-table tr {
+  position: relative;
+}
+/* the drawn line under each row: solid below the header, dashed between rows */
+.sk-table tr::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 8px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep2) left center / auto 8px;
+  mask-repeat: round no-repeat;
+}
+.sk-table thead tr::after {
+  mask: var(--sk-sep1) left center / 100% 8px no-repeat;
+}
+.sk-table tbody tr:last-child::after {
+  content: none;
+}
+/* on the first cell, not the row: Chrome gives tr::before its own column */
+.sk-table tbody tr > :first-child::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0 6px;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sk-table tbody tr:hover > :first-child::before {
+    opacity: 0.08;
+  }
+}
+.sk-table__caption {
+  caption-side: bottom;
+  padding-top: 10px;
+  font-size: 13px;
+  opacity: 0.65;
+}
+@media (forced-colors: active) {
+  .sk-table tr::after {
+    background: CanvasText;
+  }
+}

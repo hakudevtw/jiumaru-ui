@@ -1,0 +1,75 @@
+/*
+ * Framework-free. Needs separator.css, arrow.css and focus.css. DOM:
+ *   div.sk-accordion > div.sk-accordion__item > h3 > button.sk-accordion__trigger.sk-framed
+ *                                              + div.sk-accordion__panel > div
+ */
+.sk-accordion {
+  color: var(--sk-ink);
+}
+.sk-accordion__item {
+  position: relative;
+}
+.sk-accordion__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) 0 0 / 100% 100% no-repeat;
+}
+.sk-accordion__header {
+  margin: 0;
+  font: inherit;
+}
+.sk-accordion__trigger {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+.sk-accordion__trigger.sk-framed::after {
+  inset: -2px -6px;
+}
+.sk-accordion__trigger[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sk-accordion__panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  font-size: 14px;
+  transition: height 0.2s ease-out;
+}
+.sk-accordion__panel[data-starting-style],
+.sk-accordion__panel[data-ending-style] {
+  height: 0;
+}
+.sk-accordion__body {
+  padding: 2px 4px 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-accordion__panel {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-accordion__item::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

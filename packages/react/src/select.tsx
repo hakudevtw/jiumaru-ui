@@ -1,0 +1,69 @@
+import { Select as Base } from '@base-ui/react/select';
+import type { ComponentProps } from 'react';
+import { Arrow } from './arrow';
+import { splitPositioner, type PositionerProps } from './positioner';
+
+export const Select = Base.Root;
+export const SelectGroup = Base.Group;
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type SelectTriggerProps = Styled<Omit<ComponentProps<typeof Base.Trigger>, 'children'>> & {
+  rough?: 1 | 2 | 3;
+  placeholder?: string;
+};
+
+export function SelectTrigger({ rough, placeholder, className, ...props }: SelectTriggerProps) {
+  return (
+    <Base.Trigger {...props} data-rough={rough} className={cx('sk-input', 'sk-select', className)}>
+      <Base.Value className="sk-select__value" placeholder={placeholder} />
+      <Arrow />
+    </Base.Trigger>
+  );
+}
+
+export type SelectContentProps = Styled<ComponentProps<typeof Base.Popup>> &
+  PositionerProps & { rough?: 1 | 2 | 3 };
+
+export function SelectContent(all: SelectContentProps) {
+  const [positioner, { rough, className, children, ...props }] = splitPositioner(all);
+  return (
+    <Base.Portal>
+      <Base.Positioner
+        alignItemWithTrigger={false}
+        {...positioner}
+        sideOffset={positioner.sideOffset ?? 10}
+        className="sk-popup-positioner"
+      >
+        <Base.Popup
+          {...props}
+          data-rough={rough}
+          className={cx('sk-card', 'sk-menu', 'sk-select__popup', className)}
+        >
+          <Base.List className="sk-select__list">{children}</Base.List>
+        </Base.Popup>
+      </Base.Positioner>
+    </Base.Portal>
+  );
+}
+
+export function SelectItem({
+  className,
+  children,
+  ...props
+}: Styled<ComponentProps<typeof Base.Item>>) {
+  return (
+    <Base.Item {...props} className={cx('sk-menu__item', 'sk-select__item', className)}>
+      <Base.ItemText>{children}</Base.ItemText>
+      <Base.ItemIndicator className="sk-select__tick" />
+    </Base.Item>
+  );
+}
+
+export function SelectLabel({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.GroupLabel>>) {
+  return <Base.GroupLabel {...props} className={cx('sk-menu__label', className)} />;
+}

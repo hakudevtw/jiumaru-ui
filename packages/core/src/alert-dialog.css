@@ -1,0 +1,83 @@
+/* Framework-free. Needs card.css.
+   DOM: div.sk-dialog-backdrop + div.sk-dialog-viewport > div.sk-card.sk-dialog
+        > span.sk-dialog__pin + h3.sk-card__title + p.sk-card__description + div.sk-dialog__footer */
+
+.sk-dialog-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: rgb(0 0 0 / 0.42);
+  transition: opacity 0.2s ease-out;
+}
+/* scrolls when the dialog is taller than the screen */
+.sk-dialog-viewport {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+}
+.sk-card.sk-dialog {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 512px;
+  margin: auto;
+  padding: 30px 34px 28px;
+  isolation: isolate;
+  outline: none;
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+}
+/* the paper stops inside the frame */
+.sk-card.sk-dialog::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border-radius: 8px;
+  background: var(--sk-bg);
+}
+.sk-dialog__pin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-image: var(--sk-pin-tl), var(--sk-pin-tr), var(--sk-pin-bl), var(--sk-pin-br);
+  mask-position:
+    left top,
+    right top,
+    left bottom,
+    right bottom;
+  mask-size: 20px 20px;
+  mask-repeat: no-repeat;
+}
+.sk-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 22px;
+}
+.sk-dialog-backdrop[data-starting-style],
+.sk-dialog-backdrop[data-ending-style],
+.sk-dialog[data-starting-style],
+.sk-dialog[data-ending-style] {
+  opacity: 0;
+}
+.sk-dialog[data-starting-style],
+.sk-dialog[data-ending-style] {
+  transform: scale(0.95);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-dialog[data-starting-style],
+  .sk-dialog[data-ending-style] {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-dialog__pin {
+    background: CanvasText;
+  }
+}

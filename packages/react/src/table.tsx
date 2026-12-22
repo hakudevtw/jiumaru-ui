@@ -1,0 +1,26 @@
+import type { ComponentProps } from 'react';
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+
+export type TableProps = ComponentProps<'table'> & { rough?: 1 | 2 | 3 };
+
+/** Wide tables scroll inside the frame. */
+export function Table({ rough, className, ...props }: TableProps) {
+  return (
+    <div className="sk-card sk-table-frame" data-rough={rough}>
+      <div className="sk-table-scroll">
+        <table {...props} className={cx('sk-table', className)} />
+      </div>
+    </div>
+  );
+}
+
+export function TableCaption({ className, ...props }: ComponentProps<'caption'>) {
+  return <caption {...props} className={cx('sk-table__caption', className)} />;
+}
+
+export const TableHeader = (props: ComponentProps<'thead'>) => <thead {...props} />;
+export const TableBody = (props: ComponentProps<'tbody'>) => <tbody {...props} />;
+export const TableRow = (props: ComponentProps<'tr'>) => <tr {...props} />;
+export const TableHead = (props: ComponentProps<'th'>) => <th {...props} />;
+export const TableCell = (props: ComponentProps<'td'>) => <td {...props} />;

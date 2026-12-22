@@ -1,5 +1,5 @@
 /* Framework-free. DOM: div.sk-slider > div.sk-slider__control > div.sk-slider__track >
-   div.sk-slider__thumb > span.sk-slider__rough + span.sk-slider__ring + input[type=range] */
+   div.sk-slider__thumb > span.sk-slider__rough + span.sk-slider__ring + input[type=range] Needs focus.css. */
 
 .sk-slider {
   position: relative;
@@ -14,7 +14,7 @@
   left: 0;
   height: 8px;
   background: var(--sk-ink);
-  mask-image: var(--slider-l), var(--slider-m), var(--slider-r);
+  mask-image: var(--sk-slider-l), var(--sk-slider-m), var(--sk-slider-r);
   mask-repeat: no-repeat;
   mask-position: left, center, right;
   mask-size:
@@ -66,27 +66,6 @@
   background: var(--sk-ink);
   mask-image: var(--r2), var(--r3);
 }
-.sk-slider__ring {
-  position: absolute;
-  inset: -6px;
-  pointer-events: none;
-  background: var(--sk-focus);
-  --sk-sweep: 0deg;
-  mask:
-    var(--sk-ring) center/100% 100% no-repeat,
-    conic-gradient(from 138deg, #000 var(--sk-sweep), transparent 0);
-  mask-composite: intersect;
-  transition: --sk-sweep 0.25s ease-out;
-}
-.sk-slider__thumb:has(:focus-visible) .sk-slider__ring {
-  --sk-sweep: 360deg;
-}
-@property --sk-sweep {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
 [data-rough='1'] .sk-slider__rough,
 .sk-slider[data-rough='1'] .sk-slider__rough {
   display: none;
@@ -109,16 +88,10 @@
   cursor: not-allowed;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sk-slider__ring {
-    transition: none;
-  }
-}
 @media (forced-colors: active) {
   .sk-slider::before,
   .sk-slider__thumb::after,
-  .sk-slider__rough,
-  .sk-slider__ring {
+  .sk-slider__rough {
     background: CanvasText;
     forced-color-adjust: none;
   }

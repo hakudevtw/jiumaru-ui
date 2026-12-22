@@ -1,0 +1,50 @@
+import { AlertDialog as Base } from '@base-ui/react/alert-dialog';
+import type { ComponentProps } from 'react';
+
+export const AlertDialog = Base.Root;
+export const AlertDialogTrigger = Base.Trigger;
+export const AlertDialogClose = Base.Close;
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type AlertDialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  rough?: 1 | 2 | 3;
+};
+
+export function AlertDialogContent({
+  rough,
+  className,
+  children,
+  ...props
+}: AlertDialogContentProps) {
+  return (
+    <Base.Portal>
+      <Base.Backdrop className="sk-dialog-backdrop" />
+      <Base.Viewport className="sk-dialog-viewport">
+        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-dialog', className)}>
+          <span className="sk-dialog__pin" aria-hidden="true" />
+          {children}
+        </Base.Popup>
+      </Base.Viewport>
+    </Base.Portal>
+  );
+}
+
+export function AlertDialogTitle({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Title>>) {
+  return <Base.Title {...props} className={cx('sk-card__title', className)} />;
+}
+
+export function AlertDialogDescription({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Description>>) {
+  return <Base.Description {...props} className={cx('sk-card__description', className)} />;
+}
+
+export function AlertDialogFooter({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={cx('sk-dialog__footer', className)} />;
+}

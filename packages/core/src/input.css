@@ -1,5 +1,5 @@
 /*
- * Framework-free. DOM:
+ * Framework-free. Needs focus.css. DOM:
  *   span.sk-input > input.sk-input__control
  *   span.sk-textarea > textarea.sk-textarea__control
  *   label.sk-label
@@ -12,6 +12,11 @@
     'BiauKai',
     serif;
   color: var(--sk-ink);
+}
+
+/* room for the focus / invalid frame, which reaches above the field */
+.sk-label + :is(.sk-input, .sk-textarea) {
+  margin-top: 12px;
 }
 
 .sk-input,
@@ -110,16 +115,6 @@
     20px 32px;
 }
 
-/* placeholder until there is a hand-drawn ring for wide elements */
-.sk-input__control:focus-visible,
-.sk-textarea__control:focus-visible {
-  outline: 2px solid var(--sk-focus);
-  outline-offset: 2px;
-}
-
-:is(.sk-input, .sk-textarea):has(> [aria-invalid='true'], > [data-invalid])::after {
-  background: var(--sk-bad);
-}
 :is(.sk-input, .sk-textarea):has(> :disabled) {
   opacity: 0.5;
 }

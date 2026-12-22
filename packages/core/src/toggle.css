@@ -1,0 +1,20 @@
+/* Framework-free. Needs button.css. DOM: div.sk-toggle-group > button.sk-btn.sk-toggle[data-pressed] */
+
+.sk-toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sk-toggle-group[data-orientation='vertical'] {
+  flex-direction: column;
+}
+/* a pressed toggle stays where a held button would be */
+.sk-btn.sk-toggle[data-pressed] {
+  transform: translate(2px, 3px);
+  --b-l: none;
+  --b-m: none;
+  --b-r: none;
+  --c-l: none;
+  --c-m: none;
+  --c-r: none;
+}

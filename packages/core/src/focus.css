@@ -1,0 +1,93 @@
+/*
+ * The hand-drawn focus frame, shared by everything reached by keyboard: a line over a
+ * faint band of the same colour, nine cells so it stays equally thick at any size.
+ * Invalid fields use the same frame in red.
+ */
+@property --sk-sweep {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.sk-btn__ring,
+.sk-slider__ring,
+.sk-input::before,
+.sk-textarea::before,
+.sk-tabs__tab::after,
+.sk-breadcrumb__link::after,
+.sk-framed::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  background: var(--sk-focus);
+  /* the sweep has to be read here, not in :root, to follow each element's angle */
+  mask: conic-gradient(from 290deg, #000 var(--sk-sweep), transparent 0), var(--sk-focus-frame);
+  mask-composite: var(--sk-focus-composite);
+  transition: --sk-sweep 0.25s ease-out;
+}
+.sk-input::before {
+  inset: -12px -14px -14px;
+}
+.sk-textarea::before {
+  inset: -16px -18px;
+}
+.sk-tabs__tab::after {
+  inset: -2px -8px;
+}
+.sk-input::before,
+.sk-textarea::before {
+  z-index: 1;
+}
+
+.sk-btn:focus-visible .sk-btn__ring,
+.sk-slider__thumb:has(:focus-visible) .sk-slider__ring,
+.sk-input:has(> :focus-visible)::before,
+.sk-textarea:has(> :focus-visible)::before,
+.sk-tabs__tab:focus-visible::after,
+.sk-breadcrumb__link:focus-visible::after,
+.sk-framed:focus-visible::after,
+.sk-select:focus-visible::before {
+  --sk-sweep: 360deg;
+}
+.sk-btn:focus-visible,
+.sk-input__control:focus-visible,
+.sk-textarea__control:focus-visible,
+.sk-tabs__tab:focus-visible,
+.sk-breadcrumb__link:focus-visible,
+.sk-framed:focus-visible,
+.sk-select:focus-visible {
+  outline: none;
+}
+
+.sk-input:has(> [aria-invalid='true'], > [data-invalid])::before,
+.sk-textarea:has(> [aria-invalid='true'], > [data-invalid])::before {
+  --sk-sweep: 360deg;
+  background: var(--sk-bad);
+  transition-duration: 0.35s;
+}
+.sk-input:has(> [aria-invalid='true'], > [data-invalid])::before {
+  inset: -12px -14px -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-btn__ring,
+  .sk-slider__ring,
+  .sk-input::before,
+  .sk-textarea::before,
+  .sk-tabs__tab::after,
+  .sk-breadcrumb__link::after,
+  .sk-framed::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-btn__ring,
+  .sk-slider__ring,
+  .sk-input::before,
+  .sk-textarea::before,
+  .sk-tabs__tab::after,
+  .sk-breadcrumb__link::after,
+  .sk-framed::after {
+    background: CanvasText;
+  }
+}

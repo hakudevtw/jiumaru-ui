@@ -21,6 +21,12 @@ import {
   PaginationPrevious,
   Separator,
   StickyNote,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tape,
   Textarea,
 } from '@tegaki-ui/react';
@@ -163,6 +169,27 @@ export default function Page() {
           </PaginationItem>
         </PaginationContent>
       </Pagination>
+      <h2>表格</h2>
+      <div style={{ maxWidth: 420 }}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>攤位</TableHead>
+              <TableHead>內容</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>A1</TableCell>
+              <TableCell>手作明信片</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell>A2</TableCell>
+              <TableCell>二手書</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
       <Demos />
     </main>
   );

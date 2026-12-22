@@ -1,0 +1,54 @@
+/*
+ * Framework-free. Needs focus.css and spark.css.
+ * DOM: button.sk-close.sk-framed > span.sk-close__art + span.sk-spark
+ * Roughness picks one of three drawings: the ×, boxed, boxed with a shadow.
+ */
+.sk-close {
+  position: relative;
+  box-sizing: border-box;
+  width: 26px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sk-ink);
+  cursor: pointer;
+  --a: var(--sk-close-2);
+  --b: var(--sk-close-3);
+}
+/* 48px hit area */
+.sk-close::before {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+.sk-close__art {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-ink);
+  mask-image: var(--a), var(--b);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+[data-rough='1'] .sk-close {
+  --a: var(--sk-close-1);
+  --b: linear-gradient(#0000 0 0);
+}
+[data-rough='2'] .sk-close {
+  --b: linear-gradient(#0000 0 0);
+}
+/* pressed into its own shadow */
+.sk-close:active > .sk-close__art {
+  translate: 2px 2px;
+  --a: var(--sk-close-front);
+  --b: linear-gradient(#0000 0 0);
+}
+[data-rough='1'] .sk-close:active > .sk-close__art {
+  --a: var(--sk-close-1);
+}
+@media (forced-colors: active) {
+  .sk-close__art {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

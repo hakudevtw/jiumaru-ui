@@ -1,0 +1,23 @@
+import { Tabs as Base } from '@base-ui/react/tabs';
+import type { ComponentProps } from 'react';
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type TabsProps = Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 };
+
+export function Tabs({ rough, className, ...props }: TabsProps) {
+  return <Base.Root {...props} data-rough={rough} className={cx('sk-tabs', className)} />;
+}
+
+export function TabsList({ className, ...props }: Styled<ComponentProps<typeof Base.List>>) {
+  return <Base.List {...props} className={cx('sk-tabs__list', className)} />;
+}
+
+export function TabsTrigger({ className, ...props }: Styled<ComponentProps<typeof Base.Tab>>) {
+  return <Base.Tab {...props} className={cx('sk-tabs__tab', className)} />;
+}
+
+export function TabsContent({ className, ...props }: Styled<ComponentProps<typeof Base.Panel>>) {
+  return <Base.Panel {...props} className={cx('sk-card', 'sk-tabs__panel', className)} />;
+}

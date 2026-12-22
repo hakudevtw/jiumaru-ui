@@ -1,0 +1,55 @@
+/* Framework-free. Needs focus.css. DOM: span.sk-radio.sk-framed > span.sk-radio__art */
+.sk-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sk-radio {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: var(--sk-ink);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  --r2: var(--sk-radio-2);
+  --r3: var(--sk-radio-3);
+}
+/* 48px hit area */
+.sk-radio::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+}
+.sk-radio__art {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-ink);
+  mask-image: var(--sk-radio-1), var(--r2), var(--r3);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sk-radio[data-checked] .sk-radio__art {
+  mask-image: var(--sk-radio-1), var(--r2), var(--r3), var(--sk-radio-dot);
+}
+[data-rough='1'] .sk-radio,
+.sk-radio[data-rough='1'] {
+  --r2: linear-gradient(#0000 0 0);
+  --r3: linear-gradient(#0000 0 0);
+}
+[data-rough='2'] .sk-radio,
+.sk-radio[data-rough='2'] {
+  --r3: linear-gradient(#0000 0 0);
+}
+.sk-radio[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .sk-radio__art {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

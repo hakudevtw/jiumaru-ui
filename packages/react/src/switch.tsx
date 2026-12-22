@@ -1,0 +1,21 @@
+import { Switch as Base } from '@base-ui/react/switch';
+import type { ComponentProps } from 'react';
+
+export type SwitchProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'children'> & {
+  rough?: 1 | 2 | 3;
+  className?: string;
+};
+
+/** Name it with a wrapping `<label>` or `aria-label`. */
+export function Switch({ rough, className, ...props }: SwitchProps) {
+  return (
+    <Base.Root
+      {...props}
+      data-rough={rough}
+      className={['sk-switch', 'sk-framed', className].filter(Boolean).join(' ')}
+    >
+      <span className="sk-switch__track" aria-hidden="true" />
+      <Base.Thumb className="sk-switch__thumb" />
+    </Base.Root>
+  );
+}

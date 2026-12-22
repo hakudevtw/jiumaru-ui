@@ -1,0 +1,91 @@
+import { Dialog as Base } from '@base-ui/react/dialog';
+import type { ComponentProps } from 'react';
+import { CloseArt } from './close';
+
+export const Dialog = Base.Root;
+export const DialogTrigger = Base.Trigger;
+export const DialogClose = Base.Close;
+export const Sheet = Base.Root;
+export const SheetTrigger = Base.Trigger;
+export const SheetClose = Base.Close;
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type DialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  rough?: 1 | 2 | 3;
+  /** The × in the corner. Esc and outside presses still close without it. */
+  showClose?: boolean;
+  closeLabel?: string;
+};
+
+const Close = ({ label }: { label: string }) => (
+  <Base.Close className="sk-close sk-framed" aria-label={label}>
+    <CloseArt />
+  </Base.Close>
+);
+
+export function DialogContent({
+  rough,
+  showClose = true,
+  closeLabel = '關閉',
+  className,
+  children,
+  ...props
+}: DialogContentProps) {
+  return (
+    <Base.Portal>
+      <Base.Backdrop className="sk-dialog-backdrop" />
+      <Base.Viewport className="sk-dialog-viewport">
+        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-dialog', className)}>
+          <span className="sk-dialog__pin" aria-hidden="true" />
+          {showClose && <Close label={closeLabel} />}
+          {children}
+        </Base.Popup>
+      </Base.Viewport>
+    </Base.Portal>
+  );
+}
+
+export type SheetContentProps = DialogContentProps & { side?: 'left' | 'right' };
+
+export function SheetContent({
+  rough,
+  side = 'right',
+  showClose = true,
+  closeLabel = '關閉',
+  className,
+  children,
+  ...props
+}: SheetContentProps) {
+  return (
+    <Base.Portal>
+      <Base.Backdrop className="sk-dialog-backdrop" />
+      <Base.Popup
+        {...props}
+        data-rough={rough}
+        data-side={side}
+        className={cx('sk-card', 'sk-dialog', 'sk-sheet', className)}
+      >
+        <span className="sk-dialog__pin" aria-hidden="true" />
+        {showClose && <Close label={closeLabel} />}
+        <div className="sk-sheet__body">{children}</div>
+      </Base.Popup>
+    </Base.Portal>
+  );
+}
+
+export function DialogTitle({ className, ...props }: Styled<ComponentProps<typeof Base.Title>>) {
+  return <Base.Title {...props} className={cx('sk-card__title', className)} />;
+}
+
+export function DialogDescription({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Description>>) {
+  return <Base.Description {...props} className={cx('sk-card__description', className)} />;
+}
+
+export function DialogFooter({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={cx('sk-dialog__footer', className)} />;
+}

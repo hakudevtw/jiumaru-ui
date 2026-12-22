@@ -1,4 +1,4 @@
-/* Framework-free. DOM: button.sk-btn.sk-btn--{outline|primary|secondary} > span.sk-btn__ring + text */
+/* Framework-free. Needs focus.css. DOM: button.sk-btn.sk-btn--{outline|primary|secondary} > span.sk-btn__ring + text */
 
 .sk-btn {
   white-space: nowrap;
@@ -121,38 +121,39 @@
   cursor: not-allowed;
 }
 
-@property --sk-sweep {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
+/* shifted by half the spinner, so the pair sits centred and the button keeps its width */
+.sk-btn__label {
+  position: relative;
+  translate: 9px 0;
 }
-.sk-btn:focus-visible {
-  outline: none;
-}
-.sk-btn__ring {
+.sk-btn__spinner {
   position: absolute;
-  inset: -6px;
-  pointer-events: none;
-  background: var(--sk-focus);
-  --sk-sweep: 0deg;
-  mask:
-    var(--sk-ring) center/100% 100% no-repeat,
-    conic-gradient(from 138deg, #000 var(--sk-sweep), transparent 0);
-  mask-composite: intersect;
-  transition: --sk-sweep 0.25s ease-out;
+  top: calc(50% - 8px);
+  right: calc(100% + 2px);
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--sk-loading) 0 0 / 100% 100% no-repeat;
+  animation: sk-spin 0.7s linear infinite;
 }
-.sk-btn:focus-visible .sk-btn__ring {
-  --sk-sweep: 360deg;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sk-btn__ring {
-    transition: none;
+@keyframes sk-spin {
+  to {
+    rotate: 360deg;
   }
 }
+/* busy is not the same as unavailable: full strength, and no press */
+.sk-btn.sk-btn[data-loading] {
+  opacity: 1;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-btn__spinner {
+    animation-duration: 1.6s;
+  }
+}
+
 @media (forced-colors: active) {
-  .sk-btn::after,
-  .sk-btn__ring {
+  .sk-btn::after {
     background: CanvasText;
   }
   .sk-btn--primary,

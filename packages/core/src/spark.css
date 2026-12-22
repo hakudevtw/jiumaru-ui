@@ -1,0 +1,70 @@
+/*
+ * The three strokes that pop up over a hovered button. Mouse only.
+ * DOM: span.sk-spark > i + i + i, inside a positioned .sk-btn or .sk-close
+ */
+.sk-spark {
+  position: absolute;
+  top: -10px;
+  right: -13px;
+  width: 23px;
+  height: 18px;
+  pointer-events: none;
+}
+.sk-spark > i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: var(--sk-ink);
+  mask: var(--sk-spark-1) 0 0 / 100% 100% no-repeat;
+}
+.sk-spark > i:nth-child(2) {
+  mask-image: var(--sk-spark-2);
+  animation-delay: 0.18s;
+}
+.sk-spark > i:nth-child(3) {
+  mask-image: var(--sk-spark-3);
+  animation-delay: 0.36s;
+}
+/* mirrored on the left of a ×, clear of the dialog's pin */
+.sk-close > .sk-spark {
+  top: -8px;
+  right: auto;
+  left: -12px;
+  width: 16px;
+  height: 12px;
+  scale: -1 1;
+}
+@media (hover: hover) {
+  :is(.sk-btn, .sk-close):hover:not(:disabled, [aria-disabled='true']) > .sk-spark > i {
+    animation-name: sk-spark;
+    animation-duration: 0.12s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+  }
+}
+@keyframes sk-spark {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-spark > i {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+@media (forced-colors: active) {
+  .sk-spark > i {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

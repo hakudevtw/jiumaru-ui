@@ -1,0 +1,100 @@
+/*
+ * Framework-free. Needs focus.css. DOM: span.sk-checkbox.sk-framed > span.sk-checkbox__art
+ * Roughness 1 ticks a solid box; 2 and 3 tick the outline.
+ */
+.sk-checkbox {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  color: var(--sk-ink);
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  --r2: var(--sk-checkbox-2);
+  --r3: var(--sk-checkbox-3);
+}
+/* 48px hit area */
+.sk-checkbox::before {
+  content: '';
+  position: absolute;
+  inset: -13px;
+}
+.sk-checkbox__art,
+.sk-checkbox__art::before,
+.sk-checkbox__art::after {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+.sk-checkbox__art {
+  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3);
+}
+.sk-checkbox[data-checked] .sk-checkbox__art {
+  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3), var(--sk-checkbox-tick);
+}
+.sk-checkbox[data-indeterminate] .sk-checkbox__art {
+  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3), var(--sk-checkbox-dash);
+}
+
+[data-rough='1'] .sk-checkbox,
+.sk-checkbox[data-rough='1'] {
+  --r2: linear-gradient(#0000 0 0);
+  --r3: linear-gradient(#0000 0 0);
+}
+[data-rough='2'] .sk-checkbox,
+.sk-checkbox[data-rough='2'] {
+  --r3: linear-gradient(#0000 0 0);
+}
+/* solid boxes are two-tone: paper underneath shows through the ink as the tick or dash */
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
+  [data-checked],
+  [data-indeterminate]
+) {
+  --ink: var(--sk-checkbox-on-ink);
+  --paper: var(--sk-checkbox-on-paper);
+}
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1'])[data-indeterminate] {
+  --ink: var(--sk-checkbox-mixed-ink);
+  --paper: var(--sk-checkbox-mixed-paper);
+}
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
+    [data-checked],
+    [data-indeterminate]
+  )
+  .sk-checkbox__art {
+  background: none;
+  mask-image: none;
+}
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
+    [data-checked],
+    [data-indeterminate]
+  )
+  .sk-checkbox__art::before {
+  content: '';
+  background: var(--sk-bg);
+  mask-image: var(--paper);
+}
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
+    [data-checked],
+    [data-indeterminate]
+  )
+  .sk-checkbox__art::after {
+  content: '';
+  mask-image: var(--ink);
+}
+
+.sk-checkbox[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .sk-checkbox__art,
+  .sk-checkbox__art::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -42,6 +42,11 @@ function emit(component, declarations, rules) {
   console.log(`${component}.css ${(css.length / 1024).toFixed(0)} KB raw`);
 }
 
+// one drawing per variable: [file, paper|ink layer]
+const art = (drawings) =>
+  Object.entries(drawings).map(
+    ([name, [file, cls]]) => `--sk-${name}:${uri(toSvg(read(file), cls))};`,
+  );
 // Each size has its own drawings; lg was drawn with wider caps.
 const buttonSizes = [
   { suffix: '', selector: '', cap: 20 },
@@ -71,7 +76,7 @@ const buttonRules = ({ suffix, selector }) => [
 ];
 emit(
   'button',
-  [...buttonSizes.flatMap(buttonVars), `--sk-ring:${uri(toSvg(read('focus-1-bold')))};`],
+  [...buttonSizes.flatMap(buttonVars), ...art({ loading: ['loading-2-thick'] })],
   buttonSizes.flatMap(buttonRules),
 );
 
@@ -238,11 +243,158 @@ emit(
     ...['paper', 'ink'].map((k) => `--sk-thumb-${k}:${uri(toSvg(read('slider-1-thumb'), k))};`),
     `--sk-thumb-rough2:${uri(toSvg(read('slider-1-thumb-rough-1')))};`,
     `--sk-thumb-rough3:${uri(toSvg(read('slider-1-thumb-rough-2')))};`,
-    `--sk-ring:${uri(toSvg(read('focus-1-bold')))};`,
   ],
   [],
 );
 
+// the highlighter stroke, shared by tabs, skeleton, table rows and menu items
+emit('selected', [`--sk-selected:${uri(toSvg(read('selected-1')))};`], []);
+
+// Focus frame: a sweep layer that clips the union of the line and its faint halo. Corners
+// are fixed 16px; edges stretch one way. Where each cell of the 3x3 grid sits:
+const focusCells = {
+  1: 'left top / 16px 16px',
+  2: 'center top / calc(100% - 32px) 16px',
+  3: 'right top / 16px 16px',
+  4: 'left center / 16px calc(100% - 32px)',
+  6: 'right center / 16px calc(100% - 32px)',
+  7: 'left bottom / 16px 16px',
+  8: 'center bottom / calc(100% - 32px) 16px',
+  9: 'right bottom / 16px 16px',
+};
+const focusLayers = ['main', 'halo'].flatMap((kind) =>
+  Object.entries(focusCells).map(([n, box]) => {
+    const svg = toSvg(read(`focus-4-${kind}-${n}`));
+    return {
+      name: `--sk-focus-${kind}-${n}`,
+      svg: kind === 'halo' ? svg.replace('<path ', "<path fill-opacity='.3' ") : svg,
+      box,
+    };
+  }),
+);
+emit(
+  'focus',
+  [
+    ...focusLayers.map(({ name, svg }) => `${name}:${uri(svg)};`),
+    `--sk-focus-frame:${focusLayers
+      .map(({ name, box }) => `var(${name}) ${box} no-repeat`)
+      .join(',')};`,
+    `--sk-focus-composite:intersect,${focusLayers.map(() => 'add').join(',')};`,
+  ],
+  [],
+);
+
+// Cards of another drawing: same nine cells and roughness rules as card.css, different art.
+const cells = ['tl', 'tc', 'tr', 'ml', 'mr', 'bl', 'bc', 'br'];
+const frameVars = (prefix) =>
+  [1, 2, 3].flatMap((n) =>
+    nine(read([prefix, `${prefix}-rough-1`, `${prefix}-rough-2`][n - 1])).map(
+      ([k, svg]) => `--sk-${prefix}${n}-${k}:${uri(svg)};`,
+    ),
+  );
+const frameRule = (selector, prefix) =>
+  `${selector}{${['a', 'b', 'c']
+    .flatMap((layer, i) => cells.map((k) => `--${layer}-${k}:var(--sk-${prefix}${i + 1}-${k})`))
+    .join(';')}}`;
+
+emit(
+  'alert-dialog',
+  [
+    ...frameVars('dialog-1'),
+    // the pins only sit in the corners
+    ...nine(read('dialog-1-pin'))
+      .filter(([k]) => ['tl', 'tr', 'bl', 'br'].includes(k))
+      .map(([k, svg]) => `--sk-pin-${k}:${uri(svg)};`),
+  ],
+  [frameRule('.sk-dialog', 'dialog-1')],
+);
+emit('toast', frameVars('toast-1'), [frameRule('.sk-toast', 'toast-1')]);
+
+emit(
+  'checkbox',
+  art({
+    'checkbox-1': ['checkbox-1'],
+    'checkbox-2': ['checkbox-1-rough-1'],
+    'checkbox-3': ['checkbox-1-rough-2'],
+    'checkbox-on-ink': ['checkbox-1-checked', 'ink'],
+    'checkbox-on-paper': ['checkbox-1-checked', 'paper'],
+    'checkbox-tick': ['checkbox-1-checked-rough-1'],
+    'checkbox-mixed-ink': ['checkbox-1-indeterminate', 'ink'],
+    'checkbox-mixed-paper': ['checkbox-1-indeterminate', 'paper'],
+    'checkbox-dash': ['checkbox-1-indeterminate-rough-1'],
+  }),
+  [],
+);
+emit(
+  'radio',
+  art({
+    'radio-1': ['radio-1'],
+    'radio-2': ['radio-1-rough-1'],
+    'radio-3': ['radio-1-rough-2'],
+    'radio-dot': ['radio-1-checked'],
+  }),
+  [],
+);
+emit(
+  'switch',
+  art({
+    'switch-1': ['switch-2'],
+    'switch-2': ['switch-2-rough-1'],
+    'switch-3': ['switch-2-rough-2'],
+    'switch-on': ['switch-2-on'],
+    'switch-thumb-ink': ['switch-2-thumb', 'ink'],
+    'switch-thumb-paper': ['switch-2-thumb', 'paper'],
+  }),
+  [],
+);
+
+// the triangle shared by select and accordion; its shadow stays on the right both ways up
+emit(
+  'arrow',
+  art({
+    arrow: ['select-arrow-1'],
+    'arrow-2': ['select-arrow-1-rough-1'],
+    'arrow-3': ['select-arrow-1-rough-2'],
+    'arrow-up': ['select-arrow-1-up'],
+    'arrow-up-2': ['select-arrow-1-up-rough-1'],
+    'arrow-up-3': ['select-arrow-1-up-rough-2'],
+  }),
+  [],
+);
+emit('select', art({ 'select-tick': ['checkbox-1-checked-rough-1'] }), []);
+
+emit(
+  'spark',
+  art({
+    'spark-1': ['hover-2-stroke-1'],
+    'spark-2': ['hover-2-stroke-2'],
+    'spark-3': ['hover-2-stroke-3'],
+  }),
+  [],
+);
+emit(
+  'close',
+  art({
+    'close-1': ['close-1'],
+    'close-2': ['close-1-rough-1'],
+    'close-3': ['close-1-rough-2'],
+    'close-front': ['close-1-rough-1-front'],
+  }),
+  [],
+);
+
 // these have no drawings of their own
-for (const name of ['tokens', 'popover', 'dropdown-menu', 'breadcrumb', 'pagination'])
+for (const name of [
+  'tokens',
+  'popover',
+  'dropdown-menu',
+  'breadcrumb',
+  'pagination',
+  'toggle',
+  'table',
+  'tabs',
+  'skeleton',
+  'accordion',
+  'dialog',
+])
   writeFileSync(new URL(`dist/${name}.css`, root), readFileSync(new URL(`src/${name}.css`, root)));

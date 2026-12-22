@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { Input, Label } from '@tegaki-ui/react';
 
 const meta = {
@@ -31,7 +31,20 @@ export const Default: Story = {
     const input = canvas.getByLabelText('電子郵件');
     await userEvent.type(input, 'a@b.tw');
     await expect(input).toHaveValue('a@b.tw');
+    const frame = () => getComputedStyle(input.parentElement!, '::before');
+    await expect(frame().maskImage).toContain('url(');
+    await waitFor(() => expect(frame().maskImage).toContain('360deg'));
   },
 };
-export const Invalid: Story = { args: { 'aria-invalid': true, defaultValue: '不是信箱' } };
+export const Invalid: Story = {
+  args: { 'aria-invalid': true, defaultValue: '不是信箱' },
+  play: async ({ canvas }) => {
+    const wrapper = canvas.getByLabelText('電子郵件').parentElement!;
+    // the red frame shows without focus
+    await waitFor(() =>
+      expect(getComputedStyle(wrapper, '::before').maskImage).toContain('360deg'),
+    );
+    await expect(getComputedStyle(wrapper, '::before').backgroundColor).toBe('rgb(198, 42, 41)');
+  },
+};
 export const Disabled: Story = { args: { disabled: true } };

@@ -15,6 +15,7 @@ const meta = {
     rough: { control: 'inline-radio', options: [1, 2, 3] },
     children: { control: 'text' },
     disabled: { control: 'boolean' },
+    loading: { control: 'boolean' },
   },
 } satisfies Meta<typeof Button>;
 export default meta;
@@ -38,5 +39,19 @@ export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button')).toBeDisabled();
+  },
+};
+export const Loading: Story = {
+  args: { loading: true, children: '送出中…' },
+  render: (args) => (
+    <div style={{ padding: 24 }}>
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button');
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    await userEvent.click(button);
+    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };

@@ -1,0 +1,49 @@
+/* Framework-free. Needs card.css, alert-dialog.css (frame and pins) and close.css. */
+.sk-dialog > .sk-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+.sk-dialog > .sk-close ~ .sk-card__title {
+  padding-inline-end: 36px;
+}
+
+/* Sheet: the same frame, stuck to a side */
+.sk-card.sk-dialog.sk-sheet {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 88%);
+  margin: 0;
+  padding: 0;
+  transition: transform 0.25s ease-out;
+}
+.sk-card.sk-dialog.sk-sheet[data-side='left'] {
+  right: auto;
+  left: 0;
+}
+.sk-sheet__body {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  padding: 30px 34px 28px;
+}
+.sk-sheet > .sk-close ~ .sk-sheet__body > .sk-card__title {
+  padding-inline-end: 36px;
+}
+.sk-card.sk-dialog.sk-sheet[data-starting-style],
+.sk-card.sk-dialog.sk-sheet[data-ending-style] {
+  opacity: 1;
+  transform: translateX(100%);
+}
+.sk-card.sk-dialog.sk-sheet[data-side='left'][data-starting-style],
+.sk-card.sk-dialog.sk-sheet[data-side='left'][data-ending-style] {
+  transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-card.sk-dialog.sk-sheet {
+    transition: none;
+  }
+}

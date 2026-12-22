@@ -1,0 +1,30 @@
+/* Framework-free. Needs selected.css, plus avatar.css for the circle. DOM: div.sk-skeleton */
+
+.sk-skeleton {
+  display: block;
+  height: 14px;
+  background: var(--sk-fill);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  animation: sk-pulse 1.6s ease-in-out infinite;
+}
+.sk-skeleton--circle {
+  width: 48px;
+  height: 48px;
+  mask-image: var(--sk-avatar-mask1);
+}
+@keyframes sk-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-skeleton {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-skeleton {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
+}

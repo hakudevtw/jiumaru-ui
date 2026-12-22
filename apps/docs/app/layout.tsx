@@ -1,4 +1,13 @@
 import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/focus.css';
+import '@tegaki-ui/core/checkbox.css';
+import '@tegaki-ui/core/radio.css';
+import '@tegaki-ui/core/switch.css';
+import '@tegaki-ui/core/arrow.css';
+import '@tegaki-ui/core/select.css';
+import '@tegaki-ui/core/accordion.css';
+import '@tegaki-ui/core/spark.css';
+import '@tegaki-ui/core/close.css';
 import '@tegaki-ui/core/button.css';
 import '@tegaki-ui/core/input.css';
 import '@tegaki-ui/core/card.css';
@@ -14,6 +23,14 @@ import '@tegaki-ui/core/popover.css';
 import '@tegaki-ui/core/dropdown-menu.css';
 import '@tegaki-ui/core/breadcrumb.css';
 import '@tegaki-ui/core/pagination.css';
+import '@tegaki-ui/core/toggle.css';
+import '@tegaki-ui/core/table.css';
+import '@tegaki-ui/core/selected.css';
+import '@tegaki-ui/core/tabs.css';
+import '@tegaki-ui/core/skeleton.css';
+import '@tegaki-ui/core/alert-dialog.css';
+import '@tegaki-ui/core/toast.css';
+import '@tegaki-ui/core/dialog.css';
 import './globals.css';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

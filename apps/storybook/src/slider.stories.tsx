@@ -30,8 +30,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     const slider = canvas.getByRole('slider', { name: '音量' });
+    // the line is a solid bar unless the drawing masks it
+    const line = getComputedStyle(canvasElement.querySelector('.sk-slider')!, '::before');
+    await expect(line.maskImage).toContain('url(');
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight}');
     await expect(slider).toHaveAttribute('aria-valuenow', '41');
