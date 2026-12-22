@@ -162,7 +162,7 @@ a {
   margin-inline-start: auto;
 }
 .site-header a[aria-current],
-.sidebar a[aria-current] {
+.sidebar__body a[aria-current] {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -192,14 +192,6 @@ main {
   padding: 20px 20px 40px;
   border-inline-end: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
   font-size: 14px;
-}
-.sidebar__menu {
-  display: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
 }
 .sidebar__body {
   display: flex;
@@ -338,26 +330,17 @@ main {
   }
   .site-header {
     position: static;
-    padding: 8px 16px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 4px 8px 4px 16px;
+  }
+  .site-header > nav,
+  .site-header__tools > .site-search,
+  .sidebar {
+    display: none;
   }
   .site-header__tools {
-    margin-inline-start: 0;
-  }
-  .sidebar {
-    position: static;
-    height: auto;
-    border-inline-end: 0;
-    padding: 12px 16px 0;
-  }
-  .sidebar__menu {
-    display: block;
-  }
-  .sidebar__body {
-    display: none;
-    margin-top: 12px;
-  }
-  .sidebar[data-open] .sidebar__body {
-    display: flex;
+    gap: 4px;
   }
 }
 /* wide type strings scroll inside the table's box */
@@ -404,14 +387,6 @@ main {
 }
 .site-search {
   width: 220px;
-}
-@media (max-width: 760px) {
-  .site-header__tools {
-    flex-wrap: wrap;
-  }
-  .site-search {
-    width: 100%;
-  }
 }
 /* reading size for prose; code, tables and navigation keep their own */
 .doc article,
@@ -466,11 +441,6 @@ html[lang='zh-Hant'] body {
 }
 .doc .callout p {
   margin: 0;
-}
-.placeholder-tag {
-  font-weight: 400;
-  vertical-align: middle;
-  opacity: 0.6;
 }
 /* the same height on every tab, so the centred dialog does not jump. The inner box scrolls,
    not the framed one, or the drawn frame would scroll away with the code */
@@ -584,4 +554,30 @@ html[lang='zh-Hant'] body {
 }
 .source__bar .sk-btn svg {
   font-size: 18px;
+}
+.site-menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  .site-menu {
+    display: block;
+  }
+  .site-menu .sk-btn svg {
+    font-size: 24px;
+  }
+}
+/* the menu sheet reuses the sidebar's list */
+.sk-sheet .site-search {
+  width: 100%;
+  margin-block: 8px 4px;
+}
+.sk-sheet .sidebar__body a {
+  color: inherit;
+  text-decoration: none;
+}
+.sk-sheet .sidebar__body a[aria-current] {
+  text-decoration: underline;
+}
+.sk-sheet .sidebar__body > span {
+  padding: 6px 0;
 }

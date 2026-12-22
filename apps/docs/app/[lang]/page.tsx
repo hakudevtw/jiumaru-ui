@@ -2,7 +2,6 @@ import { Card, CardDescription, CardTitle, StickyNote, Tape } from '@tegaki-ui/r
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { PlaceholderTag } from '../../components/placeholder-tag';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
 
@@ -55,9 +54,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           </li>
         ))}
       </ul>
-      <h2>
-        {t.principles} <PlaceholderTag lang={lang} />
-      </h2>
+      <h2 data-placeholder="design-principles">{t.principles}</h2>
       <p>{t.principlesTodo}</p>
     </main>
   );

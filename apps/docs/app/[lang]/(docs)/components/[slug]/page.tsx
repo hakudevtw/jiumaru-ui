@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { Callout } from '../../../../../components/callout';
 import { CodeBlock } from '../../../../../components/code-block';
 import { Example } from '../../../../../components/example';
-import { PlaceholderTag } from '../../../../../components/placeholder-tag';
 import { COMPONENTS } from '../../../../../lib/components';
 import { TITLES } from '../../../../../lib/example-titles';
 import { EXAMPLES } from '../../../../../lib/examples';
@@ -72,9 +71,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
           <Example slug={slug} name={main} t={t} />
         )}
 
-        <h2 id="when">
-          {t.whenUse} <PlaceholderTag lang={lang} />
-        </h2>
+        <h2 id="when">{t.whenUse}</h2>
         <Callout tone="use" title={t.goodFor}>
           {GUIDANCE[slug].use[lang]}
         </Callout>

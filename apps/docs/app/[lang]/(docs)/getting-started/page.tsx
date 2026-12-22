@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
-import { PlaceholderTag } from '../../../../components/placeholder-tag';
 import { ThemePanel } from '../../../../components/theme-panel';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
@@ -50,11 +49,11 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           {code(USE)}
         </li>
       </ol>
-      <h2>
-        {t.theme} <PlaceholderTag lang={lang} />
-      </h2>
+      <h2>{t.theme}</h2>
       <p>{t.themeText}</p>
-      <ThemePanel light={t.light} dark={t.dark} copy={t.copyCss} />
+      <div data-placeholder="theme-panel">
+        <ThemePanel light={t.light} dark={t.dark} copy={t.copyCss} />
+      </div>
       <h2>{t.fonts}</h2>
       <p>{t.fontsText}</p>
       <h2>{t.ai}</h2>

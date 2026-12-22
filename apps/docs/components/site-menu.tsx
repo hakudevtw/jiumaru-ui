@@ -1,0 +1,44 @@
+'use client';
+import { MenuIcon } from '@tegaki-ui/icons';
+import { Button, DialogTitle, Sheet, SheetContent, SheetTrigger } from '@tegaki-ui/react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { STRINGS, type Lang } from '../lib/i18n';
+import { ComponentLinks } from './sidebar';
+import { SiteSearch } from './site-search';
+
+/** Everything the header and sidebar hold, behind one button on narrow screens. */
+export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] }) {
+  const t = STRINGS[lang];
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  // a picked link or search result changes the page, and the menu gets out of the way
+  useEffect(() => setOpen(false), [path]);
+  return (
+    <div className="site-menu">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger render={<Button variant="ghost" size="sm" aria-label={t.menu} />}>
+          <MenuIcon />
+        </SheetTrigger>
+        <SheetContent side="left" closeLabel={t.close} data-placeholder="mobile-menu">
+          <DialogTitle>{t.menu}</DialogTitle>
+          <SiteSearch lang={lang} />
+          <nav className="sidebar__body" onClick={() => setOpen(false)}>
+            {sections.map(([section, label]) => (
+              <span key={section}>
+                <Link
+                  href={`/${lang}/${section}`}
+                  aria-current={path === `/${lang}/${section}` ? 'page' : undefined}
+                >
+                  {label}
+                </Link>
+              </span>
+            ))}
+            <ComponentLinks lang={lang} />
+          </nav>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}

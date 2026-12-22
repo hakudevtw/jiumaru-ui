@@ -13,7 +13,7 @@ export function Callout({
 }) {
   const Icon = tone === 'use' ? CircleCheckIcon : CircleXIcon;
   return (
-    <Card className="callout">
+    <Card className="callout" data-placeholder="callout">
       <Icon className="callout__icon" />
       <div>
         <strong>{title}</strong>

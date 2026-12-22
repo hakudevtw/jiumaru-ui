@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
 export function SiteHeader({ lang }: { lang: Lang }) {
@@ -71,9 +72,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Button size="sm" onClick={toggle}>
+        <Button size="sm" onClick={toggle} data-placeholder="theme-toggle">
           {dark ? t.light : t.dark}
         </Button>
+        <SiteMenu lang={lang} sections={sections} />
       </div>
     </header>
   );
