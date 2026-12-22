@@ -581,3 +581,7 @@ html[lang='zh-Hant'] body {
 .sk-sheet .sidebar__body > span {
   padding: 6px 0;
 }
+/* the note under the props table is not one of its rows */
+.doc .props + p {
+  margin-top: 20px;
+}
