@@ -48,7 +48,10 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       <p>{t.fontsText}</p>
       <h2>{t.ai}</h2>
       <p>
-        {t.aiText} <a href="/llms.txt">/llms.txt</a>
+        {t.aiText}{' '}
+        <a href="/llms.txt" target="_blank" rel="noreferrer">
+          /llms.txt ↗
+        </a>
       </p>
       <h2>{t.limits}</h2>
       <ul>

@@ -34,7 +34,10 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
       </div>
       {url && (
         <p>
-          {t.apiMore} <a href={url}>{url.replace('https://', '')}</a>
+          {t.apiMore}{' '}
+          <a href={url} target="_blank" rel="noreferrer">
+            {url.replace('https://', '')} ↗
+          </a>
         </p>
       )}
     </>
