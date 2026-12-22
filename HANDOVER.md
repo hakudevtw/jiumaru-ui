@@ -110,5 +110,6 @@ pnpm docs:dev
 - AI 支援只有 `/llms.txt`；Storybook MCP、完整的 props 說明還沒做。
 - 一個指令安裝、打包發佈、上線部署都還沒做，等上面「公開之前」的事決定。
 - 主題面板只能調顏色和複製 CSS，沒有粗糙度、字型、線條粗細的控制。
+- **建立 Figma design system**（要做就做完整）：是 roadmap 的一個步驟，還沒開始。需要先授權 Figma 連接器。
 
 其他之後的點子在 [之後的想法.md](之後的想法.md)。
