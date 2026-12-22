@@ -22,7 +22,7 @@
   mask-image: var(--paper);
 }
 .sk-tape::after {
-  background: var(--sk-tape, var(--sk-ink));
+  background: var(--sk-tape, #111);
   mask-image: var(--ink);
 }
 .sk-tape--1 {

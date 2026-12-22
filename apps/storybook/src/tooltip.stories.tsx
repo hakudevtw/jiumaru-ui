@@ -39,3 +39,22 @@ export const Default: Story = {
     await waitFor(() => expect(screen.getByText('儲存到雲端')).toBeVisible());
   },
 };
+
+/** No room on the left, so Base UI flips it and the tail follows. */
+export const FlipsAtEdge: Story = {
+  args: { side: 'left' },
+  parameters: { layout: 'fullscreen' },
+  render: (args) => (
+    <Tooltip defaultOpen>
+      <TooltipTrigger render={<Button />}>儲存</TooltipTrigger>
+      <TooltipContent {...args}>儲存到雲端</TooltipContent>
+    </Tooltip>
+  ),
+  play: async () => {
+    await waitFor(async () => {
+      const tip = screen.getByText('儲存到雲端');
+      await expect(tip).toHaveAttribute('data-side', 'right');
+      await expect(tip.querySelector('.sk-tooltip__arrow')).toHaveAttribute('data-side', 'right');
+    });
+  },
+};

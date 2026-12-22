@@ -12,6 +12,8 @@ const meta = {
     readOnly: { control: 'boolean' },
     required: { control: 'boolean' },
     'aria-invalid': { control: 'boolean' },
+    rows: { control: 'number' },
+    maxLength: { control: 'number' },
   },
   render: (args) => (
     <div style={{ maxWidth: 340 }}>

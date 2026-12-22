@@ -1,6 +1,7 @@
 /* Framework-free. DOM: button.sk-btn.sk-btn--{outline|primary|secondary} > span.sk-btn__ring + text */
 
 .sk-btn {
+  white-space: nowrap;
   position: relative;
   isolation: isolate;
   display: inline-flex;
