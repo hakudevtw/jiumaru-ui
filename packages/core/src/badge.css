@@ -74,3 +74,6 @@
     background: CanvasText;
   }
 }
+.sk-badge {
+  gap: 5px;
+}

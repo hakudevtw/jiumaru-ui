@@ -186,14 +186,14 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   avatar: {
     use: {
-      'zh-Hant': '代表一個人。照片用 src 傳入；沒有照片時顯示名字的第一個字。',
+      'zh-Hant': '代表一個人。照片用 `src` 傳入；沒有照片時顯示名字的第一個字。',
       en: 'Stands for a person. Pass a photo as src; without one it shows their initial.',
-      ja: '人を表すとき。写真は src で渡し、ないときは名前の頭文字を表示。',
+      ja: '人を表すとき。写真は `src` で渡し、ないときは名前の頭文字を表示。',
     },
     avoid: {
-      'zh-Hant': '風景、商品等其他圖片，直接用 img。',
-      en: 'For scenery, products and other pictures, use img.',
-      ja: '風景や商品などの画像は img を使う。',
+      'zh-Hant': '風景、商品等其他圖片，直接用 `img`。',
+      en: 'For scenery, products and other pictures, use `img`.',
+      ja: '風景や商品などの画像は `img` を使う。',
     },
   },
   separator: {

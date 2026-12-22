@@ -1,5 +1,12 @@
+import { Fragment } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { baseUiUrl, PROPS, PROP_TEXT } from '../lib/props';
+
+/** A union of plain values gets one chip each; anything else, such as a function, stays whole. */
+const values = (type: string) => {
+  const parts = type.split(' | ');
+  return parts.every((part) => /^('[^']*'|\w+)$/.test(part)) ? parts : [type];
+};
 
 export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
   const t = STRINGS[lang];
@@ -23,7 +30,12 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
                   <code>{name}</code>
                 </td>
                 <td>
-                  <code>{type}</code>
+                  {values(type).map((value, i) => (
+                    <Fragment key={value}>
+                      {i > 0 && ' | '}
+                      <code>{value}</code>
+                    </Fragment>
+                  ))}
                 </td>
                 <td>{fallback && <code>{fallback}</code>}</td>
                 <td>{PROP_TEXT[name][lang]}</td>

@@ -159,3 +159,10 @@
     color: Canvas;
   }
 }
+/* an icon beside the text keeps its distance */
+.sk-btn {
+  gap: 8px;
+}
+.sk-btn svg {
+  font-size: 1.2em;
+}

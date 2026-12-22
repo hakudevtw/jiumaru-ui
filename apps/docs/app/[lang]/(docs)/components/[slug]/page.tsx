@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Callout } from '../../../../../components/callout';
 import { CodeBlock } from '../../../../../components/code-block';
+import { InlineCode } from '../../../../../components/inline-code';
 import { Example } from '../../../../../components/example';
 import { COMPONENTS } from '../../../../../lib/components';
 import { TITLES } from '../../../../../lib/example-titles';
@@ -73,10 +74,10 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
 
         <h2 id="when">{t.whenUse}</h2>
         <Callout tone="use" title={t.goodFor}>
-          {GUIDANCE[slug].use[lang]}
+          <InlineCode text={GUIDANCE[slug].use[lang]} />
         </Callout>
         <Callout tone="avoid" title={t.badFor}>
-          {GUIDANCE[slug].avoid[lang]}
+          <InlineCode text={GUIDANCE[slug].avoid[lang]} />
         </Callout>
 
         <h2 id="install">{t.install}</h2>
@@ -99,7 +100,11 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         {rest.map((key) => (
           <section key={key}>
             <h3 id={key}>{TITLES[key].title[lang]}</h3>
-            {TITLES[key].note && <p>{TITLES[key].note[lang]}</p>}
+            {TITLES[key].note && (
+              <p>
+                <InlineCode text={TITLES[key].note[lang]} />
+              </p>
+            )}
             <Example slug={slug} name={key} t={t} />
           </section>
         ))}

@@ -1,11 +1,19 @@
 'use client';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@tegaki-ui/react';
+import { Avatar, HoverCard, HoverCardContent, HoverCardTrigger } from '@tegaki-ui/react';
 
 export default function Example() {
   return (
     <HoverCard>
       <HoverCardTrigger href="#">Hover over Ming</HoverCardTrigger>
-      <HoverCardContent>Has a stall in the park on weekends.</HoverCardContent>
+      <HoverCardContent>
+        <div style={{ display: 'flex', gap: 12 }}>
+          <Avatar alt="Ming" />
+          <div>
+            <strong>Ming</strong>
+            <div>Has a stall in the park on weekends.</div>
+          </div>
+        </div>
+      </HoverCardContent>
     </HoverCard>
   );
 }
