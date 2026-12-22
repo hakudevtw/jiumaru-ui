@@ -126,7 +126,7 @@ const DEMOS: Record<string, Demo> = {
   },
   avatar: {
     controls: [rough],
-    render: (v) => <ui.Avatar {...v} alt="Ming" />,
+    render: (v) => <ui.Avatar {...v} alt="Ming" data-placeholder="avatar-photo" />,
     tag: 'Avatar',
     attrs: ' alt="Ming"',
   },
