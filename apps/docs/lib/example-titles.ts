@@ -3,85 +3,226 @@ import type { Lang } from './i18n';
 /** A heading per example key, named after what the reader wants to do, with an optional remark. */
 export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record<Lang, string> }> =
   {
-    icon: { title: { 'zh-Hant': '搭配 icon', en: 'With an icon', ja: 'アイコンを添える' } },
-    link: { title: { 'zh-Hant': '當作連結', en: 'As a link', ja: 'リンクにする' } },
-    button: { title: { 'zh-Hant': '旁邊放按鈕', en: 'With a button', ja: 'ボタンを並べる' } },
-    list: { title: { 'zh-Hant': '清單與全選', en: 'A list with select all', ja: '一覧と全選択' } },
-    value: { title: { 'zh-Hant': '顯示目前的值', en: 'Showing the value', ja: '現在の値を表示' } },
-    label: {
-      title: { 'zh-Hant': '附文字和百分比', en: 'With a label', ja: 'ラベルと割合を添える' },
+    icon: {
+      title: {
+        'zh-Hant': '搭配 icon',
+        en: 'With an icon',
+        ja: 'アイコンを添える',
+        ko: '아이콘 함께',
+      },
     },
-    user: { title: { 'zh-Hant': '頭像加名字', en: 'With a name', ja: '名前を添える' } },
+    link: {
+      title: { 'zh-Hant': '當作連結', en: 'As a link', ja: 'リンクにする', ko: '링크로 사용' },
+    },
+    button: {
+      title: {
+        'zh-Hant': '旁邊放按鈕',
+        en: 'With a button',
+        ja: 'ボタンを並べる',
+        ko: '버튼 함께',
+      },
+    },
+    list: {
+      title: {
+        'zh-Hant': '清單與全選',
+        en: 'A list with select all',
+        ja: '一覧と全選択',
+        ko: '목록과 전체 선택',
+      },
+    },
+    value: {
+      title: {
+        'zh-Hant': '顯示目前的值',
+        en: 'Showing the value',
+        ja: '現在の値を表示',
+        ko: '현재 값 표시',
+      },
+    },
+    label: {
+      title: {
+        'zh-Hant': '附文字和百分比',
+        en: 'With a label',
+        ja: 'ラベルと割合を添える',
+        ko: '레이블 함께',
+      },
+    },
+    user: {
+      title: { 'zh-Hant': '頭像加名字', en: 'With a name', ja: '名前を添える', ko: '이름 함께' },
+    },
     actions: {
       title: {
         'zh-Hant': '每列有狀態和操作',
         en: 'Status and row actions',
         ja: '状態と行ごとの操作',
+        ko: '상태와 행별 작업',
       },
     },
-    action: { title: { 'zh-Hant': '附復原按鈕', en: 'With an action', ja: '操作ボタンを付ける' } },
-    caption: {
-      title: { 'zh-Hant': '加上表格說明', en: 'With a caption', ja: 'キャプションを付ける' },
+    action: {
+      title: {
+        'zh-Hant': '附復原按鈕',
+        en: 'With an action',
+        ja: '操作ボタンを付ける',
+        ko: '실행 버튼 포함',
+      },
     },
-    checkbox: { title: { 'zh-Hant': '可勾選的項目', en: 'Checkbox items', ja: 'チェック項目' } },
-    close: { title: { 'zh-Hant': '加上關閉按鈕', en: 'Close button', ja: '閉じるボタン' } },
-    disabled: { title: { 'zh-Hant': '停用', en: 'Disabled', ja: '無効' } },
-    ellipsis: { title: { 'zh-Hant': '省略中間項目', en: 'Collapsed items', ja: '途中を省略する' } },
-    fieldset: { title: { 'zh-Hant': '把欄位分組', en: 'Group fields', ja: '項目をまとめる' } },
-    form: { title: { 'zh-Hant': '在裡面放表單', en: 'With a form', ja: 'フォームを入れる' } },
-    group: { title: { 'zh-Hant': '單選一組', en: 'One of a group', ja: 'グループから 1 つ' } },
-    description: { title: { 'zh-Hant': '附說明', en: 'With description', ja: '説明付き' } },
+    caption: {
+      title: {
+        'zh-Hant': '加上表格說明',
+        en: 'With a caption',
+        ja: 'キャプションを付ける',
+        ko: '표 설명 추가',
+      },
+    },
+    checkbox: {
+      title: {
+        'zh-Hant': '可勾選的項目',
+        en: 'Checkbox items',
+        ja: 'チェック項目',
+        ko: '체크 항목',
+      },
+    },
+    close: {
+      title: { 'zh-Hant': '加上關閉按鈕', en: 'Close button', ja: '閉じるボタン', ko: '닫기 버튼' },
+    },
+    disabled: { title: { 'zh-Hant': '停用', en: 'Disabled', ja: '無効', ko: '비활성화' } },
+    ellipsis: {
+      title: {
+        'zh-Hant': '省略中間項目',
+        en: 'Collapsed items',
+        ja: '途中を省略する',
+        ko: '중간 항목 생략',
+      },
+    },
+    fieldset: {
+      title: { 'zh-Hant': '把欄位分組', en: 'Group fields', ja: '項目をまとめる', ko: '항목 묶기' },
+    },
+    form: {
+      title: {
+        'zh-Hant': '在裡面放表單',
+        en: 'With a form',
+        ja: 'フォームを入れる',
+        ko: '양식 넣기',
+      },
+    },
+    group: {
+      title: {
+        'zh-Hant': '單選一組',
+        en: 'One of a group',
+        ja: 'グループから 1 つ',
+        ko: '그룹에서 하나 선택',
+      },
+    },
+    description: {
+      title: { 'zh-Hant': '附說明', en: 'With description', ja: '説明付き', ko: '설명 포함' },
+    },
     error: {
-      title: { 'zh-Hant': '錯誤訊息', en: 'Error message', ja: 'エラーメッセージ' },
+      title: {
+        'zh-Hant': '錯誤訊息',
+        en: 'Error message',
+        ja: 'エラーメッセージ',
+        ko: '오류 메시지',
+      },
       note: {
         'zh-Hant': '沒選就按送出，看訊息出現。',
         en: 'Submit without choosing to see the message.',
         ja: '選ばずに送信するとメッセージが出ます。',
+        ko: '선택하지 않고 제출하면 메시지가 나타납니다.',
       },
     },
-    groups: { title: { 'zh-Hant': '分組選項', en: 'Grouped options', ja: '選択肢をグループ化' } },
-    horizontal: { title: { 'zh-Hant': '橫向排列', en: 'Horizontal', ja: '横並び' } },
-    indeterminate: { title: { 'zh-Hant': '部分勾選', en: 'Indeterminate', ja: '一部選択' } },
+    groups: {
+      title: {
+        'zh-Hant': '分組選項',
+        en: 'Grouped options',
+        ja: '選択肢をグループ化',
+        ko: '선택지 그룹',
+      },
+    },
+    horizontal: { title: { 'zh-Hant': '橫向排列', en: 'Horizontal', ja: '横並び', ko: '가로' } },
+    indeterminate: {
+      title: { 'zh-Hant': '部分勾選', en: 'Indeterminate', ja: '一部選択', ko: '진행률 미정' },
+    },
     invalid: {
-      title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示' },
+      title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '잘못된 값' },
       note: {
         'zh-Hant': '要連同錯誤訊息一起顯示時，改用 Field。',
         en: 'To show a message with it, use Field.',
         ja: 'メッセージも出すときは Field を使います。',
+        ko: '메시지를 함께 보여 주려면 Field를 사용합니다.',
       },
     },
-    left: { title: { 'zh-Hant': '從左側滑出', en: 'From the left', ja: '左から出す' } },
-    loading: {
-      title: { 'zh-Hant': '載入中與停用', en: 'Loading and disabled', ja: '読み込み中と無効' },
+    left: {
+      title: { 'zh-Hant': '從左側滑出', en: 'From the left', ja: '左から出す', ko: '왼쪽에서' },
     },
-    multiple: { title: { 'zh-Hant': '可同時多個', en: 'Several at once', ja: '複数を同時に' } },
+    loading: {
+      title: {
+        'zh-Hant': '載入中與停用',
+        en: 'Loading and disabled',
+        ja: '読み込み中と無効',
+        ko: '로딩과 비활성화',
+      },
+    },
+    multiple: {
+      title: {
+        'zh-Hant': '可同時多個',
+        en: 'Several at once',
+        ja: '複数を同時に',
+        ko: '여러 개 선택',
+      },
+    },
     noclose: {
-      title: { 'zh-Hant': '不要 × 按鈕', en: 'Without the × button', ja: '× ボタンなし' },
+      title: {
+        'zh-Hant': '不要 × 按鈕',
+        en: 'Without the × button',
+        ja: '× ボタンなし',
+        ko: '× 버튼 없이',
+      },
       note: {
         'zh-Hant': '`Esc` 和點外面仍然可以關閉。',
         en: 'Escape and outside presses still close it.',
         ja: '`Esc` と外側のクリックでは閉じられます。',
+        ko: 'Esc 키나 바깥 클릭으로도 닫힙니다.',
       },
     },
-    open: { title: { 'zh-Hant': '預設展開', en: 'Open by default', ja: '最初から開く' } },
-    position: { title: { 'zh-Hant': '改變出現位置', en: 'Position', ja: '表示位置' } },
-    profile: { title: { 'zh-Hant': '頭像加文字', en: 'Avatar and text', ja: 'アバターと文章' } },
-    radio: { title: { 'zh-Hant': '單選項目', en: 'Radio items', ja: 'ラジオ項目' } },
+    open: {
+      title: {
+        'zh-Hant': '預設展開',
+        en: 'Open by default',
+        ja: '最初から開く',
+        ko: '처음부터 펼치기',
+      },
+    },
+    position: { title: { 'zh-Hant': '改變出現位置', en: 'Position', ja: '表示位置', ko: '위치' } },
+    profile: {
+      title: {
+        'zh-Hant': '頭像加文字',
+        en: 'Avatar and text',
+        ja: 'アバターと文章',
+        ko: '아바타와 텍스트',
+      },
+    },
+    radio: {
+      title: { 'zh-Hant': '單選項目', en: 'Radio items', ja: 'ラジオ項目', ko: '라디오 항목' },
+    },
     range: {
-      title: { 'zh-Hant': '選一個範圍', en: 'Range', ja: '範囲を選ぶ' },
+      title: { 'zh-Hant': '選一個範圍', en: 'Range', ja: '範囲を選ぶ', ko: '범위' },
       note: {
         'zh-Hant': '傳陣列就有兩個滑塊。',
         en: 'Pass an array to get two thumbs.',
         ja: '配列を渡すとつまみが 2 つになります。',
+        ko: '배열을 전달하면 손잡이가 두 개가 됩니다.',
       },
     },
-    rows: { title: { 'zh-Hant': '指定高度', en: 'Set the height', ja: '高さを指定する' } },
-    side: { title: { 'zh-Hant': '改變彈出方向', en: 'Side', ja: '出る向き' } },
-    sizes: { title: { 'zh-Hant': '大小', en: 'Sizes', ja: 'サイズ' } },
-    steps: { title: { 'zh-Hant': '固定間距', en: 'Steps', ja: '刻み幅' } },
-    submenu: { title: { 'zh-Hant': '子選單', en: 'Submenu', ja: 'サブメニュー' } },
-    types: { title: { 'zh-Hant': '成功、警告等類型', en: 'Types', ja: '種類' } },
-    validation: { title: { 'zh-Hant': '檢查輸入', en: 'Validation', ja: '入力チェック' } },
-    variants: { title: { 'zh-Hant': '樣式', en: 'Variants', ja: 'バリエーション' } },
-    vertical: { title: { 'zh-Hant': '直向', en: 'Vertical', ja: '縦向き' } },
+    rows: {
+      title: { 'zh-Hant': '指定高度', en: 'Set the height', ja: '高さを指定する', ko: '높이 지정' },
+    },
+    side: { title: { 'zh-Hant': '改變彈出方向', en: 'Side', ja: '出る向き', ko: '방향' } },
+    sizes: { title: { 'zh-Hant': '大小', en: 'Sizes', ja: 'サイズ', ko: '크기' } },
+    steps: { title: { 'zh-Hant': '固定間距', en: 'Steps', ja: '刻み幅', ko: '단계' } },
+    submenu: { title: { 'zh-Hant': '子選單', en: 'Submenu', ja: 'サブメニュー', ko: '하위 메뉴' } },
+    types: { title: { 'zh-Hant': '成功、警告等類型', en: 'Types', ja: '種類', ko: '종류' } },
+    validation: {
+      title: { 'zh-Hant': '檢查輸入', en: 'Validation', ja: '入力チェック', ko: '유효성 검사' },
+    },
+    variants: { title: { 'zh-Hant': '樣式', en: 'Variants', ja: 'バリエーション', ko: '스타일' } },
+    vertical: { title: { 'zh-Hant': '直向', en: 'Vertical', ja: '縦向き', ko: '세로' } },
   };

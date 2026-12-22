@@ -17,7 +17,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&family=Klee+One:wght@400;600&family=Shantell+Sans:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&family=Klee+One:wght@400;600&family=Shantell+Sans:wght@400;700&family=Gaegu:wght@400;700&display=swap"
         />
       </head>
       <body>

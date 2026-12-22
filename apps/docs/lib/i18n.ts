@@ -1,6 +1,11 @@
-export const LANGS = ['zh-Hant', 'en', 'ja'] as const;
+export const LANGS = ['zh-Hant', 'en', 'ja', 'ko'] as const;
 export type Lang = (typeof LANGS)[number];
-export const LANG_NAMES: Record<Lang, string> = { 'zh-Hant': '中文', en: 'English', ja: '日本語' };
+export const LANG_NAMES: Record<Lang, string> = {
+  'zh-Hant': '中文',
+  en: 'English',
+  ja: '日本語',
+  ko: '한국어',
+};
 export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
@@ -53,7 +58,7 @@ const zh = {
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 :root 覆寫即可；深色模式加上 .dark。',
   fonts: '字型',
   fontsText:
-    '套件不含字型檔。三種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好。',
+    '套件不含字型檔。四種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好。',
   fontsLoad: '載入字型：貼到 <head>',
   fontsChange: '想換字型才需要：覆寫 CSS 變數',
   fontsLang: '語言',
@@ -130,7 +135,7 @@ const en: Strings = {
     'Colours, fonts, letter spacing and sizes are CSS variables: override them on :root. Add .dark for dark mode.',
   fonts: 'Fonts',
   fontsText:
-    'The package has no font files. All three are free on Google Fonts and the lang attribute picks between them; two steps set them up.',
+    'The package has no font files. All four are free on Google Fonts and the lang attribute picks between them; two steps set them up.',
   fontsLoad: 'Load the fonts: paste into <head>',
   fontsChange: 'Only to use other fonts: override the variables',
   fontsLang: 'Language',
@@ -210,7 +215,7 @@ const ja: Strings = {
     '色、フォント、字間、サイズは CSS 変数です。:root で上書きできます。ダークモードは .dark を付けます。',
   fonts: 'フォント',
   fontsText:
-    'パッケージにフォントは含まれません。3 つとも Google Fonts の無料フォントで、lang 属性により自動で切り替わります。次の 2 手順で設定できます。',
+    'パッケージにフォントは含まれません。4 つとも Google Fonts の無料フォントで、lang 属性により自動で切り替わります。次の 2 手順で設定できます。',
   fontsLoad: '読み込む：<head> に貼る',
   fontsChange: '別のフォントを使う場合のみ：CSS 変数を上書き',
   fontsLang: '言語',
@@ -235,4 +240,80 @@ const ja: Strings = {
   usage: '使い方',
 };
 
-export const STRINGS: Record<Lang, Strings> = { 'zh-Hant': zh, en, ja };
+const ko: Strings = {
+  themeOpen: '직접 해 보고 CSS 복사',
+  useCss:
+    '컴포넌트에 필요한 CSS는 함께 불러옵니다. Next.js는 사용한 것만 포함합니다. 다른 번들러에서는 @tegaki-ui/react/button처럼 하나씩 가져오세요. 그렇지 않으면 모든 CSS가 포함됩니다.',
+  installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다.',
+  language: '언어 변경',
+  goodFor: '이럴 때 사용합니다',
+  badFor: '이럴 때는 다른 것을 사용합니다',
+  noResult: '일치하는 컴포넌트가 없습니다',
+  siteSearch: '컴포넌트 검색',
+  api: '속성',
+  apiPart: '부분',
+  apiName: '이름',
+  apiType: '타입',
+  apiDefault: '기본값',
+  apiText: '설명',
+  apiMore: '그 밖의 속성과 이벤트는 Base UI를 따릅니다:',
+  start: '시작하기',
+  whenUse: '언제 사용하나요',
+  install: '설치',
+  examples: '예제',
+  showCode: '코드 보기',
+  onThisPage: '이 페이지의 목차',
+  prev: '이전',
+  next: '다음',
+  menu: '메뉴',
+  principles: '디자인 원칙',
+  principlesTodo: '이 부분은 작성 중입니다.',
+  run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
+  use: '컴포넌트와 스타일 가져오기',
+  ai: 'AI 도우미용',
+  aiText: '/llms.txt를 전달하면 모든 컴포넌트의 사용법과 예제를 알 수 있습니다.',
+  seoHome: 'Base UI로 만든 손그림 스타일의 React UI 컴포넌트와 아이콘.',
+  seoComponents: '손그림 스타일 React 컴포넌트',
+  seoIcons: '손그림 아이콘(React, SVG)',
+  seoStart: '설치와 시작하기',
+  tagline: 'Base UI로 만든 손그림 스타일의 React 컴포넌트.',
+  status:
+    '아직 공개하지 않았습니다. 그림은 직접 그린 원작이며, 허락 없이 사용하거나 상업적으로 이용할 수 없습니다.',
+  components: '컴포넌트',
+  icons: '아이콘',
+  groups: { forms: '입력', display: '표시', navigation: '내비게이션', overlays: '오버레이' },
+  copy: '복사',
+  copied: '복사했습니다',
+  theme: '테마',
+  light: '라이트',
+  dark: '다크',
+  themeText:
+    '색상, 글꼴, 자간, 크기는 모두 CSS 변수입니다. :root에서 덮어쓰세요. 다크 모드는 .dark를 추가합니다.',
+  fonts: '글꼴',
+  fontsText:
+    '패키지에는 글꼴 파일이 없습니다. 모두 Google Fonts의 무료 글꼴이며 lang 속성에 따라 자동으로 바뀝니다. 아래 두 단계로 설정합니다.',
+  fontsLoad: '글꼴 불러오기: <head>에 붙여 넣기',
+  fontsChange: '다른 글꼴을 쓸 때만: CSS 변수 덮어쓰기',
+  fontsLang: '언어',
+  fontsName: '글꼴',
+  limits: '손그림으로는 안 되는 것',
+  limitList: [
+    '메모지 테두리 그림은 두 가지라서 거친 정도 3은 2와 같습니다.',
+    '고스트 버튼과 링크 버튼은 테두리가 없어 거친 정도의 차이가 없습니다.',
+    '구분선에는 거친 정도가 없고 실선, 파선, 점선만 있습니다.',
+    '슬라이더는 가로 방향만 지원합니다.',
+    '테이프 색은 고정입니다.',
+    '크기를 많이 바꾸면 선이 늘어나 모양이 틀어집니다.',
+  ],
+  iconCount: (n) => `손그림 아이콘 ${n}개`,
+  iconText: '크기는 font-size, 색은 color를 따릅니다.',
+  search: '영어 이름으로 검색',
+  searchLabel: '아이콘 검색',
+  noIcon: '일치하는 아이콘이 없습니다',
+  weights: { thin: '가늘게', regular: '보통', thick: '굵게' },
+  close: '닫기',
+  download: 'SVG 다운로드',
+  usage: '사용법',
+};
+
+export const STRINGS: Record<Lang, Strings> = { 'zh-Hant': zh, en, ja, ko };

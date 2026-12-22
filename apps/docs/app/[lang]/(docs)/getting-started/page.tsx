@@ -19,12 +19,13 @@ const FONTS = [
   ['中文', 'LXGW WenKai Mono TC'],
   ['English', 'Shantell Sans'],
   ['日本語', 'Klee One'],
+  ['한국어', 'Gaegu'],
 ];
 
 const LOAD_FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gaegu:wght@400;700&display=swap"
 />`;
 
 // a selector stronger than the :where() in tokens.css

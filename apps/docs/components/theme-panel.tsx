@@ -43,6 +43,7 @@ const FONTS = {
   'LXGW WenKai': "'LXGW WenKai Mono TC', 'Kaiti TC', serif",
   'Shantell Sans': "'Shantell Sans', 'LXGW WenKai Mono TC', cursive",
   'Klee One': "'Klee One', 'LXGW WenKai Mono TC', serif",
+  Gaegu: "'Gaegu', cursive",
   System: 'system-ui, sans-serif',
 };
 type Font = keyof typeof FONTS;
@@ -51,6 +52,7 @@ const GOOGLE: Partial<Record<Font, string>> = {
   'LXGW WenKai': 'LXGW+WenKai+Mono+TC:wght@400;700',
   'Shantell Sans': 'Shantell+Sans:wght@400;700',
   'Klee One': 'Klee+One:wght@400;600',
+  Gaegu: 'Gaegu:wght@400;700',
 };
 // the face and spacing tokens.css gives each language
 const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample: string }> = {
@@ -62,17 +64,20 @@ const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample
     sample: 'Weekend market, see you at two.',
   },
   ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に。' },
+  ko: { font: 'Gaegu', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요.' },
 };
 const CHOICES: Record<Lang, Font[]> = {
   'zh-Hant': ['LXGW WenKai', 'System'],
   en: ['Shantell Sans', 'LXGW WenKai', 'System'],
   ja: ['Klee One', 'LXGW WenKai', 'System'],
+  ko: ['Gaegu', 'System'],
 };
 // how tokens.css selects each language
 const SELECTOR: Record<Lang, string> = {
   'zh-Hant': "[lang|='zh']",
   en: "[lang|='en']",
   ja: "[lang|='ja']",
+  ko: "[lang|='ko']",
 };
 const STEPS = {
   'zh-Hant': [
@@ -99,6 +104,14 @@ const STEPS = {
     'この CSS を追加する',
     'システムフォントは読み込み不要です。',
   ],
+  ko: [
+    '언어와 글꼴',
+    '세 단계로 설정',
+    '컴포넌트 가져오기(CSS도 함께 들어옵니다)',
+    '글꼴을 <head>에 붙여 넣기',
+    '이 CSS 추가하기',
+    '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다.',
+  ],
 };
 const USE = `import { Button } from '@tegaki-ui/react';
 
@@ -108,6 +121,7 @@ const TEXT = {
   'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
   en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview'],
   ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー'],
+  ko: ['색상', '자간', '거친 정도', '컨트롤 높이', '초기화', '미리보기'],
 };
 
 const first = (v: number | readonly number[]) => (typeof v === 'number' ? v : v[0]);

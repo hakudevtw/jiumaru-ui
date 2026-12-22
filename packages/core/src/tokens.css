@@ -53,18 +53,35 @@
     --sk-tape-black-dots: #111;
     color-scheme: dark;
   }
-  /* :where() keeps these weaker than any override of your own */
+  /* As weak as :root, so they beat its default on <html> too; any unlayered override of yours wins */
+  :root:where([lang|='zh']),
   :where([lang|='zh']) {
     --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
     --sk-letter-spacing: 0.05em;
   }
   /* Chinese inside an English page falls through to the second face */
+  :root:where([lang|='en']),
   :where([lang|='en']) {
     --sk-font: 'Shantell Sans', 'LXGW WenKai Mono TC', cursive;
     --sk-letter-spacing: normal;
   }
+  :root:where([lang|='ja']),
   :where([lang|='ja']) {
     --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
     --sk-letter-spacing: 0.02em;
+  }
+  :root:where([lang|='ko']),
+  :where([lang|='ko']) {
+    --sk-font: 'Gaegu', cursive;
+    --sk-letter-spacing: normal;
+  }
+  /*
+   * Gaegu draws small for its size: scale it to sit level with the other faces.
+   * !important because components' `font` shorthand resets it; with another face,
+   * set --sk-ko-size-adjust: none.
+   */
+  :where([lang|='ko']),
+  :where([lang|='ko']) * {
+    font-size-adjust: var(--sk-ko-size-adjust, 0.48) !important;
   }
 }
