@@ -159,6 +159,10 @@ pnpm docs:dev
 
 另外 favicon、hero、banner、OG image 都還沒有。
 
+## 收尾前
+
+- [ ] 用實機手機測一次（漢堡選單、下拉選單、Drawer、Slider 拖曳、主題頁）。等畫面改得差不多再測。
+
 ## 改圖要改哪裡
 
 | 要改什麼           | 位置                                                  |
