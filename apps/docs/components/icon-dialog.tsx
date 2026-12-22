@@ -1,9 +1,17 @@
 'use client';
-import { Dialog } from '@base-ui/react/dialog';
-import { Tabs } from '@base-ui/react/tabs';
-import { XIcon } from '@tegaki-ui/icons';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@tegaki-ui/react';
 import type { FunctionComponent, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import type { Strings } from '../lib/i18n';
 
 export const jsxOf = (Icon: FunctionComponent) => renderToStaticMarkup(<Icon />);
 export const svgOf = (Icon: FunctionComponent) =>
@@ -26,29 +34,26 @@ type Props = {
   onCopy: (text: string, what: string) => void;
   status: string;
   weights: ReactNode;
+  t: Strings;
 };
 
-export function IconDialog({ icon, onClose, onCopy, status, weights }: Props) {
+export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props) {
   const code = (label: string, text: string) => (
     <div className="code">
       <pre>{text}</pre>
-      <button type="button" aria-label={`複製${label}`} onClick={() => onCopy(text, label)}>
-        複製
-      </button>
+      <Button size="sm" aria-label={`${t.copy} ${label}`} onClick={() => onCopy(text, label)}>
+        {t.copy}
+      </Button>
     </div>
   );
 
   return (
-    <Dialog.Root open={icon !== null} onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="backdrop" />
-        <Dialog.Popup className="dialog">
-          {icon && (
-            <>
-              <Dialog.Title>{icon.name}</Dialog.Title>
-              <Dialog.Close className="close" aria-label="關閉">
-                <XIcon />
-              </Dialog.Close>
+    <Dialog open={icon !== null} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="icon-dialog" closeLabel={t.close}>
+        {icon && (
+          <>
+            <DialogTitle>{icon.name}</DialogTitle>
+            <div className="icon-dialog__columns">
               <div className="side">
                 <div className="preview">
                   <icon.Icon />
@@ -57,42 +62,32 @@ export function IconDialog({ icon, onClose, onCopy, status, weights }: Props) {
               </div>
               <div className="main">
                 <div className="row">
-                  <button
-                    type="button"
-                    className="action"
-                    onClick={() => onCopy(svgOf(icon.Icon), ' SVG')}
-                  >
-                    Copy SVG
-                  </button>
-                  <button
-                    type="button"
-                    className="action"
-                    onClick={() => download(icon.name, svgOf(icon.Icon))}
-                  >
-                    下載 SVG
-                  </button>
+                  <Button onClick={() => onCopy(svgOf(icon.Icon), 'SVG')}>Copy SVG</Button>
+                  <Button onClick={() => download(icon.name, svgOf(icon.Icon))}>
+                    {t.download}
+                  </Button>
                 </div>
-                <Tabs.Root defaultValue="react">
-                  <Tabs.List className="code-tabs">
-                    <Tabs.Tab value="react">React</Tabs.Tab>
-                    <Tabs.Tab value="svg">SVG</Tabs.Tab>
-                    <Tabs.Tab value="jsx">JSX</Tabs.Tab>
-                  </Tabs.List>
-                  <Tabs.Panel value="react">
-                    {code(' import', `import { ${icon.component} } from '${icon.path}';`)}
-                    {code('用法', `<${icon.component} />`)}
-                  </Tabs.Panel>
-                  <Tabs.Panel value="svg">{code(' SVG', svgOf(icon.Icon))}</Tabs.Panel>
-                  <Tabs.Panel value="jsx">{code(' JSX', jsxOf(icon.Icon))}</Tabs.Panel>
-                </Tabs.Root>
+                <Tabs defaultValue="react">
+                  <TabsList>
+                    <TabsTrigger value="react">React</TabsTrigger>
+                    <TabsTrigger value="svg">SVG</TabsTrigger>
+                    <TabsTrigger value="jsx">JSX</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="react">
+                    {code('import', `import { ${icon.component} } from '${icon.path}';`)}
+                    {code(t.usage, `<${icon.component} />`)}
+                  </TabsContent>
+                  <TabsContent value="svg">{code('SVG', svgOf(icon.Icon))}</TabsContent>
+                  <TabsContent value="jsx">{code('JSX', jsxOf(icon.Icon))}</TabsContent>
+                </Tabs>
                 <p role="status" className="status">
                   {status}
                 </p>
               </div>
-            </>
-          )}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+            </div>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -3,15 +3,12 @@ import * as regular from '@tegaki-ui/icons';
 import * as thick from '@tegaki-ui/icons/thick';
 import * as thin from '@tegaki-ui/icons/thin';
 import { Button, Input } from '@tegaki-ui/react';
-import Link from 'next/link';
 import { useState } from 'react';
+import { STRINGS, type Lang } from '../lib/i18n';
 import { IconDialog } from './icon-dialog';
 
-const WEIGHTS = [
-  ['thin', '細', thin],
-  ['regular', '一般', regular],
-  ['thick', '粗', thick],
-] as const;
+const WEIGHTS = { thin, regular, thick };
+type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
 const slug = (name: string) =>
@@ -20,11 +17,12 @@ const slug = (name: string) =>
     .replace(/([a-z])([A-Z0-9])/g, '$1-$2')
     .toLowerCase();
 
-export function IconBrowser() {
+export function IconBrowser({ lang }: { lang: Lang }) {
+  const t = STRINGS[lang];
   const [query, setQuery] = useState('');
-  const [weight, setWeight] = useState<(typeof WEIGHTS)[number][0]>('regular');
+  const [weight, setWeight] = useState<Weight>('regular');
   const [copied, setCopied] = useState('');
-  const icons = WEIGHTS.find(([key]) => key === weight)![2];
+  const icons = WEIGHTS[weight];
   const needle = query.trim().toLowerCase().replace(/\s+/g, '-');
   const shown = NAMES.filter((name) => slug(name).includes(needle));
 
@@ -32,7 +30,7 @@ export function IconBrowser() {
 
   const copy = async (text: string, what: string) => {
     await navigator.clipboard.writeText(text);
-    setCopied(`已複製 ${what.trim()}`);
+    setCopied(`${t.copied}: ${what}`);
   };
   const select = (name: (typeof NAMES)[number] | null) => {
     setCopied('');
@@ -40,14 +38,14 @@ export function IconBrowser() {
   };
   const tabs = (
     <div className="tabs">
-      {WEIGHTS.map(([key, label]) => (
+      {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
         <Button
           key={key}
           variant={key === weight ? 'secondary' : 'ghost'}
           aria-pressed={key === weight}
           onClick={() => setWeight(key)}
         >
-          {label}
+          {t.weights[key]}
         </Button>
       ))}
     </div>
@@ -55,24 +53,21 @@ export function IconBrowser() {
 
   return (
     <>
-      <p>
-        <Link href="/">← tegaki-ui</Link>
-      </p>
-      <h1>{NAMES.length} 個手繪 icon</h1>
-      <p>大小跟著 font-size，顏色跟著 color。</p>
+      <h1>{t.iconCount(NAMES.length)}</h1>
+      <p>{t.iconText}</p>
       <div className="row">
         <Input
           className="search"
           type="search"
-          aria-label="搜尋 icon"
-          placeholder="搜尋（英文名稱）"
+          aria-label={t.searchLabel}
+          placeholder={t.search}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         {tabs}
       </div>
       <p role="status" className="status">
-        {shown.length ? '' : '沒有符合的 icon'}
+        {shown.length ? '' : t.noIcon}
       </p>
       <ul className="icons">
         {shown.map((name) => {
@@ -90,6 +85,7 @@ export function IconBrowser() {
         })}
       </ul>
       <IconDialog
+        t={t}
         icon={
           selected && {
             name: slug(selected),

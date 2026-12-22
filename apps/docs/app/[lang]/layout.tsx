@@ -34,11 +34,20 @@ import '@tegaki-ui/core/toast.css';
 import '@tegaki-ui/core/dialog.css';
 import '@tegaki-ui/core/combobox.css';
 import '@tegaki-ui/core/drawer.css';
-import './globals.css';
+import '../globals.css';
+import { notFound } from 'next/navigation';
+import { SiteNav } from '../../components/site-nav';
+import { isLang, LANGS } from '../../lib/i18n';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+export const dynamicParams = false;
+export const metadata = { title: 'tegaki-ui' };
+
+export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   return (
-    <html lang="zh-Hant">
+    <html lang={lang} suppressHydrationWarning>
       <head>
         {/* the site's choice of faces; the library itself loads no font */}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -47,7 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Klee+One:wght@400;600&family=Shantell+Sans:wght@400;700&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="shell">
+          <SiteNav lang={lang} />
+          <main>{children}</main>
+        </div>
+      </body>
     </html>
   );
 }

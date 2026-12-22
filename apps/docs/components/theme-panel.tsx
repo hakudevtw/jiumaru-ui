@@ -17,7 +17,7 @@ const DARK = {
   '--sk-bg': '#121212',
 };
 
-export function ThemePanel() {
+export function ThemePanel({ light, dark, copy }: { light: string; dark: string; copy: string }) {
   const [values, setValues] = useState<Record<string, string>>(VARS);
   const apply = (next: Record<string, string>, dark?: boolean) => {
     // the variables without a picker (tape, highlighter, shadow) follow the class
@@ -40,9 +40,9 @@ export function ThemePanel() {
           {k}
         </label>
       ))}
-      <Button onClick={() => apply(VARS, false)}>淺色</Button>
-      <Button onClick={() => apply(DARK, true)}>深色</Button>
-      <Button onClick={() => navigator.clipboard.writeText(css)}>複製 CSS</Button>
+      <Button onClick={() => apply(VARS, false)}>{light}</Button>
+      <Button onClick={() => apply(DARK, true)}>{dark}</Button>
+      <Button onClick={() => navigator.clipboard.writeText(css)}>{copy}</Button>
     </div>
   );
 }
