@@ -3,7 +3,8 @@
 
 .sk-tabs {
   color: var(--sk-ink);
-  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
 }
 .sk-tabs__list {
   display: flex;
@@ -31,6 +32,7 @@
   background: none;
   color: inherit;
   font: inherit;
+  letter-spacing: inherit;
   font-size: 16px;
   cursor: pointer;
 }
@@ -51,7 +53,7 @@
   font-weight: 700;
 }
 .sk-tabs__tab[data-active]::before {
-  opacity: 0.65;
+  opacity: var(--sk-highlight-opacity);
 }
 .sk-tabs__tab[data-disabled] {
   opacity: 0.45;

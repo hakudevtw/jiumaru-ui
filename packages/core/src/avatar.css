@@ -7,11 +7,8 @@
   width: var(--sk-avatar-size, 48px);
   height: var(--sk-avatar-size, 48px);
   color: var(--sk-ink);
-  font:
-    400 calc(var(--sk-avatar-size, 48px) * 0.35) / 1 'LXGW WenKai Mono TC',
-    'Kaiti TC',
-    'BiauKai',
-    serif;
+  font: 400 calc(var(--sk-avatar-size, 48px) * 0.35) / 1 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
   --a: var(--sk-avatar-line3);
   --b: none;
   --clip: var(--sk-avatar-mask3);

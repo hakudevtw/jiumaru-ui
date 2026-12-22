@@ -12,11 +12,8 @@
   border: 0;
   background: none;
   color: var(--sk-ink);
-  font:
-    400 15px/1 'LXGW WenKai Mono TC',
-    'Kaiti TC',
-    'BiauKai',
-    serif;
+  font: 400 15px/1 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   --sk-cap: 15px;

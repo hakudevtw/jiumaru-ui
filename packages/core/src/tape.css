@@ -1,5 +1,5 @@
 /* Framework-free. DOM: span.sk-tape.sk-tape--{1|2|3}.sk-tape--{position}[aria-hidden] inside a
-   position:relative parent. Size: --sk-tape-size (width). Ink colour: --sk-tape. */
+   position:relative parent. Size: --sk-tape-size (width). */
 
 .sk-tape {
   position: absolute;
@@ -18,11 +18,11 @@
 }
 .sk-tape::before {
   /* the white of the tape stays white in every theme */
-  background: var(--sk-tape-paper, #fff);
+  background: var(--paper-colour, #fff);
   mask-image: var(--paper);
 }
 .sk-tape::after {
-  background: var(--sk-tape, #111);
+  background: var(--ink-colour, #111);
   mask-image: var(--ink);
 }
 .sk-tape--1 {
@@ -32,6 +32,12 @@
 .sk-tape--2 {
   --paper: var(--sk-tape2-paper);
   --ink: var(--sk-tape2-ink);
+}
+/* the black tapes (dotted and solid) turn inside out on dark */
+.sk-tape--2,
+.sk-tape--3 {
+  --paper-colour: var(--sk-tape-black-dots);
+  --ink-colour: var(--sk-tape-black);
 }
 .sk-tape--3 {
   --paper: var(--sk-tape3-paper);

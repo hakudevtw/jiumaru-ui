@@ -32,6 +32,9 @@ import '@tegaki-ui/core/alert-dialog.css';
 import '@tegaki-ui/core/toast.css';
 import '@tegaki-ui/core/dialog.css';
 
+// the stories are written in Chinese; without this they would get the English face
+document.documentElement.lang = 'zh-Hant';
+
 export default {
   parameters: { a11y: { test: 'error' }, options: { storySort: { method: 'alphabetical' } } },
 };

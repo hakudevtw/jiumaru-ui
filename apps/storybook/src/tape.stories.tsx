@@ -31,3 +31,25 @@ export const Default: Story = {
     await expect(getComputedStyle(tape).pointerEvents).toBe('none');
   },
 };
+
+/** The two black tapes swap their colours under `.dark`; the white one never changes. */
+export const OnDark: Story = {
+  render: () => (
+    <div
+      className="dark"
+      style={{ display: 'flex', gap: 32, padding: 32, background: 'var(--sk-bg)' }}
+    >
+      {([1, 2, 3] as const).map((variant) => (
+        <span key={variant} style={{ position: 'relative', width: 90, height: 50 }}>
+          <Tape variant={variant} position="top" />
+        </span>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [white, dotted, black] = canvasElement.querySelectorAll('.sk-tape');
+    await expect(getComputedStyle(white!, '::after').backgroundColor).toBe('rgb(17, 17, 17)');
+    await expect(getComputedStyle(dotted!, '::after').backgroundColor).toBe('rgb(255, 255, 255)');
+    await expect(getComputedStyle(black!, '::after').backgroundColor).toBe('rgb(255, 255, 255)');
+  },
+};

@@ -118,8 +118,8 @@ export default function Page() {
       <h2>便利貼與膠帶</h2>
       <p>
         膠帶放在 <code>position: relative</code> 的容器裡，用 <code>position</code> 選位置，用{' '}
-        <code>--sk-tape-size</code> 調寬度（預設 76px），用 <code>--sk-tape</code> 換顏色。不放{' '}
-        <code>Tape</code>{' '}
+        <code>--sk-tape-size</code> 調寬度（預設
+        76px）。顏色固定，只有兩款黑底膠帶在深色模式會反轉。不放 <code>Tape</code>{' '}
         就沒有膠帶。膠帶會凸出容器邊緣約三分之一個膠帶寬，容器外要留這個空間，否則窄螢幕可能出現橫向捲動。
       </p>
       <div className="row taped">

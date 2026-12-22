@@ -36,6 +36,14 @@ import './globals.css';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-Hant">
+      <head>
+        {/* the site's choice of faces; the library itself loads no font */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Klee+One:wght@400;600&family=Shantell+Sans:wght@400;700&display=swap"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

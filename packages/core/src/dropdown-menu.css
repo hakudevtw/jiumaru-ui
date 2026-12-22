@@ -53,7 +53,7 @@
   cursor: not-allowed;
 }
 .sk-menu__item--destructive {
-  color: var(--sk-bad);
+  color: var(--sk-bad-text);
 }
 .sk-menu__more {
   margin-inline-start: auto;

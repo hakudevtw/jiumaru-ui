@@ -12,7 +12,8 @@
   padding: 0 4px 6px;
   border: 0;
   background: none;
-  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
   font-size: 16px;
   text-align: start;
   cursor: pointer;

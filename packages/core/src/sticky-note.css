@@ -7,7 +7,8 @@
   min-height: 230px;
   padding: 44px 26px 30px;
   color: var(--sk-ink);
-  font-family: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
   --a-tl: var(--sk-note1-tl);
   --a-tc: var(--sk-note1-tc);
   --a-tr: var(--sk-note1-tr);

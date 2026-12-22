@@ -2,11 +2,8 @@
 
 .sk-breadcrumb {
   color: var(--sk-ink);
-  font:
-    400 15px/1.4 'LXGW WenKai Mono TC',
-    'Kaiti TC',
-    'BiauKai',
-    serif;
+  font: 400 15px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
 }
 .sk-breadcrumb__list {
   display: flex;

@@ -11,11 +11,8 @@
   padding: 0 15px 2px 17px;
   color: var(--sk-on-ink);
   white-space: nowrap;
-  font:
-    400 13px/1 'LXGW WenKai Mono TC',
-    'Kaiti TC',
-    'BiauKai',
-    serif;
+  font: 400 13px/1 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
 }
 /* fill, then line, then the inner line */
 .sk-badge::before,

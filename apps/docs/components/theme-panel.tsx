@@ -19,7 +19,9 @@ const DARK = {
 
 export function ThemePanel() {
   const [values, setValues] = useState<Record<string, string>>(VARS);
-  const apply = (next: Record<string, string>) => {
+  const apply = (next: Record<string, string>, dark?: boolean) => {
+    // the variables without a picker (tape, highlighter, shadow) follow the class
+    if (dark !== undefined) document.documentElement.classList.toggle('dark', dark);
     setValues(next);
     for (const [k, v] of Object.entries(next)) document.documentElement.style.setProperty(k, v);
   };
@@ -38,8 +40,8 @@ export function ThemePanel() {
           {k}
         </label>
       ))}
-      <Button onClick={() => apply(VARS)}>淺色</Button>
-      <Button onClick={() => apply(DARK)}>深色</Button>
+      <Button onClick={() => apply(VARS, false)}>淺色</Button>
+      <Button onClick={() => apply(DARK, true)}>深色</Button>
       <Button onClick={() => navigator.clipboard.writeText(css)}>複製 CSS</Button>
     </div>
   );
