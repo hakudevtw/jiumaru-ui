@@ -488,3 +488,23 @@ html[lang='zh-Hant'] body {
   font-family: 'LXGW WenKai TC', var(--sk-font);
   letter-spacing: 0.02em;
 }
+.callout {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+}
+.callout__icon {
+  flex: none;
+  margin-top: 2px;
+  font-size: 26px;
+}
+.doc .callout p {
+  margin: 0;
+}
+.placeholder-tag {
+  font-weight: 400;
+  vertical-align: middle;
+  opacity: 0.6;
+}

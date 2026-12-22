@@ -5,6 +5,9 @@ export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
 const zh = {
+  goodFor: '適合用在',
+  badFor: '不適合用在',
+  placeholderTag: '暫用',
   noResult: '沒有符合的元件',
   siteSearch: '搜尋元件',
   api: '參數',
@@ -16,7 +19,6 @@ const zh = {
   apiMore: '其他參數和事件沿用 Base UI：',
   start: '開始使用',
   whenUse: '什麼時候用',
-  whenNot: '什麼時候不用',
   install: '安裝',
   installNote: '需要的元件和樣式：',
   examples: '範例',
@@ -72,6 +74,9 @@ const zh = {
 export type Strings = typeof zh;
 
 const en: Strings = {
+  goodFor: 'Use it for',
+  badFor: 'Use something else when',
+  placeholderTag: 'Placeholder',
   noResult: 'No component matches',
   siteSearch: 'Search components',
   api: 'Props',
@@ -83,7 +88,6 @@ const en: Strings = {
   apiMore: 'Everything else follows Base UI:',
   start: 'Getting started',
   whenUse: 'When to use',
-  whenNot: 'When not to',
   install: 'Installation',
   installNote: 'Components and stylesheets it needs:',
   examples: 'Examples',
@@ -140,6 +144,9 @@ const en: Strings = {
 };
 
 const ja: Strings = {
+  goodFor: '向いている場面',
+  badFor: '向いていない場面',
+  placeholderTag: '仮',
   noResult: '一致するコンポーネントがありません',
   siteSearch: 'コンポーネントを検索',
   api: 'プロパティ',
@@ -151,7 +158,6 @@ const ja: Strings = {
   apiMore: 'その他は Base UI と同じです：',
   start: 'はじめに',
   whenUse: '使うとき',
-  whenNot: '使わないとき',
   install: 'インストール',
   installNote: '必要なコンポーネントとスタイルシート：',
   examples: '使用例',
