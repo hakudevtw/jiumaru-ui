@@ -73,12 +73,16 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
                     <TabsTrigger value="svg">SVG</TabsTrigger>
                     <TabsTrigger value="jsx">JSX</TabsTrigger>
                   </TabsList>
-                  <TabsContent value="react">
+                  <TabsContent value="react" className="code-panel">
                     {code('import', `import { ${icon.component} } from '${icon.path}';`)}
                     {code(t.usage, `<${icon.component} />`)}
                   </TabsContent>
-                  <TabsContent value="svg">{code('SVG', svgOf(icon.Icon))}</TabsContent>
-                  <TabsContent value="jsx">{code('JSX', jsxOf(icon.Icon))}</TabsContent>
+                  <TabsContent value="svg" className="code-panel">
+                    {code('SVG', svgOf(icon.Icon))}
+                  </TabsContent>
+                  <TabsContent value="jsx" className="code-panel">
+                    {code('JSX', jsxOf(icon.Icon))}
+                  </TabsContent>
                 </Tabs>
                 <p role="status" className="status">
                   {status}
