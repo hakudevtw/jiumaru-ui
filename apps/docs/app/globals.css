@@ -332,7 +332,7 @@ main {
     position: static;
     flex-wrap: nowrap;
     gap: 8px;
-    padding: 4px 8px 4px 16px;
+    padding: 4px 16px;
   }
   .site-header > nav,
   .site-header__tools > .site-search,
