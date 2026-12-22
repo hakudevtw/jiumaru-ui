@@ -7,6 +7,10 @@ import {
   Checkbox,
   Input,
   Progress,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
   Slider,
   Switch,
   Tabs,
@@ -59,10 +63,20 @@ const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample
   },
   ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に。' },
 };
+const CHOICES: Record<Lang, Font[]> = {
+  'zh-Hant': ['LXGW WenKai', 'System'],
+  en: ['Shantell Sans', 'LXGW WenKai', 'System'],
+  ja: ['Klee One', 'LXGW WenKai', 'System'],
+};
+// how tokens.css selects each language
+const SELECTOR: Record<Lang, string> = {
+  'zh-Hant': "[lang|='zh']",
+  en: "[lang|='en']",
+  ja: "[lang|='ja']",
+};
 const STEPS = {
   'zh-Hant': [
-    '語言',
-    '依語言',
+    '語言與字型',
     '照這三步做',
     '引入元件（CSS 會一起載入）',
     '把字型貼到 <head>',
@@ -70,8 +84,7 @@ const STEPS = {
     '系統字型不用載入，這步可以跳過。',
   ],
   en: [
-    'Languages',
-    'By language',
+    'Languages and fonts',
     'Three steps to set up',
     'Import a component; its CSS comes with it',
     'Paste the fonts into <head>',
@@ -79,8 +92,7 @@ const STEPS = {
     'System fonts need no loading, so skip this step.',
   ],
   ja: [
-    '言語',
-    '言語ごと',
+    '言語とフォント',
     '3 ステップで設定',
     'コンポーネントを読み込む（CSS も一緒に入ります）',
     'フォントを <head> に貼る',
@@ -93,9 +105,9 @@ const USE = `import { Button } from '@tegaki-ui/react';
 <Button variant="primary">Save</Button>`;
 const HEIGHT = 41;
 const TEXT = {
-  'zh-Hant': ['顏色', '字型', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
-  en: ['Colours', 'Font', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview'],
-  ja: ['色', 'フォント', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー'],
+  'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
+  en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview'],
+  ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー'],
 };
 
 const first = (v: number | readonly number[]) => (typeof v === 'number' ? v : v[0]);
@@ -120,23 +132,28 @@ export function ThemePanel({
   const [colors, setColors] = useState(LIGHT);
   const [isDark, setDark] = useState(false);
   const [langs, setLangs] = useState<Lang[]>([lang]);
-  // `auto` leaves tokens.css to pick a face for each language
-  const [font, setFont] = useState<Font | 'auto'>('auto');
+  // only the languages given another face than tokens.css gives them
+  const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
   const [spacing, setSpacing] = useState<number | null>(null);
   const [rough, setRough] = useState<1 | 2 | 3>(3);
   const [height, setHeight] = useState(HEIGHT);
-  const [colorsT, fontT, spacingT, roughT, heightT, resetT, previewT] = TEXT[lang];
+  const [colorsT, spacingT, roughT, heightT, resetT, previewT] = TEXT[lang];
 
-  const [langsT, autoT, stepsT, useT, linkT, cssT, noLinkT] = STEPS[lang];
-  const type = {
-    ...(font !== 'auto' && { '--sk-font': FONTS[font] }),
-    ...(spacing !== null && { '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal' }),
+  const [langsT, stepsT, useT, linkT, cssT, noLinkT] = STEPS[lang];
+  const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
+  const tracking = spacing !== null && {
+    '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal',
   };
-  const vars = { ...colors, '--sk-control-height': `${height}px`, ...type };
+  const vars = {
+    ...colors,
+    '--sk-control-height': `${height}px`,
+    ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
+    ...tracking,
+  } as CSSProperties;
   const reset = (nextDark: boolean) => {
     setDark(nextDark);
     setColors(nextDark ? DARK : LIGHT);
-    setFont('auto');
+    setFonts({});
     setSpacing(null);
     setRough(3);
     setHeight(HEIGHT);
@@ -147,15 +164,17 @@ export function ThemePanel({
       .join('\n')}\n}`;
   const css = [
     block(':root', { ...colors, '--sk-control-height': `${height}px` }),
-    // [lang] outweighs the per-language defaults in tokens.css
-    Object.keys(type).length ? block(':root,\n[lang]', type) : '',
+    // these outweigh the per-language defaults in tokens.css
+    ...langs
+      .filter((l) => faceOf(l) !== DEFAULTS[l].font)
+      .map((l) => block(SELECTOR[l], { '--sk-font': FONTS[faceOf(l)] })),
+    tracking ? block(':root,\n[lang]', tracking) : '',
     // roughness is an attribute, not a variable
     rough === 3 ? '' : `/* <html data-rough="${rough}"> */`,
   ]
     .filter(Boolean)
     .join('\n\n');
-  const faces = font === 'auto' ? langs.map((l) => DEFAULTS[l].font) : [font];
-  const families = faces.map((f) => GOOGLE[f]).filter(Boolean);
+  const families = [...new Set(langs.map((l) => GOOGLE[faceOf(l)]).filter(Boolean))];
   const link = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
@@ -167,7 +186,7 @@ export function ThemePanel({
     <div
       className={`theme${isDark ? ' dark' : ''}`}
       data-rough={rough === 3 ? undefined : rough}
-      style={vars as CSSProperties}
+      style={vars}
     >
       <aside className="theme__side">
         <h1>{title}</h1>
@@ -206,33 +225,39 @@ export function ThemePanel({
             ))}
           </div>
           <span>{langsT}</span>
-          <ToggleGroup
-            aria-label={langsT}
-            className="row"
-            multiple
-            value={langs}
-            // at least one language stays on
-            onValueChange={(next) => next.length && setLangs(next as Lang[])}
-          >
+          <div className="theme__langs">
             {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
-              <Toggle key={l} value={l} size="sm">
-                {DEFAULTS[l].name}
-              </Toggle>
+              <div key={l} className="theme__lang">
+                <label>
+                  <Checkbox
+                    checked={langs.includes(l)}
+                    // at least one language stays on
+                    disabled={langs.length === 1 && langs[0] === l}
+                    onCheckedChange={(on) =>
+                      setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
+                    }
+                  />
+                  {DEFAULTS[l].name}
+                </label>
+                {langs.includes(l) && (
+                  <Select
+                    value={faceOf(l)}
+                    onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
+                  >
+                    <SelectTrigger aria-label={DEFAULTS[l].name} />
+                    {/* the list opens outside this page's box, so it needs the variables too */}
+                    <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                      {CHOICES[l].map((face) => (
+                        <SelectItem key={face} value={face}>
+                          {face}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              </div>
             ))}
-          </ToggleGroup>
-          <span>{fontT}</span>
-          <ToggleGroup
-            aria-label={fontT}
-            className="row"
-            value={[font]}
-            onValueChange={([next]) => next !== undefined && setFont(next as Font | 'auto')}
-          >
-            {['auto', ...Object.keys(FONTS)].map((name) => (
-              <Toggle key={name} value={name} size="sm">
-                {name === 'auto' ? autoT : name}
-              </Toggle>
-            ))}
-          </ToggleGroup>
+          </div>
           <span>{spacingT}</span>
           <Slider
             aria-label={spacingT}
@@ -269,8 +294,11 @@ export function ThemePanel({
         <div className="theme__preview" role="group" aria-label={previewT}>
           <div className="theme__samples">
             {langs.map((l) => (
-              // each gets its own face, unless one face is forced on all
-              <p key={l} lang={l} style={type as CSSProperties}>
+              <p
+                key={l}
+                lang={l}
+                style={{ '--sk-font': FONTS[faceOf(l)], ...tracking } as CSSProperties}
+              >
                 {DEFAULTS[l].sample}
               </p>
             ))}
