@@ -5,7 +5,11 @@
 
 ## 開始
 
-先把 repo 拉下來（網址另外給妳）。
+先把 repo 拉下來。這是私人 repo，要先接受 GitHub 寄給妳的協作邀請。沒用過 `gh` 的話，請 Claude 帶妳登入。
+
+```bash
+gh repo clone hakudevtw/tegaki-ui
+```
 
 需要：Node 22.18 以上（或 24.11 以上）、Google Chrome、pnpm 12。
 
