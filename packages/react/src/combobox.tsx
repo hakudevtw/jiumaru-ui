@@ -27,7 +27,7 @@ export type ComboboxInputProps = Styled<ComponentProps<typeof Base.Input>> & {
 export function ComboboxInput({
   rough,
   className,
-  triggerLabel = '展開選項',
+  triggerLabel = 'Open',
   ...props
 }: ComboboxInputProps) {
   return (
@@ -49,7 +49,7 @@ export type ComboboxContentProps = Styled<Omit<ComponentProps<typeof Base.Popup>
   };
 
 export function ComboboxContent(all: ComboboxContentProps) {
-  const [positioner, { rough, className, emptyText = '沒有符合的項目', children, ...props }] =
+  const [positioner, { rough, className, emptyText = 'No results', children, ...props }] =
     splitPositioner(all);
   return (
     <Base.Portal>

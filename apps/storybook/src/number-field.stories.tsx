@@ -7,7 +7,7 @@ export default meta;
 
 export const Default: StoryObj<typeof meta> = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole('button', { name: '增加' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Increase' }));
     await expect(canvas.getByRole('textbox', { name: 'Quantity' })).toHaveValue('2');
   },
 };

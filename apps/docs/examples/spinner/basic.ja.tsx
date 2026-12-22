@@ -4,8 +4,8 @@ import { Spinner } from '@tegaki-ui/react';
 export default function Example() {
   return (
     <div className="row">
-      <Spinner />
-      <Spinner style={{ fontSize: 28 }} />
+      <Spinner label="読み込み中" />
+      <Spinner label="読み込み中" style={{ fontSize: 28 }} />
     </div>
   );
 }

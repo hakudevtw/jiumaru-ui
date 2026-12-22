@@ -43,10 +43,14 @@ export function BreadcrumbSeparator({ className, children, ...props }: Component
   );
 }
 
-export function BreadcrumbEllipsis({ className, ...props }: ComponentProps<'span'>) {
+export function BreadcrumbEllipsis({
+  className,
+  label = 'More',
+  ...props
+}: ComponentProps<'span'> & { label?: string }) {
   return (
     <span {...props} className={cx('sk-breadcrumb__ellipsis', className)}>
-      <EllipsisIcon title="更多" />
+      <EllipsisIcon title={label} />
     </span>
   );
 }

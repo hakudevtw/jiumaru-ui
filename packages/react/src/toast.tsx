@@ -50,7 +50,7 @@ export function Toaster({
   expand,
   rich,
   closeButton,
-  closeLabel = '關閉',
+  closeLabel = 'Close',
   className,
 }: ToasterProps) {
   const { toasts } = Base.useToastManager();

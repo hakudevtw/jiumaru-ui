@@ -68,9 +68,9 @@ type Story = StoryObj<typeof meta>;
 
 export const ChangesPage: Story = {
   play: async ({ canvas }) => {
-    const previous = canvas.getByRole('button', { name: '上一頁' });
+    const previous = canvas.getByRole('button', { name: 'Previous page' });
     await expect(previous).toBeDisabled();
-    await userEvent.click(canvas.getByRole('button', { name: '下一頁' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
     await expect(canvas.getByRole('button', { name: '2' })).toHaveAttribute('aria-current', 'page');
     await expect(previous).toBeEnabled();
   },

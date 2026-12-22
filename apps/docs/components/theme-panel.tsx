@@ -22,6 +22,7 @@ import {
   ToggleGroup,
 } from '@tegaki-ui/react';
 import { useState, type CSSProperties } from 'react';
+import { say } from '../lib/demo-words';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
@@ -113,9 +114,9 @@ const STEPS = {
     '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다.',
   ],
 };
-const USE = `import { Button } from '@tegaki-ui/react';
+const usage = (save: string) => `import { Button } from '@tegaki-ui/react';
 
-<Button variant="primary">Save</Button>`;
+<Button variant="primary">${save}</Button>`;
 const HEIGHT = 41;
 const TEXT = {
   'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
@@ -151,6 +152,7 @@ export function ThemePanel({
   const [spacing, setSpacing] = useState<number | null>(null);
   const [rough, setRough] = useState<1 | 2 | 3>(3);
   const [height, setHeight] = useState(HEIGHT);
+  const t = say(lang);
   const [colorsT, spacingT, roughT, heightT, resetT, previewT] = TEXT[lang];
 
   const [langsT, stepsT, useT, linkT, cssT, noLinkT] = STEPS[lang];
@@ -215,12 +217,12 @@ export function ThemePanel({
         {/* narrow screens: what you are changing stays in sight above the controls */}
         <div className="theme__peek" aria-hidden="true" inert>
           <Card>
-            <Input aria-label="Email" placeholder={DEFAULTS[lang].sample} />
+            <Input aria-label={t('Email')} placeholder={DEFAULTS[lang].sample} />
             <div className="row">
-              <Checkbox defaultChecked aria-label="Remind me" />
-              <Switch defaultChecked aria-label="Notify me" />
-              <Button variant="primary">Join</Button>
-              <Button>Later</Button>
+              <Checkbox defaultChecked aria-label={t('Remind me')} />
+              <Switch defaultChecked aria-label={t('Notify me')} />
+              <Button variant="primary">{t('Join')}</Button>
+              <Button>{t('Later')}</Button>
             </div>
           </Card>
         </div>
@@ -319,35 +321,35 @@ export function ThemePanel({
           </div>
           <Card>
             <CardTitle>
-              Weekend market <Badge>New</Badge>
+              {t('Weekend market')} <Badge>{t('badge:New')}</Badge>
             </CardTitle>
-            <Input aria-label="Email" placeholder="you@example.com" />
+            <Input aria-label={t('Email')} placeholder="you@example.com" />
             <div className="row">
-              <Checkbox defaultChecked aria-label="Remind me" />
-              <Switch defaultChecked aria-label="Notify me" />
-              <Button variant="primary">Join</Button>
-              <Button>Later</Button>
+              <Checkbox defaultChecked aria-label={t('Remind me')} />
+              <Switch defaultChecked aria-label={t('Notify me')} />
+              <Button variant="primary">{t('Join')}</Button>
+              <Button>{t('Later')}</Button>
             </div>
           </Card>
           <Card>
             <Tabs defaultValue="all">
-              <TabsList aria-label="Orders">
-                <TabsTrigger value="all">All</TabsTrigger>
-                <TabsTrigger value="sent">Sent</TabsTrigger>
+              <TabsList aria-label={t('Orders')}>
+                <TabsTrigger value="all">{t('All')}</TabsTrigger>
+                <TabsTrigger value="sent">{t('Sent')}</TabsTrigger>
               </TabsList>
-              <TabsContent value="all">3 orders this week.</TabsContent>
-              <TabsContent value="sent">1 order on its way.</TabsContent>
+              <TabsContent value="all">{t('3 orders this week.')}</TabsContent>
+              <TabsContent value="sent">{t('1 order on its way.')}</TabsContent>
             </Tabs>
-            <Progress value={60} aria-label="Packing" />
-            <Slider defaultValue={40} aria-label="Volume" />
-            <Textarea aria-label="Note" placeholder="Leave a note" />
+            <Progress value={60} aria-label={t('Packing')} />
+            <Slider defaultValue={40} aria-label={t('Volume')} />
+            <Textarea aria-label={t('Note')} placeholder={t('Leave a note')} />
           </Card>
         </div>
         <h2>{stepsT}</h2>
         <ol className="steps">
           <li>
             <strong>{useT}</strong>
-            <CodeBlock code={USE} copy={copy} copied={copied} />
+            <CodeBlock code={usage(t('Save'))} copy={copy} copied={copied} />
           </li>
           <li>
             <strong>{linkT}</strong>

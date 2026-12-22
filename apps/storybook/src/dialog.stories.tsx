@@ -40,7 +40,7 @@ type Story = StoryObj<Args>;
 const openAndClose: Story['play'] = async ({ canvas }) => {
   await userEvent.click(canvas.getByRole('button', { name: '打開' }));
   const dialog = await screen.findByRole('dialog');
-  const close = screen.getByRole('button', { name: '關閉' });
+  const close = screen.getByRole('button', { name: 'Close' });
   await expect(getComputedStyle(close.firstElementChild!).maskImage).toContain('url(');
   await userEvent.click(close);
   await waitFor(() => expect(dialog).not.toBeInTheDocument());

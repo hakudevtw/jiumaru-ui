@@ -135,7 +135,7 @@ export const WithActionAndClose: Story = {
     await userEvent.click(canvas.getByRole('button', { name: '刪除' }));
     await expect(await screen.findByRole('button', { name: '復原' })).toBeInTheDocument();
     // hidden from screen readers until the stack is expanded
-    await userEvent.click(await screen.findByLabelText('關閉'));
+    await userEvent.click(await screen.findByLabelText('Close'));
     await waitFor(() => expect(screen.queryByText('已刪除', { selector: 'h2' })).toBeNull());
   },
 };

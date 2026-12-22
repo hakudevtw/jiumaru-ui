@@ -20,8 +20,8 @@ export type NumberFieldProps = Styled<ComponentProps<typeof Base.Root>> & {
 export function NumberField({
   rough,
   className,
-  decrementLabel = '減少',
-  incrementLabel = '增加',
+  decrementLabel = 'Decrease',
+  incrementLabel = 'Increase',
   'aria-label': ariaLabel,
   ...props
 }: NumberFieldProps) {

@@ -27,7 +27,7 @@ export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
 export function DrawerContent({
   rough,
   showClose = true,
-  closeLabel = '關閉',
+  closeLabel = 'Close',
   className,
   children,
   ...props

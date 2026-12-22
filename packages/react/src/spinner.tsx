@@ -5,7 +5,7 @@ import type { ComponentProps } from 'react';
 
 export type SpinnerProps = ComponentProps<'span'> & { label?: string };
 
-export function Spinner({ label = '載入中', className, ...props }: SpinnerProps) {
+export function Spinner({ label = 'Loading', className, ...props }: SpinnerProps) {
   return (
     <span
       role="status"

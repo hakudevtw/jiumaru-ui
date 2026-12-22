@@ -34,7 +34,7 @@ export type AutocompleteContentProps = Styled<Omit<ComponentProps<typeof Base.Po
   };
 
 export function AutocompleteContent(all: AutocompleteContentProps) {
-  const [positioner, { rough, className, emptyText = '沒有建議', children, ...props }] =
+  const [positioner, { rough, className, emptyText = 'No suggestions', children, ...props }] =
     splitPositioner(all);
   return (
     <Base.Portal>

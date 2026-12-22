@@ -35,7 +35,7 @@ const Close = ({ label }: { label: string }) => (
 export function DialogContent({
   rough,
   showClose = true,
-  closeLabel = '關閉',
+  closeLabel = 'Close',
   className,
   children,
   ...props
@@ -60,7 +60,7 @@ export function SheetContent({
   rough,
   side = 'right',
   showClose = true,
-  closeLabel = '關閉',
+  closeLabel = 'Close',
   className,
   children,
   ...props

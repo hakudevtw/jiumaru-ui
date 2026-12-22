@@ -70,7 +70,7 @@ export function PaginationLink({
 
 export function PaginationPrevious(props: PaginationLinkProps) {
   return (
-    <PaginationLink aria-label="上一頁" {...props}>
+    <PaginationLink aria-label="Previous page" {...props}>
       {props.children ?? <ChevronLeftIcon />}
     </PaginationLink>
   );
@@ -78,16 +78,20 @@ export function PaginationPrevious(props: PaginationLinkProps) {
 
 export function PaginationNext(props: PaginationLinkProps) {
   return (
-    <PaginationLink aria-label="下一頁" {...props}>
+    <PaginationLink aria-label="Next page" {...props}>
       {props.children ?? <ChevronRightIcon />}
     </PaginationLink>
   );
 }
 
-export function PaginationEllipsis({ className, ...props }: ComponentProps<'span'>) {
+export function PaginationEllipsis({
+  className,
+  label = 'More pages',
+  ...props
+}: ComponentProps<'span'> & { label?: string }) {
   return (
     <span {...props} className={cx('sk-pagination__ellipsis', className)}>
-      <EllipsisIcon title="更多頁" />
+      <EllipsisIcon title={label} />
     </span>
   );
 }

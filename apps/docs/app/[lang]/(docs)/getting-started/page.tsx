@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
+import { say } from '../../../../lib/demo-words';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 
@@ -9,10 +10,10 @@ const RUN = `pnpm install
 pnpm build
 pnpm docs:dev`;
 
-const USE = `import { Button } from '@tegaki-ui/react';
+const usage = (save: string) => `import { Button } from '@tegaki-ui/react';
 
 export default function App() {
-  return <Button variant="primary">Save</Button>;
+  return <Button variant="primary">${save}</Button>;
 }`;
 
 const FONTS = [
@@ -62,7 +63,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
         <li>
           <strong>{t.use}</strong>
           <p>{t.useCss}</p>
-          {code(USE)}
+          {code(usage(say(lang)('Save')))}
         </li>
       </ol>
       <h2>{t.theme}</h2>

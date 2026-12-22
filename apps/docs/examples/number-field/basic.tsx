@@ -2,5 +2,14 @@
 import { NumberField } from '@tegaki-ui/react';
 
 export default function Example() {
-  return <NumberField aria-label="Quantity" defaultValue={1} min={0} max={10} />;
+  return (
+    <NumberField
+      aria-label="Quantity"
+      decrementLabel="Decrease"
+      incrementLabel="Increase"
+      defaultValue={1}
+      min={0}
+      max={10}
+    />
+  );
 }
