@@ -52,7 +52,11 @@ const zh = {
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 :root 覆寫即可；深色模式加上 .dark。',
   fonts: '字型',
   fontsText:
-    '套件不內含也不下載字型。建議中文用 LXGW WenKai Mono TC、日文用 Klee One、英文用 Shantell Sans，依 lang 屬性自動切換。',
+    '套件不含字型檔。三種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好。',
+  fontsLoad: '載入字型：貼到 <head>',
+  fontsChange: '想換字型才需要：覆寫 CSS 變數',
+  fontsLang: '語言',
+  fontsName: '字型',
   limits: '手繪做不到的地方',
   limitList: [
     '便利貼的粗糙度只有兩種圖，3 和 2 一樣。',
@@ -124,7 +128,11 @@ const en: Strings = {
     'Colours, fonts, letter spacing and sizes are CSS variables: override them on :root. Add .dark for dark mode.',
   fonts: 'Fonts',
   fontsText:
-    'No font is bundled or downloaded. We suggest LXGW WenKai Mono TC for Chinese, Klee One for Japanese and Shantell Sans for English; the lang attribute picks between them.',
+    'The package has no font files. All three are free on Google Fonts and the lang attribute picks between them; two steps set them up.',
+  fontsLoad: 'Load the fonts: paste into <head>',
+  fontsChange: 'Only to use other fonts: override the variables',
+  fontsLang: 'Language',
+  fontsName: 'Font',
   limits: 'What hand-drawn art cannot do',
   limitList: [
     'The sticky note has two outline drawings, so roughness 3 looks like 2.',
@@ -199,7 +207,11 @@ const ja: Strings = {
     '色、フォント、字間、サイズは CSS 変数です。:root で上書きできます。ダークモードは .dark を付けます。',
   fonts: 'フォント',
   fontsText:
-    'フォントは同梱もダウンロードもしません。中国語は LXGW WenKai Mono TC、日本語は Klee One、英語は Shantell Sans がおすすめです。lang 属性で切り替わります。',
+    'パッケージにフォントは含まれません。3 つとも Google Fonts の無料フォントで、lang 属性により自動で切り替わります。次の 2 手順で設定できます。',
+  fontsLoad: '読み込む：<head> に貼る',
+  fontsChange: '別のフォントを使う場合のみ：CSS 変数を上書き',
+  fontsLang: '言語',
+  fontsName: 'フォント',
   limits: '手描きではできないこと',
   limitList: [
     '付箋の枠の絵は 2 種類なので、粗さ 3 は 2 と同じです。',

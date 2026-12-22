@@ -19,6 +19,24 @@ export default function App() {
   return <Button variant="primary">Save</Button>;
 }`;
 
+const FONTS = [
+  ['中文', 'LXGW WenKai Mono TC'],
+  ['English', 'Shantell Sans'],
+  ['日本語', 'Klee One'],
+];
+
+const LOAD_FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&display=swap"
+/>`;
+
+// a selector stronger than the :where() in tokens.css
+const CHANGE_FONTS = `[lang|='zh'] {
+  --sk-font: 'Noto Sans TC', sans-serif;
+  --sk-letter-spacing: 0.02em;
+}`;
+
 export async function generateMetadata({
   params,
 }: PageProps<'/[lang]/getting-started'>): Promise<Metadata> {
@@ -56,6 +74,42 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       </div>
       <h2>{t.fonts}</h2>
       <p>{t.fontsText}</p>
+      <div className="props">
+        <table>
+          <thead>
+            <tr>
+              <th>{t.fontsLang}</th>
+              <th>{t.fontsName}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FONTS.map(([language, font]) => (
+              <tr key={font}>
+                <td>{language}</td>
+                <td>
+                  <a
+                    href={`https://fonts.google.com/specimen/${font.replaceAll(' ', '+')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {font} ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ol className="steps">
+        <li>
+          <strong>{t.fontsLoad}</strong>
+          {code(LOAD_FONTS, 'html')}
+        </li>
+        <li>
+          <strong>{t.fontsChange}</strong>
+          {code(CHANGE_FONTS, 'css')}
+        </li>
+      </ol>
       <h2>{t.ai}</h2>
       <p>
         {t.aiText}{' '}

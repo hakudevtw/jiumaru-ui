@@ -62,6 +62,7 @@ pnpm docs:dev
 - [ ] 網站的 favicon（瀏覽器分頁上的小圖示）。
 - [ ] Avatar 範例的頭像圖（想順便宣傳妳的 LINE 貼圖，可以直接用貼圖的角色）。
 - [ ] 印章（Stamp）、迴紋針（PaperClip）：還是候選，想做的話要畫。
+- [ ] Stepper（步驟條）：想做的話，數字圓圈（未完成、目前、已完成）和連接線要畫。
 - [ ] 勾勾、紅筆這類記號的「畫出來」動畫：想要的話，每一筆要分一個圖層、照下筆順序命名（1、2、3），用 Procreate「分享圖層 → PNG」交檔。
 
 ### 3. 想一起討論的
@@ -71,7 +72,7 @@ pnpm docs:dev
 - [ ] 接下來要不要做這些（還沒做）。挑想要的、排順序；有些可能需要新的圖。（Radio Group、Toggle Group、Label、Field 已經有了。）
   - 表單：Checkbox Group、Number Field、OTP 驗證碼、Autocomplete、Input Group、Button Group、Calendar、Date Picker
   - 顯示：Alert、Collapsible、Meter、Spinner、Kbd、Empty（空狀態）、Data Table、Carousel、Chart、Aspect Ratio
-  - 導覽和版面：Navigation Menu、Menubar、Toolbar、Sidebar、Command、Scroll Area、Resizable
+  - 導覽和版面：Stepper（步驟條）、Navigation Menu、Menubar、Toolbar、Sidebar、Command、Scroll Area、Resizable
 - [ ] 預設的主題：顏色和粗糙度要用哪一組。
 - [ ] 文件站的畫面：架構已經照[研究](文件站研究.md)改好（首頁、開始使用、元件、icon 分開），外觀還只是骨架。
 - [ ] 在網站上推廣妳的 LINE 貼圖：貼圖連結、要放哪裡（Avatar 範例旁、首頁或頁尾）、怎麼寫。
