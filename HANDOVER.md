@@ -68,7 +68,10 @@ pnpm docs:dev
 
 - [ ] 膠帶／貼紙：很適合加在各種 UI 上，但畫面縮放或 RWD 時，位置、數量、大小要怎麼變？要不要讓使用者選有或沒有？
 - [ ] 哪些元件看起來不像妳的風格，或是不需要。
-- [ ] 接下來要不要做這些（還沒做）：Calendar、Date Picker、Data Table、Navigation Menu、Sidebar、Carousel、Command、Menubar、Spinner。挑想要的、排順序；有些可能需要新的圖。
+- [ ] 接下來要不要做這些（還沒做）。挑想要的、排順序；有些可能需要新的圖。（Radio Group、Toggle Group、Label、Field 已經有了。）
+  - 表單：Checkbox Group、Number Field、OTP 驗證碼、Autocomplete、Input Group、Button Group、Calendar、Date Picker
+  - 顯示：Alert、Collapsible、Meter、Spinner、Kbd、Empty（空狀態）、Data Table、Carousel、Chart、Aspect Ratio
+  - 導覽和版面：Navigation Menu、Menubar、Toolbar、Sidebar、Command、Scroll Area、Resizable
 - [ ] 預設的主題：顏色和粗糙度要用哪一組。
 - [ ] 文件站的畫面：架構已經照[研究](文件站研究.md)改好（首頁、開始使用、元件、icon 分開），外觀還只是骨架。
 - [ ] 在網站上推廣妳的 LINE 貼圖：貼圖連結、要放哪裡（Avatar 範例旁、首頁或頁尾）、怎麼寫。

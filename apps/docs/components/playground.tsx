@@ -10,13 +10,12 @@ type Control = { name: string; options: readonly Value[]; initial: Value };
 type Demo = {
   controls: Control[];
   render: (v: Record<string, any>) => ReactNode;
-  /** The component and children written in the snippet. */
-  tag: string;
-  attrs?: string;
-  children?: string;
+  /** The usage to copy, with the chosen props; imports are read from its tags. */
+  code: (props: string) => string;
 };
 
-const rough: Control = { name: 'rough', options: [1, 2, 3], initial: 2 };
+// each control starts at the component's own default, so the snippet only lists what was changed
+const rough: Control = { name: 'rough', options: [1, 2, 3], initial: 3 };
 const flag = (name: string): Control => ({ name, options: [false, true], initial: false });
 const pick = (name: string, ...options: string[]): Control => ({
   name,
@@ -24,36 +23,47 @@ const pick = (name: string, ...options: string[]): Control => ({
   initial: options[0],
 });
 const narrow = (children: ReactNode) => <div style={{ width: 'min(320px, 100%)' }}>{children}</div>;
+const beside = { display: 'flex', alignItems: 'center', gap: 8 } as const;
+const BESIDE = "style={{ display: 'flex', alignItems: 'center', gap: 8 }}";
+const PLANS = [
+  ['free', 'Free'],
+  ['plus', 'Plus'],
+  ['team', 'Team'],
+];
+const FAQ = ['When does it ship?', 'Can I return it?'];
 
 const DEMOS: Record<string, Demo> = {
   button: {
     controls: [
-      pick('variant', 'primary', 'outline', 'secondary', 'destructive', 'ghost', 'link'),
+      pick('variant', 'outline', 'primary', 'secondary', 'destructive', 'ghost', 'link'),
       pick('size', 'default', 'sm', 'lg'),
       rough,
       flag('loading'),
       flag('disabled'),
     ],
     render: (v) => <ui.Button {...v}>Save</ui.Button>,
-    tag: 'Button',
-    children: 'Save',
+    code: (p) => `<Button${p}>Save</Button>`,
   },
   badge: {
     controls: [pick('variant', 'primary', 'secondary', 'outline', 'destructive'), rough],
     render: (v) => <ui.Badge {...v}>New</ui.Badge>,
-    tag: 'Badge',
-    children: 'New',
+    code: (p) => `<Badge${p}>New</Badge>`,
   },
   card: {
     controls: [rough],
-    render: (v) => (
-      <ui.Card {...v}>
-        <ui.CardTitle>Weekend market</ui.CardTitle>
-        <ui.CardDescription>Saturday 2pm, at the east gate.</ui.CardDescription>
-      </ui.Card>
-    ),
-    tag: 'Card',
-    children: '…',
+    render: (v) =>
+      narrow(
+        <ui.Card {...v}>
+          <ui.CardTitle>Weekend market</ui.CardTitle>
+          <ui.CardDescription>Saturday 2pm, at the east gate.</ui.CardDescription>
+          <ui.Button>Join</ui.Button>
+        </ui.Card>,
+      ),
+    code: (p) => `<Card${p}>
+  <CardTitle>Weekend market</CardTitle>
+  <CardDescription>Saturday 2pm, at the east gate.</CardDescription>
+  <Button>Join</Button>
+</Card>`,
   },
   'sticky-note': {
     controls: [rough],
@@ -64,8 +74,11 @@ const DEMOS: Record<string, Demo> = {
         <p>Buy paint.</p>
       </ui.StickyNote>
     ),
-    tag: 'StickyNote',
-    children: '…',
+    code: (p) => `<StickyNote${p}>
+  <Tape position="top" />
+  <h3>Remember</h3>
+  <p>Buy paint.</p>
+</StickyNote>`,
   },
   tape: {
     controls: [
@@ -78,62 +91,104 @@ const DEMOS: Record<string, Demo> = {
         <ui.CardTitle>Taped</ui.CardTitle>
       </ui.Card>
     ),
-    tag: 'Tape',
+    code: (p) => `<Card style={{ position: 'relative' }}>
+  <Tape${p} />
+  <CardTitle>Taped</CardTitle>
+</Card>`,
   },
   input: {
     controls: [rough, flag('disabled')],
-    render: (v) => narrow(<ui.Input {...v} aria-label="Name" placeholder="Your name" />),
-    tag: 'Input',
+    render: (v) =>
+      narrow(
+        <>
+          <ui.Label htmlFor="demo-email">Email</ui.Label>
+          <ui.Input {...v} id="demo-email" type="email" placeholder="you@example.com" />
+        </>,
+      ),
+    code: (p) => `<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" placeholder="you@example.com"${p} />`,
   },
   textarea: {
     controls: [rough, flag('disabled')],
-    render: (v) => narrow(<ui.Textarea {...v} aria-label="About" placeholder="Write something" />),
-    tag: 'Textarea',
+    render: (v) =>
+      narrow(
+        <>
+          <ui.Label htmlFor="demo-about">About you</ui.Label>
+          <ui.Textarea {...v} id="demo-about" placeholder="Write something" />
+        </>,
+      ),
+    code: (p) => `<Label htmlFor="about">About you</Label>
+<Textarea id="about" placeholder="Write something"${p} />`,
   },
   checkbox: {
     controls: [rough, flag('indeterminate'), flag('disabled')],
-    render: (v) => <ui.Checkbox {...v} defaultChecked aria-label="Sample" />,
-    tag: 'Checkbox',
-    attrs: ' defaultChecked',
+    render: (v) => (
+      <label style={beside}>
+        <ui.Checkbox {...v} defaultChecked /> Accept terms
+      </label>
+    ),
+    code: (p) => `<label ${BESIDE}>
+  <Checkbox defaultChecked${p} /> Accept terms
+</label>`,
   },
   radio: {
     controls: [rough, flag('disabled')],
     render: (v) => (
-      <ui.RadioGroup {...v} aria-label="Delivery" defaultValue="a">
-        <ui.Radio value="a" aria-label="Pick up" />
-        <ui.Radio value="b" aria-label="Deliver" />
+      <ui.RadioGroup {...v} aria-label="Plan" defaultValue="free">
+        {PLANS.map(([value, label]) => (
+          <label key={value} style={beside}>
+            <ui.Radio value={value} /> {label}
+          </label>
+        ))}
       </ui.RadioGroup>
     ),
-    tag: 'RadioGroup',
-    children: '…',
+    code: (p) => `<RadioGroup aria-label="Plan" defaultValue="free"${p}>
+${PLANS.map(
+  ([value, label]) => `  <label ${BESIDE}>
+    <Radio value="${value}" /> ${label}
+  </label>`,
+).join('\n')}
+</RadioGroup>`,
   },
   switch: {
     controls: [rough, flag('disabled')],
-    render: (v) => <ui.Switch {...v} defaultChecked aria-label="Sample" />,
-    tag: 'Switch',
-    attrs: ' defaultChecked',
+    render: (v) => (
+      <label style={beside}>
+        <ui.Switch {...v} defaultChecked /> Airplane mode
+      </label>
+    ),
+    code: (p) => `<label ${BESIDE}>
+  <Switch defaultChecked${p} /> Airplane mode
+</label>`,
   },
   slider: {
     controls: [rough, { name: 'step', options: [1, 10, 25], initial: 1 }, flag('disabled')],
     render: (v) => narrow(<ui.Slider {...v} defaultValue={50} aria-label="Volume" />),
-    tag: 'Slider',
-    attrs: ' defaultValue={50}',
+    code: (p) => `<Slider defaultValue={50} aria-label="Volume"${p} />`,
   },
   progress: {
     controls: [{ name: 'value', options: [0, 25, 60, 100], initial: 60 }, rough],
     render: (v) => narrow(<ui.Progress {...v} value={v.value} aria-label="Upload" />),
-    tag: 'Progress',
+    code: (p) => `<Progress aria-label="Upload"${p} />`,
   },
   avatar: {
     controls: [rough],
     render: (v) => <ui.Avatar {...v} alt="Ming" data-placeholder="avatar-photo" />,
-    tag: 'Avatar',
-    attrs: ' alt="Ming"',
+    code: (p) => `<Avatar alt="Ming"${p} />`,
   },
   separator: {
     controls: [pick('variant', 'solid', 'dashed', 'dotted')],
-    render: (v) => narrow(<ui.Separator {...v} />),
-    tag: 'Separator',
+    render: (v) =>
+      narrow(
+        <>
+          <p>Morning market</p>
+          <ui.Separator {...v} />
+          <p>Night market</p>
+        </>,
+      ),
+    code: (p) => `<p>Morning market</p>
+<Separator${p} />
+<p>Night market</p>`,
   },
   tabs: {
     controls: [rough, pick('orientation', 'horizontal', 'vertical')],
@@ -147,15 +202,21 @@ const DEMOS: Record<string, Demo> = {
         <ui.TabsContent value="stalls">Twenty stalls.</ui.TabsContent>
       </ui.Tabs>
     ),
-    tag: 'Tabs',
-    children: '…',
+    code: (p) => `<Tabs defaultValue="info"${p}>
+  <TabsList>
+    <TabsTrigger value="info">About</TabsTrigger>
+    <TabsTrigger value="stalls">Stalls</TabsTrigger>
+  </TabsList>
+  <TabsContent value="info">Saturday 2pm.</TabsContent>
+  <TabsContent value="stalls">Twenty stalls.</TabsContent>
+</Tabs>`,
   },
   accordion: {
     controls: [rough, flag('multiple')],
     render: (v) =>
       narrow(
         <ui.Accordion {...v}>
-          {['When does it ship?', 'Can I return it?'].map((question) => (
+          {FAQ.map((question) => (
             <ui.AccordionItem key={question} value={question}>
               <ui.AccordionTrigger>{question}</ui.AccordionTrigger>
               <ui.AccordionContent>Within seven days.</ui.AccordionContent>
@@ -163,23 +224,29 @@ const DEMOS: Record<string, Demo> = {
           ))}
         </ui.Accordion>,
       ),
-    tag: 'Accordion',
-    children: '…',
+    code: (p) => `<Accordion${p}>
+${FAQ.map(
+  (question) => `  <AccordionItem value="${question}">
+    <AccordionTrigger>${question}</AccordionTrigger>
+    <AccordionContent>Within seven days.</AccordionContent>
+  </AccordionItem>`,
+).join('\n')}
+</Accordion>`,
   },
 };
 
-function snippet({ tag, attrs = '', children, controls }: Demo, values: Record<string, Value>) {
+function snippet({ code, controls }: Demo, values: Record<string, Value>) {
   const props = controls
-    // only what differs from the component's own default needs writing
-    .filter(({ name }) => values[name] !== false && values[name] !== 'default')
+    .filter(({ name, initial }) => name === 'value' || values[name] !== initial)
     .map(({ name }) => {
       const value = values[name];
       if (value === true) return ` ${name}`;
       return typeof value === 'string' ? ` ${name}="${value}"` : ` ${name}={${value}}`;
     })
     .join('');
-  const open = `<${tag}${attrs}${props}`;
-  return children ? `${open}>${children}</${tag}>` : `${open} />`;
+  const usage = code(props);
+  const names = [...new Set([...usage.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))].sort();
+  return `import { ${names.join(', ')} } from '@tegaki-ui/react';\n\n${usage}`;
 }
 
 export function Playground({

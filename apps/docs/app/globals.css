@@ -585,3 +585,8 @@ html[lang='zh-Hant'] body {
 .doc .props + p {
   margin-top: 20px;
 }
+/* the live preview sits in the middle of its box */
+.playground .preview-box {
+  display: grid;
+  place-items: center;
+}
