@@ -1,0 +1,43 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/input.css';
+import '@tegaki-ui/core/button.css';
+import '@tegaki-ui/core/focus.css';
+import '@tegaki-ui/core/number-field.css';
+import { NumberField as Base } from '@base-ui/react/number-field';
+import { MinusIcon, PlusIcon } from '@tegaki-ui/icons';
+import type { ComponentProps } from 'react';
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type NumberFieldProps = Styled<ComponentProps<typeof Base.Root>> & {
+  rough?: 1 | 2 | 3;
+  /** Names the buttons for screen readers. */
+  decrementLabel?: string;
+  incrementLabel?: string;
+  'aria-label'?: string;
+};
+
+export function NumberField({
+  rough,
+  className,
+  decrementLabel = '減少',
+  incrementLabel = '增加',
+  'aria-label': ariaLabel,
+  ...props
+}: NumberFieldProps) {
+  return (
+    <Base.Root {...props} className={cx('sk-number', className)}>
+      <Base.Group className="sk-number__group">
+        <Base.Decrement className="sk-number__step" aria-label={decrementLabel}>
+          <MinusIcon />
+        </Base.Decrement>
+        <span className="sk-input" data-rough={rough}>
+          <Base.Input className="sk-input__control" aria-label={ariaLabel} />
+        </span>
+        <Base.Increment className="sk-number__step" aria-label={incrementLabel}>
+          <PlusIcon />
+        </Base.Increment>
+      </Base.Group>
+    </Base.Root>
+  );
+}

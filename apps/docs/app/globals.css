@@ -673,3 +673,6 @@ html[lang='zh-Hant'] body {
   display: grid;
   gap: 16px;
 }
+.preview-box .sk-checkbox-group .row {
+  margin: 0;
+}

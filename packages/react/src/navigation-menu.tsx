@@ -1,0 +1,59 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/navigation-menu.css';
+import '@tegaki-ui/core/focus.css';
+import { NavigationMenu as Base } from '@base-ui/react/navigation-menu';
+import { ChevronDownIcon } from '@tegaki-ui/icons';
+import type { ComponentProps } from 'react';
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export const NavigationMenuItem = Base.Item;
+
+/** Renders the list and the panel that the items' content opens into. */
+export function NavigationMenu({
+  className,
+  children,
+  rough,
+  ...props
+}: Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 }) {
+  return (
+    <Base.Root {...props} className={cx('sk-nav', className)}>
+      <Base.List className="sk-nav__list">{children}</Base.List>
+      <Base.Portal>
+        <Base.Positioner sideOffset={8} className="sk-popup-positioner">
+          <Base.Popup data-rough={rough} className="sk-card sk-nav__popup">
+            <Base.Viewport />
+          </Base.Popup>
+        </Base.Positioner>
+      </Base.Portal>
+    </Base.Root>
+  );
+}
+
+export function NavigationMenuTrigger({
+  className,
+  children,
+  ...props
+}: Styled<ComponentProps<typeof Base.Trigger>>) {
+  return (
+    <Base.Trigger {...props} className={cx('sk-nav__link', className)}>
+      {children}
+      <ChevronDownIcon aria-hidden="true" />
+    </Base.Trigger>
+  );
+}
+
+export function NavigationMenuContent({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Content>>) {
+  return <Base.Content {...props} className={cx('sk-nav__content', className)} />;
+}
+
+export function NavigationMenuLink({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Link>>) {
+  return <Base.Link {...props} className={cx('sk-nav__link', className)} />;
+}

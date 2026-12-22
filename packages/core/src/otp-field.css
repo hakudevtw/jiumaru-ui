@@ -1,0 +1,10 @@
+.sk-otp {
+  display: inline-flex;
+  gap: 8px;
+}
+.sk-otp .sk-input {
+  width: 40px;
+}
+.sk-otp .sk-input__control {
+  text-align: center;
+}

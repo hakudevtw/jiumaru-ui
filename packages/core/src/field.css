@@ -72,3 +72,7 @@
   > :is(.sk-checkbox, .sk-radio) {
   align-self: flex-start;
 }
+/* options of one question sit closer than separate fields */
+.sk-field-group.sk-checkbox-group {
+  gap: 10px;
+}

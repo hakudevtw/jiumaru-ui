@@ -4,6 +4,194 @@ type Text = Record<Lang, string>;
 
 /** When to reach for a component and when to use something else. */
 export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
+  'checkbox-group': {
+    use: {
+      'zh-Hant': '同一個問題可以勾好幾個答案。',
+      en: 'One question with several possible answers.',
+      ja: '1 つの質問に複数の答えがあるとき。',
+    },
+    avoid: {
+      'zh-Hant': '只能選一個時用 Radio。',
+      en: 'Use Radio when only one can be chosen.',
+      ja: '1 つだけ選ぶなら Radio。',
+    },
+  },
+  'number-field': {
+    use: {
+      'zh-Hant': '數量這類小範圍、需要微調的數字。',
+      en: 'Small numbers people nudge, such as a quantity.',
+      ja: '数量など、少しずつ調整する数値。',
+    },
+    avoid: {
+      'zh-Hant': '大範圍的概略值用 Slider；電話號碼用 Input。',
+      en: 'Use Slider for rough amounts and Input for phone numbers.',
+      ja: 'おおよその値は Slider、電話番号は Input。',
+    },
+  },
+  'otp-field': {
+    use: {
+      'zh-Hant': '簡訊或 email 寄來的短驗證碼。',
+      en: 'A short code sent by text or email.',
+      ja: 'SMS やメールで届く短いコード。',
+    },
+    avoid: {
+      'zh-Hant': '密碼或長序號用 Input。',
+      en: 'Use Input for passwords and long keys.',
+      ja: 'パスワードや長いキーは Input。',
+    },
+  },
+  autocomplete: {
+    use: {
+      'zh-Hant': '有常見答案、但不限於清單的欄位。',
+      en: 'There are common answers but others are fine.',
+      ja: 'よくある答えはあるが、それ以外も可。',
+    },
+    avoid: {
+      'zh-Hant': '必須從清單選時用 Combobox。',
+      en: 'Use Combobox when the value must come from the list.',
+      ja: '一覧から必ず選ぶなら Combobox。',
+    },
+  },
+  'button-group': {
+    use: {
+      'zh-Hant': '幾個同一層級的相關動作。',
+      en: 'A few related actions of equal weight.',
+      ja: '同じ重みの関連操作が数個あるとき。',
+    },
+    avoid: {
+      'zh-Hant': '要表示開關狀態時用 Toggle Group。',
+      en: 'Use Toggle Group to show what is on.',
+      ja: 'オン／オフを示すなら Toggle Group。',
+    },
+  },
+  'input-group': {
+    use: {
+      'zh-Hant': '輸入內容需要前後文，例如網址開頭或幣別。',
+      en: 'The value needs context, such as a currency.',
+      ja: '通貨など、入力値に補足が必要なとき。',
+    },
+    avoid: {
+      'zh-Hant': '說明文字較長時用 Field 的說明。',
+      en: 'Use a Field description for longer help.',
+      ja: '長い説明は Field の説明文に。',
+    },
+  },
+  alert: {
+    use: {
+      'zh-Hant': '使用者需要一直看得到的注意事項或結果。',
+      en: 'Something people need to keep seeing.',
+      ja: 'ずっと見えている必要がある注意や結果。',
+    },
+    avoid: {
+      'zh-Hant': '短暫的回饋用 Toast。',
+      en: 'Use Toast for passing feedback.',
+      ja: '一時的な通知は Toast。',
+    },
+  },
+  collapsible: {
+    use: {
+      'zh-Hant': '次要細節，想看的人再打開。',
+      en: 'Details only some people want.',
+      ja: '必要な人だけが見る詳細。',
+    },
+    avoid: {
+      'zh-Hant': '好幾段並列時用 Accordion。',
+      en: 'Use Accordion for several sections.',
+      ja: '複数並ぶなら Accordion。',
+    },
+  },
+  meter: {
+    use: {
+      'zh-Hant': '容量、額度等目前的量。',
+      en: 'Storage, quota and other current amounts.',
+      ja: '容量や利用枠などの現在値。',
+    },
+    avoid: {
+      'zh-Hant': '進行中的工作用 Progress。',
+      en: 'Use Progress for a task under way.',
+      ja: '進行中の処理は Progress。',
+    },
+  },
+  spinner: {
+    use: {
+      'zh-Hant': '等待時間不確定的小區塊。',
+      en: 'A small area with an unknown wait.',
+      ja: '待ち時間が分からない小さな領域。',
+    },
+    avoid: {
+      'zh-Hant': '按鈕用 loading 屬性；整塊內容用 Skeleton。',
+      en: 'Use Button’s loading, or Skeleton for content.',
+      ja: 'ボタンは loading、内容全体は Skeleton。',
+    },
+  },
+  kbd: {
+    use: { 'zh-Hant': '說明快捷鍵。', en: 'Naming a shortcut.', ja: 'ショートカットの説明。' },
+    avoid: {
+      'zh-Hant': '一般標籤用 Badge。',
+      en: 'Use Badge for labels.',
+      ja: 'ラベルには Badge。',
+    },
+  },
+  empty: {
+    use: {
+      'zh-Hant': '清單、搜尋結果是空的時候。',
+      en: 'An empty list or search.',
+      ja: '一覧や検索結果が空のとき。',
+    },
+    avoid: {
+      'zh-Hant': '還在載入時用 Skeleton。',
+      en: 'Use Skeleton while loading.',
+      ja: '読み込み中は Skeleton。',
+    },
+  },
+  'navigation-menu': {
+    use: {
+      'zh-Hant': '網站頂部的分類導覽。',
+      en: 'Top-level navigation of a site.',
+      ja: 'サイト上部のナビゲーション。',
+    },
+    avoid: {
+      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu。',
+      en: 'Use Menubar or Dropdown Menu for commands.',
+      ja: 'コマンドは Menubar か Dropdown Menu。',
+    },
+  },
+  menubar: {
+    use: {
+      'zh-Hant': '編輯器這類指令很多的工具。',
+      en: 'Editors and tools with many commands.',
+      ja: 'エディタなど操作の多いツール。',
+    },
+    avoid: {
+      'zh-Hant': '網站導覽用 Navigation Menu。',
+      en: 'Use Navigation Menu for site links.',
+      ja: 'サイトの移動は Navigation Menu。',
+    },
+  },
+  toolbar: {
+    use: {
+      'zh-Hant': '畫面上常用的一組工具。',
+      en: 'Frequent tools for what is on screen.',
+      ja: '画面の内容をよく操作するツール。',
+    },
+    avoid: {
+      'zh-Hant': '只有兩三個按鈕時用 Button Group。',
+      en: 'Use Button Group for two or three buttons.',
+      ja: '2〜3 個なら Button Group。',
+    },
+  },
+  'scroll-area': {
+    use: {
+      'zh-Hant': '版面裡需要獨立捲動的清單。',
+      en: 'A list that scrolls inside a layout.',
+      ja: 'レイアウト内で個別にスクロールする一覧。',
+    },
+    avoid: {
+      'zh-Hant': '整頁捲動維持瀏覽器原生的。',
+      en: 'Leave page scrolling to the browser.',
+      ja: 'ページ全体はブラウザ標準のままに。',
+    },
+  },
   button: {
     use: {
       'zh-Hant': '送出、確認、打開某個東西等動作。',

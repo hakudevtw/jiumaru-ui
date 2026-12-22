@@ -1,0 +1,16 @@
+.sk-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sk-input-group > .sk-input {
+  flex: 1;
+  min-width: 0;
+}
+.sk-input-group__addon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--sk-ink);
+  font: 400 var(--sk-control-text) / 1 var(--sk-font);
+  white-space: nowrap;
+}

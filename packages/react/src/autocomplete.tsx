@@ -1,0 +1,64 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/input.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/dropdown-menu.css';
+import '@tegaki-ui/core/select.css';
+import '@tegaki-ui/core/combobox.css';
+import '@tegaki-ui/core/focus.css';
+import { Autocomplete as Base } from '@base-ui/react/autocomplete';
+import type { ComponentProps } from 'react';
+import { splitPositioner, type PositionerProps } from './positioner';
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export const Autocomplete = Base.Root;
+
+export type AutocompleteInputProps = Styled<ComponentProps<typeof Base.Input>> & {
+  rough?: 1 | 2 | 3;
+};
+
+export function AutocompleteInput({ rough, className, ...props }: AutocompleteInputProps) {
+  return (
+    <span className={cx('sk-input', className)} data-rough={rough}>
+      <Base.Input {...props} className="sk-input__control" />
+    </span>
+  );
+}
+
+export type AutocompleteContentProps = Styled<Omit<ComponentProps<typeof Base.Popup>, 'children'>> &
+  PositionerProps & {
+    rough?: 1 | 2 | 3;
+    /** Shown when nothing matches. */
+    emptyText?: string;
+    children?: ComponentProps<typeof Base.List>['children'];
+  };
+
+export function AutocompleteContent(all: AutocompleteContentProps) {
+  const [positioner, { rough, className, emptyText = '沒有建議', children, ...props }] =
+    splitPositioner(all);
+  return (
+    <Base.Portal>
+      <Base.Positioner
+        {...positioner}
+        sideOffset={positioner.sideOffset ?? 10}
+        className="sk-popup-positioner"
+      >
+        <Base.Popup
+          {...props}
+          data-rough={rough}
+          className={cx('sk-card', 'sk-menu', 'sk-select__popup', className)}
+        >
+          <Base.Empty className="sk-combobox__empty">{emptyText}</Base.Empty>
+          <Base.List className="sk-select__list">{children}</Base.List>
+        </Base.Popup>
+      </Base.Positioner>
+    </Base.Portal>
+  );
+}
+
+export function AutocompleteItem({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Item>>) {
+  return <Base.Item {...props} className={cx('sk-menu__item', 'sk-select__item', className)} />;
+}

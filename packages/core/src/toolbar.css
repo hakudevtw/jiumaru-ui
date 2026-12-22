@@ -1,0 +1,9 @@
+.sk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sk-toolbar > .sk-sep[data-orientation='vertical'] {
+  height: 32px;
+}

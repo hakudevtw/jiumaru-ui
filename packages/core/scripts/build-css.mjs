@@ -400,5 +400,18 @@ for (const name of [
   'skeleton',
   'accordion',
   'dialog',
+  'number-field',
+  'otp-field',
+  'button-group',
+  'input-group',
+  'alert',
+  'collapsible',
+  'spinner',
+  'empty',
+  'kbd',
+  'navigation-menu',
+  'menubar',
+  'toolbar',
+  'scroll-area',
 ])
   writeFileSync(new URL(`dist/${name}.css`, root), readFileSync(new URL(`src/${name}.css`, root)));

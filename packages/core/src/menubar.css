@@ -1,0 +1,21 @@
+.sk-menubar {
+  display: inline-flex;
+  gap: 2px;
+}
+.sk-menubar__trigger {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--sk-ink);
+  font: 400 var(--sk-control-text) / 1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+  cursor: pointer;
+}
+.sk-menubar__trigger:hover,
+.sk-menubar__trigger[data-popup-open] {
+  background: var(--sk-fill);
+}
+.sk-menubar__trigger:focus-visible {
+  outline: 2px solid var(--sk-focus);
+}

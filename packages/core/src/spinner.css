@@ -1,0 +1,13 @@
+.sk-spinner {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  background: currentColor;
+  mask: var(--sk-loading) 0 0 / 100% 100% no-repeat;
+  animation: sk-spin 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-spinner {
+    animation-duration: 1.6s;
+  }
+}

@@ -63,6 +63,8 @@ pnpm docs:dev
 - [ ] Avatar 範例的頭像圖（想順便宣傳妳的 LINE 貼圖，可以直接用貼圖的角色）。
 - [ ] 印章（Stamp）、迴紋針（PaperClip）：還是候選，想做的話要畫。
 - [ ] Stepper（步驟條）：想做的話，數字圓圈（未完成、目前、已完成）和連接線要畫。
+- [ ] 捲軸（Scroll Area）的滑塊：目前借用分隔線的粗線。
+- [ ] 鍵盤按鍵（Kbd）：目前借用小按鈕的圖，想要專屬的可以畫。
 - [ ] 勾勾、紅筆這類記號的「畫出來」動畫：想要的話，每一筆要分一個圖層、照下筆順序命名（1、2、3），用 Procreate「分享圖層 → PNG」交檔。
 
 ### 網站用圖
@@ -81,10 +83,10 @@ pnpm docs:dev
 
 - [ ] 膠帶／貼紙：很適合加在各種 UI 上，但畫面縮放或 RWD 時，位置、數量、大小要怎麼變？要不要讓使用者選有或沒有？
 - [ ] 哪些元件看起來不像妳的風格，或是不需要。
-- [ ] 接下來要不要做這些（還沒做）。挑想要的、排順序；有些可能需要新的圖。（Radio Group、Toggle Group、Label、Field 已經有了。）
-  - 表單：Checkbox Group、Number Field、OTP 驗證碼、Autocomplete、Input Group、Button Group、Calendar、Date Picker
-  - 顯示：Alert、Collapsible、Meter、Spinner、Kbd、Empty（空狀態）、Data Table、Carousel、Chart、Aspect Ratio
-  - 導覽和版面：Stepper（步驟條）、Navigation Menu、Menubar、Toolbar、Sidebar、Command、Scroll Area、Resizable
+- [ ] 接下來要不要做這些（還沒做）。挑想要的、排順序。（不需要新圖的那批已經做好，可以看看有沒有不像妳風格的。）
+  - 表單：Calendar、Date Picker（要加日期套件）
+  - 顯示：Data Table、Carousel、Chart（要加套件）
+  - 導覽和版面：Stepper（步驟條，要新圖）、Sidebar、Command、Resizable
 - [ ] 預設的主題：顏色和粗糙度要用哪一組。
 - [ ] 文件站的畫面：架構已經照[研究](文件站研究.md)改好（首頁、開始使用、元件、icon 分開），外觀還只是骨架。
 - [ ] 網站上用妳的插圖點綴（例如一隻兔子在旁邊展示元件），順便讓人認識妳的畫。要畫什麼角色、幾種動作？建議的位置：
@@ -93,6 +95,11 @@ pnpm docs:dev
   - 空狀態和 404：icon 搜尋找不到、頁面不存在。
   - 頁尾：角色旁邊放「插畫／合作」的入口。
   - 放少一點，不能蓋住內容和程式碼；手機版可以少放。每張給透明背景的單獨圖檔。
+- [ ] 推廣和周邊募資：要不要做、做到哪，由妳決定。
+  - GitHub 上共同擁有：開一個免費的 organization、兩個人都當 owner，把 repo 移過去；各自可以 pin 在個人首頁。
+  - 「給個星星」和分享：repo 要公開別人才能按星星，先談好授權（見第 4 節）。分享到社群可以用「插畫／合作」頁和 OG image。
+  - 先測水溫：「想要周邊，上市通知我」的 email 登記，用現成表單服務，只收 email 並說明用途。
+  - 人數夠了再考慮嘖嘖或 Kickstarter。想做哪些周邊？
 - [ ] 「插畫／合作」頁：讓喜歡妳的圖和 icon 的人能找到妳，連 LINE 貼圖一起推廣。以下是建議，做不做、做到哪都由妳決定。
   - 想不想接案、做周邊？接哪些（插畫委託、icon 客製、周邊）？
   - 頁面放：自我介紹、幾張作品、LINE 貼圖連結、可接的項目、聯絡方式。用什麼名字、哪個聯絡方式、放哪些作品？
@@ -124,6 +131,7 @@ pnpm docs:dev
 | `mobile-menu`       | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                   | `apps/docs/components/site-menu.tsx`                                |
 | `theme-toggle`      | 深色／淺色是一個文字按鈕、直接切換。想做切換動畫                               | `apps/docs/components/site-header.tsx`                              |
 | `theme-panel`       | 「開始使用」頁的主題面板：即時預覽、顏色、字型、字距、粗糙度、高度，外觀未設計 | `apps/docs/components/theme-panel.tsx`                              |
+| `scroll-thumb`      | Scroll Area 的滑塊，借用分隔線的粗線                                           | `packages/react/src/scroll-area.tsx`                                |
 | `design-principles` | 首頁的設計理念，只有「還在寫」                                                 | `apps/docs/app/[lang]/page.tsx`                                     |
 | `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結      | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
 

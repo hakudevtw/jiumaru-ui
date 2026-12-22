@@ -36,8 +36,10 @@ export const OpensFromTheBottom: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: '打開抽屜' }));
     const drawer = await screen.findByRole('dialog', { name: '購物車' });
-    await waitFor(() =>
-      expect(Math.round(drawer.getBoundingClientRect().bottom)).toBe(window.innerHeight),
+    // the slide can take more than the default second on a busy machine
+    await waitFor(
+      () => expect(Math.round(drawer.getBoundingClientRect().bottom)).toBe(window.innerHeight),
+      { timeout: 5000 },
     );
     await userEvent.click(screen.getByRole('button', { name: '關閉' }));
     await waitFor(() => expect(drawer).not.toBeInTheDocument());

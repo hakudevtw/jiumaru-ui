@@ -1,0 +1,17 @@
+.sk-card.sk-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.sk-alert__icon {
+  flex: none;
+  font-size: 22px;
+}
+.sk-alert .sk-alert__title,
+.sk-alert .sk-alert__description {
+  margin: 0;
+}
+.sk-alert .sk-alert__description {
+  font-size: 14px;
+  opacity: 0.75;
+}

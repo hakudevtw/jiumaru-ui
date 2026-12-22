@@ -42,7 +42,20 @@
     "./accordion.css": "./dist/accordion.css",
     "./spark.css": "./dist/spark.css",
     "./close.css": "./dist/close.css",
-    "./dialog.css": "./dist/dialog.css"
+    "./dialog.css": "./dist/dialog.css",
+    "./number-field.css": "./dist/number-field.css",
+    "./otp-field.css": "./dist/otp-field.css",
+    "./button-group.css": "./dist/button-group.css",
+    "./input-group.css": "./dist/input-group.css",
+    "./alert.css": "./dist/alert.css",
+    "./collapsible.css": "./dist/collapsible.css",
+    "./spinner.css": "./dist/spinner.css",
+    "./empty.css": "./dist/empty.css",
+    "./navigation-menu.css": "./dist/navigation-menu.css",
+    "./menubar.css": "./dist/menubar.css",
+    "./toolbar.css": "./dist/toolbar.css",
+    "./scroll-area.css": "./dist/scroll-area.css",
+    "./kbd.css": "./dist/kbd.css"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"

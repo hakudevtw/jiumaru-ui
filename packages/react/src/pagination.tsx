@@ -58,7 +58,8 @@ export function PaginationLink({
             ...props,
             disabled,
             'aria-disabled': true,
-            role: 'link',
+            // without an href an anchor loses its role, and then may not carry a label
+            ...(!render && { role: 'link' }),
             href: undefined,
             onClick: undefined,
           }

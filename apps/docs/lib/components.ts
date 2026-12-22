@@ -351,4 +351,156 @@ export const COMPONENTS: Component[] = [
       ja: '重なって表示され、スワイプで消せる通知。',
     },
   },
+  {
+    slug: 'checkbox-group',
+    name: 'Checkbox Group',
+    group: 'forms',
+    text: {
+      'zh-Hant': '一組可複選的核取方塊。',
+      en: 'Several checkboxes that share one value.',
+      ja: '複数選択できるチェックボックスのまとまり。',
+    },
+  },
+  {
+    slug: 'number-field',
+    name: 'Number Field',
+    group: 'forms',
+    text: {
+      'zh-Hant': '可加減的數字欄位。',
+      en: 'A number with minus and plus buttons.',
+      ja: '増減ボタン付きの数値入力。',
+    },
+  },
+  {
+    slug: 'otp-field',
+    name: 'OTP Field',
+    group: 'forms',
+    text: {
+      'zh-Hant': '一格一個字的驗證碼欄位。',
+      en: 'A code typed one character per box.',
+      ja: '1 マス 1 文字の認証コード入力。',
+    },
+  },
+  {
+    slug: 'autocomplete',
+    name: 'Autocomplete',
+    group: 'forms',
+    text: {
+      'zh-Hant': '打字時給建議，也能自己輸入。',
+      en: 'Suggestions while typing; any text is allowed.',
+      ja: '入力中に候補を表示。自由入力もできる。',
+    },
+  },
+  {
+    slug: 'button-group',
+    name: 'Button Group',
+    group: 'forms',
+    text: {
+      'zh-Hant': '相關按鈕排在一起。',
+      en: 'Related buttons kept together.',
+      ja: '関連するボタンをまとめる。',
+    },
+  },
+  {
+    slug: 'input-group',
+    name: 'Input Group',
+    group: 'forms',
+    text: {
+      'zh-Hant': '輸入框旁放單位、icon 或按鈕。',
+      en: 'An input with a unit, icon or button beside it.',
+      ja: '入力欄に単位やアイコン、ボタンを添える。',
+    },
+  },
+  {
+    slug: 'alert',
+    name: 'Alert',
+    group: 'display',
+    text: {
+      'zh-Hant': '留在頁面上的提示訊息。',
+      en: 'A message that stays on the page.',
+      ja: 'ページに残るお知らせ。',
+    },
+  },
+  {
+    slug: 'collapsible',
+    name: 'Collapsible',
+    group: 'display',
+    text: {
+      'zh-Hant': '收合一段內容。',
+      en: 'Show and hide one section.',
+      ja: '1 つの内容を開閉する。',
+    },
+  },
+  {
+    slug: 'meter',
+    name: 'Meter',
+    group: 'display',
+    text: {
+      'zh-Hant': '顯示用量這類固定範圍的數值。',
+      en: 'An amount within a known range.',
+      ja: '決まった範囲内の量を示す。',
+    },
+  },
+  {
+    slug: 'spinner',
+    name: 'Spinner',
+    group: 'display',
+    text: { 'zh-Hant': '轉圈的載入圖示。', en: 'A loading mark.', ja: '読み込み中の印。' },
+  },
+  {
+    slug: 'kbd',
+    name: 'Kbd',
+    group: 'display',
+    text: { 'zh-Hant': '鍵盤按鍵。', en: 'A key on the keyboard.', ja: 'キーボードのキー。' },
+  },
+  {
+    slug: 'empty',
+    name: 'Empty',
+    group: 'display',
+    text: {
+      'zh-Hant': '沒有資料時的畫面。',
+      en: 'What shows when there is nothing.',
+      ja: 'データがないときの表示。',
+    },
+  },
+  {
+    slug: 'navigation-menu',
+    name: 'Navigation Menu',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '網站主選單，可展開子選單。',
+      en: 'A site menu with drop-down panels.',
+      ja: '展開パネルを持つサイトメニュー。',
+    },
+  },
+  {
+    slug: 'menubar',
+    name: 'Menubar',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '像桌面軟體的選單列。',
+      en: 'A desktop-style row of menus.',
+      ja: 'デスクトップ風のメニューバー。',
+    },
+  },
+  {
+    slug: 'toolbar',
+    name: 'Toolbar',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '一排工具按鈕，可用方向鍵移動。',
+      en: 'A row of tools moved through with arrow keys.',
+      ja: '矢印キーで移動できるツールの列。',
+    },
+  },
+  {
+    slug: 'scroll-area',
+    name: 'Scroll Area',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '固定高度、手繪捲軸的捲動區。',
+      en: 'A scrolling box with a drawn scrollbar.',
+      ja: '手描きのスクロールバーを持つ領域。',
+    },
+  },
 ];

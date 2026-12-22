@@ -1,0 +1,17 @@
+.sk-collapsible__panel {
+  overflow: hidden;
+  height: var(--collapsible-panel-height);
+  transition: height 0.2s ease-out;
+}
+.sk-collapsible__panel[data-starting-style],
+.sk-collapsible__panel[data-ending-style] {
+  height: 0;
+}
+.sk-collapsible__panel[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-collapsible__panel {
+    transition: none;
+  }
+}

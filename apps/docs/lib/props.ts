@@ -60,6 +60,21 @@ const menuContent = of<P<'DropdownMenuContent'>>('DropdownMenuContent');
 const menuItem = of<P<'DropdownMenuItem'>>('DropdownMenuItem');
 const toaster = of<P<'Toaster'>>('Toaster');
 
+const pCheckboxGroup = of<P<'CheckboxGroup'>>('CheckboxGroup');
+const pNumberField = of<P<'NumberField'>>('NumberField');
+const pOTPField = of<P<'OTPField'>>('OTPField');
+const pAutocomplete = of<P<'Autocomplete'>>('Autocomplete');
+const pAutocompleteContent = of<P<'AutocompleteContent'>>('AutocompleteContent');
+const pAlert = of<P<'Alert'>>('Alert');
+const pCollapsible = of<P<'Collapsible'>>('Collapsible');
+const pMeter = of<P<'Meter'>>('Meter');
+const pSpinner = of<P<'Spinner'>>('Spinner');
+const pKbd = of<P<'Kbd'>>('Kbd');
+const pEmpty = of<P<'Empty'>>('Empty');
+const pNavigationMenu = of<P<'NavigationMenu'>>('NavigationMenu');
+const pMenubar = of<P<'Menubar'>>('Menubar');
+const pToolbar = of<P<'Toolbar'>>('Toolbar');
+
 const ROUGH = '1 | 2 | 3';
 const SIDE = "'top' | 'right' | 'bottom' | 'left'";
 const ALIGN = "'start' | 'center' | 'end'";
@@ -67,6 +82,71 @@ const SIZE = "'sm' | 'default' | 'lg'";
 const VALUE = 'string';
 
 export const PROPS: Record<string, Prop[]> = {
+  'checkbox-group': [
+    pCheckboxGroup('value', 'string[]'),
+    pCheckboxGroup('defaultValue', 'string[]'),
+    pCheckboxGroup('onValueChange', '(value) => void'),
+  ],
+  'number-field': [
+    pNumberField('value', 'number | null'),
+    pNumberField('defaultValue', 'number'),
+    pNumberField('min', 'number'),
+    pNumberField('max', 'number'),
+    pNumberField('step', 'number', '1'),
+    pNumberField('rough', '1 | 2 | 3'),
+  ],
+  'otp-field': [
+    pOTPField('length', 'number'),
+    pOTPField('value', 'string'),
+    pOTPField('onValueChange', '(value) => void'),
+    pOTPField('rough', '1 | 2 | 3'),
+  ],
+  autocomplete: [
+    pAutocomplete('items', 'Item[]'),
+    pAutocomplete('value', 'string'),
+    pAutocomplete('onValueChange', '(value) => void'),
+    pAutocompleteContent('emptyText', 'string', "'沒有建議'"),
+  ],
+  'button-group': [],
+  'input-group': [],
+  alert: [
+    pAlert('type', "'info' | 'success' | 'warning' | 'error'", "'info'"),
+    pAlert('rough', '1 | 2 | 3'),
+  ],
+  collapsible: [
+    pCollapsible('open', 'boolean'),
+    pCollapsible('defaultOpen', 'boolean', 'false'),
+    pCollapsible('onOpenChange', '(open) => void'),
+  ],
+  meter: [
+    pMeter('value', 'number'),
+    pMeter('min', 'number', '0'),
+    pMeter('max', 'number', '100'),
+    pMeter('rough', '1 | 2 | 3'),
+  ],
+  spinner: [pSpinner('label', 'string', "'載入中'")],
+  kbd: [pKbd('rough', '1 | 2 | 3')],
+  empty: [
+    pEmpty('icon', 'ReactNode'),
+    pEmpty('title', 'ReactNode'),
+    pEmpty('description', 'ReactNode'),
+  ],
+  'navigation-menu': [
+    pNavigationMenu('value', 'any'),
+    pNavigationMenu('onValueChange', '(value) => void'),
+    pNavigationMenu('rough', '1 | 2 | 3'),
+  ],
+  menubar: [
+    pMenubar('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+    pMenubar('loopFocus', 'boolean', 'true'),
+    pMenubar('disabled', 'boolean', 'false'),
+  ],
+  toolbar: [
+    pToolbar('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+    pToolbar('loopFocus', 'boolean', 'true'),
+    pToolbar('disabled', 'boolean', 'false'),
+  ],
+  'scroll-area': [],
   button: [
     button(
       'variant',
@@ -280,6 +360,18 @@ export const baseUiUrl = (slug: string) =>
 const d = (zh: string, en: string, ja: string): Record<Lang, string> => ({ 'zh-Hant': zh, en, ja });
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  defaultOpen: { 'zh-Hant': '一開始是否展開', en: 'Open at first', ja: '最初から開くか' },
+  description: { 'zh-Hant': '補充說明', en: 'Further detail', ja: '補足' },
+  icon: { 'zh-Hant': '上方的圖示', en: 'Icon on top', ja: '上に表示するアイコン' },
+  label: { 'zh-Hant': '給螢幕報讀的名稱', en: 'Name for screen readers', ja: '読み上げ用の名前' },
+  length: { 'zh-Hant': '幾格', en: 'Number of boxes', ja: 'マスの数' },
+  loopFocus: {
+    'zh-Hant': '方向鍵是否繞回開頭',
+    en: 'Whether arrow keys wrap around',
+    ja: '矢印キーで端から戻るか',
+  },
+  title: { 'zh-Hant': '標題', en: 'Heading', ja: '見出し' },
+  type: { 'zh-Hant': '訊息種類', en: 'Kind of message', ja: 'メッセージの種類' },
   delay: {
     'zh-Hant': '滑過多久才出現（毫秒）',
     en: 'Hover time before it opens, in milliseconds',

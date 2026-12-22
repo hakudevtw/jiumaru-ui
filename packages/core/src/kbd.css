@@ -1,0 +1,9 @@
+.sk-btn.sk-kbd {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  vertical-align: middle;
+  cursor: auto;
+  /* not pressable, so none of the button's hover marks */
+  pointer-events: none;
+}
