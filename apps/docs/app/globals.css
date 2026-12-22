@@ -575,3 +575,10 @@ html[lang='zh-Hant'] body {
 .sk-menu__item[aria-current] {
   font-weight: 700;
 }
+/* an icon standing alone needs more size than one beside text */
+.site-header__tools .sk-btn svg {
+  font-size: 24px;
+}
+.source__bar .sk-btn svg {
+  font-size: 18px;
+}
