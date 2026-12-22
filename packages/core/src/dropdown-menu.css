@@ -25,6 +25,10 @@
 .sk-menu[data-ending-style] {
   opacity: 0;
 }
+/* opened or closed by keyboard, or swapped with a neighbour: no fade */
+.sk-menu[data-instant] {
+  transition: none;
+}
 .sk-menu__item {
   display: flex;
   align-items: center;

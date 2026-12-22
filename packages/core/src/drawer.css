@@ -40,6 +40,11 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sk-card.sk-dialog.sk-drawer {
-    transition: none;
+    transition: opacity 0.25s ease-out;
+  }
+  .sk-card.sk-dialog.sk-drawer[data-starting-style],
+  .sk-card.sk-dialog.sk-drawer[data-ending-style] {
+    opacity: 0;
+    transform: translateY(var(--drawer-swipe-movement-y, 0px));
   }
 }

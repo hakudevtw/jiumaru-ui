@@ -24,6 +24,10 @@
 .sk-popover[data-ending-style] {
   opacity: 0;
 }
+/* opened or closed by keyboard, or swapped with a neighbour: no fade */
+.sk-popover[data-instant] {
+  transition: none;
+}
 .sk-popover:focus-visible {
   outline: none;
 }

@@ -19,6 +19,10 @@
 .sk-tooltip[data-ending-style] {
   opacity: 0;
 }
+/* opened or closed by keyboard, or swapped with a neighbour: no fade */
+.sk-tooltip[data-instant] {
+  transition: none;
+}
 .sk-tooltip::before,
 .sk-tooltip__arrow::before {
   content: '';

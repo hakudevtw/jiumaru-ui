@@ -44,6 +44,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sk-card.sk-dialog.sk-sheet {
-    transition: none;
+    transition: opacity 0.25s ease-out;
+  }
+  .sk-card.sk-dialog.sk-sheet[data-starting-style],
+  .sk-card.sk-dialog.sk-sheet[data-ending-style],
+  .sk-card.sk-dialog.sk-sheet[data-side='left'][data-starting-style],
+  .sk-card.sk-dialog.sk-sheet[data-side='left'][data-ending-style] {
+    opacity: 0;
+    transform: none;
   }
 }

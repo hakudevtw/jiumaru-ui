@@ -143,7 +143,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sk-card.sk-toast {
-    transition: none;
+    transition: opacity 0.3s ease-out;
+  }
+  /* fades where it stands instead of sliding */
+  .sk-toast-viewport > .sk-card.sk-toast[data-starting-style],
+  .sk-toast-viewport > .sk-card.sk-toast[data-ending-style],
+  .sk-toast-viewport > .sk-card.sk-toast[data-ending-style][data-swipe-direction] {
+    transform: translate(var(--x), var(--y)) scale(var(--scale));
   }
 }
 .sk-toast--closable {

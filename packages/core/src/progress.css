@@ -125,9 +125,13 @@
   .sk-progress__spinner {
     animation-duration: 3s;
   }
-  .sk-progress[data-indeterminate] .sk-progress__indicator,
-  .sk-progress[data-indeterminate] .sk-progress__spinner {
+  .sk-progress[data-indeterminate] .sk-progress__indicator {
     animation: none;
+  }
+  /* parked at the end of the bar, still turning so it reads as loading */
+  .sk-progress[data-indeterminate] .sk-progress__spinner {
+    left: 35%;
+    animation: sk-spin 3s linear infinite;
   }
 }
 @media (forced-colors: active) {
