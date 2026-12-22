@@ -7,7 +7,10 @@ import { COMPONENTS } from '../../../../../lib/components';
 import { TITLES } from '../../../../../lib/example-titles';
 import { EXAMPLES } from '../../../../../lib/examples';
 import { GUIDANCE } from '../../../../../lib/guidance';
+import { PLAYGROUNDS } from '../../../../../lib/playgrounds';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
+import { Playground } from '../../../../../components/playground';
+import { PropsTable } from '../../../../../components/props-table';
 import { pageMetadata } from '../../../../../lib/seo';
 import { exampleSource, importedNames } from '../../../../../lib/source';
 
@@ -45,6 +48,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
     ['install', t.install],
     ...(rest.length ? [['examples', t.examples]] : []),
     ...rest.map((key) => [key, TITLES[key].title[lang]]),
+    ['props', t.api],
   ];
   const neighbour = (other: (typeof COMPONENTS)[number] | undefined, label: string) =>
     other ? (
@@ -60,7 +64,11 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
       <article>
         <h1>{component.name}</h1>
         <p className="lead">{component.text[lang]}</p>
-        <Example slug={slug} name={main} t={t} />
+        {PLAYGROUNDS.includes(slug) ? (
+          <Playground slug={slug} lang={lang} copy={t.copy} copied={t.copied} />
+        ) : (
+          <Example slug={slug} name={main} t={t} />
+        )}
 
         <h2 id="when">{t.whenUse}</h2>
         <p>{GUIDANCE[slug].use[lang]}</p>
@@ -82,6 +90,9 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
             <Example slug={slug} name={key} t={t} />
           </section>
         ))}
+
+        <h2 id="props">{t.api}</h2>
+        <PropsTable slug={slug} lang={lang} />
 
         <nav className="pager">
           {neighbour(COMPONENTS[index - 1], t.prev)}

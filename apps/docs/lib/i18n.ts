@@ -5,6 +5,15 @@ export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
 const zh = {
+  noResult: '沒有符合的元件',
+  siteSearch: '搜尋元件',
+  api: '參數',
+  apiPart: '元件',
+  apiName: '參數',
+  apiType: '型別',
+  apiDefault: '預設',
+  apiText: '說明',
+  apiMore: '其他參數和事件沿用 Base UI：',
   start: '開始使用',
   whenUse: '什麼時候用',
   whenNot: '什麼時候不用',
@@ -63,6 +72,15 @@ const zh = {
 export type Strings = typeof zh;
 
 const en: Strings = {
+  noResult: 'No component matches',
+  siteSearch: 'Search components',
+  api: 'Props',
+  apiPart: 'Part',
+  apiName: 'Prop',
+  apiType: 'Type',
+  apiDefault: 'Default',
+  apiText: 'Description',
+  apiMore: 'Everything else follows Base UI:',
   start: 'Getting started',
   whenUse: 'When to use',
   whenNot: 'When not to',
@@ -122,6 +140,15 @@ const en: Strings = {
 };
 
 const ja: Strings = {
+  noResult: '一致するコンポーネントがありません',
+  siteSearch: 'コンポーネントを検索',
+  api: 'プロパティ',
+  apiPart: 'パーツ',
+  apiName: '名前',
+  apiType: '型',
+  apiDefault: '初期値',
+  apiText: '説明',
+  apiMore: 'その他は Base UI と同じです：',
   start: 'はじめに',
   whenUse: '使うとき',
   whenNot: '使わないとき',

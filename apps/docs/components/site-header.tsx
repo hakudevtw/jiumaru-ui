@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+import { SiteSearch } from './site-search';
 
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -42,6 +43,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         ))}
       </nav>
       <div className="site-header__tools">
+        <SiteSearch lang={lang} />
         {LANGS.map((other) => (
           // the same page in the other language
           <Link

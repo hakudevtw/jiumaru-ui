@@ -1,0 +1,354 @@
+import type * as ui from '@tegaki-ui/react';
+import type { ComponentProps } from 'react';
+import type { Lang } from './i18n';
+
+export type Prop = { part: string; name: string; type: string; fallback?: string };
+
+// Typed against the real components, so `vp check` fails when a listed prop disappears.
+const of =
+  <Props>(part: string) =>
+  (name: keyof Props & string, type: string, fallback?: string): Prop => ({
+    part,
+    name,
+    type,
+    fallback,
+  });
+type P<C extends keyof typeof ui> = ComponentProps<
+  Extract<(typeof ui)[C], React.JSXElementConstructor<any>>
+>;
+
+const button = of<P<'Button'>>('Button');
+const badge = of<P<'Badge'>>('Badge');
+const input = of<P<'Input'>>('Input');
+const textarea = of<P<'Textarea'>>('Textarea');
+const field = of<P<'Field'>>('Field');
+const fieldError = of<P<'FieldError'>>('FieldError');
+const select = of<P<'Select'>>('Select');
+const selectTrigger = of<P<'SelectTrigger'>>('SelectTrigger');
+const combobox = of<P<'Combobox'>>('Combobox');
+const comboboxInput = of<P<'ComboboxInput'>>('ComboboxInput');
+const comboboxContent = of<P<'ComboboxContent'>>('ComboboxContent');
+const checkbox = of<P<'Checkbox'>>('Checkbox');
+const radioGroup = of<P<'RadioGroup'>>('RadioGroup');
+const radio = of<P<'Radio'>>('Radio');
+const toggleSwitch = of<P<'Switch'>>('Switch');
+const slider = of<P<'Slider'>>('Slider');
+const toggle = of<P<'Toggle'>>('Toggle');
+const toggleGroup = of<P<'ToggleGroup'>>('ToggleGroup');
+const card = of<P<'Card'>>('Card');
+const note = of<P<'StickyNote'>>('StickyNote');
+const tape = of<P<'Tape'>>('Tape');
+const avatar = of<P<'Avatar'>>('Avatar');
+const separator = of<P<'Separator'>>('Separator');
+const skeleton = of<P<'Skeleton'>>('Skeleton');
+const progress = of<P<'Progress'>>('Progress');
+const table = of<P<'Table'>>('Table');
+const tabs = of<P<'Tabs'>>('Tabs');
+const accordion = of<P<'Accordion'>>('Accordion');
+const breadcrumbLink = of<P<'BreadcrumbLink'>>('BreadcrumbLink');
+const pageLink = of<P<'PaginationLink'>>('PaginationLink');
+const dialog = of<P<'Dialog'>>('Dialog');
+const dialogContent = of<P<'DialogContent'>>('DialogContent');
+const alertContent = of<P<'AlertDialogContent'>>('AlertDialogContent');
+const sheetContent = of<P<'SheetContent'>>('SheetContent');
+const drawerContent = of<P<'DrawerContent'>>('DrawerContent');
+const popoverContent = of<P<'PopoverContent'>>('PopoverContent');
+const hoverContent = of<P<'HoverCardContent'>>('HoverCardContent');
+const tooltipContent = of<P<'TooltipContent'>>('TooltipContent');
+const menuContent = of<P<'DropdownMenuContent'>>('DropdownMenuContent');
+const menuItem = of<P<'DropdownMenuItem'>>('DropdownMenuItem');
+const toaster = of<P<'Toaster'>>('Toaster');
+
+const ROUGH = '1 | 2 | 3';
+const SIDE = "'top' | 'right' | 'bottom' | 'left'";
+const ALIGN = "'start' | 'center' | 'end'";
+const SIZE = "'sm' | 'default' | 'lg'";
+const VALUE = 'string';
+
+export const PROPS: Record<string, Prop[]> = {
+  button: [
+    button(
+      'variant',
+      "'primary' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link'",
+      "'outline'",
+    ),
+    button('size', SIZE, "'default'"),
+    button('rough', ROUGH),
+    button('loading', 'boolean', 'false'),
+    button('disabled', 'boolean', 'false'),
+  ],
+  field: [
+    field('name', 'string'),
+    field('orientation', "'vertical' | 'horizontal'", "'vertical'"),
+    field('disabled', 'boolean', 'false'),
+    field('invalid', 'boolean'),
+    fieldError('match', 'boolean | keyof ValidityState'),
+  ],
+  input: [
+    input('value', VALUE),
+    input('defaultValue', VALUE),
+    input('onValueChange', '(value) => void'),
+    input('rough', ROUGH),
+    input('disabled', 'boolean', 'false'),
+  ],
+  textarea: [
+    textarea('rows', 'number'),
+    textarea('rough', ROUGH),
+    textarea('disabled', 'boolean', 'false'),
+  ],
+  select: [
+    select('value', VALUE),
+    select('defaultValue', VALUE),
+    select('onValueChange', '(value) => void'),
+    select('disabled', 'boolean', 'false'),
+    selectTrigger('placeholder', 'string'),
+    selectTrigger('rough', ROUGH),
+  ],
+  combobox: [
+    combobox('items', 'Item[]'),
+    combobox('value', 'Item'),
+    combobox('defaultValue', 'Item'),
+    combobox('onValueChange', '(value) => void'),
+    comboboxInput('placeholder', 'string'),
+    comboboxInput('triggerLabel', 'string', "'展開選項'"),
+    comboboxContent('emptyText', 'string', "'沒有符合的項目'"),
+    comboboxContent('rough', ROUGH),
+  ],
+  checkbox: [
+    checkbox('checked', 'boolean'),
+    checkbox('defaultChecked', 'boolean', 'false'),
+    checkbox('onCheckedChange', '(checked) => void'),
+    checkbox('indeterminate', 'boolean', 'false'),
+    checkbox('rough', ROUGH),
+  ],
+  radio: [
+    radioGroup('value', VALUE),
+    radioGroup('defaultValue', VALUE),
+    radioGroup('onValueChange', '(value) => void'),
+    radioGroup('rough', ROUGH),
+    radio('value', VALUE),
+    radio('disabled', 'boolean', 'false'),
+  ],
+  switch: [
+    toggleSwitch('checked', 'boolean'),
+    toggleSwitch('defaultChecked', 'boolean', 'false'),
+    toggleSwitch('onCheckedChange', '(checked) => void'),
+    toggleSwitch('rough', ROUGH),
+  ],
+  slider: [
+    slider('value', 'number | number[]'),
+    slider('defaultValue', 'number | number[]'),
+    slider('onValueChange', '(value) => void'),
+    slider('min', 'number', '0'),
+    slider('max', 'number', '100'),
+    slider('step', 'number', '1'),
+    slider('thumbLabels', 'string[]'),
+    slider('rough', ROUGH),
+  ],
+  toggle: [
+    toggle('pressed', 'boolean'),
+    toggle('defaultPressed', 'boolean', 'false'),
+    toggle('size', SIZE, "'default'"),
+    toggle('rough', ROUGH),
+    toggleGroup('value', 'string[]'),
+    toggleGroup('multiple', 'boolean', 'false'),
+  ],
+  card: [card('rough', ROUGH)],
+  'sticky-note': [note('rough', ROUGH)],
+  tape: [
+    tape('variant', ROUGH, '1'),
+    tape(
+      'position',
+      "'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top'",
+      "'top-left'",
+    ),
+  ],
+  badge: [
+    badge('variant', "'primary' | 'secondary' | 'outline' | 'destructive'", "'primary'"),
+    badge('rough', ROUGH),
+  ],
+  avatar: [avatar('alt', 'string'), avatar('src', 'string'), avatar('rough', ROUGH)],
+  separator: [
+    separator('variant', "'solid' | 'dashed' | 'dotted'", "'solid'"),
+    separator('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+  ],
+  skeleton: [skeleton('shape', "'line' | 'circle'", "'line'")],
+  progress: [
+    progress('value', 'number | null'),
+    progress('max', 'number', '100'),
+    progress('rough', ROUGH),
+  ],
+  table: [table('rough', ROUGH)],
+  tabs: [
+    tabs('value', VALUE),
+    tabs('defaultValue', VALUE),
+    tabs('onValueChange', '(value) => void'),
+    tabs('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+    tabs('rough', ROUGH),
+  ],
+  accordion: [
+    accordion('value', 'string[]'),
+    accordion('defaultValue', 'string[]'),
+    accordion('multiple', 'boolean', 'false'),
+    accordion('rough', ROUGH),
+  ],
+  breadcrumb: [breadcrumbLink('href', 'string'), breadcrumbLink('render', 'ReactElement')],
+  pagination: [
+    pageLink('href', 'string'),
+    pageLink('isActive', 'boolean', 'false'),
+    pageLink('disabled', 'boolean', 'false'),
+    pageLink('rough', ROUGH),
+  ],
+  dialog: [
+    dialog('open', 'boolean'),
+    dialog('onOpenChange', '(open) => void'),
+    dialogContent('showClose', 'boolean', 'true'),
+    dialogContent('closeLabel', 'string', "'關閉'"),
+    dialogContent('rough', ROUGH),
+  ],
+  'alert-dialog': [alertContent('rough', ROUGH)],
+  sheet: [
+    sheetContent('side', "'left' | 'right'", "'right'"),
+    sheetContent('showClose', 'boolean', 'true'),
+    sheetContent('closeLabel', 'string', "'關閉'"),
+    sheetContent('rough', ROUGH),
+  ],
+  drawer: [
+    drawerContent('showClose', 'boolean', 'true'),
+    drawerContent('closeLabel', 'string', "'關閉'"),
+    drawerContent('rough', ROUGH),
+  ],
+  popover: [
+    popoverContent('side', SIDE, "'bottom'"),
+    popoverContent('align', ALIGN, "'center'"),
+    popoverContent('sideOffset', 'number', '8'),
+    popoverContent('rough', ROUGH),
+  ],
+  'hover-card': [
+    hoverContent('side', SIDE, "'bottom'"),
+    hoverContent('align', ALIGN, "'center'"),
+    hoverContent('sideOffset', 'number', '8'),
+    hoverContent('rough', ROUGH),
+  ],
+  tooltip: [
+    tooltipContent('side', SIDE, "'top'"),
+    tooltipContent('align', ALIGN, "'center'"),
+    tooltipContent('sideOffset', 'number'),
+    tooltipContent('rough', ROUGH),
+  ],
+  'dropdown-menu': [
+    menuContent('side', SIDE, "'bottom'"),
+    menuContent('align', ALIGN, "'center'"),
+    menuContent('rough', ROUGH),
+    menuItem('variant', "'default' | 'destructive'", "'default'"),
+    menuItem('disabled', 'boolean', 'false'),
+  ],
+  'context-menu': [
+    menuContent('rough', ROUGH),
+    menuItem('variant', "'default' | 'destructive'", "'default'"),
+  ],
+  toast: [
+    toaster(
+      'position',
+      "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      "'top-center'",
+    ),
+    toaster('expand', 'boolean', 'false'),
+    toaster('rich', 'boolean', 'false'),
+    toaster('closeButton', 'boolean', 'false'),
+    toaster('closeLabel', 'string', "'關閉'"),
+    toaster('rough', ROUGH),
+  ],
+};
+
+const BASE_PAGES: Record<string, string> = {
+  'hover-card': 'preview-card',
+  'dropdown-menu': 'menu',
+  sheet: 'dialog',
+  ...Object.fromEntries(
+    'button field input select combobox checkbox radio switch slider toggle separator progress tabs accordion avatar dialog alert-dialog drawer popover tooltip context-menu toast'
+      .split(' ')
+      .map((slug) => [slug, slug]),
+  ),
+};
+/** Where the rest of the props are documented, for components built on a Base UI part. */
+export const baseUiUrl = (slug: string) =>
+  BASE_PAGES[slug] && `https://base-ui.com/react/components/${BASE_PAGES[slug]}`;
+
+const d = (zh: string, en: string, ja: string): Record<Lang, string> => ({ 'zh-Hant': zh, en, ja });
+
+export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  rough: d(
+    '線條粗糙度，越大筆觸越多',
+    'Roughness: higher adds pen strokes',
+    '線の粗さ。大きいほど線が重なる',
+  ),
+  variant: d('樣式', 'Look', '見た目'),
+  size: d('大小', 'Size', 'サイズ'),
+  loading: d(
+    '載入中，同時擋住點擊',
+    'Shows a spinner and blocks presses',
+    '読み込み中。押せなくなる',
+  ),
+  disabled: d('停用', 'Disabled', '無効'),
+  name: d('送出表單時的欄位名稱', 'Field name in the submitted form', '送信時の項目名'),
+  orientation: d('排列方向', 'Layout direction', '並びの向き'),
+  invalid: d('強制標示為錯誤', 'Force the invalid state', 'エラー状態にする'),
+  match: d('哪一種錯誤時顯示', 'Which validity error shows it', 'どのエラーで表示するか'),
+  value: d('目前的值（受控）', 'Current value (controlled)', '現在の値（制御）'),
+  defaultValue: d('初始值（非受控）', 'Initial value (uncontrolled)', '初期値（非制御）'),
+  onValueChange: d('值改變時呼叫', 'Called when the value changes', '値が変わると呼ばれる'),
+  rows: d('最少顯示幾行', 'Minimum number of lines', '最小の行数'),
+  placeholder: d('還沒選或還沒打字時的提示', 'Hint shown while empty', '空のときのヒント'),
+  triggerLabel: d(
+    '展開按鈕的名稱（給螢幕閱讀器）',
+    'Name of the open button for screen readers',
+    '開くボタンの読み上げ名',
+  ),
+  items: d('全部選項', 'All the options', 'すべての選択肢'),
+  emptyText: d('找不到時顯示的字', 'Text when nothing matches', '一致がないときの文'),
+  checked: d('是否勾選（受控）', 'Whether it is on (controlled)', 'オンかどうか（制御）'),
+  defaultChecked: d('初始是否勾選', 'Whether it starts on', '最初からオンにする'),
+  onCheckedChange: d('切換時呼叫', 'Called when it is toggled', '切り替えると呼ばれる'),
+  indeterminate: d('部分勾選', 'Partly on', '一部選択'),
+  min: d('最小值', 'Minimum', '最小値'),
+  max: d('最大值', 'Maximum', '最大値'),
+  step: d('每次移動的量', 'Step size', '刻み幅'),
+  thumbLabels: d('各滑塊的名稱', 'Name of each thumb', '各つまみの名前'),
+  pressed: d('是否按下（受控）', 'Whether it is pressed (controlled)', '押されているか（制御）'),
+  defaultPressed: d('初始是否按下', 'Whether it starts pressed', '最初から押しておく'),
+  multiple: d('可同時多個', 'Allow several at once', '複数を許可'),
+  position: d('位置', 'Position', '位置'),
+  alt: d(
+    '名字；沒有圖時顯示第一個字',
+    'Name; its first letter shows without a picture',
+    '名前。画像がなければ頭文字',
+  ),
+  src: d('圖片網址', 'Picture URL', '画像の URL'),
+  shape: d('形狀', 'Shape', '形'),
+  href: d('連結網址', 'Link address', 'リンク先'),
+  render: d(
+    '換成別的元素，例如框架的 Link',
+    'Render another element, such as a framework Link',
+    '別の要素で描画（Link など）',
+  ),
+  isActive: d('是否為目前頁', 'Marks the current page', '現在のページ'),
+  open: d('是否打開（受控）', 'Whether it is open (controlled)', '開いているか（制御）'),
+  onOpenChange: d('開關時呼叫', 'Called when it opens or closes', '開閉で呼ばれる'),
+  showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示'),
+  closeLabel: d(
+    '× 按鈕的名稱（給螢幕閱讀器）',
+    'Name of the × button for screen readers',
+    '× ボタンの読み上げ名',
+  ),
+  side: d('出現在哪一側', 'Which side it opens on', '表示する側'),
+  align: d('對齊方式', 'Alignment', '揃え方'),
+  sideOffset: d(
+    '與觸發元素的距離（px）',
+    'Distance from the trigger in px',
+    'トリガーからの距離（px）',
+  ),
+  expand: d('通知是否全部展開', 'Keep notices spread out', '通知を常に展開'),
+  rich: d('依類型上色', 'Colour by type', '種類ごとに色を付ける'),
+  closeButton: d('每則通知加 × 按鈕', 'Add a × to each notice', '通知に × を付ける'),
+};
