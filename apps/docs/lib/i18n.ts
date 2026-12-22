@@ -49,7 +49,6 @@ const zh = {
   theme: '主題',
   light: '淺色',
   dark: '深色',
-  copyCss: '複製 CSS',
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 :root 覆寫即可；深色模式加上 .dark。',
   fonts: '字型',
   fontsText:
@@ -125,7 +124,6 @@ const en: Strings = {
   theme: 'Theme',
   light: 'Light',
   dark: 'Dark',
-  copyCss: 'Copy CSS',
   themeText:
     'Colours, fonts, letter spacing and sizes are CSS variables: override them on :root. Add .dark for dark mode.',
   fonts: 'Fonts',
@@ -205,7 +203,6 @@ const ja: Strings = {
   theme: 'テーマ',
   light: 'ライト',
   dark: 'ダーク',
-  copyCss: 'CSS をコピー',
   themeText:
     '色、フォント、字間、サイズは CSS 変数です。:root で上書きできます。ダークモードは .dark を付けます。',
   fonts: 'フォント',

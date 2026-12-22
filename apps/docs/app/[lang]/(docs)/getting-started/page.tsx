@@ -67,7 +67,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       <h2>{t.theme}</h2>
       <p>{t.themeText}</p>
       <div data-placeholder="theme-panel">
-        <ThemePanel light={t.light} dark={t.dark} copy={t.copyCss} />
+        <ThemePanel lang={lang} light={t.light} dark={t.dark} copy={t.copy} copied={t.copied} />
       </div>
       <h2>{t.fonts}</h2>
       <p>{t.fontsText}</p>

@@ -117,15 +117,15 @@ pnpm docs:dev
 
 畫面上看不出來；程式碼裡搜尋 `data-placeholder` 就找得到。換完一塊就把那個屬性刪掉。
 
-| `data-placeholder`  | 現在是什麼                                                                    | 換的位置                                                            |
-| ------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `callout`           | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
-| `sidebar`           | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
-| `mobile-menu`       | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                                |
-| `theme-toggle`      | 深色／淺色是一個文字按鈕、直接切換。想做切換動畫                              | `apps/docs/components/site-header.tsx`                              |
-| `theme-panel`       | 「開始使用」頁的調色面板：瀏覽器內建的顏色選擇器                              | `apps/docs/components/theme-panel.tsx`                              |
-| `design-principles` | 首頁的設計理念，只有「還在寫」                                                | `apps/docs/app/[lang]/page.tsx`                                     |
-| `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
+| `data-placeholder`  | 現在是什麼                                                                     | 換的位置                                                            |
+| ------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `callout`           | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的  | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
+| `sidebar`           | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                           | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
+| `mobile-menu`       | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                   | `apps/docs/components/site-menu.tsx`                                |
+| `theme-toggle`      | 深色／淺色是一個文字按鈕、直接切換。想做切換動畫                               | `apps/docs/components/site-header.tsx`                              |
+| `theme-panel`       | 「開始使用」頁的主題面板：即時預覽、顏色、字型、字距、粗糙度、高度，外觀未設計 | `apps/docs/components/theme-panel.tsx`                              |
+| `design-principles` | 首頁的設計理念，只有「還在寫」                                                 | `apps/docs/app/[lang]/page.tsx`                                     |
+| `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結      | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
 
 另外 favicon、hero、banner、OG image 都還沒有。
 

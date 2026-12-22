@@ -6,14 +6,6 @@ body {
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
 }
-.panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 18px;
-  align-items: center;
-  font-size: 13px;
-  margin-bottom: 24px;
-}
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -646,4 +638,38 @@ html[lang='zh-Hant'] body {
   .playground__control > :not(code) {
     margin-bottom: 10px;
   }
+}
+.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.theme__preview {
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+  background: var(--sk-bg);
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.theme__preview .sk-card {
+  max-width: 340px;
+  margin: 0 auto;
+}
+.theme .playground__controls {
+  margin: 0;
+}
+.theme .playground__controls > span {
+  font-size: 13px;
+}
+.theme__color {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.theme__preview .sk-card {
+  display: grid;
+  gap: 16px;
 }
