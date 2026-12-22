@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
-import { ThemePanel } from '../../../../components/theme-panel';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 
@@ -66,9 +66,9 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       </ol>
       <h2>{t.theme}</h2>
       <p>{t.themeText}</p>
-      <div data-placeholder="theme-panel">
-        <ThemePanel lang={lang} light={t.light} dark={t.dark} copy={t.copy} copied={t.copied} />
-      </div>
+      <p>
+        <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
+      </p>
       <h2>{t.fonts}</h2>
       <p>{t.fontsText}</p>
       <div className="props">

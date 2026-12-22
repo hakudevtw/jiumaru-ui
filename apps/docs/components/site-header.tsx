@@ -33,6 +33,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     ['getting-started', t.start],
     ['components', t.components],
     ['icons', t.icons],
+    ['theme', t.theme],
   ];
   return (
     <header className="site-header">

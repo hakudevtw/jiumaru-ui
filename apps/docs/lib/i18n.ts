@@ -5,6 +5,7 @@ export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
 const zh = {
+  themeOpen: '試試看並複製 CSS',
   useCss:
     '元件需要的 CSS 會自動載入。Next.js 只會帶用到的；其他打包工具請改從單一元件匯入，例如 @tegaki-ui/react/button，否則會帶進全部 CSS。',
   installNote: '引入元件就好，需要的 CSS 會一起載入。',
@@ -79,6 +80,7 @@ const zh = {
 export type Strings = typeof zh;
 
 const en: Strings = {
+  themeOpen: 'Try it and copy the CSS',
   useCss:
     'Each component brings its own CSS. Next.js ships only what you use; with other bundlers import one component at a time, such as @tegaki-ui/react/button, or all the CSS comes along.',
   installNote: 'Import the component; the CSS it needs comes with it.',
@@ -154,6 +156,7 @@ const en: Strings = {
 };
 
 const ja: Strings = {
+  themeOpen: '試して CSS をコピー',
   useCss:
     '必要な CSS はコンポーネントと一緒に読み込まれます。Next.js は使う分だけを含めます。他のバンドラーでは @tegaki-ui/react/button のように個別に読み込んでください。そうしないと全 CSS が含まれます。',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります。',
