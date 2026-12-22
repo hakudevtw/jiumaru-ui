@@ -62,3 +62,13 @@
   font-size: 15px;
   font-weight: 700;
 }
+.sk-field__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* a tick or radio sits beside the first line when there is more below its label */
+.sk-field[data-layout='horizontal']:has(.sk-field__description, .sk-field__error)
+  > :is(.sk-checkbox, .sk-radio) {
+  align-self: flex-start;
+}

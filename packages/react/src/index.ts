@@ -138,6 +138,7 @@ export {
 export {
   Field,
   FieldContent,
+  FieldItem,
   FieldDescription,
   FieldError,
   FieldGroup,

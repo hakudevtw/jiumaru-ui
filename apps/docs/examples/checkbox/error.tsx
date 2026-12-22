@@ -1,0 +1,30 @@
+'use client';
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldGroup,
+  FieldContent,
+  FieldError,
+  FieldLabel,
+  Form,
+} from '@tegaki-ui/react';
+
+export default function Example() {
+  return (
+    <Form style={{ maxWidth: 340 }}>
+      <FieldGroup>
+        <Field name="terms" orientation="horizontal">
+          <Checkbox required />
+          <FieldContent>
+            <FieldLabel>Accept the terms</FieldLabel>
+            <FieldError match="valueMissing">You need to accept the terms.</FieldError>
+          </FieldContent>
+        </Field>
+        <div>
+          <Button type="submit">Sign up</Button>
+        </div>
+      </FieldGroup>
+    </Form>
+  );
+}

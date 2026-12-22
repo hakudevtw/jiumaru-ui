@@ -24,6 +24,11 @@ export function FieldLabel({ className, ...props }: Styled<ComponentProps<typeof
   return <Base.Label {...props} className={cx('sk-label', className)} />;
 }
 
+/** One option of a radio or checkbox group, so that its label names it and no other. */
+export function FieldItem({ className, ...props }: Styled<ComponentProps<typeof Base.Item>>) {
+  return <Base.Item {...props} className={cx('sk-field__item', className)} />;
+}
+
 export function FieldContent({ className, ...props }: ComponentProps<'div'>) {
   return <div {...props} className={cx('sk-field__content', className)} />;
 }

@@ -15,6 +15,15 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     fieldset: { title: { 'zh-Hant': '把欄位分組', en: 'Group fields', ja: '項目をまとめる' } },
     form: { title: { 'zh-Hant': '在裡面放表單', en: 'With a form', ja: 'フォームを入れる' } },
     group: { title: { 'zh-Hant': '單選一組', en: 'One of a group', ja: 'グループから 1 つ' } },
+    description: { title: { 'zh-Hant': '附說明', en: 'With description', ja: '説明付き' } },
+    error: {
+      title: { 'zh-Hant': '錯誤訊息', en: 'Error message', ja: 'エラーメッセージ' },
+      note: {
+        'zh-Hant': '沒選就按送出，看訊息出現。',
+        en: 'Submit without choosing to see the message.',
+        ja: '選ばずに送信するとメッセージが出ます。',
+      },
+    },
     groups: { title: { 'zh-Hant': '分組選項', en: 'Grouped options', ja: '選択肢をグループ化' } },
     horizontal: { title: { 'zh-Hant': '橫向排列', en: 'Horizontal', ja: '横並び' } },
     indeterminate: { title: { 'zh-Hant': '部分勾選', en: 'Indeterminate', ja: '一部選択' } },
