@@ -12,6 +12,7 @@ import {
 import type { FunctionComponent, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Strings } from '../lib/i18n';
+import { CodeBlock } from './code-block';
 
 export const jsxOf = (Icon: FunctionComponent) => renderToStaticMarkup(<Icon />);
 export const svgOf = (Icon: FunctionComponent) =>
@@ -39,12 +40,7 @@ type Props = {
 
 export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props) {
   const code = (label: string, text: string) => (
-    <div className="code">
-      <pre>{text}</pre>
-      <Button size="sm" aria-label={`${t.copy} ${label}`} onClick={() => onCopy(text, label)}>
-        {t.copy}
-      </Button>
-    </div>
+    <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
   );
 
   return (
@@ -78,10 +74,10 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
                     {code(t.usage, `<${icon.component} />`)}
                   </TabsContent>
                   <TabsContent value="svg" className="code-panel">
-                    {code('SVG', svgOf(icon.Icon))}
+                    {code('svg', svgOf(icon.Icon))}
                   </TabsContent>
                   <TabsContent value="jsx" className="code-panel">
-                    {code('JSX', jsxOf(icon.Icon))}
+                    {code('jsx', jsxOf(icon.Icon))}
                   </TabsContent>
                 </Tabs>
                 <p role="status" className="status">

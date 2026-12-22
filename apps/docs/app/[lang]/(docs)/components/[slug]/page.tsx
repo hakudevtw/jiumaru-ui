@@ -83,8 +83,20 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         </Callout>
 
         <h2 id="install">{t.install}</h2>
-        <p>{t.installNote}</p>
-        <CodeBlock code={imports} copy={t.copy} copied={t.copied} />
+        <ol className="steps">
+          <li>
+            <strong>{t.stepImport}</strong>
+            <CodeBlock code={imports.split('\n')[0]} copy={t.copy} copied={t.copied} />
+          </li>
+          <li>
+            <strong>{t.stepStyles}</strong>
+            <CodeBlock
+              code={imports.split('\n').slice(1).join('\n')}
+              copy={t.copy}
+              copied={t.copied}
+            />
+          </li>
+        </ol>
 
         {rest.length > 0 && <h2 id="examples">{t.examples}</h2>}
         {rest.map((key) => (

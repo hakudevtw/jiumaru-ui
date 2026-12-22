@@ -1,5 +1,12 @@
 'use client';
-import { Button } from '@tegaki-ui/react';
+import { GlobeIcon } from '@tegaki-ui/icons';
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from '@tegaki-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -44,17 +51,26 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       </nav>
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
-        {LANGS.map((other) => (
-          // the same page in the other language
-          <Link
-            key={other}
-            href={path.replace(`/${lang}`, `/${other}`)}
-            hrefLang={other}
-            aria-current={other === lang ? 'true' : undefined}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={<Button variant="ghost" size="sm" aria-label={t.language} />}
           >
-            {LANG_NAMES[other]}
-          </Link>
-        ))}
+            <GlobeIcon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {LANGS.map((other) => (
+              // the same page in the other language
+              <DropdownMenuLinkItem
+                key={other}
+                closeOnClick
+                aria-current={other === lang ? 'true' : undefined}
+                render={<Link href={path.replace(`/${lang}`, `/${other}`)} hrefLang={other} />}
+              >
+                <span lang={other}>{LANG_NAMES[other]}</span>
+              </DropdownMenuLinkItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Button size="sm" onClick={toggle}>
           {dark ? t.light : t.dark}
         </Button>

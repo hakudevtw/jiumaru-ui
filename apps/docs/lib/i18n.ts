@@ -5,6 +5,9 @@ export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
 const zh = {
+  language: '切換語言',
+  stepImport: '引入元件',
+  stepStyles: '引入樣式',
   goodFor: '適合用在',
   badFor: '不適合用在',
   placeholderTag: '暫用',
@@ -20,7 +23,6 @@ const zh = {
   start: '開始使用',
   whenUse: '什麼時候用',
   install: '安裝',
-  installNote: '需要的元件和樣式：',
   examples: '範例',
   showCode: '看程式碼',
   onThisPage: '本頁目錄',
@@ -74,6 +76,9 @@ const zh = {
 export type Strings = typeof zh;
 
 const en: Strings = {
+  language: 'Language',
+  stepImport: 'Import the component',
+  stepStyles: 'Import the styles',
   goodFor: 'Use it for',
   badFor: 'Use something else when',
   placeholderTag: 'Placeholder',
@@ -89,7 +94,6 @@ const en: Strings = {
   start: 'Getting started',
   whenUse: 'When to use',
   install: 'Installation',
-  installNote: 'Components and stylesheets it needs:',
   examples: 'Examples',
   showCode: 'Show code',
   onThisPage: 'On this page',
@@ -144,6 +148,9 @@ const en: Strings = {
 };
 
 const ja: Strings = {
+  language: '言語',
+  stepImport: 'コンポーネントを読み込む',
+  stepStyles: 'スタイルを読み込む',
   goodFor: '向いている場面',
   badFor: '向いていない場面',
   placeholderTag: '仮',
@@ -159,7 +166,6 @@ const ja: Strings = {
   start: 'はじめに',
   whenUse: '使うとき',
   install: 'インストール',
-  installNote: '必要なコンポーネントとスタイルシート：',
   examples: '使用例',
   showCode: 'コードを見る',
   onThisPage: 'このページの目次',

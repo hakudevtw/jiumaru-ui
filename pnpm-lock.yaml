@@ -236,6 +236,9 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      sugar-high:
+        specifier: ^2.8.0
+        version: 2.8.0
     devDependencies:
       '@types/node':
         specifier: ^24
@@ -2071,6 +2074,9 @@ packages:
       babel-plugin-macros:
         optional: true
 
+  sugar-high@2.8.0:
+    resolution: {integrity: sha512-tiuB19ISlqfAO0JiggnCuWhOC+IrB6Mh6bSTXY+BXQ42hGU8ArqSp+vNkC+lH0VrhyoW4c6dSJShbE94LOHoSg==}
+
   svgpath@2.7.3:
     resolution: {integrity: sha512-xiPoKMFkmE5MRceyDVEeobQMeilbROcJtGHxVZuHoFSAr3kL7N5MlN2Vmjmdh7qHh8oYCNnIIuNL07RmXx9pBw==}
 
@@ -3434,6 +3440,8 @@ snapshots:
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
+
+  sugar-high@2.8.0: {}
 
   svgpath@2.7.3: {}
 

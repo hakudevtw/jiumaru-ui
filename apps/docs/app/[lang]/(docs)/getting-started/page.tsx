@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
+import { PlaceholderTag } from '../../../../components/placeholder-tag';
 import { ThemePanel } from '../../../../components/theme-panel';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
@@ -32,16 +33,26 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
-  const code = (text: string) => <CodeBlock code={text} copy={t.copy} copied={t.copied} />;
+  const code = (text: string, label?: string) => (
+    <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
+  );
   return (
     <div className="page">
       <h1>{t.start}</h1>
-      <h2>{t.install}</h2>
-      <p>{t.run}</p>
-      {code(RUN)}
-      <h2>{t.use}</h2>
-      {code(USE)}
-      <h2>{t.theme}</h2>
+      <ol className="steps">
+        <li>
+          <strong>{t.install}</strong>
+          <p>{t.run}</p>
+          {code(RUN, 'bash')}
+        </li>
+        <li>
+          <strong>{t.use}</strong>
+          {code(USE)}
+        </li>
+      </ol>
+      <h2>
+        {t.theme} <PlaceholderTag lang={lang} />
+      </h2>
       <p>{t.themeText}</p>
       <ThemePanel light={t.light} dark={t.dark} copy={t.copyCss} />
       <h2>{t.fonts}</h2>

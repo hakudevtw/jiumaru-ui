@@ -116,26 +116,6 @@ a {
   gap: 8px;
   margin-bottom: 16px;
 }
-.code {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 8px;
-  padding: 8px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--sk-ink) 4%, transparent);
-}
-.code pre {
-  flex: 1;
-  min-width: 0;
-  max-height: 100%;
-  margin: 0;
-  padding: 4px;
-  overflow: auto;
-  font-size: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 @media (max-width: 600px) {
   .icon-dialog__columns {
     grid-template-columns: minmax(0, 1fr);
@@ -225,15 +205,20 @@ main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 2px;
 }
 .sidebar p {
-  margin: 8px 0 4px;
+  margin: 28px 0 6px;
+  font-size: 13px;
   opacity: 0.55;
 }
-.sidebar span {
+.sidebar__body div > span {
   display: block;
-  padding: 2px 0;
+  padding: 6px 0;
+  line-height: 1.5;
+}
+.sidebar__body > div:first-of-type p {
+  margin-top: 8px;
 }
 .doc {
   display: grid;
@@ -312,28 +297,6 @@ main {
 }
 .preview-box .row:last-child {
   margin-bottom: 0;
-}
-.source {
-  position: relative;
-}
-.source > button {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-}
-.source pre {
-  margin: 0;
-  /* room for the copy button; wrapping keeps lines from running under it */
-  padding: 14px 96px 14px 16px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  overflow: auto;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--sk-ink) 5%, transparent);
-  font:
-    12.5px/1.6 ui-monospace,
-    monospace;
-  letter-spacing: normal;
 }
 .component-grid {
   display: grid;
@@ -515,20 +478,100 @@ html[lang='zh-Hant'] body {
   height: 190px;
   overflow: auto;
 }
-.code-panel .code {
-  box-sizing: border-box;
-}
-.code-panel .code:only-child {
-  height: 100%;
-  margin: 0;
+/* code: a bar with the language and copy, then lines that scroll sideways */
+.source {
+  margin: 0 0 14px;
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sk-ink) 3%, transparent);
+}
+.source__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 2px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 10%, transparent);
+  font-size: 12px;
+  opacity: 0.85;
 }
 .source pre {
   max-height: 420px;
+  margin: 0;
+  padding: 14px 16px;
   overflow: auto;
+  font:
+    13px/1.7 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0;
 }
-/* three lines are always reserved, so changing a control does not push the page */
-.playground .source pre {
-  min-height: 88px;
-  box-sizing: border-box;
+:root {
+  --sh-keyword: #a3275c;
+  --sh-string: #1a6b37;
+  --sh-class: #1d4ed8;
+  --sh-entity: #1d4ed8;
+  --sh-property: #7a4bb5;
+  --sh-jsxliterals: #6b4e16;
+  --sh-comment: #707070;
+  --sh-sign: #5f6368;
+  --sh-identifier: var(--sk-ink);
+}
+.dark {
+  --sh-keyword: #ff8fb6;
+  --sh-string: #8bd49c;
+  --sh-class: #8ab4ff;
+  --sh-entity: #8ab4ff;
+  --sh-property: #c9a8f5;
+  --sh-jsxliterals: #e3c78a;
+  --sh-comment: #9a9a9a;
+  --sh-sign: #b0b4b8;
+}
+/* in the icon dialog the frame is narrow, so long markup wraps and the panel scrolls */
+.code-panel .source pre {
+  max-height: none;
+  overflow: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* numbered steps */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps > li {
+  position: relative;
+  padding: 0 0 12px 46px;
+  counter-increment: step;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sk-ink) 8%, transparent);
+  font-size: 14px;
+}
+.steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 6px;
+  left: 14px;
+  border-left: 1px solid color-mix(in srgb, var(--sk-ink) 14%, transparent);
+}
+.steps strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.sk-menu__item[aria-current] {
+  font-weight: 700;
 }

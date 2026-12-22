@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { COMPONENTS, GROUPS } from '../lib/components';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { PlaceholderTag } from './placeholder-tag';
 
 export function Sidebar({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -20,8 +21,7 @@ export function Sidebar({ lang }: { lang: Lang }) {
         ☰ {t.menu}
       </button>
       <div className="sidebar__body" onClick={() => setOpen(false)}>
-        {link(`/${lang}/getting-started`, t.start)}
-        {link(`/${lang}/components`, t.components)}
+        <PlaceholderTag lang={lang} />
         {GROUPS.map((group) => (
           <div key={group}>
             <p>{t.groups[group]}</p>
