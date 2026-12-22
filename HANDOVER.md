@@ -81,6 +81,20 @@ pnpm docs:dev
 | banner   | 橫幅：GitHub README 最上面、「插畫／合作」頁的頁首      | 約 1600×400                                                            |
 | OG image | 把網址貼到 LINE、Facebook、Slack 時跳出的預覽圖         | 1200×630 PNG，重點放中間（有些平台會裁邊）。字少一點，因為三種語言共用 |
 
+### Icon
+
+- [ ] 逐一確認現有的 icon：[icon-檢查清單.md](icon-檢查清單.md)。裡面有一部分是 Claude 照妳的風格生的；想要有特色就稍微古怪一點。看完把問題和想法列成待辦，再往下做。
+- [ ] 粗細：細、一般、粗三種要不要都留？要調整線的粗細，還是限制某些大小只能用某一種？
+- [ ] 要畫 GitHub 連結用的圖示（GitHub 的貓是他們的商標，不照畫）。header 現在有點擠，換成圖示也能省寬度。
+- [ ] 建議之後補的常用 icon（挑想畫的）：
+  - 編輯工具列：bold、italic、underline、align-left、align-center、align-right、list-ordered、palette
+  - 開發和裝置：code、terminal、monitor、smartphone
+  - 狀態的另一半：bell-off、mic-off、unlock、user-minus、thumbs-down
+  - 檔案和資料：file-plus、folder-open、sort、chart-bar、chart-line
+  - 生活和購物：wallet、package、truck、coffee、map
+  - 媒體：stop、repeat
+- [ ] Icon 頁要不要有「考慮中」區塊讓大家投票？公開後可以一個 icon 開一個 GitHub issue、用 👍 當票數，不用自己做後台。票數只當參考，畫不畫由妳決定。
+
 ### 3. 想一起討論的
 
 - [ ] 膠帶／貼紙：很適合加在各種 UI 上，但畫面縮放或 RWD 時，位置、數量、大小要怎麼變？要不要讓使用者選有或沒有？
