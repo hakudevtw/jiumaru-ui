@@ -608,3 +608,42 @@ html[lang='zh-Hant'] body {
 .page .props + .steps {
   margin-top: 28px;
 }
+/* one panel, names in a column as wide as the longest, controls centred on them */
+.playground__controls {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+  border-radius: 12px;
+}
+.playground__control {
+  display: contents;
+}
+.playground__control > code {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--sk-ink) 7%, transparent);
+  font:
+    13px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: normal;
+}
+.playground__control > :not(code) {
+  justify-self: start;
+  flex-wrap: wrap;
+}
+@media (max-width: 520px) {
+  /* names above their controls, so the buttons get the whole width */
+  .playground__controls {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .playground__control > :not(code) {
+    margin-bottom: 10px;
+  }
+}

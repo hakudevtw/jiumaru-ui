@@ -180,15 +180,18 @@ ${PLANS.map(
     controls: [pick('variant', 'solid', 'dashed', 'dotted')],
     render: (v) =>
       narrow(
-        <>
-          <p>Morning market</p>
+        // even space on both sides of the line, whatever margins the page gives paragraphs
+        <div style={{ display: 'grid', gap: 12 }}>
+          <span>Morning market</span>
           <ui.Separator {...v} />
-          <p>Night market</p>
-        </>,
+          <span>Night market</span>
+        </div>,
       ),
-    code: (p) => `<p>Morning market</p>
-<Separator${p} />
-<p>Night market</p>`,
+    code: (p) => `<div style={{ display: 'grid', gap: 12 }}>
+  <span>Morning market</span>
+  <Separator${p} />
+  <span>Night market</span>
+</div>`,
   },
   tabs: {
     controls: [rough, pick('orientation', 'horizontal', 'vertical')],
@@ -273,7 +276,7 @@ export function Playground({
       <div className="playground__controls">
         {demo.controls.map(({ name, options }) => (
           <div key={name} className="playground__control">
-            <span title={PROP_TEXT[name][lang]}>{name}</span>
+            <code title={PROP_TEXT[name][lang]}>{name}</code>
             {typeof options[0] === 'boolean' ? (
               <ui.Switch
                 aria-label={name}
