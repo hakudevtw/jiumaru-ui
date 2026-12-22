@@ -243,4 +243,6 @@ emit(
   [],
 );
 
-writeFileSync(new URL('dist/tokens.css', root), readFileSync(new URL('src/tokens.css', root)));
+// these have no drawings of their own
+for (const name of ['tokens', 'popover', 'dropdown-menu', 'breadcrumb', 'pagination'])
+  writeFileSync(new URL(`dist/${name}.css`, root), readFileSync(new URL(`src/${name}.css`, root)));

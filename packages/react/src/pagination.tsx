@@ -1,0 +1,81 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
+import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from '@tegaki-ui/icons';
+import type { ComponentProps } from 'react';
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+
+export function Pagination({ className, ...props }: ComponentProps<'nav'>) {
+  return <nav aria-label="pagination" {...props} className={cx('sk-pagination', className)} />;
+}
+
+export function PaginationContent({ className, ...props }: ComponentProps<'ul'>) {
+  return <ul {...props} className={cx('sk-pagination__list', className)} />;
+}
+
+export function PaginationItem(props: ComponentProps<'li'>) {
+  return <li {...props} />;
+}
+
+export type PaginationLinkProps = useRender.ComponentProps<'a'> & {
+  isActive?: boolean;
+  rough?: 1 | 2 | 3;
+  disabled?: boolean;
+};
+
+/** A link drawn as a button. Pass `render` for a router link, or `<button />` for local state. */
+export function PaginationLink({
+  isActive,
+  rough,
+  render,
+  children,
+  disabled,
+  ...props
+}: PaginationLinkProps) {
+  return useRender({
+    defaultTagName: 'a',
+    render,
+    props: mergeProps<'a'>(
+      {
+        className: `sk-btn sk-btn--${isActive ? 'outline' : 'ghost'} sk-pagination__link`,
+        'aria-current': isActive ? 'page' : undefined,
+        // @ts-expect-error data attributes are not part of the anchor prop types
+        'data-rough': rough,
+        children: (
+          <>
+            <span className="sk-btn__ring" aria-hidden="true" />
+            {children}
+          </>
+        ),
+      },
+      // an anchor has no disabled state, so take away what makes it work
+      disabled
+        ? { ...props, disabled, 'aria-disabled': true, href: undefined, onClick: undefined }
+        : props,
+    ),
+  });
+}
+
+export function PaginationPrevious(props: PaginationLinkProps) {
+  return (
+    <PaginationLink aria-label="上一頁" {...props}>
+      {props.children ?? <ChevronLeftIcon />}
+    </PaginationLink>
+  );
+}
+
+export function PaginationNext(props: PaginationLinkProps) {
+  return (
+    <PaginationLink aria-label="下一頁" {...props}>
+      {props.children ?? <ChevronRightIcon />}
+    </PaginationLink>
+  );
+}
+
+export function PaginationEllipsis({ className, ...props }: ComponentProps<'span'>) {
+  return (
+    <span {...props} className={cx('sk-pagination__ellipsis', className)}>
+      <EllipsisIcon title="更多頁" />
+    </span>
+  );
+}

@@ -1,0 +1,66 @@
+/* Framework-free. Needs card.css and separator.css. DOM: div.sk-card.sk-menu > div.sk-menu__item */
+
+.sk-popup-positioner {
+  z-index: 50;
+}
+.sk-card.sk-menu {
+  box-sizing: border-box;
+  min-width: 190px;
+  padding: 12px 14px;
+  isolation: isolate;
+  font-size: 14px;
+  outline: none;
+  transition: opacity 0.15s ease-out;
+}
+/* the paper stops inside the frame, so it does not cut off what is behind it */
+.sk-card.sk-menu::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: 8px;
+  background: var(--sk-bg);
+}
+.sk-menu[data-starting-style],
+.sk-menu[data-ending-style] {
+  opacity: 0;
+}
+.sk-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+}
+.sk-menu__item[data-highlighted],
+.sk-menu__item[data-popup-open] {
+  background: var(--sk-fill);
+}
+.sk-menu__item[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sk-menu__item--destructive {
+  color: var(--sk-bad);
+}
+.sk-menu__more {
+  margin-inline-start: auto;
+}
+.sk-menu__label {
+  padding: 4px 10px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.sk-menu__separator {
+  margin: 4px 0;
+}
+@media (forced-colors: active) {
+  .sk-menu__item[data-highlighted] {
+    outline: 2px solid Highlight;
+  }
+}

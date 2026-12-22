@@ -15,7 +15,11 @@
     "./tape.css": "./dist/tape.css",
     "./tooltip.css": "./dist/tooltip.css",
     "./progress.css": "./dist/progress.css",
-    "./slider.css": "./dist/slider.css"
+    "./slider.css": "./dist/slider.css",
+    "./popover.css": "./dist/popover.css",
+    "./dropdown-menu.css": "./dist/dropdown-menu.css",
+    "./breadcrumb.css": "./dist/breadcrumb.css",
+    "./pagination.css": "./dist/pagination.css"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"

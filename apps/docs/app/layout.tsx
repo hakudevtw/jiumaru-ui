@@ -10,6 +10,10 @@ import '@tegaki-ui/core/tape.css';
 import '@tegaki-ui/core/tooltip.css';
 import '@tegaki-ui/core/progress.css';
 import '@tegaki-ui/core/slider.css';
+import '@tegaki-ui/core/popover.css';
+import '@tegaki-ui/core/dropdown-menu.css';
+import '@tegaki-ui/core/breadcrumb.css';
+import '@tegaki-ui/core/pagination.css';
 import './globals.css';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

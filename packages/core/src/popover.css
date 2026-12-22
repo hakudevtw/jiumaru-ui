@@ -1,0 +1,29 @@
+/* Framework-free. Needs card.css for the frame. DOM: div.sk-card.sk-popover */
+
+.sk-popup-positioner {
+  z-index: 50;
+}
+.sk-card.sk-popover {
+  box-sizing: border-box;
+  width: 280px;
+  max-width: var(--available-width);
+  padding: 20px 22px;
+  isolation: isolate;
+  transition: opacity 0.15s ease-out;
+}
+/* the paper stops inside the frame, so it does not cut off what is behind it */
+.sk-card.sk-popover::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: 8px;
+  background: var(--sk-bg);
+}
+.sk-popover[data-starting-style],
+.sk-popover[data-ending-style] {
+  opacity: 0;
+}
+.sk-popover:focus-visible {
+  outline: none;
+}

@@ -328,6 +328,9 @@ importers:
       '@tegaki-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@tegaki-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
     devDependencies:
       '@types/react':
         specifier: 'catalog:'

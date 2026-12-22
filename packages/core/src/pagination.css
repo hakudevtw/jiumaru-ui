@@ -1,0 +1,22 @@
+/* Framework-free. Needs button.css. DOM: nav.sk-pagination > ul.sk-pagination__list > li > a.sk-btn */
+
+.sk-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-btn.sk-pagination__link {
+  box-sizing: border-box;
+  min-width: 40px;
+  padding-inline: 10px 12px;
+  text-decoration: none;
+}
+.sk-pagination__ellipsis {
+  display: inline-flex;
+  padding: 0 8px;
+  color: var(--sk-ink);
+}

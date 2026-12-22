@@ -1,12 +1,24 @@
 import {
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
   Button,
   Card,
   CardDescription,
   CardTitle,
   Input,
   Label,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
   Separator,
   StickyNote,
   Tape,
@@ -121,6 +133,36 @@ export default function Page() {
           <CardDescription>星期六下午兩點，公園東側入口。</CardDescription>
         </Card>
       </div>
+      <h2>麵包屑</h2>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink render={<Link href="/" />}>首頁</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>週末市集</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+      <h2>分頁</h2>
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationPrevious href="#page-1" />
+          </PaginationItem>
+          {[1, 2, 3].map((n) => (
+            <PaginationItem key={n}>
+              <PaginationLink href={`#page-${n}`} isActive={n === 2}>
+                {n}
+              </PaginationLink>
+            </PaginationItem>
+          ))}
+          <PaginationItem>
+            <PaginationNext href="#page-3" />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
       <Demos />
     </main>
   );

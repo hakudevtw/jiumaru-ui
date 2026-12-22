@@ -1,0 +1,40 @@
+/* Framework-free. DOM: nav.sk-breadcrumb > ol.sk-breadcrumb__list > li.sk-breadcrumb__item */
+
+.sk-breadcrumb {
+  color: var(--sk-ink);
+  font:
+    400 15px/1.4 'LXGW WenKai Mono TC',
+    'Kaiti TC',
+    'BiauKai',
+    serif;
+}
+.sk-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-breadcrumb__link {
+  padding: 6px 2px;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.65;
+}
+.sk-breadcrumb__link:hover {
+  opacity: 1;
+}
+.sk-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--sk-focus);
+  opacity: 1;
+}
+.sk-breadcrumb__page {
+  font-weight: 700;
+}
+.sk-breadcrumb__separator,
+.sk-breadcrumb__ellipsis {
+  display: inline-flex;
+  opacity: 0.65;
+}

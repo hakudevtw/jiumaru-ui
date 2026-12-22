@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@tegaki-ui/core": "workspace:*"
+    "@tegaki-ui/core": "workspace:*",
+    "@tegaki-ui/icons": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",

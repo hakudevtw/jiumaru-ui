@@ -1,6 +1,18 @@
 'use client';
 import {
   Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
   Progress,
   Slider,
   Tooltip,
@@ -37,6 +49,37 @@ export function Demos() {
             </Tooltip>
           )),
         )}
+      </div>
+      <h2>彈出框與選單</h2>
+      <div className="row">
+        {ROUGH.map((rough) => (
+          <Popover key={rough}>
+            <PopoverTrigger render={<Button rough={rough} />}>彈出框 {rough}</PopoverTrigger>
+            <PopoverContent rough={rough}>
+              <PopoverTitle>通知</PopoverTitle>
+              <PopoverDescription>目前沒有新通知。</PopoverDescription>
+            </PopoverContent>
+          </Popover>
+        ))}
+        {ROUGH.map((rough) => (
+          <DropdownMenu key={rough}>
+            <DropdownMenuTrigger render={<Button rough={rough} />}>
+              選單 {rough}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent rough={rough} align="start">
+              <DropdownMenuItem>重新命名</DropdownMenuItem>
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>分享</DropdownMenuSubTrigger>
+                <DropdownMenuContent rough={rough} side="right" align="start">
+                  <DropdownMenuItem>複製連結</DropdownMenuItem>
+                  <DropdownMenuItem>寄信</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenuSub>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive">刪除</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ))}
       </div>
       <h2>進度條</h2>
       {ROUGH.map((rough) => (
