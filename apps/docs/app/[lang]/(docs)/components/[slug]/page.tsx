@@ -72,11 +72,8 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
 
         <h2 id="when">{t.whenUse}</h2>
         <p>{GUIDANCE[slug].use[lang]}</p>
-        <p>
-          <strong>{t.whenNot}</strong>
-          <br />
-          {GUIDANCE[slug].avoid[lang]}
-        </p>
+        <h3>{t.whenNot}</h3>
+        <p>{GUIDANCE[slug].avoid[lang]}</p>
 
         <h2 id="install">{t.install}</h2>
         <p>{t.installNote}</p>
