@@ -67,6 +67,9 @@ pnpm docs:dev
 - [ ] 哪些元件看起來不像妳的風格，或是不需要。
 - [ ] 接下來要不要做這些（還沒做）：Calendar、Date Picker、Data Table、Navigation Menu、Sidebar、Carousel、Command、Menubar、Spinner。挑想要的、排順序；有些可能需要新的圖。
 - [ ] 預設的主題：顏色和粗糙度要用哪一組。
+- [ ] 文件站的架構和畫面：
+  - 元件和 icon 分成兩個獨立區塊，各自下搜尋關鍵字（SEO）。
+  - 做一個專屬首頁，像 Ant Design 那樣講設計理念。理念要我們自己講：為什麼是手繪、想給人什麼感覺、什麼時候不適合用。
 
 ### 4. 公開之前一定要決定
 
