@@ -34,6 +34,34 @@ const LIGHT = {
   '--sk-focus': '#2563eb',
   '--sk-bg': '#ffffff',
 };
+/** What each colour paints, so nobody has to guess from the variable name. */
+const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
+  '--sk-ink': { 'zh-Hant': '文字和線條', en: 'Text and lines', ja: '文字と線', ko: '글자와 선' },
+  '--sk-on-ink': {
+    'zh-Hant': '深色色塊上的字',
+    en: 'Text on solid blocks',
+    ja: '塗りの上の文字',
+    ko: '채운 면 위의 글자',
+  },
+  '--sk-fill': {
+    'zh-Hant': '淺色底（按住、頭像）',
+    en: 'Soft fill (pressed, avatar)',
+    ja: '薄い塗り（押下、アバター）',
+    ko: '연한 채움(누름, 아바타)',
+  },
+  '--sk-focus': {
+    'zh-Hant': '鍵盤 focus 框',
+    en: 'Keyboard focus ring',
+    ja: 'キーボードのフォーカス枠',
+    ko: '키보드 포커스 테두리',
+  },
+  '--sk-bg': {
+    'zh-Hant': '背景和浮出視窗',
+    en: 'Page and popup background',
+    ja: '背景とポップアップ',
+    ko: '배경과 팝업',
+  },
+};
 const DARK: typeof LIGHT = {
   '--sk-ink': '#ededed',
   '--sk-on-ink': '#121212',
@@ -231,7 +259,7 @@ export function ThemePanel({
         </div>
         <div className="playground__controls">
           <span>{colorsT}</span>
-          <div className="row">
+          <div className="theme__colors">
             {Object.entries(colors).map(([k, v]) => (
               <label key={k} className="theme__color">
                 <input
@@ -239,7 +267,10 @@ export function ThemePanel({
                   value={v}
                   onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
                 />
-                <code>{k}</code>
+                <span>
+                  {COLOR_USE[k as keyof typeof LIGHT][lang]}
+                  <code>{k}</code>
+                </span>
               </label>
             ))}
           </div>
