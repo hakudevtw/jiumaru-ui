@@ -1,6 +1,7 @@
 import type { Lang } from './i18n';
 
-export type Group = 'forms' | 'display' | 'navigation' | 'overlays';
+export const GROUPS = ['forms', 'display', 'navigation', 'overlays'] as const;
+export type Group = (typeof GROUPS)[number];
 
 export type Component = {
   slug: string;

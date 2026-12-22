@@ -1,6 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { COMPONENTS } from '../../lib/components';
+import { EXAMPLES } from '../../lib/examples';
+import { GUIDANCE } from '../../lib/guidance';
+import { exampleSource } from '../../lib/source';
 
 export const dynamic = 'force-static';
 
@@ -8,9 +9,10 @@ export const dynamic = 'force-static';
 export async function GET() {
   const sections = await Promise.all(
     COMPONENTS.map(async ({ slug, name, text, css }) => {
-      const source = await readFile(join(process.cwd(), 'examples', `${slug}.tsx`), 'utf8');
+      const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
       const styles = ['tokens', ...css].map((n) => `@tegaki-ui/core/${n}.css`).join(', ');
-      return `## ${name}\n\n${text.en}\n\nStylesheets: ${styles}\n\n\`\`\`tsx\n${source}\`\`\`\n`;
+      const code = sources.map((source) => `\`\`\`tsx\n${source}\`\`\``).join('\n\n');
+      return `## ${name}\n\n${text.en}\n\nUse when: ${GUIDANCE[slug].use.en}\nAvoid: ${GUIDANCE[slug].avoid.en}\n\nStylesheets: ${styles}\n\n${code}\n`;
     }),
   );
   const intro = `# tegaki-ui

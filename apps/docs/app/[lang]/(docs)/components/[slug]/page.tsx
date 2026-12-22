@@ -1,0 +1,101 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { CodeBlock } from '../../../../../components/code-block';
+import { Example } from '../../../../../components/example';
+import { COMPONENTS } from '../../../../../lib/components';
+import { TITLES } from '../../../../../lib/example-titles';
+import { EXAMPLES } from '../../../../../lib/examples';
+import { GUIDANCE } from '../../../../../lib/guidance';
+import { isLang, STRINGS } from '../../../../../lib/i18n';
+import { pageMetadata } from '../../../../../lib/seo';
+import { exampleSource, importedNames } from '../../../../../lib/source';
+
+export const generateStaticParams = () => COMPONENTS.map(({ slug }) => ({ slug }));
+export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]/components/[slug]'>): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const component = COMPONENTS.find((c) => c.slug === slug);
+  if (!isLang(lang) || !component) return {};
+  return pageMetadata(
+    lang,
+    `/components/${slug}`,
+    `${component.name} – ${STRINGS[lang].seoComponents}`,
+    component.text[lang],
+  );
+}
+
+export default async function Page({ params }: PageProps<'/[lang]/components/[slug]'>) {
+  const { lang, slug } = await params;
+  const index = COMPONENTS.findIndex((c) => c.slug === slug);
+  const component = COMPONENTS[index];
+  if (!isLang(lang) || !component) notFound();
+  const t = STRINGS[lang];
+  const [main, ...rest] = EXAMPLES[slug];
+  const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
+  const imports = [
+    `import { ${importedNames(sources).join(', ')} } from '@tegaki-ui/react';`,
+    ...['tokens', ...component.css].map((name) => `import '@tegaki-ui/core/${name}.css';`),
+  ].join('\n');
+  const toc = [
+    ['when', t.whenUse],
+    ['install', t.install],
+    ...(rest.length ? [['examples', t.examples]] : []),
+    ...rest.map((key) => [key, TITLES[key].title[lang]]),
+  ];
+  const neighbour = (other: (typeof COMPONENTS)[number] | undefined, label: string) =>
+    other ? (
+      <Link href={`/${lang}/components/${other.slug}`}>
+        <small>{label}</small>
+        {other.name}
+      </Link>
+    ) : (
+      <span />
+    );
+  return (
+    <div className="doc">
+      <article>
+        <h1>{component.name}</h1>
+        <p className="lead">{component.text[lang]}</p>
+        <Example slug={slug} name={main} t={t} />
+
+        <h2 id="when">{t.whenUse}</h2>
+        <p>{GUIDANCE[slug].use[lang]}</p>
+        <p>
+          <strong>{t.whenNot}</strong>
+          <br />
+          {GUIDANCE[slug].avoid[lang]}
+        </p>
+
+        <h2 id="install">{t.install}</h2>
+        <p>{t.installNote}</p>
+        <CodeBlock code={imports} copy={t.copy} copied={t.copied} />
+
+        {rest.length > 0 && <h2 id="examples">{t.examples}</h2>}
+        {rest.map((key) => (
+          <section key={key}>
+            <h3 id={key}>{TITLES[key].title[lang]}</h3>
+            {TITLES[key].note && <p>{TITLES[key].note[lang]}</p>}
+            <Example slug={slug} name={key} t={t} />
+          </section>
+        ))}
+
+        <nav className="pager">
+          {neighbour(COMPONENTS[index - 1], t.prev)}
+          {neighbour(COMPONENTS[index + 1], t.next)}
+        </nav>
+      </article>
+      <aside className="toc">
+        <p>{t.onThisPage}</p>
+        {toc.map(([id, label]) => (
+          <a key={id} href={`#${id}`} data-sub={rest.includes(id) || undefined}>
+            {label}
+          </a>
+        ))}
+      </aside>
+    </div>
+  );
+}

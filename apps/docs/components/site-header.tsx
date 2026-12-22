@@ -1,0 +1,62 @@
+'use client';
+import { Button } from '@tegaki-ui/react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+
+export function SiteHeader({ lang }: { lang: Lang }) {
+  const t = STRINGS[lang];
+  const path = usePathname();
+  const [dark, setDark] = useState(false);
+  // switching language renders a new <html>, so the choice has to be put back
+  useEffect(() => {
+    const stored = localStorage.getItem('theme') === 'dark';
+    setDark(stored);
+    document.documentElement.classList.toggle('dark', stored);
+  }, [lang]);
+  const toggle = () => {
+    setDark(!dark);
+    localStorage.setItem('theme', dark ? 'light' : 'dark');
+    document.documentElement.classList.toggle('dark', !dark);
+  };
+  const sections = [
+    ['getting-started', t.start],
+    ['components', t.components],
+    ['icons', t.icons],
+  ];
+  return (
+    <header className="site-header">
+      <Link href={`/${lang}`} className="site-header__brand">
+        tegaki-ui
+      </Link>
+      <nav>
+        {sections.map(([section, label]) => (
+          <Link
+            key={section}
+            href={`/${lang}/${section}`}
+            aria-current={path.startsWith(`/${lang}/${section}`) ? 'page' : undefined}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div className="site-header__tools">
+        {LANGS.map((other) => (
+          // the same page in the other language
+          <Link
+            key={other}
+            href={path.replace(`/${lang}`, `/${other}`)}
+            hrefLang={other}
+            aria-current={other === lang ? 'true' : undefined}
+          >
+            {LANG_NAMES[other]}
+          </Link>
+        ))}
+        <Button size="sm" onClick={toggle}>
+          {dark ? t.light : t.dark}
+        </Button>
+      </div>
+    </header>
+  );
+}

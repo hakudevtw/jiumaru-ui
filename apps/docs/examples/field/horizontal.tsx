@@ -1,0 +1,26 @@
+'use client';
+import {
+  Checkbox,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+  Form,
+} from '@tegaki-ui/react';
+
+export default function Example() {
+  return (
+    <Form style={{ maxWidth: 340 }}>
+      <FieldGroup>
+        <Field orientation="horizontal">
+          <Checkbox />
+          <FieldContent>
+            <FieldLabel>Newsletter</FieldLabel>
+            <FieldDescription>Once a month.</FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldGroup>
+    </Form>
+  );
+}

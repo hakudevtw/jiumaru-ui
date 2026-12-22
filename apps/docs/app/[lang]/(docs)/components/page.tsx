@@ -1,0 +1,32 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ComponentGrid } from '../../../../components/component-grid';
+import { GROUPS } from '../../../../lib/components';
+import { isLang, STRINGS } from '../../../../lib/i18n';
+import { pageMetadata } from '../../../../lib/seo';
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]/components'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = STRINGS[lang];
+  return pageMetadata(lang, '/components', t.seoComponents, t.seoHome);
+}
+
+export default async function Page({ params }: PageProps<'/[lang]/components'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const t = STRINGS[lang];
+  return (
+    <div className="page">
+      <h1>{t.components}</h1>
+      {GROUPS.map((group) => (
+        <section key={group}>
+          <h2>{t.groups[group]}</h2>
+          <ComponentGrid lang={lang} group={group} />
+        </section>
+      ))}
+    </div>
+  );
+}

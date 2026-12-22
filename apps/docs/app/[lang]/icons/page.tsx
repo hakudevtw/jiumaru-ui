@@ -1,15 +1,22 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { IconBrowser } from '../../../components/icon-browser';
-import { isLang } from '../../../lib/i18n';
+import { isLang, STRINGS } from '../../../lib/i18n';
+import { pageMetadata } from '../../../lib/seo';
 
-export const metadata = { title: 'icons · tegaki-ui' };
+export async function generateMetadata({ params }: PageProps<'/[lang]/icons'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const t = STRINGS[lang];
+  return pageMetadata(lang, '/icons', t.seoIcons, `${t.seoIcons}. ${t.iconText}`);
+}
 
 export default async function Page({ params }: PageProps<'/[lang]/icons'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <div className="icons-page">
+    <main className="icons-page">
       <IconBrowser lang={lang} />
-    </div>
+    </main>
   );
 }

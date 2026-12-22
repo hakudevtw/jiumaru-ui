@@ -36,12 +36,12 @@ import '@tegaki-ui/core/combobox.css';
 import '@tegaki-ui/core/drawer.css';
 import '../globals.css';
 import { notFound } from 'next/navigation';
-import { SiteNav } from '../../components/site-nav';
+import { SiteHeader } from '../../components/site-header';
 import { isLang, LANGS } from '../../lib/i18n';
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 export const dynamicParams = false;
-export const metadata = { title: 'tegaki-ui' };
+export const metadata = { title: { default: 'tegaki-ui', template: '%s · tegaki-ui' } };
 
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params;
@@ -57,10 +57,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         />
       </head>
       <body>
-        <div className="shell">
-          <SiteNav lang={lang} />
-          <main>{children}</main>
-        </div>
+        <SiteHeader lang={lang} />
+        {children}
       </body>
     </html>
   );
