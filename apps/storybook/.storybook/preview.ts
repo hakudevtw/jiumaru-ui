@@ -32,6 +32,8 @@ import '@tegaki-ui/core/skeleton.css';
 import '@tegaki-ui/core/alert-dialog.css';
 import '@tegaki-ui/core/toast.css';
 import '@tegaki-ui/core/dialog.css';
+import '@tegaki-ui/core/combobox.css';
+import '@tegaki-ui/core/drawer.css';
 
 // the stories are written in Chinese; without this they would get the English face
 document.documentElement.lang = 'zh-Hant';

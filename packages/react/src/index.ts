@@ -147,3 +147,23 @@ export {
   Form,
   type FieldProps,
 } from './field';
+export {
+  Combobox,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  type ComboboxContentProps,
+  type ComboboxInputProps,
+} from './combobox';
+export {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+  DrawerTrigger,
+  type DrawerContentProps,
+} from './drawer';

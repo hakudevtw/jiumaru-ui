@@ -1,0 +1,45 @@
+/* Framework-free. Needs card.css, alert-dialog.css (frame and pins), dialog.css and close.css. */
+.sk-drawer-viewport {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sk-card.sk-dialog.sk-drawer {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform 0.25s ease-out;
+  touch-action: none;
+}
+.sk-drawer__body {
+  box-sizing: border-box;
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 30px 34px 36px;
+  touch-action: auto;
+}
+.sk-drawer > .sk-close ~ .sk-drawer__body > .sk-card__title {
+  padding-inline-end: 36px;
+}
+.sk-card.sk-dialog.sk-drawer[data-swiping] {
+  transition: none;
+  user-select: none;
+}
+.sk-card.sk-dialog.sk-drawer[data-starting-style],
+.sk-card.sk-dialog.sk-drawer[data-ending-style] {
+  opacity: 1;
+  transform: translateY(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-card.sk-dialog.sk-drawer {
+    transition: none;
+  }
+}

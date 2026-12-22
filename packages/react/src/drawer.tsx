@@ -1,0 +1,58 @@
+import { Drawer as Base } from '@base-ui/react/drawer';
+import type { ComponentProps } from 'react';
+import { CloseArt } from './close';
+
+export const Drawer = Base.Root;
+export const DrawerTrigger = Base.Trigger;
+export const DrawerClose = Base.Close;
+
+const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+type Styled<T> = Omit<T, 'className'> & { className?: string };
+
+export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  rough?: 1 | 2 | 3;
+  showClose?: boolean;
+  closeLabel?: string;
+};
+
+/** Slides up from the bottom; drag it down to dismiss. For the sides, use Sheet. */
+export function DrawerContent({
+  rough,
+  showClose = true,
+  closeLabel = '關閉',
+  className,
+  children,
+  ...props
+}: DrawerContentProps) {
+  return (
+    <Base.Portal>
+      <Base.Backdrop className="sk-dialog-backdrop" />
+      <Base.Viewport className="sk-drawer-viewport">
+        <Base.Popup
+          {...props}
+          data-rough={rough}
+          className={cx('sk-card', 'sk-dialog', 'sk-drawer', className)}
+        >
+          <span className="sk-dialog__pin" aria-hidden="true" />
+          {showClose && (
+            <Base.Close className="sk-close sk-framed" aria-label={closeLabel}>
+              <CloseArt />
+            </Base.Close>
+          )}
+          <Base.Content className="sk-drawer__body">{children}</Base.Content>
+        </Base.Popup>
+      </Base.Viewport>
+    </Base.Portal>
+  );
+}
+
+export function DrawerTitle({ className, ...props }: Styled<ComponentProps<typeof Base.Title>>) {
+  return <Base.Title {...props} className={cx('sk-card__title', className)} />;
+}
+
+export function DrawerDescription({
+  className,
+  ...props
+}: Styled<ComponentProps<typeof Base.Description>>) {
+  return <Base.Description {...props} className={cx('sk-card__description', className)} />;
+}

@@ -1,0 +1,31 @@
+/*
+ * Framework-free. Needs input.css, arrow.css, focus.css, select.css and dropdown-menu.css (list).
+ * DOM: div.sk-input.sk-combobox > input.sk-input__control + button.sk-combobox__trigger > span.sk-arrow
+ */
+.sk-combobox .sk-input__control {
+  width: calc(100% - 36px);
+}
+.sk-combobox__trigger {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sk-combobox__trigger:focus-visible {
+  outline: 2px solid var(--sk-focus);
+}
+.sk-combobox__empty {
+  padding: 6px 8px;
+  font-size: 14px;
+  opacity: 0.65;
+}
+.sk-combobox__empty:empty {
+  display: none;
+}

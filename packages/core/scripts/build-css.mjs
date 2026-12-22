@@ -391,6 +391,8 @@ for (const name of [
   'popover',
   'breadcrumb',
   'field',
+  'combobox',
+  'drawer',
   'pagination',
   'toggle',
   'table',
