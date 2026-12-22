@@ -8,6 +8,7 @@
     "./focus.css": "./dist/focus.css",
     "./button.css": "./dist/button.css",
     "./input.css": "./dist/input.css",
+    "./field.css": "./dist/field.css",
     "./card.css": "./dist/card.css",
     "./separator.css": "./dist/separator.css",
     "./badge.css": "./dist/badge.css",

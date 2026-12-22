@@ -28,9 +28,16 @@ import {
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Form,
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
+  Input,
   Popover,
   PopoverContent,
   PopoverDescription,
@@ -78,6 +85,22 @@ function RunningProgress() {
 export function Demos() {
   return (
     <>
+      <h2>表單與錯誤訊息</h2>
+      <Form style={{ maxWidth: 340 }}>
+        <FieldGroup>
+          <Field name="email">
+            <FieldLabel>電子郵件</FieldLabel>
+            <Input type="email" required placeholder="you@example.com" />
+            <FieldDescription>直接按送出可以看到錯誤訊息。</FieldDescription>
+            <FieldError match="valueMissing">請填電子郵件。</FieldError>
+            <FieldError match="typeMismatch">電子郵件的格式不對。</FieldError>
+          </Field>
+          <div>
+            <Button type="submit">送出</Button>
+          </div>
+        </FieldGroup>
+      </Form>
+
       <h2>勾選、單選、開關</h2>
       {ROUGH.map((rough) => (
         <div className="row" key={rough}>

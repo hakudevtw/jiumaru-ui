@@ -52,3 +52,20 @@ export const Stepped: Story = {
     );
   },
 };
+export const Range: Story = {
+  args: {
+    defaultValue: [20, 70] as never,
+    thumbLabels: ['最低價', '最高價'],
+    'aria-label': '價格',
+  },
+  play: async ({ canvas }) => {
+    const low = canvas.getByRole('slider', { name: '最低價' });
+    const high = canvas.getByRole('slider', { name: '最高價' });
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(low).toHaveAttribute('aria-valuenow', '21');
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(high).toHaveAttribute('aria-valuenow', '69');
+  },
+};

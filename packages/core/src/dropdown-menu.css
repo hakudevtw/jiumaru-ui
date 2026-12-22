@@ -55,6 +55,21 @@
 .sk-menu__item--destructive {
   color: var(--sk-bad-text);
 }
+.sk-menu__list {
+  max-height: calc(var(--available-height) - 24px);
+  overflow-y: auto;
+}
+.sk-menu__item.sk-menu__choice {
+  padding-inline-end: 34px;
+}
+.sk-menu__tick {
+  position: absolute;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  background: var(--sk-ink);
+  mask: var(--sk-menu-tick) 0 0 / 100% 100% no-repeat;
+}
 .sk-menu__more {
   margin-inline-start: auto;
 }
@@ -67,6 +82,10 @@
   margin: 4px 0;
 }
 @media (forced-colors: active) {
+  .sk-menu__tick {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
   .sk-menu__item[data-highlighted] {
     outline: 2px solid Highlight;
   }

@@ -46,7 +46,11 @@ const openAndClose: Story['play'] = async ({ canvas }) => {
   await waitFor(() => expect(dialog).not.toBeInTheDocument());
 };
 
-export const Default: Story = { play: openAndClose };
+// only the sheet has sides
+export const Default: Story = {
+  argTypes: { side: { table: { disable: true } } },
+  play: openAndClose,
+};
 
 export const FromTheSide: Story = {
   render: ({ rough, showClose, modal, side }) => (

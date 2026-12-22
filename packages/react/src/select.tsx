@@ -56,7 +56,7 @@ export function SelectItem({
   return (
     <Base.Item {...props} className={cx('sk-menu__item', 'sk-select__item', className)}>
       <Base.ItemText>{children}</Base.ItemText>
-      <Base.ItemIndicator className="sk-select__tick" />
+      <Base.ItemIndicator className="sk-menu__tick" />
     </Base.Item>
   );
 }

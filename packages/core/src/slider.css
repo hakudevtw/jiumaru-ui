@@ -75,10 +75,10 @@
   --r3: linear-gradient(#0000 0 0);
 }
 
-.sk-slider__control:active:not([data-disabled]) .sk-slider__thumb {
+.sk-slider__control:active:not([data-disabled]) .sk-slider__thumb:focus-within {
   margin: 2px 0 0 1px;
 }
-.sk-slider__control:active:not([data-disabled]) .sk-slider__rough {
+.sk-slider__control:active:not([data-disabled]) .sk-slider__thumb:focus-within .sk-slider__rough {
   visibility: hidden;
 }
 .sk-slider[data-disabled] {

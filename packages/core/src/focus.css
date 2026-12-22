@@ -14,7 +14,8 @@
 .sk-textarea::before,
 .sk-tabs__tab::after,
 .sk-breadcrumb__link::after,
-.sk-framed::after {
+.sk-framed::after,
+.sk-tabs__panel::before {
   content: '';
   position: absolute;
   inset: -6px;
@@ -25,11 +26,13 @@
   mask-composite: var(--sk-focus-composite);
   transition: --sk-sweep 0.25s ease-out;
 }
-.sk-input::before {
-  inset: -12px -14px -14px;
+/* the button drawings stop short of the right and bottom edges, so the frame does too */
+.sk-btn__ring {
+  inset: -6px -4px -4.5px -6px;
 }
+.sk-input::before,
 .sk-textarea::before {
-  inset: -16px -18px;
+  inset: -8px -9px;
 }
 .sk-tabs__tab::after {
   inset: -2px -8px;
@@ -46,6 +49,7 @@
 .sk-tabs__tab:focus-visible::after,
 .sk-breadcrumb__link:focus-visible::after,
 .sk-framed:focus-visible::after,
+.sk-tabs__panel:focus-visible::before,
 .sk-select:focus-visible::before {
   --sk-sweep: 360deg;
 }
@@ -55,6 +59,7 @@
 .sk-tabs__tab:focus-visible,
 .sk-breadcrumb__link:focus-visible,
 .sk-framed:focus-visible,
+.sk-tabs__panel:focus-visible,
 .sk-select:focus-visible {
   outline: none;
 }
@@ -65,8 +70,12 @@
   background: var(--sk-bad);
   transition-duration: 0.35s;
 }
-.sk-input:has(> [aria-invalid='true'], > [data-invalid])::before {
-  inset: -12px -14px -10px;
+
+/* the other controls say so on themselves rather than on a child */
+.sk-framed:is([data-invalid], [aria-invalid='true'])::after,
+.sk-select:is([data-invalid], [aria-invalid='true'])::before {
+  --sk-sweep: 360deg;
+  background: var(--sk-bad);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,7 +85,8 @@
   .sk-textarea::before,
   .sk-tabs__tab::after,
   .sk-breadcrumb__link::after,
-  .sk-framed::after {
+  .sk-framed::after,
+  .sk-tabs__panel::before {
     transition: none;
   }
 }
@@ -87,7 +97,8 @@
   .sk-textarea::before,
   .sk-tabs__tab::after,
   .sk-breadcrumb__link::after,
-  .sk-framed::after {
+  .sk-framed::after,
+  .sk-tabs__panel::before {
     background: CanvasText;
   }
 }

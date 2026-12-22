@@ -43,17 +43,3 @@
   padding: 6px 34px 6px 8px;
   font-size: 15px;
 }
-.sk-select__tick {
-  position: absolute;
-  right: 8px;
-  width: 18px;
-  height: 18px;
-  background: var(--sk-ink);
-  mask: var(--sk-select-tick) 0 0 / 100% 100% no-repeat;
-}
-@media (forced-colors: active) {
-  .sk-select__tick {
-    background: CanvasText;
-    forced-color-adjust: none;
-  }
-}

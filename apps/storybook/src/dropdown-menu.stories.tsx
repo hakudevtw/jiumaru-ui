@@ -3,6 +3,9 @@ import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
 import {
   Button,
   DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -109,5 +112,59 @@ export const Submenu: Story = {
     share.focus();
     await userEvent.keyboard('{ArrowRight}');
     await waitFor(() => expect(screen.getByRole('menuitem', { name: '複製連結' })).toBeVisible());
+  },
+};
+
+export const Choices: Story = {
+  render: () => (
+    <div style={{ padding: '40px 200px 260px' }}>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button />}>顯示</DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          <DropdownMenuCheckboxItem defaultChecked>價格</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem>庫存</DropdownMenuCheckboxItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuRadioGroup defaultValue="new">
+            <DropdownMenuRadioItem value="new">最新</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="cheap">最便宜</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: '顯示' }));
+    const stock = await screen.findByRole('menuitemcheckbox', { name: '庫存' });
+    await userEvent.click(stock);
+    await expect(stock).toHaveAttribute('aria-checked', 'true');
+    const cheap = screen.getByRole('menuitemradio', { name: '最便宜' });
+    await userEvent.click(cheap);
+    await expect(cheap).toHaveAttribute('aria-checked', 'true');
+    // without the drawing the tick would be a solid block
+    await expect(getComputedStyle(cheap.querySelector('.sk-menu__tick')!).maskImage).toContain(
+      'url(',
+    );
+  },
+};
+
+export const Long: Story = {
+  render: () => (
+    <div style={{ padding: '40px 200px 260px' }}>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button />}>攤位</DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          {Array.from({ length: 40 }, (_, i) => (
+            <DropdownMenuItem key={i}>攤位 {i + 1}</DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: '攤位' }));
+    const menu = await screen.findByRole('menu');
+    const list = menu.querySelector('.sk-menu__list')!;
+    await waitFor(() => expect(list.scrollHeight).toBeGreaterThan(list.clientHeight));
+    await expect(menu.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
   },
 };

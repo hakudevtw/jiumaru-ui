@@ -1,0 +1,64 @@
+/*
+ * Framework-free. Needs input.css (label) and focus.css (red frame). DOM:
+ *   div.sk-field[data-layout] > label.sk-label + control + p.sk-field__description + div.sk-field__error
+ */
+.sk-field,
+.sk-fieldset {
+  display: flex;
+  flex-direction: column;
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+/* enough room that the focus frame clears the label and the message */
+.sk-field {
+  align-items: flex-start;
+  gap: 8px;
+}
+.sk-field > :is(.sk-input, .sk-textarea) {
+  align-self: stretch;
+}
+.sk-field > .sk-label + :is(.sk-input, .sk-textarea) {
+  margin-top: 0;
+}
+.sk-field[data-layout='horizontal'] {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.sk-field__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.sk-field__description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+.sk-field__error {
+  color: var(--sk-bad-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sk-field[data-invalid] .sk-label {
+  color: var(--sk-bad-text);
+}
+.sk-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sk-fieldset {
+  gap: 12px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sk-fieldset__legend {
+  font-size: 15px;
+  font-weight: 700;
+}

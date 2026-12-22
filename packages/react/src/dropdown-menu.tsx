@@ -16,7 +16,7 @@ export type DropdownMenuContentProps = Styled<ComponentProps<typeof Base.Popup>>
   PositionerProps & { rough?: 1 | 2 | 3 };
 
 export function DropdownMenuContent(all: DropdownMenuContentProps) {
-  const [positioner, { rough, className, ...props }] = splitPositioner(all);
+  const [positioner, { rough, className, children, ...props }] = splitPositioner(all);
   return (
     <Base.Portal>
       <Base.Positioner
@@ -24,7 +24,10 @@ export function DropdownMenuContent(all: DropdownMenuContentProps) {
         sideOffset={positioner.sideOffset ?? 6}
         className="sk-popup-positioner"
       >
-        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-menu', className)} />
+        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-menu', className)}>
+          {/* scrolls inside the frame, which stays put */}
+          <div className="sk-menu__list">{children}</div>
+        </Base.Popup>
       </Base.Positioner>
     </Base.Portal>
   );
@@ -48,6 +51,37 @@ export function DropdownMenuLinkItem({
   ...props
 }: Styled<ComponentProps<typeof Base.LinkItem>> & ItemVariant) {
   return <Base.LinkItem {...props} className={itemClass(variant, className)} />;
+}
+
+export function DropdownMenuCheckboxItem({
+  className,
+  children,
+  ...props
+}: Styled<ComponentProps<typeof Base.CheckboxItem>>) {
+  return (
+    <Base.CheckboxItem
+      {...props}
+      className={itemClass('default', cx('sk-menu__choice', className))}
+    >
+      {children}
+      <Base.CheckboxItemIndicator className="sk-menu__tick" />
+    </Base.CheckboxItem>
+  );
+}
+
+export const DropdownMenuRadioGroup = Base.RadioGroup;
+
+export function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: Styled<ComponentProps<typeof Base.RadioItem>>) {
+  return (
+    <Base.RadioItem {...props} className={itemClass('default', cx('sk-menu__choice', className))}>
+      {children}
+      <Base.RadioItemIndicator className="sk-menu__tick" />
+    </Base.RadioItem>
+  );
 }
 
 export function DropdownMenuSubTrigger({

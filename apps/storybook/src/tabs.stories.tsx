@@ -59,5 +59,10 @@ export const SwitchesPanels: Story = {
     await waitFor(() => expect(canvas.getByRole('tabpanel')).toHaveTextContent('二十個手作攤位'));
     // without the drawing the highlighter would be a solid block
     await expect(getComputedStyle(stalls, '::before').maskImage).toContain('url(');
+    // the panel takes the same hand-drawn focus frame as everything else
+    await userEvent.tab();
+    const panel = canvas.getByRole('tabpanel');
+    await expect(panel).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(panel, '::before').maskImage).toContain('360deg'));
   },
 };

@@ -8,7 +8,8 @@
   align-items: center;
   justify-content: center;
   height: 41px;
-  padding: 0 22px 6px 18px;
+  /* centred on the drawn box, which stops short of the right and bottom edges */
+  padding: 0 22px 2px 20px;
   border: 0;
   background: none;
   color: var(--sk-ink);
@@ -58,13 +59,13 @@
 }
 .sk-btn--sm {
   height: 39.6px;
-  padding: 0 18px 5px 15px;
+  padding: 0 18px 3px 17px;
   font-size: 14px;
   --sk-cap: 16.5px;
 }
 .sk-btn--lg {
   height: 47px;
-  padding: 0 28px 7px 22px;
+  padding: 0 28px 3px 24px;
   font-size: 16px;
   --sk-cap: 16.8px;
 }

@@ -13,7 +13,7 @@
 
 /* room for the focus / invalid frame, which reaches above the field */
 .sk-label + :is(.sk-input, .sk-textarea) {
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .sk-input,

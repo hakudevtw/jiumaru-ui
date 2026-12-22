@@ -1,28 +1,46 @@
 import { Slider as Base } from '@base-ui/react/slider';
 import type { ComponentProps } from 'react';
 
-export type SliderProps = Omit<
-  ComponentProps<typeof Base.Root<number>>,
+export type SliderProps<Value extends number | readonly number[] = number> = Omit<
+  ComponentProps<typeof Base.Root<Value>>,
   'className' | 'children' | 'orientation'
 > & {
   rough?: 1 | 2 | 3;
   className?: string;
+  /** Names each thumb of a range; `aria-label` then names the pair. */
+  thumbLabels?: readonly string[];
 };
 
-/** Single thumb, horizontal. Name it with `aria-label`. */
-export function Slider({ rough, className, 'aria-label': label, ...props }: SliderProps) {
+/** Horizontal; an array value makes it a range. Name it with `aria-label`. */
+export function Slider<Value extends number | readonly number[] = number>({
+  rough,
+  className,
+  thumbLabels,
+  'aria-label': label,
+  ...props
+}: SliderProps<Value>) {
+  const initial: unknown = props.value ?? props.defaultValue;
+  const count = Array.isArray(initial) ? initial.length : 1;
   return (
     <Base.Root
-      {...props}
+      {...(props as ComponentProps<typeof Base.Root>)}
+      aria-label={count > 1 ? label : undefined}
       data-rough={rough}
       className={['sk-slider', className].filter(Boolean).join(' ')}
     >
       <Base.Control className="sk-slider__control">
         <Base.Track className="sk-slider__track">
-          <Base.Thumb className="sk-slider__thumb" aria-label={label}>
-            <span className="sk-slider__rough" aria-hidden="true" />
-            <span className="sk-slider__ring" aria-hidden="true" />
-          </Base.Thumb>
+          {Array.from({ length: count }, (_, index) => (
+            <Base.Thumb
+              key={index}
+              index={index}
+              className="sk-slider__thumb"
+              aria-label={thumbLabels?.[index] ?? label}
+            >
+              <span className="sk-slider__rough" aria-hidden="true" />
+              <span className="sk-slider__ring" aria-hidden="true" />
+            </Base.Thumb>
+          ))}
         </Base.Track>
       </Base.Control>
     </Base.Root>

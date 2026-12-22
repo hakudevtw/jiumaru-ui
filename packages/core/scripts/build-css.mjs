@@ -361,7 +361,9 @@ emit(
   }),
   [],
 );
-emit('select', art({ 'select-tick': ['checkbox-1-checked-rough-1'] }), []);
+emit('select', [], []);
+// shared by the menu's checkbox and radio items and by select
+emit('dropdown-menu', art({ 'menu-tick': ['checkbox-1-checked-rough-1'] }), []);
 
 emit(
   'spark',
@@ -387,8 +389,8 @@ emit(
 for (const name of [
   'tokens',
   'popover',
-  'dropdown-menu',
   'breadcrumb',
+  'field',
   'pagination',
   'toggle',
   'table',
