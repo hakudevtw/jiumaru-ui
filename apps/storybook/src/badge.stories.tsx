@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Badge } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Badge',
   component: Badge,
   argTypes: {
     variant: {

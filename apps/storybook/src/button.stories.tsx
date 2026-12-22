@@ -3,6 +3,7 @@ import { expect, fn } from 'storybook/test';
 import { Button } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Button',
   component: Button,
   args: { children: '按鈕', onClick: fn() },
   argTypes: {

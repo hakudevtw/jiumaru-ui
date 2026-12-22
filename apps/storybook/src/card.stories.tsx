@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Card, CardDescription, CardTitle } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Card',
   component: Card,
   argTypes: { rough: { control: 'inline-radio', options: [1, 2, 3] } },
   render: (args) => (

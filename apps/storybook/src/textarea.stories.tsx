@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Label, Textarea } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Textarea',
   component: Textarea,
   args: { id: 'bio' },
   argTypes: {

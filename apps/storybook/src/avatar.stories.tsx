@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Avatar } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Avatar',
   component: Avatar,
   argTypes: {
     rough: { control: 'inline-radio', options: [1, 2, 3] },

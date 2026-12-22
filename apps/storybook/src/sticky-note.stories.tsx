@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { StickyNote, Tape } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Sticky Note',
   component: StickyNote,
   argTypes: { rough: { control: 'inline-radio', options: [1, 2, 3] } },
   render: (args) => (

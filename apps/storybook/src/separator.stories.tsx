@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Separator } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Separator',
   component: Separator,
   argTypes: {
     variant: { control: 'inline-radio', options: ['solid', 'dashed', 'dotted'] },

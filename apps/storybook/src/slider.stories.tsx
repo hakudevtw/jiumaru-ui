@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import { Slider } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Slider',
   component: Slider,
   argTypes: {
     rough: { control: 'inline-radio', options: [1, 2, 3] },

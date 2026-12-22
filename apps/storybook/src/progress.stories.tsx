@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Progress } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Progress',
   component: Progress,
   argTypes: {
     rough: { control: 'inline-radio', options: [1, 2, 3] },

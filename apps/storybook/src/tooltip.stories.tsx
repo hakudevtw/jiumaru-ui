@@ -3,6 +3,7 @@ import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Tooltip',
   component: TooltipContent,
   argTypes: {
     rough: { control: 'inline-radio', options: [1, 2, 3] },

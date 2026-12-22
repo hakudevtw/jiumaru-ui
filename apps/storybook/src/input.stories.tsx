@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Input, Label } from '@tegaki-ui/react';
 
 const meta = {
+  title: 'Input',
   component: Input,
   args: { id: 'email', placeholder: 'you@example.com' },
   argTypes: {
