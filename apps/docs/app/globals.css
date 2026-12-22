@@ -784,3 +784,15 @@ html[lang='zh-Hant'] body {
   flex: 1;
   min-width: 0;
 }
+.site-header__github {
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  /* the menu carries it instead */
+  .site-header__github {
+    display: none;
+  }
+}

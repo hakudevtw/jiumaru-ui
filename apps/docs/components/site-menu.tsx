@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { REPO_URL } from '../lib/repo';
 import { ComponentLinks } from './sidebar';
 import { SiteSearch } from './site-search';
 
@@ -35,6 +36,11 @@ export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] 
                 </Link>
               </span>
             ))}
+            <span>
+              <a href={REPO_URL} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            </span>
             <ComponentLinks lang={lang} />
           </nav>
         </SheetContent>

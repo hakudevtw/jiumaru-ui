@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+import { REPO_URL } from '../lib/repo';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
@@ -53,6 +54,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       </nav>
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
+        <a className="site-header__github" href={REPO_URL} target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button variant="ghost" size="sm" aria-label={t.language} />}
