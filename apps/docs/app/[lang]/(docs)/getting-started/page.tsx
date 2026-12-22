@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
+import { InlineCode } from '../../../../components/inline-code';
 import { say } from '../../../../lib/demo-words';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
@@ -62,12 +63,16 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
         </li>
         <li>
           <strong>{t.use}</strong>
-          <p>{t.useCss}</p>
+          <p>
+            <InlineCode text={t.useCss} />
+          </p>
           {code(usage(say(lang)('Save')))}
         </li>
       </ol>
       <h2>{t.theme}</h2>
-      <p>{t.themeText}</p>
+      <p>
+        <InlineCode text={t.themeText} />
+      </p>
       <p>
         <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
       </p>
@@ -101,7 +106,9 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       </div>
       <ol className="steps">
         <li>
-          <strong>{t.fontsLoad}</strong>
+          <strong>
+            <InlineCode text={t.fontsLoad} />
+          </strong>
           {code(LOAD_FONTS, 'html')}
         </li>
         <li>

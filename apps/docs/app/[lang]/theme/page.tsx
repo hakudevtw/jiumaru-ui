@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/theme'>): 
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = STRINGS[lang];
-  return pageMetadata(lang, '/theme', t.theme, t.themeText);
+  return pageMetadata(lang, '/theme', t.theme, t.themeText.replaceAll('`', ''));
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/theme'>) {

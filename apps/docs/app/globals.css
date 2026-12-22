@@ -584,7 +584,8 @@ html[lang='zh-Hant'] body {
 }
 /* a value you would type is set off from the words around it */
 .props code,
-.doc article p code {
+p code,
+strong code {
   padding: 2px 6px;
   border-radius: 5px;
   background: color-mix(in srgb, var(--sk-ink) 7%, transparent);

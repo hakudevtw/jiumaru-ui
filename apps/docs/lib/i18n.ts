@@ -12,7 +12,7 @@ export const isLang = (value: string): value is Lang =>
 const zh = {
   themeOpen: '試試看並複製 CSS',
   useCss:
-    '元件需要的 CSS 會自動載入。Next.js 只會帶用到的；其他打包工具請改從單一元件匯入，例如 @tegaki-ui/react/button，否則會帶進全部 CSS。',
+    '元件需要的 CSS 會自動載入。Next.js 只會帶用到的；其他打包工具請改從單一元件匯入，例如 `@tegaki-ui/react/button`，否則會帶進全部 CSS。',
   installNote: '引入元件就好，需要的 CSS 會一起載入。',
   language: '切換語言',
   goodFor: '適合用在',
@@ -55,11 +55,11 @@ const zh = {
   theme: '主題',
   light: '淺色',
   dark: '深色',
-  themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 :root 覆寫即可；深色模式加上 .dark。',
+  themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 `:root` 覆寫即可；深色模式加上 `.dark`。',
   fonts: '字型',
   fontsText:
     '套件不含字型檔。四種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好。',
-  fontsLoad: '載入字型：貼到 <head>',
+  fontsLoad: '載入字型：貼到 `<head>`',
   fontsChange: '想換字型才需要：覆寫 CSS 變數',
   fontsLang: '語言',
   fontsName: '字型',
@@ -87,7 +87,7 @@ export type Strings = typeof zh;
 const en: Strings = {
   themeOpen: 'Try it and copy the CSS',
   useCss:
-    'Each component brings its own CSS. Next.js ships only what you use; with other bundlers import one component at a time, such as @tegaki-ui/react/button, or all the CSS comes along.',
+    'Each component brings its own CSS. Next.js ships only what you use; with other bundlers import one component at a time, such as `@tegaki-ui/react/button`, or all the CSS comes along.',
   installNote: 'Import the component; the CSS it needs comes with it.',
   language: 'Language',
   goodFor: 'Use it for',
@@ -132,11 +132,11 @@ const en: Strings = {
   light: 'Light',
   dark: 'Dark',
   themeText:
-    'Colours, fonts, letter spacing and sizes are CSS variables: override them on :root. Add .dark for dark mode.',
+    'Colours, fonts, letter spacing and sizes are CSS variables: override them on `:root`. Add `.dark` for dark mode.',
   fonts: 'Fonts',
   fontsText:
     'The package has no font files. All four are free on Google Fonts and the lang attribute picks between them; two steps set them up.',
-  fontsLoad: 'Load the fonts: paste into <head>',
+  fontsLoad: 'Load the fonts: paste into `<head>`',
   fontsChange: 'Only to use other fonts: override the variables',
   fontsLang: 'Language',
   fontsName: 'Font',
@@ -163,7 +163,7 @@ const en: Strings = {
 const ja: Strings = {
   themeOpen: '試して CSS をコピー',
   useCss:
-    '必要な CSS はコンポーネントと一緒に読み込まれます。Next.js は使う分だけを含めます。他のバンドラーでは @tegaki-ui/react/button のように個別に読み込んでください。そうしないと全 CSS が含まれます。',
+    '必要な CSS はコンポーネントと一緒に読み込まれます。Next.js は使う分だけを含めます。他のバンドラーでは `@tegaki-ui/react/button` のように個別に読み込んでください。そうしないと全 CSS が含まれます。',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります。',
   language: '言語',
   goodFor: '向いている場面',
@@ -212,11 +212,11 @@ const ja: Strings = {
   light: 'ライト',
   dark: 'ダーク',
   themeText:
-    '色、フォント、字間、サイズは CSS 変数です。:root で上書きできます。ダークモードは .dark を付けます。',
+    '色、フォント、字間、サイズは CSS 変数です。`:root` で上書きできます。ダークモードは `.dark` を付けます。',
   fonts: 'フォント',
   fontsText:
     'パッケージにフォントは含まれません。4 つとも Google Fonts の無料フォントで、lang 属性により自動で切り替わります。次の 2 手順で設定できます。',
-  fontsLoad: '読み込む：<head> に貼る',
+  fontsLoad: '読み込む：`<head>` に貼る',
   fontsChange: '別のフォントを使う場合のみ：CSS 変数を上書き',
   fontsLang: '言語',
   fontsName: 'フォント',
@@ -243,7 +243,7 @@ const ja: Strings = {
 const ko: Strings = {
   themeOpen: '직접 해 보고 CSS 복사',
   useCss:
-    '컴포넌트에 필요한 CSS는 함께 불러옵니다. Next.js는 사용한 것만 포함합니다. 다른 번들러에서는 @tegaki-ui/react/button처럼 하나씩 가져오세요. 그렇지 않으면 모든 CSS가 포함됩니다.',
+    '컴포넌트에 필요한 CSS는 함께 불러옵니다. Next.js는 사용한 것만 포함합니다. 다른 번들러에서는 `@tegaki-ui/react/button`처럼 하나씩 가져오세요. 그렇지 않으면 모든 CSS가 포함됩니다.',
   installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다.',
   language: '언어 변경',
   goodFor: '이럴 때 사용합니다',
@@ -288,11 +288,11 @@ const ko: Strings = {
   light: '라이트',
   dark: '다크',
   themeText:
-    '색상, 글꼴, 자간, 크기는 모두 CSS 변수입니다. :root에서 덮어쓰세요. 다크 모드는 .dark를 추가합니다.',
+    '색상, 글꼴, 자간, 크기는 모두 CSS 변수입니다. `:root`에서 덮어쓰세요. 다크 모드는 `.dark`를 추가합니다.',
   fonts: '글꼴',
   fontsText:
     '패키지에는 글꼴 파일이 없습니다. 모두 Google Fonts의 무료 글꼴이며 lang 속성에 따라 자동으로 바뀝니다. 아래 두 단계로 설정합니다.',
-  fontsLoad: '글꼴 불러오기: <head>에 붙여 넣기',
+  fontsLoad: '글꼴 불러오기: `<head>`에 붙여 넣기',
   fontsChange: '다른 글꼴을 쓸 때만: CSS 변수 덮어쓰기',
   fontsLang: '언어',
   fontsName: '글꼴',

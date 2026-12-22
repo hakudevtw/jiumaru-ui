@@ -23,6 +23,7 @@ import {
 } from '@tegaki-ui/react';
 import { useState, type CSSProperties } from 'react';
 import { say } from '../lib/demo-words';
+import { InlineCode } from './inline-code';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
@@ -85,7 +86,7 @@ const STEPS = {
     '語言與字型',
     '照這三步做',
     '引入元件（CSS 會一起載入）',
-    '把字型貼到 <head>',
+    '把字型貼到 `<head>`',
     '把這段加進你的 CSS',
     '系統字型不用載入，這步可以跳過。',
   ],
@@ -93,7 +94,7 @@ const STEPS = {
     'Languages and fonts',
     'Three steps to set up',
     'Import a component; its CSS comes with it',
-    'Paste the fonts into <head>',
+    'Paste the fonts into `<head>`',
     'Add this to your CSS',
     'System fonts need no loading, so skip this step.',
   ],
@@ -101,7 +102,7 @@ const STEPS = {
     '言語とフォント',
     '3 ステップで設定',
     'コンポーネントを読み込む（CSS も一緒に入ります）',
-    'フォントを <head> に貼る',
+    'フォントを `<head>` に貼る',
     'この CSS を追加する',
     'システムフォントは読み込み不要です。',
   ],
@@ -109,7 +110,7 @@ const STEPS = {
     '언어와 글꼴',
     '세 단계로 설정',
     '컴포넌트 가져오기(CSS도 함께 들어옵니다)',
-    '글꼴을 <head>에 붙여 넣기',
+    '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
     '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다.',
   ],
@@ -206,7 +207,9 @@ export function ThemePanel({
     >
       <aside className="theme__side">
         <h1>{title}</h1>
-        <p>{text}</p>
+        <p>
+          <InlineCode text={text} />
+        </p>
         <div className="row">
           <Button onClick={() => reset(false)}>{light}</Button>
           <Button onClick={() => reset(true)}>{dark}</Button>
@@ -352,7 +355,9 @@ export function ThemePanel({
             <CodeBlock code={usage(t('Save'))} copy={copy} copied={copied} />
           </li>
           <li>
-            <strong>{linkT}</strong>
+            <strong>
+              <InlineCode text={linkT} />
+            </strong>
             {families.length ? (
               <CodeBlock code={link} label="html" copy={copy} copied={copied} />
             ) : (
