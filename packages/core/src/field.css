@@ -49,7 +49,7 @@
 .sk-field-group {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--sk-field-gap);
 }
 .sk-fieldset {
   gap: 12px;

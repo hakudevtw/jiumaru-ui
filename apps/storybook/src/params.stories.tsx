@@ -324,6 +324,10 @@ export const Values: Story = {
       mounted(<ui.Button size={size}>a</ui.Button>, '.sk-btn', (el) => el.offsetHeight);
     await expect(await tall('sm')).toBeLessThan(await tall('default'));
     await expect(await tall('lg')).toBeGreaterThan(await tall('default'));
+    // sizes follow the variables
+    document.documentElement.style.setProperty('--sk-control-height', '52px');
+    await expect(await tall('default')).toBe(52);
+    document.documentElement.style.removeProperty('--sk-control-height');
     for (const position of ['top-left', 'bottom-right'] as const) {
       await mounted(<Toasts position={position} />, '.sk-toast', async (el) => {
         const box = el.getBoundingClientRect();

@@ -7,13 +7,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 41px;
+  height: var(--sk-control-height);
   /* centred on the drawn box, which stops short of the right and bottom edges */
   padding: 0 22px 2px 20px;
   border: 0;
   background: none;
   color: var(--sk-ink);
-  font: 400 15px/1 var(--sk-font);
+  font: 400 var(--sk-control-text) / 1 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -58,15 +58,15 @@
     var(--c-r);
 }
 .sk-btn--sm {
-  height: 39.6px;
+  height: var(--sk-control-height-sm);
   padding: 0 18px 3px 17px;
-  font-size: 14px;
+  font-size: var(--sk-control-text-sm);
   --sk-cap: 16.5px;
 }
 .sk-btn--lg {
-  height: 47px;
+  height: var(--sk-control-height-lg);
   padding: 0 28px 3px 24px;
-  font-size: 16px;
+  font-size: var(--sk-control-text-lg);
   --sk-cap: 16.8px;
 }
 .sk-btn--primary {

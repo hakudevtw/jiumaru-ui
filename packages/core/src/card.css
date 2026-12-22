@@ -2,7 +2,7 @@
 
 .sk-card {
   position: relative;
-  padding: 26px 28px;
+  padding: var(--sk-card-padding);
   color: var(--sk-ink);
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);

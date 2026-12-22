@@ -24,6 +24,15 @@
   --sk-tape-black-dots: #fff;
   --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
   --sk-letter-spacing: 0.05em;
+  /* Sizes. The drawings stretch to fit, so large changes distort the line a little. */
+  --sk-control-height-sm: 39.6px;
+  --sk-control-height: 41px;
+  --sk-control-height-lg: 47px;
+  --sk-control-text-sm: 14px;
+  --sk-control-text: 15px;
+  --sk-control-text-lg: 16px;
+  --sk-card-padding: 26px 28px;
+  --sk-field-gap: 24px;
 }
 .dark {
   --sk-bg: #121212;
