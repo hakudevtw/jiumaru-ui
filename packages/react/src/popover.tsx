@@ -1,3 +1,6 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/popover.css';
 import { Popover as Base } from '@base-ui/react/popover';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';

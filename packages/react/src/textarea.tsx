@@ -1,3 +1,6 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/input.css';
+import '@tegaki-ui/core/focus.css';
 import { Field } from '@base-ui/react/field';
 import type { ComponentProps } from 'react';
 

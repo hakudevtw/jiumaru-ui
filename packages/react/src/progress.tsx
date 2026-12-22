@@ -1,3 +1,5 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/progress.css';
 import { Progress as Base } from '@base-ui/react/progress';
 import type { CSSProperties, ComponentProps } from 'react';
 

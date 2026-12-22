@@ -1,3 +1,7 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/alert-dialog.css';
+import '@tegaki-ui/core/focus.css';
 import { AlertDialog as Base } from '@base-ui/react/alert-dialog';
 import type { ComponentProps } from 'react';
 

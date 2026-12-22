@@ -12,7 +12,7 @@ import {
 
 export default function Example() {
   return (
-    <Form style={{ maxWidth: 340 }}>
+    <Form style={{ maxWidth: 340 }} onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
         <Field name="terms" orientation="horizontal">
           <Checkbox required />

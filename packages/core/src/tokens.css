@@ -2,66 +2,69 @@
  * Theme variables. Override them on :root (or any element); add .dark for the dark set.
  * No font is bundled or downloaded: --sk-font only names faces, load the ones you want.
  */
-:root {
-  --sk-bg: #fff;
-  --sk-ink: #111;
-  --sk-on-ink: #fff;
-  --sk-fill: #e0e0e0;
-  --sk-focus: #2563eb;
-  --sk-bad: #c62a29;
-  --sk-on-bad: #fff;
-  /* small red text, which needs more contrast than the lines on dark */
-  --sk-bad-text: #c62a29;
-  --sk-highlight: #ffd23f;
-  --sk-highlight-opacity: 0.65;
-  --sk-success: #55a17b;
-  --sk-warning: #c1870a;
-  --sk-info: #5897d5;
-  --sk-overlay: rgb(0 0 0 / 0.42);
-  --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.12), 0 1px 4px rgb(0 0 0 / 0.08);
-  /* the black tape turns inside out on dark, or it disappears */
-  --sk-tape-black: #111;
-  --sk-tape-black-dots: #fff;
-  --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
-  --sk-letter-spacing: 0.05em;
-  /* Sizes. The drawings stretch to fit, so large changes distort the line a little. */
-  --sk-control-height-sm: 39.6px;
-  --sk-control-height: 41px;
-  --sk-control-height-lg: 47px;
-  --sk-control-text-sm: 14px;
-  --sk-control-text: 15px;
-  --sk-control-text-lg: 16px;
-  --sk-card-padding: 26px 28px;
-  --sk-field-gap: 24px;
-}
-.dark {
-  --sk-bg: #121212;
-  --sk-ink: #ededed;
-  --sk-on-ink: #121212;
-  --sk-fill: #2d2d2d;
-  --sk-focus: #6ea8ff;
-  --sk-bad-text: #e05a59;
-  --sk-highlight: #e0a800;
-  --sk-highlight-opacity: 0.5;
-  --sk-success: #5ba881;
-  --sk-warning: #f7c965;
-  --sk-info: #83b2e0;
-  --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
-  --sk-tape-black: #fff;
-  --sk-tape-black-dots: #111;
-  color-scheme: dark;
-}
-/* :where() keeps these weaker than any override of your own */
-:where([lang|='zh']) {
-  --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
-  --sk-letter-spacing: 0.05em;
-}
-/* Chinese inside an English page falls through to the second face */
-:where([lang|='en']) {
-  --sk-font: 'Shantell Sans', 'LXGW WenKai Mono TC', cursive;
-  --sk-letter-spacing: normal;
-}
-:where([lang|='ja']) {
-  --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
-  --sk-letter-spacing: 0.02em;
+/* in a layer, so your own :root overrides win whatever order the files load in */
+@layer tegaki-tokens {
+  :root {
+    --sk-bg: #fff;
+    --sk-ink: #111;
+    --sk-on-ink: #fff;
+    --sk-fill: #e0e0e0;
+    --sk-focus: #2563eb;
+    --sk-bad: #c62a29;
+    --sk-on-bad: #fff;
+    /* small red text, which needs more contrast than the lines on dark */
+    --sk-bad-text: #c62a29;
+    --sk-highlight: #ffd23f;
+    --sk-highlight-opacity: 0.65;
+    --sk-success: #55a17b;
+    --sk-warning: #c1870a;
+    --sk-info: #5897d5;
+    --sk-overlay: rgb(0 0 0 / 0.42);
+    --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.12), 0 1px 4px rgb(0 0 0 / 0.08);
+    /* the black tape turns inside out on dark, or it disappears */
+    --sk-tape-black: #111;
+    --sk-tape-black-dots: #fff;
+    --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+    --sk-letter-spacing: 0.05em;
+    /* Sizes. The drawings stretch to fit, so large changes distort the line a little. */
+    --sk-control-height-sm: 39.6px;
+    --sk-control-height: 41px;
+    --sk-control-height-lg: 47px;
+    --sk-control-text-sm: 14px;
+    --sk-control-text: 15px;
+    --sk-control-text-lg: 16px;
+    --sk-card-padding: 26px 28px;
+    --sk-field-gap: 24px;
+  }
+  .dark {
+    --sk-bg: #121212;
+    --sk-ink: #ededed;
+    --sk-on-ink: #121212;
+    --sk-fill: #2d2d2d;
+    --sk-focus: #6ea8ff;
+    --sk-bad-text: #e05a59;
+    --sk-highlight: #e0a800;
+    --sk-highlight-opacity: 0.5;
+    --sk-success: #5ba881;
+    --sk-warning: #f7c965;
+    --sk-info: #83b2e0;
+    --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
+    --sk-tape-black: #fff;
+    --sk-tape-black-dots: #111;
+    color-scheme: dark;
+  }
+  /* :where() keeps these weaker than any override of your own */
+  :where([lang|='zh']) {
+    --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+    --sk-letter-spacing: 0.05em;
+  }
+  /* Chinese inside an English page falls through to the second face */
+  :where([lang|='en']) {
+    --sk-font: 'Shantell Sans', 'LXGW WenKai Mono TC', cursive;
+    --sk-letter-spacing: normal;
+  }
+  :where([lang|='ja']) {
+    --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
+    --sk-letter-spacing: 0.02em;
+  }
 }

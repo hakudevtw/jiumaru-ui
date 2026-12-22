@@ -9,11 +9,7 @@ const RUN = `pnpm install
 pnpm build
 pnpm docs:dev`;
 
-const USE = `import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/spark.css';
-import { Button } from '@tegaki-ui/react';
+const USE = `import { Button } from '@tegaki-ui/react';
 
 export default function App() {
   return <Button variant="primary">Save</Button>;
@@ -64,6 +60,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
         </li>
         <li>
           <strong>{t.use}</strong>
+          <p>{t.useCss}</p>
           {code(USE)}
         </li>
       </ol>

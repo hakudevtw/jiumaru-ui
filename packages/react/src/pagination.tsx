@@ -1,3 +1,7 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/button.css';
+import '@tegaki-ui/core/pagination.css';
+import '@tegaki-ui/core/focus.css';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from '@tegaki-ui/icons';

@@ -1,3 +1,5 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/avatar.css';
 import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
 import type { ComponentProps } from 'react';
 

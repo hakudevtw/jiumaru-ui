@@ -1,3 +1,6 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/input.css';
+import '@tegaki-ui/core/focus.css';
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { ComponentProps } from 'react';
 

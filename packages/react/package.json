@@ -3,12 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "types": "./dist/index.d.mts",
   "exports": {
-    ".": "./dist/index.mjs"
+    ".": "./dist/index.mjs",
+    "./*": "./dist/*.mjs"
   },
   "scripts": {
-    "build": "vp pack src/index.ts --dts"
+    "build": "vp pack src/index.ts src/*.tsx --dts --unbundle"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

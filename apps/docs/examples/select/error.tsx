@@ -15,7 +15,7 @@ import {
 
 export default function Example() {
   return (
-    <Form style={{ maxWidth: 240 }}>
+    <Form style={{ maxWidth: 240 }} onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
         <Field name="fruit">
           <FieldLabel>Fruit</FieldLabel>

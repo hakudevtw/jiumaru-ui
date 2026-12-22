@@ -604,3 +604,7 @@ html[lang='zh-Hant'] body {
   letter-spacing: normal;
   white-space: nowrap;
 }
+.doc .props + .steps,
+.page .props + .steps {
+  margin-top: 28px;
+}

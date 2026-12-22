@@ -3,7 +3,7 @@ import { Field, FieldDescription, FieldGroup, FieldLabel, Form, Input } from '@t
 
 export default function Example() {
   return (
-    <Form style={{ maxWidth: 340 }}>
+    <Form style={{ maxWidth: 340 }} onSubmit={(event) => event.preventDefault()}>
       <FieldGroup>
         <Field name="email">
           <FieldLabel>Email</FieldLabel>

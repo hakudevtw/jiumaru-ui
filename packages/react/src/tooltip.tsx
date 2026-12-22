@@ -1,9 +1,15 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/tooltip.css';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import type { ComponentProps } from 'react';
 
 export const TooltipProvider = Base.Provider;
 export const Tooltip = Base.Root;
-export const TooltipTrigger = Base.Trigger;
+
+/** Opens after 200ms; Base UI's 600ms reads as if nothing happened. */
+export function TooltipTrigger({ delay = 200, ...props }: ComponentProps<typeof Base.Trigger>) {
+  return <Base.Trigger {...props} delay={delay} />;
+}
 
 type PositionerProps = Pick<
   ComponentProps<typeof Base.Positioner>,

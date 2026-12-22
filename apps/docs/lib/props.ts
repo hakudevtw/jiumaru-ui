@@ -55,6 +55,7 @@ const drawerContent = of<P<'DrawerContent'>>('DrawerContent');
 const popoverContent = of<P<'PopoverContent'>>('PopoverContent');
 const hoverContent = of<P<'HoverCardContent'>>('HoverCardContent');
 const tooltipContent = of<P<'TooltipContent'>>('TooltipContent');
+const tooltipTrigger = of<P<'TooltipTrigger'>>('TooltipTrigger');
 const menuContent = of<P<'DropdownMenuContent'>>('DropdownMenuContent');
 const menuItem = of<P<'DropdownMenuItem'>>('DropdownMenuItem');
 const toaster = of<P<'Toaster'>>('Toaster');
@@ -231,6 +232,7 @@ export const PROPS: Record<string, Prop[]> = {
     hoverContent('rough', ROUGH),
   ],
   tooltip: [
+    tooltipTrigger('delay', 'number', '200'),
     tooltipContent('side', SIDE, "'top'"),
     tooltipContent('align', ALIGN, "'center'"),
     tooltipContent('sideOffset', 'number'),
@@ -278,6 +280,11 @@ export const baseUiUrl = (slug: string) =>
 const d = (zh: string, en: string, ja: string): Record<Lang, string> => ({ 'zh-Hant': zh, en, ja });
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  delay: {
+    'zh-Hant': '滑過多久才出現（毫秒）',
+    en: 'Hover time before it opens, in milliseconds',
+    ja: 'ホバーしてから表示するまでの時間（ミリ秒）',
+  },
   rough: d(
     '線條粗糙度，越大筆觸越多',
     'Roughness: higher adds pen strokes',

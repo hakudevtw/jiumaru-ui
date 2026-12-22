@@ -1,3 +1,6 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/radio.css';
+import '@tegaki-ui/core/focus.css';
 import { Radio as Base } from '@base-ui/react/radio';
 import { RadioGroup as BaseGroup } from '@base-ui/react/radio-group';
 import type { ComponentProps } from 'react';

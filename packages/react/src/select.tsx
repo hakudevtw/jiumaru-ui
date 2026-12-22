@@ -1,3 +1,10 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/input.css';
+import '@tegaki-ui/core/arrow.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/dropdown-menu.css';
+import '@tegaki-ui/core/select.css';
+import '@tegaki-ui/core/focus.css';
 import { Select as Base } from '@base-ui/react/select';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';

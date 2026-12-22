@@ -1,3 +1,5 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/tape.css';
 import type { ComponentProps } from 'react';
 
 export type TapeProps = ComponentProps<'span'> & {

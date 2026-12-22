@@ -1,3 +1,7 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/selected.css';
+import '@tegaki-ui/core/table.css';
 import type { ComponentProps } from 'react';
 
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

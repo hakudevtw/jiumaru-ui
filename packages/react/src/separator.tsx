@@ -1,3 +1,5 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/separator.css';
 import { Separator as BaseSeparator } from '@base-ui/react/separator';
 import type { ComponentProps } from 'react';
 

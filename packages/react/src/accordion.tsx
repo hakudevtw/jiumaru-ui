@@ -1,3 +1,8 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/arrow.css';
+import '@tegaki-ui/core/separator.css';
+import '@tegaki-ui/core/accordion.css';
+import '@tegaki-ui/core/focus.css';
 import { Accordion as Base } from '@base-ui/react/accordion';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';

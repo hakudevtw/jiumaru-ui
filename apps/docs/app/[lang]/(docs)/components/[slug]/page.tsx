@@ -41,10 +41,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
   const t = STRINGS[lang];
   const [main, ...rest] = EXAMPLES[slug];
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
-  const imports = [
-    `import { ${importedNames(sources).join(', ')} } from '@tegaki-ui/react';`,
-    ...['tokens', ...component.css].map((name) => `import '@tegaki-ui/core/${name}.css';`),
-  ].join('\n');
+  const imports = `import { ${importedNames(sources).join(', ')} } from '@tegaki-ui/react';`;
   const toc = [
     ['when', t.whenUse],
     ['install', t.install],
@@ -81,20 +78,8 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         </Callout>
 
         <h2 id="install">{t.install}</h2>
-        <ol className="steps">
-          <li>
-            <strong>{t.stepImport}</strong>
-            <CodeBlock code={imports.split('\n')[0]} copy={t.copy} copied={t.copied} />
-          </li>
-          <li>
-            <strong>{t.stepStyles}</strong>
-            <CodeBlock
-              code={imports.split('\n').slice(1).join('\n')}
-              copy={t.copy}
-              copied={t.copied}
-            />
-          </li>
-        </ol>
+        <p>{t.installNote}</p>
+        <CodeBlock code={imports} copy={t.copy} copied={t.copied} />
 
         {rest.length > 0 && <h2 id="examples">{t.examples}</h2>}
         {rest.map((key) => (

@@ -1,3 +1,8 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/selected.css';
+import '@tegaki-ui/core/tabs.css';
+import '@tegaki-ui/core/focus.css';
 import { Tabs as Base } from '@base-ui/react/tabs';
 import type { ComponentProps } from 'react';
 

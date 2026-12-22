@@ -1,3 +1,8 @@
+import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/separator.css';
+import '@tegaki-ui/core/selected.css';
+import '@tegaki-ui/core/dropdown-menu.css';
 import { Menu as Base } from '@base-ui/react/menu';
 import { ChevronRightIcon } from '@tegaki-ui/icons';
 import type { ComponentProps } from 'react';

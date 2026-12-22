@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./focus.css": "./dist/focus.css",
