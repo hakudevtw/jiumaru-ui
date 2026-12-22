@@ -1,0 +1,24 @@
+{
+  "name": "@tegaki-ui/icons",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./thin": "./dist/thin.mjs",
+    "./thick": "./dist/thick.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/generate.mjs && vp pack src/index.ts src/thin.ts src/thick.ts --dts"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "svgpath": "^2.6.0",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}

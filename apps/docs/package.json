@@ -8,7 +8,9 @@
     "start": "next start -p 3457"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@tegaki-ui/core": "workspace:*",
+    "@tegaki-ui/icons": "workspace:*",
     "@tegaki-ui/react": "workspace:*",
     "next": "^16.5.3",
     "react": "catalog:",
@@ -17,6 +19,7 @@
   "devDependencies": {
     "@types/node": "^24",
     "@types/react": "catalog:",
+    "@types/react-dom": "^19",
     "typescript": "~6.0.0"
   }
 }

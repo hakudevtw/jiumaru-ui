@@ -12,6 +12,7 @@ import {
   Tape,
   Textarea,
 } from '@tegaki-ui/react';
+import Link from 'next/link';
 import { Demos } from '../components/demos';
 import { ThemePanel } from '../components/theme-panel';
 
@@ -35,6 +36,9 @@ export default function Page() {
   return (
     <main>
       <h1>tegaki-ui</h1>
+      <p>
+        <Link href="/icons">Icon library →</Link>
+      </p>
       <ThemePanel />
       {([1, 2, 3] as const).map((rough) => (
         <section key={rough}>

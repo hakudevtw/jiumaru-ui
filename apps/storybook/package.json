@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@tegaki-ui/core": "workspace:*",
+    "@tegaki-ui/icons": "workspace:*",
     "@tegaki-ui/react": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"

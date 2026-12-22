@@ -34,3 +34,205 @@ h2 {
 .taped {
   padding: 20px 8px;
 }
+a {
+  color: inherit;
+}
+.icons-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.search {
+  width: 320px;
+  max-width: 100%;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+.status {
+  min-height: 1.5em;
+  font-size: 13px;
+}
+.icons,
+.dialog {
+  --line: color-mix(in srgb, var(--sk-ink) 9%, var(--sk-bg));
+  --soft: color-mix(in srgb, var(--sk-ink) 4%, var(--sk-bg));
+  --softer: color-mix(in srgb, var(--sk-ink) 9%, var(--sk-bg));
+  --muted: color-mix(in srgb, var(--sk-ink) 62%, var(--sk-bg));
+}
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 28px 24px;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.icons li button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  height: 144px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--sk-ink);
+  font-size: 34px;
+  transition: background-color 0.12s;
+}
+.icons li button:hover .tile {
+  background: color-mix(in srgb, var(--sk-ink) 5%, transparent);
+}
+.icons li button:focus-visible {
+  outline: none;
+}
+.icons li button:focus-visible .tile {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: -2px;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--sk-bg) 40%, transparent);
+  backdrop-filter: blur(6px);
+}
+.dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0 24px;
+  box-sizing: border-box;
+  width: min(720px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sk-bg) 78%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.14);
+  color: var(--sk-ink);
+}
+.backdrop,
+.dialog {
+  transition: opacity 0.15s;
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style],
+.dialog[data-starting-style],
+.dialog[data-ending-style] {
+  opacity: 0;
+}
+.dialog h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 20px;
+  font-size: 22px;
+}
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+.preview {
+  display: grid;
+  place-items: center;
+  height: 240px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 128px;
+}
+.side .tabs {
+  justify-content: center;
+}
+.main .row {
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.close,
+.action,
+.code button,
+.code-tabs button {
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sk-ink) 5%, transparent);
+  color: var(--muted);
+  font:
+    600 13px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.close:hover,
+.action:hover,
+.code button:hover,
+.code-tabs button:hover,
+.code-tabs button[data-active] {
+  background: color-mix(in srgb, var(--sk-ink) 11%, transparent);
+  color: var(--sk-ink);
+}
+.action {
+  padding: 10px 16px;
+}
+.code-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.code-tabs button {
+  padding: 6px 14px;
+  background: none;
+}
+.code {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sk-ink) 4%, transparent);
+}
+.code pre {
+  flex: 1;
+  max-height: 180px;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code button {
+  padding: 4px 10px;
+}
+@media (max-width: 600px) {
+  .dialog {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .dialog h2 {
+    margin: 0;
+  }
+  .preview {
+    height: 160px;
+    font-size: 88px;
+  }
+}
