@@ -472,11 +472,14 @@ html[lang='zh-Hant'] body {
   vertical-align: middle;
   opacity: 0.6;
 }
-/* the same height on every tab, so the centred dialog does not jump; long code scrolls */
-.sk-card.sk-tabs__panel.code-panel {
-  box-sizing: border-box;
-  height: 190px;
+/* the same height on every tab, so the centred dialog does not jump. The inner box scrolls,
+   not the framed one, or the drawn frame would scroll away with the code */
+.code-scroll {
+  height: 250px;
   overflow: auto;
+}
+.code-scroll > :last-child {
+  margin-bottom: 0;
 }
 /* code: a bar with the language and copy, then lines that scroll sideways */
 .source {
