@@ -179,6 +179,18 @@ export function ThemePanel({
             {resetT}
           </Button>
         </div>
+        {/* narrow screens: what you are changing stays in sight above the controls */}
+        <div className="theme__peek" aria-hidden="true" inert>
+          <Card>
+            <Input aria-label="Email" placeholder={DEFAULTS[lang].sample} />
+            <div className="row">
+              <Checkbox defaultChecked aria-label="Remind me" />
+              <Switch defaultChecked aria-label="Notify me" />
+              <Button variant="primary">Join</Button>
+              <Button>Later</Button>
+            </div>
+          </Card>
+        </div>
         <div className="playground__controls">
           <span>{colorsT}</span>
           <div className="row">

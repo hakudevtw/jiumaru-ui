@@ -728,3 +728,37 @@ html[lang='zh-Hant'] body {
 .theme__main .steps {
   min-width: 0;
 }
+.theme__peek {
+  display: none;
+}
+@media (min-width: 761px) {
+  /* the settings stay put and scroll on their own while the page moves */
+  .theme__side {
+    position: sticky;
+    top: 60px;
+    align-self: start;
+    box-sizing: border-box;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 760px) {
+  .theme__peek {
+    display: block;
+    position: sticky;
+    /* under the header, which is 60px */
+    top: 60px;
+    z-index: 2;
+    padding: 6px 0;
+    background: var(--sk-bg);
+  }
+  .theme__peek .sk-card {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .theme__peek .row {
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+}
