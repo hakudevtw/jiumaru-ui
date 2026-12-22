@@ -1,12 +1,14 @@
 # tegaki-ui
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
+All rights reserved, no commercial use: see [LICENSE](LICENSE).
+協作與待確認事項：[HANDOVER.md](HANDOVER.md)。
 
 | Path             | What                                                    |
 | ---------------- | ------------------------------------------------------- |
 | `packages/core`  | Framework-free CSS, tokens and the drawings (`assets/`) |
 | `packages/react` | React components (Base UI + core)                       |
-| `apps/docs`      | Docs site (Next.js), port 3457                          |
+| `apps/docs`      | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja`  |
 | `apps/storybook` | Stories and component tests, port 6006                  |
 | `playground`     | Original throwaway prototype, outside the workspace     |
 

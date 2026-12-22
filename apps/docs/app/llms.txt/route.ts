@@ -1,0 +1,28 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { COMPONENTS } from '../../lib/components';
+
+export const dynamic = 'force-static';
+
+/** Everything an assistant needs to write code with the library, as one plain-text file. */
+export async function GET() {
+  const sections = await Promise.all(
+    COMPONENTS.map(async ({ slug, name, text, css }) => {
+      const source = await readFile(join(process.cwd(), 'examples', `${slug}.tsx`), 'utf8');
+      const styles = ['tokens', ...css].map((n) => `@tegaki-ui/core/${n}.css`).join(', ');
+      return `## ${name}\n\n${text.en}\n\nStylesheets: ${styles}\n\n\`\`\`tsx\n${source}\`\`\`\n`;
+    }),
+  );
+  const intro = `# tegaki-ui
+
+Hand-drawn React components built on Base UI. Not released: all rights reserved, no commercial use.
+
+- Import components from @tegaki-ui/react and icons from @tegaki-ui/icons (also /thin and /thick).
+- CSS does not come with the components: import the stylesheets listed for each one.
+- Theme with CSS variables (--sk-ink, --sk-bg, --sk-font, --sk-control-height, ...); add .dark for dark mode.
+- Most components take rough={1|2|3}. Props otherwise follow Base UI.
+`;
+  return new Response(`${intro}\n${sections.join('\n')}`, {
+    headers: { 'content-type': 'text/plain; charset=utf-8' },
+  });
+}
