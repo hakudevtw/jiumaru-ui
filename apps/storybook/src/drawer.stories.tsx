@@ -41,6 +41,7 @@ export const OpensFromTheBottom: Story = {
       () => expect(Math.round(drawer.getBoundingClientRect().bottom)).toBe(window.innerHeight),
       { timeout: 5000 },
     );
+    await expect(Math.round(drawer.getBoundingClientRect().width)).toBe(window.innerWidth);
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(drawer).not.toBeInTheDocument());
   },

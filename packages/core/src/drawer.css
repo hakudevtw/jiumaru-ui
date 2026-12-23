@@ -9,7 +9,8 @@
 }
 .sk-card.sk-dialog.sk-drawer {
   position: relative;
-  width: min(560px, 100%);
+  width: 100%;
+  max-width: none;
   max-height: 85dvh;
   margin: 0;
   padding: 0;
@@ -18,9 +19,12 @@
   transition: transform 0.25s ease-out;
   touch-action: none;
 }
+/* the panel spans the screen; what is in it stays a readable width */
 .sk-drawer__body {
   box-sizing: border-box;
+  max-width: 560px;
   max-height: 85dvh;
+  margin-inline: auto;
   overflow: auto;
   overscroll-behavior: contain;
   padding: 30px 34px 36px;
