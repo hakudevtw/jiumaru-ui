@@ -70,7 +70,8 @@ const buttonVars = ({ suffix, cap }) => {
   );
 };
 const buttonRules = ({ suffix, selector }) => [
-  `${selector}.sk-btn--outline{${lines([`line${suffix}`, `line2${suffix}`, `line3${suffix}`])}}`,
+  // the paper is only shown where a hover fills it: toggles and toolbars
+  `${selector}.sk-btn--outline{${set('f', `paper${suffix}`)};${lines([`line${suffix}`, `line2${suffix}`, `line3${suffix}`])}}`,
   `${selector}.sk-btn--primary,${selector}.sk-btn--destructive{${lines([`solid${suffix}`, `solid2${suffix}`, `solid3${suffix}`])}}`,
   `${selector}.sk-btn--secondary{${set('f', `paper${suffix}`)};${lines([`ink${suffix}`, `line2${suffix}`, `line3${suffix}`])}}`,
 ];
