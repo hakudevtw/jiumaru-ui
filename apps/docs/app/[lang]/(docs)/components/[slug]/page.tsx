@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Callout } from '../../../../../components/callout';
 import { CodeBlock } from '../../../../../components/code-block';
+import { CopyPage } from '../../../../../components/copy-page';
 import { InlineCode } from '../../../../../components/inline-code';
 import { Example } from '../../../../../components/example';
 import { COMPONENTS } from '../../../../../lib/components';
@@ -11,6 +12,7 @@ import { EXAMPLES } from '../../../../../lib/examples';
 import { GUIDANCE } from '../../../../../lib/guidance';
 import { PLAYGROUNDS } from '../../../../../lib/playgrounds';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
+import { componentMarkdown } from '../../../../../lib/markdown';
 import { Playground } from '../../../../../components/playground';
 import { PropsTable } from '../../../../../components/props-table';
 import { pageMetadata } from '../../../../../lib/seo';
@@ -64,6 +66,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
       <article>
         <h1>{component.name}</h1>
         <p className="lead">{component.text[lang]}</p>
+        <CopyPage text={await componentMarkdown(slug)} label={t.copyPage} done={t.copied} />
         {PLAYGROUNDS.includes(slug) ? (
           <Playground slug={slug} lang={lang} copy={t.copy} copied={t.copied} />
         ) : (

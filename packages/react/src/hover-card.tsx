@@ -15,6 +15,7 @@ export function HoverCardTrigger({ delay = 200, ...props }: ComponentProps<typeo
 
 export type HoverCardContentProps = Omit<ComponentProps<typeof Base.Popup>, 'className'> &
   PositionerProps & {
+    /** Line roughness, how many strokes are drawn. Default 3. */
     rough?: 1 | 2 | 3;
     className?: string;
   };

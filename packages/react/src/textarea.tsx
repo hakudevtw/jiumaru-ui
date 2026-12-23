@@ -6,6 +6,7 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Applied to the wrapper that draws the ruled lines. */
   className?: string;

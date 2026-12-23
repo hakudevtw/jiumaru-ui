@@ -12,6 +12,7 @@ import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type NumberFieldProps = Styled<ComponentProps<typeof Base.Root>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Names the buttons for screen readers. */
   decrementLabel?: string;

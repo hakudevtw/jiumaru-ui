@@ -18,6 +18,7 @@ export const DrawerClose = Base.Close;
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** The bar at the top that says it can be dragged; only on a drawer from the bottom. */
   showHandle?: boolean;

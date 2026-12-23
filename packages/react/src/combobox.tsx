@@ -20,6 +20,7 @@ export const ComboboxCollection = Base.Collection;
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type ComboboxInputProps = Styled<ComponentProps<typeof Base.Input>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** The arrow that opens the list. Leave it out for a plain search box. */
   showTrigger?: boolean;
@@ -48,6 +49,7 @@ export function ComboboxInput({
 
 export type ComboboxContentProps = Styled<Omit<ComponentProps<typeof Base.Popup>, 'children'>> &
   PositionerProps & {
+    /** Line roughness, how many strokes are drawn. Default 3. */
     rough?: 1 | 2 | 3;
     /** Shown when nothing matches. */
     emptyText?: string;

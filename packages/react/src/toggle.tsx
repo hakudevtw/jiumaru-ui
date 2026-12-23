@@ -9,6 +9,7 @@ import { cx } from './cx';
 
 export type ToggleProps = Omit<ComponentProps<typeof Base>, 'className' | 'children'> & {
   size?: 'sm' | 'default' | 'lg';
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   className?: string;
   children?: React.ReactNode;

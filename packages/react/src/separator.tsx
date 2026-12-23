@@ -5,6 +5,7 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type SeparatorProps = Omit<ComponentProps<typeof BaseSeparator>, 'className'> & {
+  /** Solid, dashed or dotted. */
   variant?: 'solid' | 'dashed' | 'dotted';
   className?: string;
 };

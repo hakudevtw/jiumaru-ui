@@ -8,6 +8,7 @@ type Styled<T> = Omit<T, 'className'> & { className?: string };
 import { cx } from './cx';
 
 export type OTPFieldProps = Omit<Styled<ComponentProps<typeof Base.Root>>, 'children'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
 };
 

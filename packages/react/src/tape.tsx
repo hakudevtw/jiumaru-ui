@@ -4,6 +4,7 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type TapeProps = ComponentProps<'span'> & {
+  /** Which piece of tape. */
   variant?: 1 | 2 | 3;
   position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'top';
 };

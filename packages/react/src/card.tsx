@@ -3,7 +3,10 @@ import '@jiumaru-ui/core/card.css';
 import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
-export type CardProps = ComponentProps<'div'> & { rough?: 1 | 2 | 3 };
+export type CardProps = ComponentProps<'div'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
+  rough?: 1 | 2 | 3;
+};
 
 export function Card({ rough, className, ...props }: CardProps) {
   return <div {...props} data-rough={rough} className={cx('sk-card', className)} />;

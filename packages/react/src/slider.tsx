@@ -9,6 +9,7 @@ export type SliderProps<Value extends number | readonly number[] = number> = Omi
   ComponentProps<typeof Base.Root<Value>>,
   'className' | 'children' | 'orientation'
 > & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   className?: string;
   /** Names each thumb of a range; `aria-label` then names the pair. */

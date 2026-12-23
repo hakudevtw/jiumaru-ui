@@ -31,6 +31,7 @@ export type ToastPosition =
   | 'bottom-right';
 
 export type ToasterProps = {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Where the toasts appear. */
   position?: ToastPosition;

@@ -7,6 +7,7 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type SwitchProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'children'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   className?: string;
 };

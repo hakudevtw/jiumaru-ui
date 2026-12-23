@@ -20,9 +20,11 @@ export const SheetClose = Base.Close;
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** The × in the corner. Esc and outside presses still close without it. */
   showClose?: boolean;
+  /** The × button’s name, for screen readers. */
   closeLabel?: string;
 };
 
@@ -60,6 +62,7 @@ export function DialogContent({
   );
 }
 
+/** Sheet contents. `side` is the edge it slides from. */
 export type SheetContentProps = DialogContentProps & { side?: 'left' | 'right' };
 
 export function SheetContent({

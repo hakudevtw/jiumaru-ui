@@ -8,7 +8,10 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
-export type TabsProps = Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 };
+export type TabsProps = Styled<ComponentProps<typeof Base.Root>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
+  rough?: 1 | 2 | 3;
+};
 
 export function Tabs({ rough, className, ...props }: TabsProps) {
   return <Base.Root {...props} data-rough={rough} className={cx('sk-tabs', className)} />;
