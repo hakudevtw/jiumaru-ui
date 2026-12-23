@@ -1,3 +1,4 @@
+import { PlayIcon } from '@tegaki-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -27,6 +28,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <div className="home__actions">
               <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
                 {t.start}
+                <PlayIcon />
               </Link>
               <Link className="sk-btn sk-btn--outline" href={`/${lang}/components`}>
                 {t.components}
@@ -50,8 +52,9 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <section>
           <div className="home__bar">
             <h2 data-placeholder="design-principles">{t.principles}</h2>
-            <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
+            <Link className="sk-btn sk-btn--primary sk-btn--lg" href={`/${lang}/getting-started`}>
               {t.start}
+              <PlayIcon />
             </Link>
           </div>
           <p>{t.principlesTodo}</p>
