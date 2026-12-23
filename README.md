@@ -4,7 +4,7 @@
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
 All rights reserved, no commercial use: see [LICENSE](LICENSE).
-協作與待確認事項：[HANDOVER.md](HANDOVER.md)。
+協作與待確認事項：[給設計師.md](給設計師.md)。
 
 | Path             | What                                                    |
 | ---------------- | ------------------------------------------------------- |

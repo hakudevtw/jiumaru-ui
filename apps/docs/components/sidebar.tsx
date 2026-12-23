@@ -1,4 +1,6 @@
 'use client';
+import '@jiumaru-ui/core/selected.css';
+import { Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { COMPONENTS, GROUPS } from '../lib/components';
@@ -26,10 +28,13 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
 
 export function Sidebar({ lang }: { lang: Lang }) {
   return (
-    <nav className="sidebar" data-placeholder="sidebar">
-      <div className="sidebar__body">
-        <ComponentLinks lang={lang} />
+    <nav className="sidebar">
+      <div className="sidebar__scroll">
+        <div className="sidebar__body">
+          <ComponentLinks lang={lang} />
+        </div>
       </div>
+      <Separator orientation="vertical" className="sidebar__edge" aria-hidden="true" />
     </nav>
   );
 }

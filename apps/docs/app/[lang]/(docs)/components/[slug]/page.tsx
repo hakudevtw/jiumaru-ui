@@ -70,12 +70,14 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         )}
 
         <h2 id="when">{t.whenUse}</h2>
-        <Callout tone="use" title={t.goodFor}>
-          <InlineCode text={GUIDANCE[slug].use[lang]} />
-        </Callout>
-        <Callout tone="avoid" title={t.badFor}>
-          <InlineCode text={GUIDANCE[slug].avoid[lang]} />
-        </Callout>
+        <div className="callouts">
+          <Callout tone="use" title={t.goodFor}>
+            <InlineCode text={GUIDANCE[slug].use[lang]} />
+          </Callout>
+          <Callout tone="avoid" title={t.badFor}>
+            <InlineCode text={GUIDANCE[slug].avoid[lang]} />
+          </Callout>
+        </div>
 
         <h2 id="install">{t.install}</h2>
         <p>{t.installNote}</p>
