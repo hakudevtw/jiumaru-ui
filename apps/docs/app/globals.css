@@ -491,18 +491,51 @@ a.scroll-hint {
   margin: 0;
 }
 .home__tapes {
-  display: flex;
-  gap: 8px;
+/* the three tapes share one spot and take turns */
+  position: relative;
+  width: 92px;
+  height: 41px;
 }
 .home__tapes .sk-tape {
-  position: relative;
-  width: 58px;
-  transform: rotate(-6deg);
+  width: 100%;
+  transform: rotate(-5deg);
 }
-.home__tapes .sk-tape:nth-child(2) {
-  transform: translateY(3px) rotate(4deg);
+.home__tapes .sk-tape:not(:first-child) {
+  opacity: 0;
 }
-/* only where they fit in the gap between the toggles and the number */
+@media (prefers-reduced-motion: no-preference) {
+  .home__tapes .sk-tape {
+    opacity: 0;
+    animation: home-tape 6s infinite;
+  }
+  .home__tapes .sk-tape:nth-child(2) {
+    animation-delay: 2s;
+  }
+  .home__tapes .sk-tape:nth-child(3) {
+    animation-delay: 4s;
+  }
+}
+/* pressed on, left for a while, then gone */
+@keyframes home-tape {
+  0% {
+    opacity: 0;
+    scale: 1.4;
+    rotate: 14deg;
+  }
+  4%,
+  31% {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+/* only where it fits in the gap between the toggles and the number */
 @container (max-width: 570px) {
   .home__tapes {
     display: none;
