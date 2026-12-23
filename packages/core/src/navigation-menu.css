@@ -32,3 +32,15 @@
   gap: 2px;
   min-width: 200px;
 }
+.sk-card.sk-nav__popup {
+  isolation: isolate;
+}
+/* the paper stops inside the frame, so it does not cut off what is behind it */
+.sk-card.sk-nav__popup::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px;
+  border-radius: 8px;
+  background: var(--sk-bg);
+}
