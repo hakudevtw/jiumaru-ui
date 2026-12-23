@@ -98,7 +98,8 @@ a:not([class*='sk-']):focus-visible::after {
 }
 .tabs {
   display: flex;
-  gap: 8px;
+  /* 16px between buttons, or a hovered one's strokes land on the next */
+  gap: 16px;
 }
 .status {
   min-height: 1.5em;
@@ -175,7 +176,8 @@ a:not([class*='sk-']):focus-visible::after {
   justify-content: center;
 }
 .main .row {
-  gap: 8px;
+  /* the strokes of a hovered button reach 13px out */
+  gap: 16px;
   margin-bottom: 16px;
 }
 @media (max-width: 600px) {
@@ -1655,7 +1657,7 @@ strong code {
 }
 .theme__side .row {
   margin: 0;
-  gap: 8px;
+  gap: 16px;
 }
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
