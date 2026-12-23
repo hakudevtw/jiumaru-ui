@@ -22,6 +22,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <SiteHeader lang={lang} />
         {children}
+        {/* nobody who reads Korean natively has seen it yet */}
+        {lang === 'ko' && (
+          <p className="machine-note">
+            이 사이트의 한국어는 기계 번역이며 원어민의 검수를 거치지 않았습니다
+          </p>
+        )}
       </body>
     </html>
   );

@@ -8,7 +8,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '搭配 icon',
         en: 'With an icon',
         ja: 'アイコンを添える',
-        ko: '아이콘 함께',
+        ko: '아이콘 포함',
       },
     },
     link: {
@@ -19,7 +19,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '旁邊放按鈕',
         en: 'With a button',
         ja: 'ボタンを並べる',
-        ko: '버튼 함께',
+        ko: '버튼 포함',
       },
     },
     list: {
@@ -43,11 +43,11 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '附文字和百分比',
         en: 'With a label',
         ja: 'ラベルと割合を添える',
-        ko: '레이블 함께',
+        ko: '레이블과 백분율 포함',
       },
     },
     user: {
-      title: { 'zh-Hant': '頭像加名字', en: 'With a name', ja: '名前を添える', ko: '이름 함께' },
+      title: { 'zh-Hant': '頭像加名字', en: 'With a name', ja: '名前を添える', ko: '이름 포함' },
     },
     actions: {
       title: {
@@ -62,7 +62,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '附復原按鈕',
         en: 'With an action',
         ja: '操作ボタンを付ける',
-        ko: '실행 버튼 포함',
+        ko: '실행 취소 버튼 포함',
       },
     },
     caption: {
@@ -148,7 +148,12 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
       },
     },
     left: {
-      title: { 'zh-Hant': '從左側滑出', en: 'From the left', ja: '左から出す', ko: '왼쪽에서' },
+      title: {
+        'zh-Hant': '從左側滑出',
+        en: 'From the left',
+        ja: '左から出す',
+        ko: '왼쪽에서 열기',
+      },
     },
     loading: {
       title: {
@@ -177,7 +182,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '`Esc` 和點外面仍然可以關閉',
         en: 'Escape and outside presses still close it',
         ja: '`Esc` と外側のクリックでは閉じられます',
-        ko: 'Esc 키나 바깥 클릭으로도 닫힙니다',
+        ko: '`Esc` 키나 바깥 클릭으로도 닫힙니다',
       },
     },
     open: {
@@ -214,7 +219,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     side: { title: { 'zh-Hant': '改變彈出方向', en: 'Side', ja: '出る向き', ko: '방향' } },
     sizes: { title: { 'zh-Hant': '大小', en: 'Sizes', ja: 'サイズ', ko: '크기' } },
-    steps: { title: { 'zh-Hant': '固定間距', en: 'Steps', ja: '刻み幅', ko: '단계' } },
+    steps: { title: { 'zh-Hant': '固定間距', en: 'Steps', ja: '刻み幅', ko: '일정 간격' } },
     submenu: { title: { 'zh-Hant': '子選單', en: 'Submenu', ja: 'サブメニュー', ko: '하위 메뉴' } },
     types: { title: { 'zh-Hant': '成功、警告等類型', en: 'Types', ja: '種類', ko: '종류' } },
     validation: {
