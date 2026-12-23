@@ -143,10 +143,6 @@ a {
   font-size: 20px;
   font-weight: 700;
 }
-.site-header nav {
-  display: flex;
-  gap: 18px;
-}
 .site-header__tools {
   display: flex;
   align-items: center;
@@ -170,7 +166,6 @@ a {
 .site-header__mode > svg {
   font-size: 22px;
 }
-.site-header a[aria-current],
 .sidebar__body a[aria-current] {
   font-weight: 700;
   text-decoration: underline;

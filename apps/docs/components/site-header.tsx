@@ -6,6 +6,9 @@ import {
   DropdownMenuContent,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
   Separator,
   Switch,
 } from '@tegaki-ui/react';
@@ -44,17 +47,18 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <Link href={`/${lang}`} className="site-header__brand">
         tegaki-ui
       </Link>
-      <nav aria-label="main">
+      <NavigationMenu aria-label="main">
         {sections.map(([section, label]) => (
-          <Link
-            key={section}
-            href={`/${lang}/${section}`}
-            aria-current={path.startsWith(`/${lang}/${section}`) ? 'page' : undefined}
-          >
-            {label}
-          </Link>
+          <NavigationMenuItem key={section}>
+            <NavigationMenuLink
+              active={path.startsWith(`/${lang}/${section}`)}
+              render={<Link href={`/${lang}/${section}`} />}
+            >
+              {label}
+            </NavigationMenuLink>
+          </NavigationMenuItem>
         ))}
-      </nav>
+      </NavigationMenu>
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
         <Separator orientation="vertical" />
