@@ -299,18 +299,18 @@ main {
   font-size: 16px;
   font-weight: 700;
 }
-.sidebar__body > div + div,
+.sidebar__body > * + div,
 .theme .playground__controls > span:not(:first-child) {
   position: relative;
   padding-top: 20px;
 }
-.sidebar__body > div + div {
+.sidebar__body > * + div {
   margin-top: 20px;
 }
 .sidebar__body > div {
   align-self: stretch;
 }
-.sidebar__body > div + div::before,
+.sidebar__body > * + div::before,
 .theme .playground__controls > span:not(:first-child)::before,
 .sidebar__body a[aria-current]::after {
   content: '';
@@ -321,7 +321,7 @@ main {
   background: var(--sk-ink);
   mask: var(--sk-sep1) center / 100% 8px no-repeat;
 }
-.sidebar__body > div + div::before,
+.sidebar__body > * + div::before,
 .theme .playground__controls > span:not(:first-child)::before {
   top: 0;
   opacity: 0.45;
