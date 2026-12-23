@@ -23,6 +23,7 @@ import {
   Progress,
   Slider,
   Switch,
+  Tape,
   Toaster,
   ToastProvider,
   Toggle,
@@ -106,6 +107,11 @@ export function HomeTry({ lang }: { lang: Lang }) {
             <SmileIcon />
           </Toggle>
         </ToggleGroup>
+        <div className="home__tapes">
+          <Tape variant={1} />
+          <Tape variant={2} />
+          <Tape variant={3} />
+        </div>
         <NumberField
           aria-label={w('Quantity')}
           decrementLabel={w('Decrease')}
