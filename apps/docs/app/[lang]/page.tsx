@@ -34,7 +34,7 @@ const ICONS = [
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return pageMetadata(lang, '', 'tegaki-ui', STRINGS[lang].seoHome);
+  return pageMetadata(lang, '', 'TEGAKI-UI', STRINGS[lang].seoHome);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]'>) {
@@ -46,7 +46,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
       <IconTrail>
         <div className="hero">
           <div>
-            <h1>tegaki-ui</h1>
+            <h1>TEGAKI-UI</h1>
             <p className="lead">{t.tagline}</p>
             <div className="home__actions">
               <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
