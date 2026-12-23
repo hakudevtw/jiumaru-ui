@@ -385,6 +385,8 @@ emit(
   [],
 );
 
+emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
+
 // these have no drawings of their own
 for (const name of [
   'tokens',
@@ -392,7 +394,6 @@ for (const name of [
   'breadcrumb',
   'field',
   'combobox',
-  'drawer',
   'pagination',
   'toggle',
   'table',

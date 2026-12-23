@@ -298,6 +298,7 @@ export const PROPS: Record<string, Prop[]> = {
   ],
   drawer: [
     drawer('swipeDirection', "'down' | 'up' | 'left' | 'right'", "'down'"),
+    drawerContent('showHandle', 'boolean', 'true'),
     drawerContent('showClose', 'boolean', 'true'),
     drawerContent('closeLabel', 'string', "'Close'"),
     drawerContent('rough', ROUGH),
@@ -546,6 +547,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     ja: 'どの端に付くか（down は下）。その向きにドラッグすると閉じる。',
     ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힙니다.',
   },
+  showHandle: d(
+    '是否顯示可以拖的橫桿，只有從下面出來時才有',
+    'Show the drag handle, on a drawer from the bottom',
+    'ドラッグ用のバーを表示（下から出るときだけ）',
+    '끌 수 있는 막대 표시(아래에서 나올 때만)',
+  ),
   showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示', '× 버튼 표시'),
   closeLabel: d(
     '× 按鈕的名稱（給螢幕閱讀器）',

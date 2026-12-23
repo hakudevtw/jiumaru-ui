@@ -19,6 +19,8 @@ type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
   rough?: 1 | 2 | 3;
+  /** The bar at the top that says it can be dragged; only on a drawer from the bottom. */
+  showHandle?: boolean;
   showClose?: boolean;
   closeLabel?: string;
 };
@@ -26,6 +28,7 @@ export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
 /** Stuck to the edge `Drawer` names in `swipeDirection` (the bottom by default); drag it back to dismiss. */
 export function DrawerContent({
   rough,
+  showHandle = true,
   showClose = true,
   closeLabel = 'Close',
   className,
@@ -42,6 +45,7 @@ export function DrawerContent({
           className={cx('sk-card', 'sk-dialog', 'sk-drawer', className)}
         >
           <span className="sk-dialog__pin" aria-hidden="true" />
+          {showHandle && <span className="sk-drawer__handle" aria-hidden="true" />}
           {showClose && (
             <Base.Close className="sk-close sk-framed" aria-label={closeLabel}>
               <CloseArt />
