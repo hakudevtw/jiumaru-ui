@@ -116,7 +116,22 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
             <AccordionContent>{t('Yes, on a lead.')}</AccordionContent>
           </AccordionItem>
         </Accordion>
-        <Alert>{t('Doors close at 6pm')}</Alert>
+      </Card>
+      <Card>
+        <CardTitle>{t('Notices')}</CardTitle>
+        {(
+          [
+            ['success', 'Payment received'],
+            ['info', 'Doors close at 6pm'],
+            ['warning', 'Only 3 spots left'],
+            ['error', 'Payment failed'],
+          ] as const
+        ).map(([type, text]) => (
+          <Alert key={type} type={type} rich>
+            {t(text)}
+          </Alert>
+        ))}
+        <Button variant="destructive">{t('Delete stall')}</Button>
       </Card>
     </>
   );

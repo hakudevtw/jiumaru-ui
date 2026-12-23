@@ -15,3 +15,19 @@
   font-size: 14px;
   opacity: 0.75;
 }
+.sk-alert--rich[data-type='success'] {
+  --sk-ink: var(--sk-success);
+}
+.sk-alert--rich[data-type='error'] {
+  --sk-ink: var(--sk-bad);
+}
+.sk-alert--rich[data-type='warning'] {
+  --sk-ink: var(--sk-warning);
+}
+.sk-alert--rich[data-type='info'] {
+  --sk-ink: var(--sk-info);
+}
+/* red text needs more contrast than red lines on dark */
+.sk-alert--rich[data-type='error'] > div {
+  color: var(--sk-bad-text);
+}

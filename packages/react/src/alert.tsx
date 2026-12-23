@@ -14,13 +14,20 @@ const ICONS = {
 export type AlertProps = ComponentProps<'div'> & {
   type?: keyof typeof ICONS;
   rough?: 1 | 2 | 3;
+  /** Colours the frame and text by `type`. */
+  rich?: boolean;
 };
 
 /** A message that stays on the page. Add `role="alert"` when it appears after an action. */
-export function Alert({ type = 'info', rough, className, children, ...props }: AlertProps) {
+export function Alert({ type = 'info', rough, rich, className, children, ...props }: AlertProps) {
   const Icon = ICONS[type];
   return (
-    <div {...props} data-rough={rough} className={cx('sk-card', 'sk-alert', className)}>
+    <div
+      {...props}
+      data-rough={rough}
+      data-type={type}
+      className={cx('sk-card', 'sk-alert', rich && 'sk-alert--rich', className)}
+    >
       <Icon className="sk-alert__icon" aria-hidden="true" />
       <div>{children}</div>
     </div>
