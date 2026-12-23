@@ -42,8 +42,41 @@
   max-height: calc(85dvh - 20px);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 20px max(34px, calc(50% - 246px)) 26px;
+  padding: var(--sk-drawer-top, 20px) max(34px, calc(50% - 246px)) 26px;
   touch-action: auto;
+}
+/* over a header that slides under it */
+.sk-drawer > .sk-close {
+  z-index: 2;
+}
+/* header and footer stick inside the scrolling body; negative margins cover its padding */
+.sk-drawer__header,
+.sk-drawer__footer {
+  position: sticky;
+  z-index: 1;
+  background: var(--sk-bg);
+}
+.sk-drawer__header {
+  top: calc(-1 * var(--sk-drawer-top, 20px));
+  margin-top: calc(-1 * var(--sk-drawer-top, 20px));
+  padding: var(--sk-drawer-top, 20px) 0 8px;
+}
+.sk-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  bottom: -26px;
+  margin: auto 0 -26px;
+  padding: 16px 0 26px;
+}
+/* a drawer from the side is full height: the footer goes to the bottom of it */
+.sk-drawer:is([data-swipe-direction='left'], [data-swipe-direction='right'])
+  .sk-drawer__body:has(.sk-drawer__footer)
+  > .sk-scroll__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
 }
 .sk-drawer .sk-scroll {
   --sk-scroll-out: -10px;
@@ -82,8 +115,8 @@
   > .sk-drawer__handle
   ~ .sk-drawer__content
   .sk-drawer__body {
+  --sk-drawer-top: 12px;
   max-height: calc(85dvh - 36px);
-  padding-top: 12px;
 }
 .sk-drawer > .sk-close ~ .sk-drawer__content .sk-card__title {
   padding-inline-end: 36px;

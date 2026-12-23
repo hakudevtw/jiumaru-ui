@@ -5,6 +5,8 @@ import {
   Drawer,
   DrawerContent,
   DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from '@tegaki-ui/react';
@@ -74,3 +76,36 @@ const opensFrom = (
 export const OpensFromTheTop = opensFrom('up', 'top');
 export const OpensFromTheLeft = opensFrom('left', 'left');
 export const OpensFromTheRight = opensFrom('right', 'right');
+
+export const HeaderAndFooter: Story = {
+  render: () => (
+    <Drawer>
+      <DrawerTrigger render={<Button />}>打開抽屜</DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>訂單</DrawerTitle>
+        </DrawerHeader>
+        {Array.from({ length: 40 }, (_, i) => (
+          <p key={i}>訂單 {i + 1}</p>
+        ))}
+        <DrawerFooter>
+          <Button>儲存</Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: '打開抽屜' }));
+    const title = await screen.findByRole('heading', { name: '訂單' });
+    const body = title.closest('.sk-drawer__body')!;
+    await waitFor(() => expect(screen.getByRole('button', { name: '儲存' })).toBeVisible(), {
+      timeout: 5000,
+    });
+    const offset = () => title.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    const before = offset();
+    body.scrollTop = body.scrollHeight;
+    await waitFor(() => expect(body.scrollTop).toBeGreaterThan(0));
+    await expect(Math.abs(offset() - before)).toBeLessThan(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  },
+};
