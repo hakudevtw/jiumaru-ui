@@ -6,7 +6,7 @@ export default function Example() {
     <ButtonGroup aria-label="Message">
       <Button>Reply</Button>
       <Button>Forward</Button>
-      <Button variant="ghost">Archive</Button>
+      <Button>Archive</Button>
     </ButtonGroup>
   );
 }
