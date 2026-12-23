@@ -395,11 +395,14 @@ main {
 /* the mascot down to the belly, as tall as the first screen, with the words on it */
 .hero {
   /* the tips of the hair go behind the header, so the rest can be bigger */
-  --mascot: clamp(800px, calc((100dvh - 61px) * 1.38), 1400px);
+  /* the last value leaves room beside the body for the scroll hint */
+  --mascot: min(clamp(800px, calc((100dvh - 61px) * 1.38), 1400px), 104vw - 210px);
   --lift: calc(var(--mascot) * 0.06);
   position: relative;
   max-width: none;
-  height: calc(var(--mascot) / 1.38);
+  /* never so short that the buttons touch the line */
+  --belly: max(var(--mascot) / 1.38, var(--mascot) * 0.54 + 168px);
+  height: var(--belly);
   padding-block: 0;
   overflow: hidden;
 }
@@ -488,8 +491,30 @@ main {
 a.scroll-hint {
   position: absolute;
   bottom: 16px;
-  right: 40px;
+  /* 40px in from the edge, less when the body needs the room */
+  right: clamp(16px, 50vw - var(--mascot) * 0.48 - 85px, 40px);
   width: 77px;
+}
+/* no room beside the body: the hint goes below it, still on the first screen */
+@media (max-width: 999px) {
+  .hero {
+    --mascot: clamp(800px, calc((100dvh - 245px) * 1.38), 1400px);
+    height: auto;
+  }
+  .hero__stage {
+    height: var(--belly);
+  }
+  .hero .hero__edge {
+    position: relative;
+    margin-top: -4px;
+  }
+  a.scroll-hint {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    display: block;
+    margin: 24px auto 0;
+  }
 }
 .scroll-hint svg {
   display: block;
@@ -772,7 +797,6 @@ a.scroll-hint {
   .hero {
     --mascot: min(150vw, 900px);
     --lift: 0px;
-    height: auto;
     padding: 0;
   }
   .hero__stage {
@@ -787,17 +811,6 @@ a.scroll-hint {
   }
   .hero .lead {
     font-size: 16px;
-  }
-  .hero .hero__edge {
-    position: relative;
-    margin-top: -4px;
-  }
-  a.scroll-hint {
-    position: relative;
-    bottom: auto;
-    right: auto;
-    display: block;
-    margin: 24px auto 0;
   }
   /* no mouse on a phone */
   .scroll-hint svg {
