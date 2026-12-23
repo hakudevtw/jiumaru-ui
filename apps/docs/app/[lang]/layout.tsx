@@ -4,10 +4,14 @@ import { notFound } from 'next/navigation';
 import { SiteHeader } from '../../components/site-header';
 import { fontSheet } from '../../lib/fonts';
 import { isLang, LANGS } from '../../lib/i18n';
+import { SITE_URL } from '../../lib/site';
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 export const dynamicParams = false;
-export const metadata = { title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' } };
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' },
+};
 
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params;
