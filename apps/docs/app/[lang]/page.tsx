@@ -7,7 +7,7 @@ import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
 import { IconParade } from '../../components/icon-parade';
 import { IconTrail } from '../../components/icon-trail';
-import { Mascot } from '../../components/mascot';
+import { MascotHello } from '../../components/mascot-hello';
 import { ScrollHint } from '../../components/scroll-hint';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
@@ -27,22 +27,19 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
       <IconTrail>
         <div className="hero">
           <IconParade />
-          <div className="hero__stage">
-            <Mascot />
-            <div className="hero__words">
-              <h1>JIUMARU UI</h1>
-              <p className="lead">{t.tagline}</p>
-              <div className="home__actions">
-                <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
-                  {t.start}
-                  <PlayIcon />
-                </ButtonLink>
-                <ButtonLink variant="outline" href={`/${lang}/components`}>
-                  {t.components}
-                </ButtonLink>
-              </div>
+          <MascotHello intros={t.mascotIntros}>
+            <h1>JIUMARU UI</h1>
+            <p className="lead">{t.tagline}</p>
+            <div className="home__actions">
+              <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
+                {t.start}
+                <PlayIcon />
+              </ButtonLink>
+              <ButtonLink variant="outline" href={`/${lang}/components`}>
+                {t.components}
+              </ButtonLink>
             </div>
-          </div>
+          </MascotHello>
           <Separator className="hero__edge" />
           <ScrollHint href="#play" />
         </div>
