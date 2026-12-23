@@ -121,6 +121,8 @@ export const PROPS: Record<string, Prop[]> = {
   ],
   meter: [
     pMeter('value', 'number'),
+    pMeter('label', 'ReactNode'),
+    pMeter('showValue', 'boolean', 'false'),
     pMeter('min', 'number', '0'),
     pMeter('max', 'number', '100'),
     pMeter('rough', '1 | 2 | 3'),
@@ -383,10 +385,10 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     ko: '위쪽 아이콘',
   },
   label: {
-    'zh-Hant': '給螢幕報讀的名稱',
-    en: 'Name for screen readers',
-    ja: '読み上げ用の名前',
-    ko: '스크린 리더용 이름',
+    'zh-Hant': '名稱，Meter 會顯示在上方，Spinner 只給螢幕報讀',
+    en: 'Its name: above a Meter, for screen readers only on a Spinner',
+    ja: '名前（Meter は上に表示、Spinner は読み上げ用）',
+    ko: '이름(Meter는 위에 표시, Spinner는 스크린 리더용)',
   },
   length: { 'zh-Hant': '幾格', en: 'Number of boxes', ja: 'マスの数', ko: '칸 수' },
   loopFocus: {
@@ -534,6 +536,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'Called when it opens or closes',
     '開閉で呼ばれる',
     '열리거나 닫힐 때 호출',
+  ),
+  showValue: d(
+    '是否在上方顯示數值',
+    'Show the amount above the bar',
+    '上に数値を表示',
+    '위에 수치 표시',
   ),
   showTrigger: d(
     '是否顯示打開清單的箭頭',

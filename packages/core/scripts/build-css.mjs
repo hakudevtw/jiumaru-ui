@@ -407,6 +407,7 @@ for (const name of [
   'input-group',
   'alert',
   'collapsible',
+  'meter',
   'spinner',
   'empty',
   'kbd',
