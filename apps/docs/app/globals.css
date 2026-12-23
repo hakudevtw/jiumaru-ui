@@ -378,7 +378,20 @@ main {
   min-width: 96px;
 }
 .site-search {
+  position: relative;
   width: 220px;
+}
+/* in front of the words; the box under it takes the press */
+.site-search .sk-input__control {
+  left: 34px;
+  width: calc(100% - 38px);
+}
+.site-search__icon {
+  position: absolute;
+  top: 5px;
+  left: 4px;
+  font-size: 22px;
+  pointer-events: none;
 }
 /* reading size for prose; code, tables and navigation keep their own */
 .doc article,
