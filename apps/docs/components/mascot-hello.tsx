@@ -18,7 +18,8 @@ function pick(count: number, last: number) {
  */
 export function MascotHello({ intros, children }: { intros: string[]; children: ReactNode }) {
   const head = useRef<HTMLSpanElement>(null);
-  const wasOpen = useRef(false);
+  // taken from the press: Safari's click does not say what made it
+  const press = useRef({ touch: false, wasOpen: false });
   const [open, setOpen] = useState(false);
   const [line, setLine] = useState(-1);
   const [side, setSide] = useState<'left' | 'top'>('left');
@@ -31,15 +32,17 @@ export function MascotHello({ intros, children }: { intros: string[]; children: 
     setOpen(next);
   };
   const tap = (event: MouseEvent) => {
-    const touch = (event.nativeEvent as PointerEvent).pointerType === 'touch';
-    if (touch && !(event.target as Element).closest('a')) change(!wasOpen.current);
+    const { touch, wasOpen } = press.current;
+    if (touch && !(event.target as Element).closest('a')) change(!wasOpen);
   };
 
   return (
     <div
       className="hero__stage"
       // the press itself may close it, so remember how it was
-      onPointerDownCapture={() => (wasOpen.current = open)}
+      onPointerDownCapture={(e) =>
+        (press.current = { touch: e.pointerType === 'touch', wasOpen: open })
+      }
       onClick={tap}
     >
       <Mascot />
