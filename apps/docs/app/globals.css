@@ -1060,6 +1060,19 @@ html[lang='zh-Hant'] body {
     display: block;
   }
 }
+/* stays put while the list scrolls under it; the negative top covers the sheet's own padding */
+.site-menu__head {
+  position: sticky;
+  z-index: 1;
+  top: -30px;
+  margin-top: -30px;
+  padding: 30px 0 8px;
+  /* clear at the very top, where the sheet's drawn edge is */
+  background: linear-gradient(transparent 9px, var(--sk-bg) 0);
+}
+.sk-sheet > .sk-close {
+  z-index: 2;
+}
 /* the menu sheet reuses the sidebar's list */
 .sk-sheet .site-search {
   width: 100%;

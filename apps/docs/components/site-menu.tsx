@@ -23,8 +23,10 @@ export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] 
           <MenuIcon />
         </SheetTrigger>
         <SheetContent side="left" closeLabel={t.close} data-placeholder="mobile-menu">
-          <DialogTitle>{t.menu}</DialogTitle>
-          <SiteSearch lang={lang} onPick={() => setOpen(false)} />
+          <div className="site-menu__head">
+            <DialogTitle>{t.menu}</DialogTitle>
+            <SiteSearch lang={lang} onPick={() => setOpen(false)} />
+          </div>
           <nav className="sidebar__body" onClick={() => setOpen(false)}>
             {sections.map(([section, label]) => (
               <span key={section}>
