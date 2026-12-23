@@ -55,7 +55,10 @@ function Buttons({ lang }: { lang: Lang }) {
       </Button>
       <Button
         onClick={() =>
-          toast.add({ title: w('Heads up'), description: w('The market opens at 2pm') })
+          toast.add({
+            title: w('Just so you know'),
+            description: w('You are about to see the cutest component library in the world'),
+          })
         }
       >
         <BellIcon /> {w('Show toast')}
