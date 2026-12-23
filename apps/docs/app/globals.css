@@ -633,9 +633,9 @@ a.scroll-hint {
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
-  .home__end {
-    flex-direction: column;
-    align-items: flex-start;
+  .home__body section {
+    padding-top: 96px;
+  }
   .home__body > .sk-sep {
     margin-top: 72px;
   }
@@ -647,10 +647,6 @@ a.scroll-hint {
   }
   .home__body .home__end h2 {
     margin-bottom: -16px;
-  }
-  }
-  .home__body section {
-    padding-top: 96px;
   }
   .home__principles {
     font-size: 17px;
