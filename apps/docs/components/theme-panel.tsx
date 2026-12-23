@@ -12,7 +12,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  Slider,
   Toggle,
   ToggleGroup,
   Separator,
@@ -127,21 +126,20 @@ const HEADING: Partial<Record<Lang, { google?: string; face?: string }>> = {
   },
   ko: { google: 'Gamja+Flower' },
 };
-// the face and spacing tokens.css gives each language
+// the face tokens.css gives each language
 /** The samples read in the site's own cut of WenKai, like the page around them. */
 const sampleFace = (font: Font) =>
   font === 'LXGW WenKai' ? `'LXGW WenKai TC', ${FONTS[font]}` : FONTS[font];
 
-const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample: string }> = {
-  'zh-Hant': { font: 'LXGW WenKai', spacing: 0.05, name: '中文', sample: '週末市集，下午兩點見' },
+const DEFAULTS: Record<Lang, { font: Font; name: string; sample: string }> = {
+  'zh-Hant': { font: 'LXGW WenKai', name: '中文', sample: '週末市集，下午兩點見' },
   en: {
     font: 'Shantell Sans',
-    spacing: 0,
     name: 'English',
     sample: 'Weekend market, see you at two',
   },
-  ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に' },
-  ko: { font: 'Gowun Dodum', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
+  ja: { font: 'Klee One', name: '日本語', sample: '週末の市場、午後二時に' },
+  ko: { font: 'Gowun Dodum', name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
 };
 const CHOICES: Record<Lang, Font[]> = {
   'zh-Hant': ['LXGW WenKai', 'System'],
@@ -199,16 +197,13 @@ const OUTPUT = {
     '닫기',
   ],
 };
-const HEIGHT = 41;
-const GROUPS = ['colors', 'fonts', 'shape'];
+const GROUPS = ['colors', 'fonts', 'rough'];
 const TEXT = {
-  'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽', '形狀'],
-  en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview', 'Shape'],
-  ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー', '形'],
-  ko: ['색상', '자간', '거칠기', '컨트롤 높이', '초기화', '미리보기', '모양'],
+  'zh-Hant': ['顏色', '粗糙度', '重設', '預覽'],
+  en: ['Colours', 'Roughness', 'Reset', 'Preview'],
+  ja: ['色', 'ラフさ', 'リセット', 'プレビュー'],
+  ko: ['색상', '거칠기', '초기화', '미리보기'],
 };
-
-const first = (v: number | readonly number[]) => (typeof v === 'number' ? v : v[0]);
 
 export function ThemePanel({
   lang,
@@ -236,16 +231,11 @@ export function ThemePanel({
   const [langs, setLangs] = useState<Lang[]>([lang]);
   // only the languages given another face than tokens.css gives them
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
-  const [spacing, setSpacing] = useState<number | null>(null);
   const [rough, setRough] = useState<1 | 2 | 3>(3);
-  const [height, setHeight] = useState(HEIGHT);
-  const [colorsT, spacingT, roughT, heightT, resetT, previewT, shapeT] = TEXT[lang];
+  const [colorsT, roughT, resetT, previewT] = TEXT[lang];
 
   const [langsT, outputT, linkT, cssT, installT, getT, fontsT, closeT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
-  const tracking = spacing !== null && {
-    '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal',
-  };
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
   // a changed red colours its text too; untouched, the text keeps tokens.css's lighter one on dark
@@ -253,29 +243,24 @@ export function ThemePanel({
     tokens['--sk-bad-text'] = tokens['--sk-bad'];
   const vars = {
     ...tokens,
-    '--sk-control-height': `${height}px`,
     ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
-    ...tracking,
   } as CSSProperties;
   const reset = (nextDark: boolean) => {
     setDark(nextDark);
     setColors(nextDark ? DARK : LIGHT);
     setFonts({});
-    setSpacing(null);
     setRough(3);
-    setHeight(HEIGHT);
   };
   const block = (selector: string, values: object) =>
     `${selector} {\n${Object.entries(values)
       .map(([k, v]) => `  ${k}: ${v};`)
       .join('\n')}\n}`;
   const css = [
-    block(':root', { ...tokens, '--sk-control-height': `${height}px` }),
+    block(':root', tokens),
     // these outweigh the per-language defaults in tokens.css
     ...langs
       .filter((l) => faceOf(l) !== DEFAULTS[l].font)
       .map((l) => block(SELECTOR[l], { '--sk-font': FONTS[faceOf(l)] })),
-    tracking ? block(':root,\n[lang]', tracking) : '',
     // roughness is an attribute, not a variable
     rough === 3 ? '' : `/* <html data-rough="${rough}"> */`,
   ]
@@ -325,7 +310,7 @@ export function ThemePanel({
               value={[open]}
               onValueChange={([next]) => setOpen(next ?? '')}
             >
-              {[colorsT, fontsT, shapeT].map((name, i) => (
+              {[colorsT, fontsT, roughT].map((name, i) => (
                 <Toggle key={name} value={GROUPS[i]} size="sm">
                   {name}
                 </Toggle>
@@ -423,16 +408,7 @@ export function ThemePanel({
               ))}
             </div>
           </div>
-          <div className="theme__group" data-open={open === 'shape' || undefined}>
-            <span>{spacingT}</span>
-            <Slider
-              aria-label={spacingT}
-              min={0}
-              max={0.15}
-              step={0.01}
-              value={spacing ?? DEFAULTS[lang].spacing}
-              onValueChange={(v) => setSpacing(first(v))}
-            />
+          <div className="theme__group" data-open={open === 'rough' || undefined}>
             <span>{roughT}</span>
             <ToggleGroup
               aria-label={roughT}
@@ -446,14 +422,6 @@ export function ThemePanel({
                 </Toggle>
               ))}
             </ToggleGroup>
-            <span>{heightT}</span>
-            <Slider
-              aria-label={heightT}
-              min={38}
-              max={48}
-              value={height}
-              onValueChange={(v) => setHeight(first(v))}
-            />
           </div>
         </div>
       </aside>
@@ -461,11 +429,7 @@ export function ThemePanel({
         <div className="theme__preview" role="group" aria-label={previewT}>
           <div className="theme__samples">
             {langs.map((l) => (
-              <p
-                key={l}
-                lang={l}
-                style={{ '--sk-font': sampleFace(faceOf(l)), ...tracking } as CSSProperties}
-              >
+              <p key={l} lang={l} style={{ '--sk-font': sampleFace(faceOf(l)) } as CSSProperties}>
                 {DEFAULTS[l].sample}
               </p>
             ))}
