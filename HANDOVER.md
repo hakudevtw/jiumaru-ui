@@ -161,7 +161,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 ### 要設計的地方
 
 - [ ] 文件站的畫面：架構已經照[研究](文件站研究.md)改好（首頁、開始使用、元件、icon 分開），外觀還只是骨架。
-- [ ] 首頁的設計理念：現在寫著「還在寫」。要我們自己講：為什麼是手繪、想給人什麼感覺、什麼時候不適合用。
+- [x] 首頁的設計理念：三段文字，在 `apps/docs/lib/i18n.ts` 的 `principleList`
 - [ ] 網站上用妳的插圖點綴（例如一隻兔子在旁邊展示元件），順便讓人認識妳的畫。要畫什麼角色、幾種動作？建議的位置：
   - 首頁 hero：角色拿著或指著一個元件。
   - 元件展示框的邊角：探頭、坐在框上。
@@ -171,14 +171,13 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 程式碼裡暫用的東西，畫面上看不出來；搜尋 `data-placeholder` 就找得到。換完一塊就把那個屬性刪掉。
 
-| `data-placeholder`  | 現在是什麼                                                                    | 換的位置                                                            |
-| ------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `callout`           | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
-| `sidebar`           | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
-| `mobile-menu`       | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                                |
-| `theme-panel`       | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme`   |
-| `design-principles` | 首頁的設計理念，只有「還在寫」                                                | `apps/docs/app/[lang]/page.tsx`                                     |
-| `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
+| `data-placeholder` | 現在是什麼                                                                    | 換的位置                                                            |
+| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `callout`          | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
+| `sidebar`          | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
+| `mobile-menu`      | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                                |
+| `theme-panel`      | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme`   |
+| `avatar-photo`     | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
 
 另外 banner 還沒有。OG image 已放（`apps/docs/app/[lang]/opengraph-image.png`），公開時要在 `layout.tsx` 設 `metadataBase` 成正式網址，預覽圖才會出現。首頁 hero、favicon、左上角已放上吉祥物（`apps/docs/public/mascot.svg`、`mascot-head.svg`）。
 

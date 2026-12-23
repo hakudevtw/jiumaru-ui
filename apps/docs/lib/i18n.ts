@@ -37,7 +37,17 @@ const zh = {
   next: '下一個',
   menu: '選單',
   principles: '設計理念',
-  principlesTodo: '這一段還在寫',
+  principleList: [
+    {
+      title: '先有畫，才有程式',
+      text: '元件的線是一筆一筆畫出來的，歪一點、斷一點都留著，看得出是人畫的',
+    },
+    {
+      title: '好玩，但不擋路',
+      text: '按下去會叮叮叮，開關會動一下，然後就安靜讓開，不耽誤正事',
+    },
+    { title: '可愛，也要好用', text: '只用鍵盤也能操作，填錯時除了變紅，旁邊還有記號提醒' },
+  ],
   run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
   use: '引入元件和它的樣式',
   ai: '給 AI 助手',
@@ -113,7 +123,20 @@ const en: Strings = {
   next: 'Next',
   menu: 'Menu',
   principles: 'Design principles',
-  principlesTodo: 'This part is still being written',
+  principleList: [
+    {
+      title: 'Drawn first, coded second',
+      text: 'Every component line was drawn stroke by stroke, and the wobbles and gaps stay, because that is what a hand looks like',
+    },
+    {
+      title: 'Playful, never in the way',
+      text: 'Buttons spark, switches wiggle, then everything goes quiet and lets you get on with it',
+    },
+    {
+      title: 'Cute, and it works',
+      text: 'You can use it with just a keyboard, and errors get a mark as well as a colour',
+    },
+  ],
   run: 'Not on npm yet. For now, use it inside this repository:',
   use: 'Import a component and its styles',
   ai: 'For AI assistants',
@@ -190,7 +213,20 @@ const ja: Strings = {
   next: '次へ',
   menu: 'メニュー',
   principles: 'デザインの考え方',
-  principlesTodo: 'この部分は執筆中です',
+  principleList: [
+    {
+      title: 'まず描いて、それからコード',
+      text: 'コンポーネントの線は一本ずつ手で描き、ゆがみも途切れもそのまま残しています',
+    },
+    {
+      title: '楽しく、でも邪魔はしない',
+      text: '押すとキラッと弾けて、スイッチはちょこんと動き、あとは静かにやりたいことを邪魔しません',
+    },
+    {
+      title: 'かわいくて、ちゃんと使える',
+      text: 'キーボードだけでも操作でき、エラーは色だけでなく印でも伝えます',
+    },
+  ],
   run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
   use: 'コンポーネントとスタイルを読み込む',
   ai: 'AI アシスタント向け',
@@ -271,7 +307,20 @@ const ko: Strings = {
   next: '다음',
   menu: '메뉴',
   principles: '디자인 원칙',
-  principlesTodo: '이 부분은 작성 중입니다',
+  principleList: [
+    {
+      title: '그림이 먼저, 코드는 그다음',
+      text: '컴포넌트의 선은 한 획씩 손으로 그렸고, 삐뚤빼뚤하고 끊긴 곳도 그대로 남겨 두었어요',
+    },
+    {
+      title: '재미있게, 방해는 되지 않게',
+      text: '버튼은 톡톡 튀고 스위치는 살짝 움직이고, 그러고는 조용히 비켜나요',
+    },
+    {
+      title: '귀엽고, 쓰기도 좋게',
+      text: '키보드만으로도 쓸 수 있고, 오류는 색뿐 아니라 표시로도 알려 줘요',
+    },
+  ],
   run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
   use: '컴포넌트와 스타일 가져오기',
   ai: 'AI 도우미용',

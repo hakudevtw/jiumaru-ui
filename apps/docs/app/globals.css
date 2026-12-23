@@ -469,6 +469,19 @@ a.scroll-hint {
 .home__bar h2 {
   margin: 0;
 }
+.home__principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 56px;
+}
+.home__principles h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.home__principles p {
+  margin: 0;
+}
 .home__actions {
   display: flex;
   flex-wrap: wrap;
@@ -611,6 +624,9 @@ a.scroll-hint {
 }
 @media (max-width: 760px) {
   .hero,
+  .home__principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
