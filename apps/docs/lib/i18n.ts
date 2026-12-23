@@ -47,7 +47,7 @@ const zh = {
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪 icon（React、SVG）',
   seoStart: '安裝與開始使用',
-  tagline: '手繪風格的 React 元件庫\n建立在 Base UI 上',
+  tagline: '一筆一筆畫出來的 UI',
   /** One of these at random each time the pointer comes back. */
   mascotIntros: [
     '嗨 我是啾丸！\n墨鏡不是耍帥 是眼睛太小啦',
@@ -130,7 +130,7 @@ const en: Strings = {
   seoComponents: 'Hand-drawn React components',
   seoIcons: 'Hand-drawn icons for React and SVG',
   seoStart: 'Installation and getting started',
-  tagline: 'Hand-drawn React components\nbuilt on Base UI',
+  tagline: 'UI, drawn by hand',
   mascotIntros: [
     'Hi I’m jiumaru!\nThe shades hide my tiny eyes',
     'Chirp! I’m jiumaru\nThe lines here wobble like me',
@@ -213,7 +213,7 @@ const ja: Strings = {
   seoComponents: '手描き風の React コンポーネント',
   seoIcons: '手描きアイコン（React・SVG）',
   seoStart: 'インストールと使い方',
-  tagline: 'Base UI で作った\n手描き風の React コンポーネント',
+  tagline: '一筆ずつ手で描いた UI',
   mascotIntros: [
     'やあ じゅまるだよ！\n目が小さいから サングラス！',
     'ちゅん！じゅまるだよ\n線がゆらゆら 体もゆらゆら',
@@ -300,7 +300,7 @@ const ko: Strings = {
   seoComponents: '손그림 스타일 React 컴포넌트',
   seoIcons: '손그림 아이콘(React, SVG)',
   seoStart: '설치와 시작하기',
-  tagline: 'Base UI로 만든\n손그림 스타일의 React 컴포넌트',
+  tagline: '한 획 한 획 손으로 그린 UI',
   mascotIntros: [
     '안녕 난 쮸마루야!\n선글라스 속 눈은 아주 작아',
     '쮸! 난 쮸마루야\n여기 선들은 나처럼 삐뚤빼뚤해',
