@@ -5,12 +5,19 @@ function Show() {
   const toast = useToast();
   return (
     <Button
-      onClick={() =>
-        toast.add({
+      onClick={() => {
+        const id = toast.add({
           title: 'Note archived',
-          actionProps: { children: 'Undo', onClick: () => toast.add({ title: 'Restored' }) },
-        })
-      }
+          actionProps: {
+            children: 'Undo',
+            // the action does not close its toast, so it could be pressed again and again
+            onClick: () => {
+              toast.close(id);
+              toast.add({ title: 'Restored' });
+            },
+          },
+        });
+      }}
     >
       Archive note
     </Button>

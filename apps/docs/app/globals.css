@@ -1210,6 +1210,40 @@ a.scroll-hint {
     monospace;
   letter-spacing: normal;
 }
+/* no room for five columns: each prop is a block, the description on its own line */
+@media (max-width: 600px) {
+  .props--api :is(table, tbody) {
+    display: block;
+  }
+  .props--api thead {
+    display: none;
+  }
+  .props--api tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+  }
+  .props--api td {
+    padding: 0;
+    border: 0;
+  }
+  .props--api td:first-child {
+    opacity: 0.65;
+  }
+  .props--api td[data-label]:empty {
+    display: none;
+  }
+  .props--api td[data-label]::before {
+    content: attr(data-label) ' ';
+    opacity: 0.65;
+  }
+  .props--api td:last-child {
+    flex-basis: 100%;
+  }
+}
 .playground__controls {
   display: flex;
   flex-direction: column;
