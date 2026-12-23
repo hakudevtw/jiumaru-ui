@@ -33,7 +33,7 @@ load the CSS the components import. Add this to their Vite config
 (in Astro, under `vite`):
 
 ```js
-ssr: {
-  noExternal: [/^@jiumaru-ui\//];
-}
+export default defineConfig({
+  ssr: { noExternal: [/^@jiumaru-ui\//] },
+});
 ```
