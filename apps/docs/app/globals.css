@@ -372,7 +372,7 @@ a.scroll-hint {
   position: absolute;
   bottom: 16px;
   left: 50%;
-  width: 96px;
+  width: 112px;
   translate: -50%;
 }
 .scroll-hint svg {
@@ -383,43 +383,48 @@ a.scroll-hint {
   html:has(.scroll-hint) {
     scroll-behavior: smooth;
   }
-  .scroll-hint__wheel {
-    animation: scroll-hint-wheel 1.8s ease-in-out infinite;
+  .scroll-hint__pen {
+    stroke-dasharray: 1 2;
+    animation: scroll-hint-line 2.6s ease-in-out infinite;
   }
-  .scroll-hint [class*='chevron'] {
-    animation: scroll-hint-chevron 1.8s ease-in-out infinite;
+  .scroll-hint__line {
+    animation: scroll-hint-fade 2.6s infinite;
   }
-  .scroll-hint .scroll-hint__chevron2 {
-    animation-delay: 0.2s;
-  }
-  .scroll-hint .scroll-hint__chevron3 {
-    animation-delay: 0.4s;
+  .scroll-hint__head {
+    animation: scroll-hint-head 2.6s infinite;
   }
 }
-/* the drawing is upside down inside, so minus is down; 16 units to a px */
-@keyframes scroll-hint-wheel {
+@keyframes scroll-hint-line {
   0% {
-    translate: 0 0;
-    opacity: 0;
+    stroke-dashoffset: 1.1;
   }
-  20% {
+  38%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scroll-hint-fade {
+  0%,
+  82% {
     opacity: 1;
   }
-  70%,
+  95%,
   100% {
-    translate: 0 -144px;
     opacity: 0;
   }
 }
-@keyframes scroll-hint-chevron {
+@keyframes scroll-hint-head {
   0%,
-  100% {
-    translate: 0 40px;
-    opacity: 0.2;
+  34% {
+    opacity: 0;
   }
-  45% {
-    translate: 0 0;
+  40%,
+  82% {
     opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
   }
 }
 .home__body {
@@ -549,13 +554,6 @@ a.scroll-hint {
     left: auto;
     justify-self: center;
     translate: none;
-  }
-  /* no mouse on a phone */
-  .scroll-hint svg {
-    margin-top: -38px;
-  }
-  .scroll-hint :is(.scroll-hint__mouse, .scroll-hint__wheel) {
-    display: none;
   }
   .home__try {
     gap: 28px;
