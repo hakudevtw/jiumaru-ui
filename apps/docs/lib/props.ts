@@ -51,6 +51,7 @@ const dialog = of<P<'Dialog'>>('Dialog');
 const dialogContent = of<P<'DialogContent'>>('DialogContent');
 const alertContent = of<P<'AlertDialogContent'>>('AlertDialogContent');
 const sheetContent = of<P<'SheetContent'>>('SheetContent');
+const drawer = of<P<'Drawer'>>('Drawer');
 const drawerContent = of<P<'DrawerContent'>>('DrawerContent');
 const popoverContent = of<P<'PopoverContent'>>('PopoverContent');
 const hoverContent = of<P<'HoverCardContent'>>('HoverCardContent');
@@ -296,6 +297,7 @@ export const PROPS: Record<string, Prop[]> = {
     sheetContent('rough', ROUGH),
   ],
   drawer: [
+    drawer('swipeDirection', "'down' | 'up' | 'left' | 'right'", "'down'"),
     drawerContent('showClose', 'boolean', 'true'),
     drawerContent('closeLabel', 'string', "'Close'"),
     drawerContent('rough', ROUGH),
@@ -538,6 +540,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '一覧を開く矢印を表示',
     '목록을 여는 화살표 표시',
   ),
+  swipeDirection: {
+    'zh-Hant': '貼在哪一邊（down 是下面），往同一邊拖就關閉。',
+    en: 'The edge it sits on (down is the bottom); drag that way to close.',
+    ja: 'どの端に付くか（down は下）。その向きにドラッグすると閉じる。',
+    ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힙니다.',
+  },
   showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示', '× 버튼 표시'),
   closeLabel: d(
     '× 按鈕的名稱（給螢幕閱讀器）',

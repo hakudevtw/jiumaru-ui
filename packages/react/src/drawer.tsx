@@ -23,7 +23,7 @@ export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
   closeLabel?: string;
 };
 
-/** Slides up from the bottom; drag it down to dismiss. For the sides, use Sheet. */
+/** Stuck to the edge `Drawer` names in `swipeDirection` (the bottom by default); drag it back to dismiss. */
 export function DrawerContent({
   rough,
   showClose = true,

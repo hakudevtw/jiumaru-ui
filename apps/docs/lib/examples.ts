@@ -43,7 +43,7 @@ export const EXAMPLES: Record<string, string[]> = {
   dialog: ['basic', 'form', 'noclose'],
   'alert-dialog': ['basic'],
   sheet: ['basic', 'left'],
-  drawer: ['basic'],
+  drawer: ['basic', 'side'],
   popover: ['basic', 'form', 'side'],
   'hover-card': ['basic'],
   tooltip: ['basic', 'side'],
