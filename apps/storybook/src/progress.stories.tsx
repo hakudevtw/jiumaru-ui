@@ -26,4 +26,3 @@ export const Default: Story = {
     );
   },
 };
-export const Indeterminate: Story = { args: { value: null } };
