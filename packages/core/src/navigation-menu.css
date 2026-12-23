@@ -1,3 +1,5 @@
+/* Framework-free. Needs card.css and selected.css. */
+
 .sk-nav__list {
   display: flex;
   flex-wrap: wrap;
@@ -20,9 +22,15 @@
   text-decoration: none;
   cursor: pointer;
 }
-.sk-nav__link:hover,
-.sk-nav__link[data-popup-open] {
-  background: var(--sk-fill);
+/* the page you are on, marked like a selected tab */
+.sk-nav__link[data-active] {
+  font-weight: 700;
+}
+.sk-nav__link > svg {
+  transition: rotate 0.2s ease-out;
+}
+.sk-nav__link[data-popup-open] > svg {
+  rotate: 180deg;
 }
 .sk-nav__link:focus-visible {
   outline: 2px solid var(--sk-focus);
@@ -43,4 +51,18 @@
   inset: 4px;
   border-radius: 8px;
   background: var(--sk-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-nav__link > svg {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-nav__link:hover,
+  .sk-nav__link[data-popup-open] {
+    outline: 2px solid Highlight;
+  }
+  .sk-nav__link[data-active] {
+    text-decoration: underline;
+  }
 }

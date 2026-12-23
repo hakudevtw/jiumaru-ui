@@ -18,7 +18,9 @@ export default function Example() {
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="#">About</NavigationMenuLink>
+        <NavigationMenuLink active href="#">
+          About
+        </NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenu>
   );
