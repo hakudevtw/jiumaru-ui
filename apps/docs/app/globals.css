@@ -310,8 +310,7 @@ main {
   align-self: stretch;
 }
 .sidebar__body > * + div::before,
-.theme .playground__controls > span:not(:first-child)::before,
-.sidebar__body a[aria-current]::after {
+.theme .playground__controls > span:not(:first-child)::before {
   content: '';
   position: absolute;
   right: 0;
@@ -327,17 +326,15 @@ main {
 }
 .sidebar__body a {
   position: relative;
+  isolation: isolate;
   display: inline-block;
-}
-.sidebar__body a[aria-current]::after {
-  top: auto;
-  bottom: -5px;
 }
 /* a grey highlighter over the lower half of the words under the pointer */
 .sidebar__body a::before {
   content: '';
   position: absolute;
   inset: 45% -4px -2px;
+  z-index: -1;
   background: var(--sk-ink);
   mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
   opacity: 0;
@@ -346,6 +343,11 @@ main {
   .sidebar__body a:hover::before {
     opacity: 0.12;
   }
+}
+/* the page you are on is marked in yellow instead, and stays yellow under the pointer */
+.sidebar__body a[aria-current]::before {
+  background: var(--sk-highlight);
+  opacity: var(--sk-highlight-opacity);
 }
 .sidebar__body {
   display: flex;
