@@ -1,0 +1,14 @@
+/*
+ * Framework-free. The words beside a checkbox, radio or switch: pressable, and grey when it is disabled.
+ * DOM: label > control + text, or .sk-field / .sk-field__item > control + .sk-label
+ */
+label:has(> :is(.sk-checkbox, .sk-radio, .sk-switch)),
+:is(.sk-field, .sk-field__item):has(> :is(.sk-checkbox, .sk-radio, .sk-switch)) .sk-label {
+  cursor: pointer;
+}
+label:has(> :is(.sk-checkbox, .sk-radio, .sk-switch)[data-disabled]),
+:is(.sk-field, .sk-field__item):has(> :is(.sk-checkbox, .sk-radio, .sk-switch)[data-disabled])
+  .sk-label {
+  color: color-mix(in srgb, var(--sk-ink) 50%, transparent);
+  cursor: not-allowed;
+}
