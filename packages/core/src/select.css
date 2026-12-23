@@ -35,11 +35,16 @@
   min-width: var(--anchor-width);
   padding: 14px 16px;
 }
+/* rows are 30px; nine and a half of them, so a cut-off row shows there is more below */
 .sk-select__list {
-  max-height: min(300px, calc(var(--available-height) - 32px));
+  max-height: min(285px, calc(var(--available-height) - 32px));
   overflow-y: auto;
 }
 .sk-menu__item.sk-select__item {
   padding: 6px 34px 6px 8px;
   font-size: 15px;
+  line-height: 18px;
+}
+.sk-select__list .sk-menu__label {
+  line-height: 22px;
 }
