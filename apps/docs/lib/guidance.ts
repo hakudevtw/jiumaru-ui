@@ -488,10 +488,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '업로드처럼 기다려야 하는 작업',
     },
     avoid: {
-      'zh-Hant': '不知道進度時傳 null，不要假裝百分比',
-      en: 'If progress is unknown pass null rather than inventing a number',
-      ja: '進捗が不明なら数値を作らず null を',
-      ko: '진행률을 모르면 숫자를 지어내지 말고 null을 전달합니다',
+      'zh-Hant': '不知道進度時用 Spinner',
+      en: 'If progress is unknown, use Spinner',
+      ja: '進捗が不明なら Spinner を使います',
+      ko: '진행률을 모르면 Spinner를 사용합니다',
     },
   },
   table: {
