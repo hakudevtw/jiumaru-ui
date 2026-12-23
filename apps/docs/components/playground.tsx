@@ -81,6 +81,30 @@ function Pages({ t, ...v }: Record<string, any> & { t: Say }) {
   );
 }
 
+function ShopNav({ t, ...v }: Record<string, any> & { t: Say }) {
+  const [page, setPage] = useState('about');
+  const link = (name: string) => ({
+    href: `#${name}`,
+    active: page === name,
+    closeOnClick: true,
+    onClick: () => setPage(name),
+  });
+  return (
+    <ui.NavigationMenu aria-label={t('Shop')} {...v}>
+      <ui.NavigationMenuItem>
+        <ui.NavigationMenuTrigger active={page !== 'about'}>{t('Goods')}</ui.NavigationMenuTrigger>
+        <ui.NavigationMenuContent>
+          <ui.NavigationMenuLink {...link('stickers')}>{t('Stickers')}</ui.NavigationMenuLink>
+          <ui.NavigationMenuLink {...link('postcards')}>{t('Postcards')}</ui.NavigationMenuLink>
+        </ui.NavigationMenuContent>
+      </ui.NavigationMenuItem>
+      <ui.NavigationMenuItem>
+        <ui.NavigationMenuLink {...link('about')}>{t('About')}</ui.NavigationMenuLink>
+      </ui.NavigationMenuItem>
+    </ui.NavigationMenu>
+  );
+}
+
 function ShowToast({ t }: { t: Say }) {
   const toast = ui.useToast();
   return (
@@ -599,6 +623,22 @@ ${FAQ.map(
       ),
     code: (_, t, only) =>
       `<Meter${only('value')} label="${t('Storage used')}"${only('rough')}${only('showValue')} />`,
+  },
+  'navigation-menu': {
+    controls: [rough],
+    render: (v, t) => <ShopNav {...v} t={t} />,
+    code: (p, t) => `<NavigationMenu aria-label="${t('Shop')}"${p}>
+  <NavigationMenuItem>
+    <NavigationMenuTrigger>${t('Goods')}</NavigationMenuTrigger>
+    <NavigationMenuContent>
+      <NavigationMenuLink href="/stickers">${t('Stickers')}</NavigationMenuLink>
+      <NavigationMenuLink href="/postcards">${t('Postcards')}</NavigationMenuLink>
+    </NavigationMenuContent>
+  </NavigationMenuItem>
+  <NavigationMenuItem>
+    <NavigationMenuLink href="/about" active>${t('About')}</NavigationMenuLink>
+  </NavigationMenuItem>
+</NavigationMenu>`,
   },
   'number-field': {
     controls: [rough, { name: 'step', options: [1, 5, 10], initial: 1 }, flag('disabled')],
