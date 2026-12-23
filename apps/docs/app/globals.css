@@ -1775,7 +1775,7 @@ strong code {
 /* stays at the foot of the settings however far they scroll */
 .theme__bar {
   position: sticky;
-  bottom: -24px;
+  bottom: 0;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -1823,12 +1823,14 @@ strong code {
     box-sizing: border-box;
     max-height: calc(100vh - 60px);
     overflow-y: auto;
+    /* the button's bar brings its own space below */
+    padding-bottom: 0;
   }
 }
 @media (max-width: 760px) {
   /* room for the bar, so the end of the page can scroll clear of it */
   .theme {
-    padding-bottom: 72px;
+    padding-bottom: 112px;
   }
   .theme .theme__dock {
     position: fixed;
