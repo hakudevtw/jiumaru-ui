@@ -808,6 +808,18 @@ strong code {
   flex: 1;
   min-width: 0;
 }
+/* marks a link that opens another site */
+.external {
+  font-size: 1.2em;
+  /* not a space in the text, which the underline would run on under */
+  margin-inline-start: 4px;
+  vertical-align: -0.2em;
+}
+.site-header__github.site-header__github,
+.sidebar__body a:has(> .external) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .site-header__github {
   color: inherit;
   font-size: 14px;
