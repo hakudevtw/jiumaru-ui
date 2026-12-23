@@ -6,13 +6,12 @@ Hand-drawn UI components on Base UI. Not published; every package is `private`.
 All rights reserved, no commercial use: see [LICENSE](LICENSE).
 協作與待確認事項：[給設計師.md](給設計師.md)。
 
-| Path             | What                                                    |
-| ---------------- | ------------------------------------------------------- |
-| `packages/core`  | Framework-free CSS, tokens and the drawings (`assets/`) |
-| `packages/react` | React components (Base UI + core)                       |
-| `apps/docs`      | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja`  |
-| `apps/storybook` | Stories and component tests, port 6006                  |
-| `playground`     | Original throwaway prototype, outside the workspace     |
+| Path             | What                                                         |
+| ---------------- | ------------------------------------------------------------ |
+| `packages/core`  | Framework-free CSS, tokens and the drawings (`assets/`)      |
+| `packages/react` | React components (Base UI + core)                            |
+| `apps/docs`      | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja` `/ko` |
+| `apps/storybook` | Stories and component tests, port 6006                       |
 
 Needs Node 22.18+ or 24.11+, pnpm 12, and Google Chrome (story tests).
 With pnpm 10 on the machine, the automatic switch to 12 fails: upgrade pnpm, or prefix commands with `npx -y pnpm@12.30.1` instead of `pnpm`.
@@ -24,4 +23,17 @@ pnpm docs:dev
 pnpm storybook
 pnpm test
 pnpm check
+```
+
+## Using the packages in another app
+
+Tested from packed tarballs with React 19: Next.js and Vite work as they are.
+Astro, React Router and TanStack Start render on the server, where Node cannot
+load the CSS the components import. Add this to their Vite config
+(in Astro, under `vite`):
+
+```js
+ssr: {
+  noExternal: [/^@jiumaru-ui\//];
+}
 ```
