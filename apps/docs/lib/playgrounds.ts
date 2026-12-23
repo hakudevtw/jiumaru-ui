@@ -29,6 +29,7 @@ export const PLAYGROUNDS = [
   'hover-card',
   'kbd',
   'meter',
+  'navigation-menu',
   'number-field',
   'otp-field',
   'pagination',
