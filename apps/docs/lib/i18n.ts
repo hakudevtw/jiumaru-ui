@@ -50,6 +50,7 @@ const zh = {
   roughness: '粗糙度',
   allComponents: '看全部元件',
   allIcons: '看全部 icon',
+  swapIcon: '換一個 icon',
   status: '還沒有發布；圖是手繪原作，未經同意不可使用，也不可商用',
   components: '元件',
   icons: 'Icon',
@@ -129,6 +130,7 @@ const en: Strings = {
   roughness: 'Roughness',
   allComponents: 'See all components',
   allIcons: 'See all icons',
+  swapIcon: 'Swap this icon',
   status:
     'Not released yet. The drawings are original art: no use without permission, no commercial use',
   components: 'Components',
@@ -209,6 +211,7 @@ const ja: Strings = {
   roughness: 'ラフさ',
   allComponents: 'コンポーネントをすべて見る',
   allIcons: 'アイコンをすべて見る',
+  swapIcon: '別のアイコンにする',
   status: 'まだ公開していません　絵は手描きのオリジナルです　無断使用と商用利用はできません',
   components: 'コンポーネント',
   icons: 'アイコン',
@@ -293,6 +296,7 @@ const ko: Strings = {
   roughness: '거친 정도',
   allComponents: '모든 컴포넌트 보기',
   allIcons: '모든 아이콘 보기',
+  swapIcon: '다른 아이콘으로 바꾸기',
   status:
     '아직 공개하지 않았습니다. 그림은 직접 그린 원작이며, 허락 없이 사용하거나 상업적으로 이용할 수 없습니다',
   components: '컴포넌트',

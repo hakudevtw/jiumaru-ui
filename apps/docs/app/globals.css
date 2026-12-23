@@ -381,29 +381,40 @@ main {
 .home__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 24px;
-  align-items: baseline;
+  gap: 12px 24px;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .home__bar h2 {
-  margin-bottom: 12px;
+  margin: 0;
 }
 .home__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
+.home__play {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 96px;
+}
+.home__play > div {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: flex-start;
+}
+.home__play > div > a:last-child {
+  margin-top: auto;
+}
 .home__try {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px;
-  align-items: start;
-  margin-bottom: 28px;
+  gap: 32px;
+  width: 100%;
 }
-.home__try > div:not(.sk-tabs) {
-  display: grid;
-  gap: 22px;
+.home__try > .row {
+  margin: 0;
 }
 .home__choice {
   display: flex;
@@ -411,13 +422,46 @@ main {
   align-items: center;
 }
 .home__icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  justify-content: space-between;
-  margin-bottom: 28px;
-  font-size: 48px;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  min-height: 300px;
+}
+.home__icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 56px;
   line-height: 0;
+  cursor: pointer;
+}
+.home__icon:focus-visible {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home__icon svg {
+    animation: home-icon-in 0.25s ease-out;
+    transition: rotate 0.15s ease-out;
+  }
+  .home__icon:hover svg {
+    rotate: -10deg;
+  }
+  .home__icon:active svg {
+    scale: 0.88;
+  }
+}
+@keyframes home-icon-in {
+  from {
+    scale: 0.6;
+  }
+  60% {
+    scale: 1.1;
+  }
 }
 .home__status {
   margin: 80px 0 0;
@@ -426,7 +470,7 @@ main {
 }
 @media (max-width: 760px) {
   .hero,
-  .home__try {
+  .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero {
@@ -438,9 +482,6 @@ main {
   }
   .hero__mascot {
     width: min(74%, 300px);
-  }
-  .home__icons {
-    justify-content: flex-start;
   }
 }
 .home .sk-btn {
