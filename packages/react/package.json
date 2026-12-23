@@ -14,7 +14,8 @@
   },
   "scripts": {
     "build": "vp pack src/index.ts src/*.tsx --dts --unbundle",
-    "standalone": "node scripts/standalone.mjs"
+    "standalone": "node scripts/standalone.mjs",
+    "registry": "node scripts/registry.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -8,3 +8,4 @@ packages/icons/src/index.ts
 packages/icons/src/thin.ts
 packages/icons/src/thick.ts
 dist-standalone
+dist-registry
