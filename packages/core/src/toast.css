@@ -163,6 +163,28 @@
   top: 14px;
   right: 16px;
 }
+/* at the far end, level with the words */
+.sk-toast__content:has(> .sk-toast__action) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+}
+.sk-toast__content > :is(.sk-card__title, .sk-card__description) {
+  grid-column: 1;
+}
 .sk-toast__action {
-  margin-top: 10px;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+}
+/* one line only: centre it on the button, and the icon with it */
+.sk-toast__content:has(> .sk-toast__action):not(:has(> .sk-card__description)) {
+  > .sk-card__title {
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+  > .sk-toast__icon {
+    top: 26px;
+  }
 }
