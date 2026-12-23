@@ -464,12 +464,14 @@ a.scroll-hint {
   gap: 32px;
   width: 100%;
 }
+/* every row reaches both edges */
 .home__try > .row {
   gap: 16px 24px;
+  justify-content: space-between;
   margin: 0;
 }
-.home__try > .sk-radio-group {
-  flex-direction: row;
+.home__buttons > .sk-btn {
+  flex: 1 1 auto;
 }
 .home__try .sk-btn svg {
   font-size: 20px;
@@ -480,9 +482,6 @@ a.scroll-hint {
   gap: 24px 40px;
   align-items: center;
 }
-.home__pair:last-child {
-  align-items: start;
-}
 .home__choice {
   display: flex;
   gap: 12px;
@@ -492,7 +491,7 @@ a.scroll-hint {
   display: flex;
   flex-direction: column;
   gap: 36px;
-  justify-content: space-around;
+  justify-content: space-between;
   width: 100%;
   overflow: hidden;
   font-size: 64px;
@@ -504,7 +503,7 @@ a.scroll-hint {
   width: max-content;
 }
 .home__icon-row > span {
-  padding: 6px 20px;
+  padding: 0 20px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .home__icon-row {
