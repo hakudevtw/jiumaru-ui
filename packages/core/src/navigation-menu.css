@@ -38,9 +38,10 @@
 .sk-nav__content {
   display: grid;
   gap: 2px;
-  min-width: 200px;
+  min-width: 100px;
 }
 .sk-card.sk-nav__popup {
+  padding: 12px 14px;
   isolation: isolate;
 }
 /* the paper stops inside the frame, so it does not cut off what is behind it */
