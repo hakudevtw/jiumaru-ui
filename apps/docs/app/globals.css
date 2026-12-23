@@ -365,7 +365,7 @@ main {
   font-size: 19px;
   white-space: pre-line;
 }
-/* the body is a mask, so it takes the ink colour in both modes; the beak is drawn over it */
+/* the body is a mask, so it takes the ink colour in both modes; the beak and brows are drawn over it */
 .hero__mascot {
   /* fits the first screen, feet a little above the end of the scroll hint */
   width: min(100%, 480px, calc((100dvh - 101px) * 0.66));
@@ -396,6 +396,9 @@ main {
 }
 .hero__mascot:hover .mascot__mouth {
   transform: none;
+}
+.hero__mascot:hover .mascot__brows {
+  transform: translateY(-30px);
 }
 .hero__mascot:hover .mascot__upper {
   transform: translateY(-14px);
