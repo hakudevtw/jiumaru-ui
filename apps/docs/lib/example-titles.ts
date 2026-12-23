@@ -138,9 +138,6 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
       },
     },
     horizontal: { title: { 'zh-Hant': '橫向排列', en: 'Horizontal', ja: '横並び', ko: '가로' } },
-    indeterminate: {
-      title: { 'zh-Hant': '部分勾選', en: 'Indeterminate', ja: '一部選択', ko: '일부 선택' },
-    },
     invalid: {
       title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '잘못된 값' },
       note: {
