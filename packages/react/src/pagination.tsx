@@ -22,6 +22,7 @@ export function PaginationItem(props: ComponentProps<'li'>) {
 
 export type PaginationLinkProps = useRender.ComponentProps<'a'> & {
   isActive?: boolean;
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   disabled?: boolean;
 };

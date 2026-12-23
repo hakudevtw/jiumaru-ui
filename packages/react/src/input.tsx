@@ -6,6 +6,7 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type InputProps = Omit<ComponentProps<typeof BaseInput>, 'className'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Applied to the wrapper that draws the underline. */
   className?: string;

@@ -6,7 +6,10 @@ import type { ComponentProps } from 'react';
 import { Scroller } from './scroll-area';
 import { cx } from './cx';
 
-export type TableProps = ComponentProps<'table'> & { rough?: 1 | 2 | 3 };
+export type TableProps = ComponentProps<'table'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
+  rough?: 1 | 2 | 3;
+};
 
 /** Wide tables scroll inside the frame. */
 export function Table({ rough, className, ...props }: TableProps) {

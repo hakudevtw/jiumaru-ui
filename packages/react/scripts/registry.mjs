@@ -14,13 +14,15 @@ const createIcon = read('../icons/src/create-icon.ts');
 const icons = (names) =>
   [
     createIcon,
-    ...[...names].sort().map((name) => {
-      const found = iconSource.match(
-        new RegExp(`export const ${name} = [^]*?(?=\\nexport const |$)`),
-      );
-      if (!found) throw new Error(`no icon called ${name}`);
-      return found[0].trimEnd();
-    }),
+    ...[...names]
+      .sort((a, b) => a.localeCompare(b))
+      .map((name) => {
+        const found = iconSource.match(
+          new RegExp(`export const ${name} = [^]*?(?=\\nexport const |$)`),
+        );
+        if (!found) throw new Error(`no icon called ${name}`);
+        return found[0].trimEnd();
+      }),
   ].join('\n');
 
 function collect(entry) {
@@ -42,8 +44,7 @@ function collect(entry) {
       .replaceAll("'@jiumaru-ui/icons'", "'./icons'");
     files.set(file, code);
     for (const sheet of css) files.set(`css/${sheet}`, read(`../core/dist/${sheet}`));
-    for (const [, next] of code.matchAll(/from '\.\/([\w-]+)'/g))
-      if (next !== 'icons') visit(next);
+    for (const [, next] of code.matchAll(/from '\.\/([\w-]+)'/g)) if (next !== 'icons') visit(next);
   };
   visit(entry);
   if (used.size) files.set('icons.ts', icons(used));

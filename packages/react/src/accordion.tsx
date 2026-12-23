@@ -9,7 +9,10 @@ import { Arrow } from './arrow';
 import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
-export type AccordionProps = Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 };
+export type AccordionProps = Styled<ComponentProps<typeof Base.Root>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
+  rough?: 1 | 2 | 3;
+};
 
 export function Accordion({ rough, className, ...props }: AccordionProps) {
   return <Base.Root {...props} data-rough={rough} className={cx('sk-accordion', className)} />;

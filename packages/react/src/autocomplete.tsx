@@ -16,6 +16,7 @@ import { cx } from './cx';
 export const Autocomplete = Base.Root;
 
 export type AutocompleteInputProps = Styled<ComponentProps<typeof Base.Input>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
 };
 
@@ -29,6 +30,7 @@ export function AutocompleteInput({ rough, className, ...props }: AutocompleteIn
 
 export type AutocompleteContentProps = Styled<Omit<ComponentProps<typeof Base.Popup>, 'children'>> &
   PositionerProps & {
+    /** Line roughness, how many strokes are drawn. Default 3. */
     rough?: 1 | 2 | 3;
     /** Shown when nothing matches. */
     emptyText?: string;

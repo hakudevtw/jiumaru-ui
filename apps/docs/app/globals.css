@@ -1919,3 +1919,6 @@ strong code {
     display: none;
   }
 }
+.copy-page {
+  margin: -8px 0 16px;
+}

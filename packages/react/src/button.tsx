@@ -8,8 +8,11 @@ import { Spark } from './spark';
 import { cx } from './cx';
 
 export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, 'className'> & {
+  /** The look. `outline` is the default. */
   variant?: 'primary' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link';
+  /** Height and text size. */
   size?: 'sm' | 'default' | 'lg';
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Shows a spinner and blocks presses while staying focusable. */
   loading?: boolean;

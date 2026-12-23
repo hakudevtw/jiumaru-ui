@@ -12,7 +12,9 @@ const ICONS = {
 };
 
 export type AlertProps = ComponentProps<'div'> & {
+  /** Picks the icon, and the colour when `rich`. */
   type?: keyof typeof ICONS;
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Colours the frame and text by `type`. */
   rich?: boolean;

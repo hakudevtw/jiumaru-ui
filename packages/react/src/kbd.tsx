@@ -4,7 +4,10 @@ import '@jiumaru-ui/core/kbd.css';
 import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
-export type KbdProps = ComponentProps<'kbd'> & { rough?: 1 | 2 | 3 };
+export type KbdProps = ComponentProps<'kbd'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
+  rough?: 1 | 2 | 3;
+};
 
 /** A key on the keyboard. */
 export function Kbd({ rough, className, children, ...props }: KbdProps) {

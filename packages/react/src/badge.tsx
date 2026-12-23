@@ -4,7 +4,9 @@ import type { ComponentProps } from 'react';
 import { cx } from './cx';
 
 export type BadgeProps = ComponentProps<'span'> & {
+  /** The look. */
   variant?: 'primary' | 'secondary' | 'outline' | 'destructive';
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
 };
 

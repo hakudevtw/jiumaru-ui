@@ -7,6 +7,7 @@ import { cx } from './cx';
 export type AvatarProps = Omit<ComponentProps<typeof BaseAvatar.Root>, 'className' | 'children'> & {
   alt: string;
   src?: string;
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   className?: string;
 };

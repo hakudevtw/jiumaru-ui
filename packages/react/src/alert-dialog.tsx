@@ -13,6 +13,7 @@ export const AlertDialogClose = Base.Close;
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type AlertDialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
 };
 

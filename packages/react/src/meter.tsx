@@ -6,6 +6,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { cx } from './cx';
 
 export type MeterProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'children'> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Shown above the bar, and names it. Without one, pass `aria-label`. */
   label?: ReactNode;

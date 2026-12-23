@@ -9,6 +9,7 @@ export type ProgressProps = Omit<
   'className' | 'children' | 'style' | 'value'
 > & {
   value: number;
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   className?: string;
   style?: CSSProperties;

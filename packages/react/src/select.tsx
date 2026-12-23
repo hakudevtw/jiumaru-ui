@@ -18,6 +18,7 @@ export const SelectGroup = Base.Group;
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type SelectTriggerProps = Styled<Omit<ComponentProps<typeof Base.Trigger>, 'children'>> & {
+  /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   placeholder?: string;
 };
