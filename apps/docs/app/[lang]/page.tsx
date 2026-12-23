@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
 import { IconTrail } from '../../components/icon-trail';
+import { ScrollHint } from '../../components/scroll-hint';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
 
@@ -36,6 +37,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             </div>
           </div>
           <div className="hero__mascot" aria-hidden="true" />
+          <ScrollHint href="#play" />
         </div>
       </IconTrail>
       <div className="home__body">
