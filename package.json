@@ -7,7 +7,8 @@
     "check": "vp check",
     "test": "vp run -r test",
     "docs:dev": "vp run @jiumaru-ui/docs#dev",
-    "storybook": "vp run @jiumaru-ui/storybook#dev"
+    "storybook": "vp run @jiumaru-ui/storybook#dev",
+    "check:spacing": "node apps/storybook/scripts/check-spacing.mjs"
   },
   "devDependencies": {
     "typescript": "~6.0.0",
