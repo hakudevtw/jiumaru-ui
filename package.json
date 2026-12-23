@@ -8,7 +8,8 @@
     "test": "vp run -r test",
     "docs:dev": "vp run @jiumaru-ui/docs#dev",
     "storybook": "vp run @jiumaru-ui/storybook#dev",
-    "check:spacing": "node apps/storybook/scripts/check-spacing.mjs"
+    "check:spacing": "node apps/storybook/scripts/check-spacing.mjs",
+    "build:standalone": "vp run @jiumaru-ui/react#standalone"
   },
   "devDependencies": {
     "typescript": "~6.0.0",
