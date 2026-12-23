@@ -1,7 +1,7 @@
 import { PlayIcon } from '@tegaki-ui/icons';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ButtonLink } from '../../components/button-link';
 import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
 import { IconTrail } from '../../components/icon-trail';
@@ -27,13 +27,13 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <h1>TEGAKI-UI</h1>
             <p className="lead">{t.tagline}</p>
             <div className="home__actions">
-              <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
+              <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
                 {t.start}
                 <PlayIcon />
-              </Link>
-              <Link className="sk-btn sk-btn--outline" href={`/${lang}/components`}>
+              </ButtonLink>
+              <ButtonLink variant="outline" href={`/${lang}/components`}>
                 {t.components}
-              </Link>
+              </ButtonLink>
             </div>
           </div>
           <div className="hero__mascot" aria-hidden="true" />
@@ -48,10 +48,10 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <section>
           <div className="home__bar">
             <h2>{t.principles}</h2>
-            <Link className="sk-btn sk-btn--primary sk-btn--lg" href={`/${lang}/getting-started`}>
+            <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
               {t.start}
               <PlayIcon />
-            </Link>
+            </ButtonLink>
           </div>
           <div className="home__principles">
             {t.principleList.map(({ title, text }) => (
