@@ -15,6 +15,7 @@ import { Playground } from '../../../../../components/playground';
 import { PropsTable } from '../../../../../components/props-table';
 import { pageMetadata } from '../../../../../lib/seo';
 import { exampleSource, importedNames } from '../../../../../lib/source';
+import { Heading } from '../../../../../components/heading';
 
 export const generateStaticParams = () => COMPONENTS.map(({ slug }) => ({ slug }));
 export const dynamicParams = false;
@@ -69,7 +70,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
           <Example slug={slug} name={main} t={t} lang={lang} />
         )}
 
-        <h2 id="when">{t.whenUse}</h2>
+        <Heading id="when">{t.whenUse}</Heading>
         <div className="callouts">
           <Callout tone="use" title={t.goodFor}>
             <InlineCode text={GUIDANCE[slug].use[lang]} />
@@ -79,14 +80,16 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
           </Callout>
         </div>
 
-        <h2 id="install">{t.install}</h2>
+        <Heading id="install">{t.install}</Heading>
         <p>{t.installNote}</p>
         <CodeBlock code={imports} copy={t.copy} copied={t.copied} />
 
-        {rest.length > 0 && <h2 id="examples">{t.examples}</h2>}
+        {rest.length > 0 && <Heading id="examples">{t.examples}</Heading>}
         {rest.map((key) => (
           <section key={key}>
-            <h3 id={key}>{TITLES[key].title[lang]}</h3>
+            <Heading as="h3" id={key}>
+              {TITLES[key].title[lang]}
+            </Heading>
             {TITLES[key].note && (
               <p>
                 <InlineCode text={TITLES[key].note[lang]} />
@@ -96,7 +99,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
           </section>
         ))}
 
-        <h2 id="props">{t.api}</h2>
+        <Heading id="props">{t.api}</Heading>
         <PropsTable slug={slug} lang={lang} />
 
         <nav className="pager">
