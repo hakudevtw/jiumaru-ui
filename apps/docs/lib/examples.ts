@@ -39,7 +39,7 @@ export const EXAMPLES: Record<string, string[]> = {
   tabs: ['basic', 'disabled'],
   accordion: ['basic', 'open', 'disabled'],
   breadcrumb: ['basic', 'ellipsis'],
-  pagination: ['basic', 'ellipsis', 'disabled'],
+  pagination: ['basic', 'ellipsis'],
   dialog: ['basic', 'form', 'noclose'],
   'alert-dialog': ['basic'],
   sheet: ['basic', 'left'],

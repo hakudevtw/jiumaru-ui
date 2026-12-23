@@ -1,4 +1,5 @@
 'use client';
+import { CopyIcon, PencilIcon, SaveIcon, Trash2Icon } from '@tegaki-ui/icons';
 import * as ui from '@tegaki-ui/react';
 import { useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
@@ -12,17 +13,24 @@ type Demo = {
   controls: Control[];
   render: (v: Record<string, any>, t: Say) => ReactNode;
   /** The usage to copy, with the chosen props; imports are read from its tags. */
-  code: (props: string, t: Say) => string;
+  code: (props: string, t: Say, only: (...names: string[]) => string) => string;
 };
 
 // each control starts at the component's own default, so the snippet only lists what was changed
 const rough: Control = { name: 'rough', options: [1, 2, 3], initial: 3 };
-const flag = (name: string): Control => ({ name, options: [false, true], initial: false });
+const flag = (name: string, initial = false): Control => ({
+  name,
+  options: [false, true],
+  initial,
+});
 const pick = (name: string, ...options: string[]): Control => ({
   name,
   options,
   initial: options[0],
 });
+const side = (first: string) =>
+  pick('side', first, ...['top', 'right', 'bottom', 'left'].filter((s) => s !== first));
+const align = pick('align', 'center', 'start', 'end');
 const narrow = (children: ReactNode) => <div style={{ width: 'min(320px, 100%)' }}>{children}</div>;
 const beside = { display: 'flex', alignItems: 'center', gap: 8 } as const;
 const BESIDE = "style={{ display: 'flex', alignItems: 'center', gap: 8 }}";
@@ -33,7 +41,54 @@ const PLANS = [
   ['plus', 'Plus'],
   ['team', 'Team'],
 ];
+const FRUITS = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
+const CITIES = ['Kaohsiung', 'Taichung', 'Tainan', 'Taipei'];
 const FAQ = ['When does it ship?', 'Can I return it?'];
+
+function Pages({ t, ...v }: Record<string, any> & { t: Say }) {
+  const [page, setPage] = useState(1);
+  const go = (to: number) => ({
+    ...v,
+    render: <button type="button" />,
+    onClick: () => setPage(to),
+  });
+  return (
+    <ui.Pagination>
+      <ui.PaginationContent>
+        <ui.PaginationItem>
+          <ui.PaginationPrevious
+            {...go(page - 1)}
+            disabled={v.disabled || page === 1}
+            aria-label={t('Previous page')}
+          />
+        </ui.PaginationItem>
+        {[1, 2, 3].map((n) => (
+          <ui.PaginationItem key={n}>
+            <ui.PaginationLink {...go(n)} isActive={n === page}>
+              {n}
+            </ui.PaginationLink>
+          </ui.PaginationItem>
+        ))}
+        <ui.PaginationItem>
+          <ui.PaginationNext
+            {...go(page + 1)}
+            disabled={v.disabled || page === 3}
+            aria-label={t('Next page')}
+          />
+        </ui.PaginationItem>
+      </ui.PaginationContent>
+    </ui.Pagination>
+  );
+}
+
+function ShowToast({ t }: { t: Say }) {
+  const toast = ui.useToast();
+  return (
+    <ui.Button onClick={() => toast.add({ title: t('Saved'), description: t('Swipe to close') })}>
+      {t('Show toast')}
+    </ui.Button>
+  );
+}
 
 const DEMOS: Record<string, Demo> = {
   button: {
@@ -243,20 +298,549 @@ ${FAQ.map(
 ).join('\n')}
 </Accordion>`,
   },
+  'alert-dialog': {
+    controls: [rough],
+    render: (v, t) => (
+      <ui.AlertDialog>
+        <ui.AlertDialogTrigger render={<ui.Button />}>{t('Delete')}</ui.AlertDialogTrigger>
+        <ui.AlertDialogContent {...v}>
+          <ui.AlertDialogTitle>{t('Delete this note?')}</ui.AlertDialogTitle>
+          <ui.AlertDialogDescription>{t('You cannot get it back')}</ui.AlertDialogDescription>
+          <ui.AlertDialogFooter>
+            <ui.AlertDialogClose render={<ui.Button />}>{t('Cancel')}</ui.AlertDialogClose>
+            <ui.AlertDialogClose render={<ui.Button variant="destructive" />}>
+              {t('Delete')}
+            </ui.AlertDialogClose>
+          </ui.AlertDialogFooter>
+        </ui.AlertDialogContent>
+      </ui.AlertDialog>
+    ),
+    code: (p, t) => `<AlertDialog>
+  <AlertDialogTrigger render={<Button />}>${t('Delete')}</AlertDialogTrigger>
+  <AlertDialogContent${p}>
+    <AlertDialogTitle>${t('Delete this note?')}</AlertDialogTitle>
+    <AlertDialogDescription>${t('You cannot get it back')}</AlertDialogDescription>
+    <AlertDialogFooter>
+      <AlertDialogClose render={<Button />}>${t('Cancel')}</AlertDialogClose>
+      <AlertDialogClose render={<Button variant="destructive" />}>${t('Delete')}</AlertDialogClose>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+  },
+  alert: {
+    controls: [pick('type', 'info', 'success', 'warning', 'error'), rough],
+    render: (v, t) =>
+      narrow(
+        <ui.Alert {...v}>
+          <ui.AlertTitle>{t('Heads up')}</ui.AlertTitle>
+          <ui.AlertDescription>{t('The market opens at 2pm')}</ui.AlertDescription>
+        </ui.Alert>,
+      ),
+    code: (p, t) => `<Alert${p}>
+  <AlertTitle>${t('Heads up')}</AlertTitle>
+  <AlertDescription>${t('The market opens at 2pm')}</AlertDescription>
+</Alert>`,
+  },
+  autocomplete: {
+    controls: [rough, flag('disabled')],
+    render: (v, t) =>
+      narrow(
+        <ui.Autocomplete items={CITIES.map(t)} disabled={v.disabled}>
+          <ui.AutocompleteInput placeholder={t('City')} aria-label={t('City')} rough={v.rough} />
+          <ui.AutocompleteContent emptyText={t('No suggestions')} rough={v.rough}>
+            {(item: string) => (
+              <ui.AutocompleteItem key={item} value={item}>
+                {item}
+              </ui.AutocompleteItem>
+            )}
+          </ui.AutocompleteContent>
+        </ui.Autocomplete>,
+      ),
+    code: (
+      _,
+      t,
+      only,
+    ) => `<Autocomplete items={[${CITIES.map((item) => `'${t(item)}'`).join(', ')}]}${only('disabled')}>
+  <AutocompleteInput placeholder="${t('City')}" aria-label="${t('City')}"${only('rough')} />
+  <AutocompleteContent emptyText="${t('No suggestions')}"${only('rough')}>
+    {(item: string) => (
+      <AutocompleteItem key={item} value={item}>
+        {item}
+      </AutocompleteItem>
+    )}
+  </AutocompleteContent>
+</Autocomplete>`,
+  },
+  combobox: {
+    controls: [rough, flag('showTrigger', true), flag('disabled')],
+    render: (v, t) =>
+      narrow(
+        <ui.Combobox items={FRUITS.map(t)} disabled={v.disabled}>
+          <ui.ComboboxInput
+            placeholder={t('Search fruit')}
+            triggerLabel={t('Open list')}
+            aria-label={t('Fruit')}
+            rough={v.rough}
+            showTrigger={v.showTrigger}
+          />
+          <ui.ComboboxContent emptyText={t('Nothing matches')} rough={v.rough}>
+            {(item: string) => (
+              <ui.ComboboxItem key={item} value={item}>
+                {item}
+              </ui.ComboboxItem>
+            )}
+          </ui.ComboboxContent>
+        </ui.Combobox>,
+      ),
+    code: (
+      _,
+      t,
+      only,
+    ) => `<Combobox items={[${FRUITS.map((item) => `'${t(item)}'`).join(', ')}]}${only('disabled')}>
+  <ComboboxInput placeholder="${t('Search fruit')}" triggerLabel="${t('Open list')}" aria-label="${t('Fruit')}"${only('rough', 'showTrigger')} />
+  <ComboboxContent emptyText="${t('Nothing matches')}"${only('rough')}>
+    {(item: string) => (
+      <ComboboxItem key={item} value={item}>
+        {item}
+      </ComboboxItem>
+    )}
+  </ComboboxContent>
+</Combobox>`,
+  },
+  collapsible: {
+    controls: [rough, flag('disabled')],
+    render: (v, t) =>
+      narrow(
+        <ui.Collapsible {...v}>
+          <ui.CollapsibleTrigger>{t('Order #4189')}</ui.CollapsibleTrigger>
+          <ui.CollapsiblePanel>{t('2 stickers, 1 postcard')}</ui.CollapsiblePanel>
+        </ui.Collapsible>,
+      ),
+    code: (p, t) => `<Collapsible${p}>
+  <CollapsibleTrigger>${t('Order #4189')}</CollapsibleTrigger>
+  <CollapsiblePanel>${t('2 stickers, 1 postcard')}</CollapsiblePanel>
+</Collapsible>`,
+  },
+  dialog: {
+    controls: [rough, flag('showClose', true)],
+    render: (v, t) => (
+      <ui.Dialog>
+        <ui.DialogTrigger render={<ui.Button />}>{t('Open dialog')}</ui.DialogTrigger>
+        <ui.DialogContent closeLabel={t('Close')} {...v}>
+          <ui.DialogTitle>{t('Edit note')}</ui.DialogTitle>
+          <ui.DialogDescription>{t('Press × when you are done')}</ui.DialogDescription>
+        </ui.DialogContent>
+      </ui.Dialog>
+    ),
+    code: (p, t) => `<Dialog>
+  <DialogTrigger render={<Button />}>${t('Open dialog')}</DialogTrigger>
+  <DialogContent closeLabel="${t('Close')}"${p}>
+    <DialogTitle>${t('Edit note')}</DialogTitle>
+    <DialogDescription>${t('Press × when you are done')}</DialogDescription>
+  </DialogContent>
+</Dialog>`,
+  },
+  sheet: {
+    controls: [pick('side', 'right', 'left'), rough, flag('showClose', true)],
+    render: (v, t) => (
+      <ui.Sheet>
+        <ui.SheetTrigger render={<ui.Button />}>{t('Open sheet')}</ui.SheetTrigger>
+        <ui.SheetContent closeLabel={t('Close')} {...v}>
+          <ui.DialogTitle>{t('Cart')}</ui.DialogTitle>
+          <ui.DialogDescription>{t('Nothing here yet')}</ui.DialogDescription>
+        </ui.SheetContent>
+      </ui.Sheet>
+    ),
+    code: (p, t) => `<Sheet>
+  <SheetTrigger render={<Button />}>${t('Open sheet')}</SheetTrigger>
+  <SheetContent closeLabel="${t('Close')}"${p}>
+    <DialogTitle>${t('Cart')}</DialogTitle>
+    <DialogDescription>${t('Nothing here yet')}</DialogDescription>
+  </SheetContent>
+</Sheet>`,
+  },
+  drawer: {
+    controls: [
+      pick('swipeDirection', 'down', 'up', 'left', 'right'),
+      rough,
+      flag('showClose', true),
+    ],
+    render: (v, t) => (
+      <ui.Drawer swipeDirection={v.swipeDirection}>
+        <ui.DrawerTrigger render={<ui.Button />}>{t('Open drawer')}</ui.DrawerTrigger>
+        <ui.DrawerContent closeLabel={t('Close')} rough={v.rough} showClose={v.showClose}>
+          <ui.DrawerTitle>{t('Cart')}</ui.DrawerTitle>
+          <ui.DrawerDescription>{t('Nothing here yet')}</ui.DrawerDescription>
+        </ui.DrawerContent>
+      </ui.Drawer>
+    ),
+    code: (_, t, only) => `<Drawer${only('swipeDirection')}>
+  <DrawerTrigger render={<Button />}>${t('Open drawer')}</DrawerTrigger>
+  <DrawerContent closeLabel="${t('Close')}"${only('rough', 'showClose')}>
+    <DrawerTitle>${t('Cart')}</DrawerTitle>
+    <DrawerDescription>${t('Nothing here yet')}</DrawerDescription>
+  </DrawerContent>
+</Drawer>`,
+  },
+  'dropdown-menu': {
+    controls: [side('bottom'), align, rough],
+    render: (v, t) => (
+      <ui.DropdownMenu>
+        <ui.DropdownMenuTrigger render={<ui.Button />}>{t('Menu')}</ui.DropdownMenuTrigger>
+        <ui.DropdownMenuContent {...v}>
+          <ui.DropdownMenuItem>
+            <PencilIcon /> {t('Rename')}
+          </ui.DropdownMenuItem>
+          <ui.DropdownMenuItem>
+            <CopyIcon /> {t('Duplicate')}
+          </ui.DropdownMenuItem>
+          <ui.DropdownMenuSeparator />
+          <ui.DropdownMenuItem variant="destructive">
+            <Trash2Icon /> {t('Delete')}
+          </ui.DropdownMenuItem>
+        </ui.DropdownMenuContent>
+      </ui.DropdownMenu>
+    ),
+    code: (p, t) => `<DropdownMenu>
+  <DropdownMenuTrigger render={<Button />}>${t('Menu')}</DropdownMenuTrigger>
+  <DropdownMenuContent${p}>
+    <DropdownMenuItem>
+      <PencilIcon /> ${t('Rename')}
+    </DropdownMenuItem>
+    <DropdownMenuItem>
+      <CopyIcon /> ${t('Duplicate')}
+    </DropdownMenuItem>
+    <DropdownMenuSeparator />
+    <DropdownMenuItem variant="destructive">
+      <Trash2Icon /> ${t('Delete')}
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>`,
+  },
+  'context-menu': {
+    controls: [rough],
+    render: (v, t) => (
+      <ui.ContextMenu>
+        <ui.ContextMenuTrigger style={{ padding: '24px 40px', border: '1px dashed' }}>
+          {t('Right-click here')}
+        </ui.ContextMenuTrigger>
+        <ui.ContextMenuContent {...v}>
+          <ui.DropdownMenuItem>{t('Rename')}</ui.DropdownMenuItem>
+          <ui.DropdownMenuItem variant="destructive">{t('Delete')}</ui.DropdownMenuItem>
+        </ui.ContextMenuContent>
+      </ui.ContextMenu>
+    ),
+    code: (p, t) => `<ContextMenu>
+  <ContextMenuTrigger style={{ padding: '24px 40px', border: '1px dashed' }}>
+    ${t('Right-click here')}
+  </ContextMenuTrigger>
+  <ContextMenuContent${p}>
+    <DropdownMenuItem>${t('Rename')}</DropdownMenuItem>
+    <DropdownMenuItem variant="destructive">${t('Delete')}</DropdownMenuItem>
+  </ContextMenuContent>
+</ContextMenu>`,
+  },
+  'hover-card': {
+    controls: [side('bottom'), align, rough],
+    render: (v, t) => (
+      <ui.HoverCard>
+        <ui.HoverCardTrigger href="#ming">{t('Hover over Ming')}</ui.HoverCardTrigger>
+        <ui.HoverCardContent {...v}>
+          <div style={{ display: 'flex', gap: 12 }}>
+            <ui.Avatar alt={t('Ming')} />
+            <div>
+              <strong>{t('Ming')}</strong>
+              <div>{t('Has a stall in the park on weekends')}</div>
+            </div>
+          </div>
+        </ui.HoverCardContent>
+      </ui.HoverCard>
+    ),
+    code: (p, t) => `<HoverCard>
+  <HoverCardTrigger href="#ming">${t('Hover over Ming')}</HoverCardTrigger>
+  <HoverCardContent${p}>
+    <div style={{ display: 'flex', gap: 12 }}>
+      <Avatar alt="${t('Ming')}" />
+      <div>
+        <strong>${t('Ming')}</strong>
+        <div>${t('Has a stall in the park on weekends')}</div>
+      </div>
+    </div>
+  </HoverCardContent>
+</HoverCard>`,
+  },
+  kbd: {
+    controls: [rough],
+    render: (v) => (
+      <div style={{ display: 'flex', gap: 6 }}>
+        <ui.Kbd {...v}>⌘</ui.Kbd>
+        <ui.Kbd {...v}>K</ui.Kbd>
+      </div>
+    ),
+    code: (p) => `<div style={{ display: 'flex', gap: 6 }}>
+  <Kbd${p}>⌘</Kbd>
+  <Kbd${p}>K</Kbd>
+</div>`,
+  },
+  meter: {
+    controls: [
+      { name: 'value', options: [0, 25, 72, 100], initial: 72 },
+      rough,
+      flag('showValue', true),
+    ],
+    render: (v, t) =>
+      narrow(
+        <ui.Meter
+          value={v.value}
+          label={t('Storage used')}
+          rough={v.rough}
+          showValue={v.showValue}
+        />,
+      ),
+    code: (_, t, only) =>
+      `<Meter${only('value')} label="${t('Storage used')}"${only('rough')}${only('showValue')} />`,
+  },
+  'number-field': {
+    controls: [rough, { name: 'step', options: [1, 5, 10], initial: 1 }, flag('disabled')],
+    render: (v, t) => (
+      <ui.NumberField
+        aria-label={t('Quantity')}
+        decrementLabel={t('Decrease')}
+        incrementLabel={t('Increase')}
+        defaultValue={10}
+        min={0}
+        max={100}
+        {...v}
+      />
+    ),
+    code: (p, t) => `<NumberField
+  aria-label="${t('Quantity')}"
+  decrementLabel="${t('Decrease')}"
+  incrementLabel="${t('Increase')}"
+  defaultValue={10}
+  min={0}
+  max={100}${p}
+/>`,
+  },
+  'otp-field': {
+    controls: [{ name: 'length', options: [4, 6], initial: 6 }, rough, flag('disabled')],
+    render: (v, t) => (
+      <ui.Field>
+        <ui.FieldLabel>{t('Verification code')}</ui.FieldLabel>
+        <ui.OTPField length={v.length} rough={v.rough} disabled={v.disabled} />
+      </ui.Field>
+    ),
+    code: (_, t, only) => `<Field>
+  <FieldLabel>${t('Verification code')}</FieldLabel>
+  <OTPField${only('length') || ' length={6}'}${only('rough', 'disabled')} />
+</Field>`,
+  },
+  pagination: {
+    controls: [rough, flag('disabled')],
+    render: (v, t) => <Pages {...v} t={t} />,
+    code: (p, t) => `<Pagination>
+  <PaginationContent>
+    <PaginationItem>
+      <PaginationPrevious href="?page=1" aria-label="${t('Previous page')}"${p} />
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=1"${p}>1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" isActive${p}>2</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=3"${p}>3</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationNext href="?page=3" aria-label="${t('Next page')}"${p} />
+    </PaginationItem>
+  </PaginationContent>
+</Pagination>`,
+  },
+  popover: {
+    controls: [side('bottom'), align, rough],
+    render: (v, t) => (
+      <ui.Popover>
+        <ui.PopoverTrigger render={<ui.Button />}>{t('Notifications')}</ui.PopoverTrigger>
+        <ui.PopoverContent {...v}>
+          <ui.PopoverTitle>{t('Notifications')}</ui.PopoverTitle>
+          <ui.PopoverDescription>{t('Nothing new')}</ui.PopoverDescription>
+        </ui.PopoverContent>
+      </ui.Popover>
+    ),
+    code: (p, t) => `<Popover>
+  <PopoverTrigger render={<Button />}>${t('Notifications')}</PopoverTrigger>
+  <PopoverContent${p}>
+    <PopoverTitle>${t('Notifications')}</PopoverTitle>
+    <PopoverDescription>${t('Nothing new')}</PopoverDescription>
+  </PopoverContent>
+</Popover>`,
+  },
+  select: {
+    controls: [rough, flag('disabled')],
+    render: (v, t) =>
+      narrow(
+        <ui.Select disabled={v.disabled}>
+          <ui.SelectTrigger
+            placeholder={t('Pick a fruit')}
+            aria-label={t('Fruit')}
+            rough={v.rough}
+          />
+          <ui.SelectContent rough={v.rough}>
+            {FRUITS.map((fruit) => (
+              <ui.SelectItem key={fruit} value={t(fruit)}>
+                {t(fruit)}
+              </ui.SelectItem>
+            ))}
+          </ui.SelectContent>
+        </ui.Select>,
+      ),
+    code: (_, t, only) => `<Select${only('disabled')}>
+  <SelectTrigger placeholder="${t('Pick a fruit')}" aria-label="${t('Fruit')}"${only('rough')} />
+  <SelectContent${only('rough')}>
+${FRUITS.map((fruit) => `    <SelectItem value="${t(fruit)}">${t(fruit)}</SelectItem>`).join('\n')}
+  </SelectContent>
+</Select>`,
+  },
+  table: {
+    controls: [rough],
+    render: (v, t) =>
+      narrow(
+        <ui.Table {...v}>
+          <ui.TableHeader>
+            <ui.TableRow>
+              <ui.TableHead>{t('Stall')}</ui.TableHead>
+              <ui.TableHead>{t('Sells')}</ui.TableHead>
+            </ui.TableRow>
+          </ui.TableHeader>
+          <ui.TableBody>
+            <ui.TableRow>
+              <ui.TableCell>A1</ui.TableCell>
+              <ui.TableCell>{t('Postcards')}</ui.TableCell>
+            </ui.TableRow>
+            <ui.TableRow>
+              <ui.TableCell>A2</ui.TableCell>
+              <ui.TableCell>{t('Used books')}</ui.TableCell>
+            </ui.TableRow>
+          </ui.TableBody>
+        </ui.Table>,
+      ),
+    code: (p, t) => `<Table${p}>
+  <TableHeader>
+    <TableRow>
+      <TableHead>${t('Stall')}</TableHead>
+      <TableHead>${t('Sells')}</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>A1</TableCell>
+      <TableCell>${t('Postcards')}</TableCell>
+    </TableRow>
+    <TableRow>
+      <TableCell>A2</TableCell>
+      <TableCell>${t('Used books')}</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>`,
+  },
+  toast: {
+    controls: [
+      pick(
+        'position',
+        'top-center',
+        'top-left',
+        'top-right',
+        'bottom-left',
+        'bottom-center',
+        'bottom-right',
+      ),
+      rough,
+      flag('closeButton'),
+    ],
+    render: (v, t) => (
+      <ui.ToastProvider>
+        <ShowToast t={t} />
+        <ui.Toaster closeLabel={t('Close')} {...v} />
+      </ui.ToastProvider>
+    ),
+    code: (p, t) => `function Show() {
+  const toast = useToast();
+  return (
+    <Button onClick={() => toast.add({ title: '${t('Saved')}', description: '${t('Swipe to close')}' })}>
+      ${t('Show toast')}
+    </Button>
+  );
+}
+
+<ToastProvider>
+  <Show />
+  <Toaster closeLabel="${t('Close')}"${p} />
+</ToastProvider>`,
+  },
+  toggle: {
+    controls: [pick('size', 'default', 'sm', 'lg'), rough, flag('disabled')],
+    render: (v, t) => (
+      <div style={{ display: 'flex', gap: 10 }}>
+        <ui.Toggle {...v}>{t('Bold')}</ui.Toggle>
+        <ui.Toggle defaultPressed {...v}>
+          {t('Italic')}
+        </ui.Toggle>
+      </div>
+    ),
+    code: (p, t) => `<div style={{ display: 'flex', gap: 10 }}>
+  <Toggle${p}>${t('Bold')}</Toggle>
+  <Toggle defaultPressed${p}>${t('Italic')}</Toggle>
+</div>`,
+  },
+  tooltip: {
+    controls: [side('top'), align, rough],
+    render: (v, t) => (
+      <ui.Tooltip>
+        <ui.TooltipTrigger render={<ui.Button aria-label={t('Save')} />}>
+          <SaveIcon />
+        </ui.TooltipTrigger>
+        <ui.TooltipContent {...v}>{t('Save to the cloud')}</ui.TooltipContent>
+      </ui.Tooltip>
+    ),
+    code: (p, t) => `<Tooltip>
+  <TooltipTrigger render={<Button aria-label="${t('Save')}" />}>
+    <SaveIcon />
+  </TooltipTrigger>
+  <TooltipContent${p}>${t('Save to the cloud')}</TooltipContent>
+</Tooltip>`,
+  },
 };
 
+// not the component's own defaults, so the snippet has to say them
+const ALWAYS = ['value', 'showValue'];
+
 function snippet({ code, controls }: Demo, values: Record<string, Value>, t: Say) {
-  const props = controls
-    .filter(({ name, initial }) => name === 'value' || values[name] !== initial)
-    .map(({ name }) => {
-      const value = values[name];
-      if (value === true) return ` ${name}`;
-      return typeof value === 'string' ? ` ${name}="${value}"` : ` ${name}={${value}}`;
-    })
-    .join('');
-  const usage = code(props, t);
-  const names = [...new Set([...usage.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1]))].sort();
-  return `import { ${names.join(', ')} } from '@tegaki-ui/react';\n\n${usage}`;
+  const only = (...names: string[]) =>
+    controls
+      .filter(({ name }) => names.includes(name))
+      .filter(({ name, initial }) => ALWAYS.includes(name) || values[name] !== initial)
+      .map(({ name }) => {
+        const value = values[name];
+        if (value === true) return ` ${name}`;
+        return typeof value === 'string' ? ` ${name}="${value}"` : ` ${name}={${value}}`;
+      })
+      .join('');
+  const usage = code(only(...controls.map(({ name }) => name)), t, only);
+  const names = [
+    ...new Set([...usage.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])),
+    ...(usage.includes('useToast(') ? ['useToast'] : []),
+  ]
+    .filter((name) => !usage.includes(`function ${name}(`))
+    .sort();
+  const from = (list: string[], pkg: string) =>
+    list.length ? `import { ${list.join(', ')} } from '${pkg}';\n` : '';
+  const isIcon = (name: string) => name.endsWith('Icon');
+  return `${from(names.filter(isIcon), '@tegaki-ui/icons')}${from(
+    names.filter((name) => !isIcon(name)),
+    '@tegaki-ui/react',
+  )}\n${usage}`;
 }
 
 export function Playground({
