@@ -1724,11 +1724,18 @@ strong code {
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
 }
+/* a quiet label: the preview above is what the page is about */
 .theme__main > h2 {
-  margin: 12px 0 0;
+  margin: 20px 0 0;
+  font: 700 15px/1.4 var(--sk-font);
 }
-.theme__main .steps {
+.theme__main > p {
+  margin: 0;
+  font-size: 13px;
+}
+.theme__main > .source {
   min-width: 0;
+  margin: 0;
 }
 .theme__peek {
   display: none;

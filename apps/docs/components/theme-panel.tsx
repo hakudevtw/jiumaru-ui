@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {
   Badge,
   Button,
@@ -144,43 +145,37 @@ const SELECTOR: Record<Lang, string> = {
   ja: "[lang|='ja']",
   ko: "[lang|='ko']",
 };
-const STEPS = {
+// below the preview: only what changes with the settings, the rest is on the installation page
+const OUTPUT = {
   'zh-Hant': [
     '語言與字型',
-    '照這三步做',
-    '引入元件（CSS 會一起載入）',
+    '複製到你的專案',
     '把字型貼到 `<head>`',
     '把這段加進你的 CSS',
-    '系統字型不用載入，這步可以跳過',
+    '還沒裝套件？看開始使用',
   ],
   en: [
     'Languages and fonts',
-    'Three steps to set up',
-    'Import a component; its CSS comes with it',
+    'Copy into your project',
     'Paste the fonts into `<head>`',
     'Add this to your CSS',
-    'System fonts need no loading, so skip this step',
+    'Not installed yet? Getting started',
   ],
   ja: [
     '言語とフォント',
-    '3 ステップで設定',
-    'コンポーネントを読み込む（CSS も一緒に入ります）',
+    'プロジェクトにコピー',
     'フォントを `<head>` に貼る',
     'この CSS を追加する',
-    'システムフォントは読み込み不要です',
+    'まだインストールしていなければ「はじめに」へ',
   ],
   ko: [
     '언어와 글꼴',
-    '세 단계로 설정',
-    '컴포넌트 가져오기(CSS도 함께 들어옵니다)',
+    '프로젝트에 복사',
     '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
-    '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다',
+    '아직 설치하지 않았다면 시작하기 보기',
   ],
 };
-const usage = (save: string) => `import { Button } from '@jiumaru-ui/react';
-
-<Button variant="primary">${save}</Button>`;
 const HEIGHT = 41;
 const TEXT = {
   'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
@@ -219,7 +214,7 @@ export function ThemePanel({
   const t = say(lang);
   const [colorsT, spacingT, roughT, heightT, resetT, previewT] = TEXT[lang];
 
-  const [langsT, stepsT, useT, linkT, cssT, noLinkT] = STEPS[lang];
+  const [langsT, outputT, linkT, cssT, installT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   const tracking = spacing !== null && {
     '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal',
@@ -425,27 +420,20 @@ export function ThemePanel({
             <Textarea aria-label={t('Note')} placeholder={t('Leave a note')} />
           </Card>
         </div>
-        <h2>{stepsT}</h2>
-        <ol className="steps">
-          <li>
-            <strong>{useT}</strong>
-            <CodeBlock code={usage(t('Save'))} copy={copy} copied={copied} />
-          </li>
-          <li>
-            <strong>
+        <h2>{outputT}</h2>
+        {link && (
+          <>
+            <p>
               <InlineCode text={linkT} />
-            </strong>
-            {families.length || faces ? (
-              <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-            ) : (
-              <p>{noLinkT}</p>
-            )}
-          </li>
-          <li>
-            <strong>{cssT}</strong>
-            <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-          </li>
-        </ol>
+            </p>
+            <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+          </>
+        )}
+        <p>{cssT}</p>
+        <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+        <p>
+          <Link href={`/${lang}/installation`}>{installT} →</Link>
+        </p>
       </div>
     </div>
   );
