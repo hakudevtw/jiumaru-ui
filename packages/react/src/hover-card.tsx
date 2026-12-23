@@ -6,7 +6,11 @@ import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
 
 export const HoverCard = Base.Root;
-export const HoverCardTrigger = Base.Trigger;
+
+/** Opens after 200ms, like the tooltip; Base UI's 600ms reads as if nothing happened. */
+export function HoverCardTrigger({ delay = 200, ...props }: ComponentProps<typeof Base.Trigger>) {
+  return <Base.Trigger {...props} delay={delay} />;
+}
 
 export type HoverCardContentProps = Omit<ComponentProps<typeof Base.Popup>, 'className'> &
   PositionerProps & {
