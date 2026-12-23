@@ -363,9 +363,9 @@ main {
 }
 /* her drawing as a mask, so it takes the ink colour in both modes */
 .hero__mascot {
-  /* fits the first screen, feet level with the scroll hint */
+  /* fits the first screen, feet a little above the end of the scroll hint */
   width: min(100%, 480px, calc((100dvh - 101px) * 0.66));
-  margin: auto auto 0;
+  margin: auto auto 36px;
   aspect-ratio: 1339 / 1734;
   background: var(--sk-ink);
   mask: url('/mascot.svg') center / contain no-repeat;
