@@ -392,36 +392,60 @@ main {
   margin: 0 auto;
   padding: 0 40px;
 }
+/* the mascot down to the belly, as tall as the first screen, with the words on it */
 .hero {
+  /* the tips of the hair go behind the header, so the rest can be bigger */
+  --mascot: clamp(800px, calc((100dvh - 61px) * 1.38), 1400px);
+  --lift: calc(var(--mascot) * 0.06);
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-  align-items: center;
-  min-height: min(760px, calc(100dvh - 61px));
-  padding-block: 20px;
+  max-width: none;
+  height: calc(var(--mascot) / 1.38);
+  padding-block: 0;
+  overflow: hidden;
 }
-/* sits above the middle, level with the mascot's face */
+.hero__stage {
+  position: relative;
+  height: calc(100% - 4px);
+  overflow: hidden;
+  left: 50%;
+  width: var(--mascot);
+  margin-left: calc(var(--mascot) / -2);
+}
+/* the belly starts right under the beak */
 .hero__words {
-  padding-bottom: 100px;
+  position: absolute;
+  top: calc(var(--mascot) * 0.6 - var(--lift));
+  left: 0;
+  right: 0;
+  text-align: center;
 }
 .hero h1 {
   margin: 0;
-  font-size: clamp(40px, 6vw, 68px);
+  font-size: calc(var(--mascot) * 0.064);
   line-height: 1.1;
 }
 .hero .lead {
-  margin: 16px 0 28px;
-  font-size: 19px;
-  white-space: pre-line;
+  margin: 6px 0 16px;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.hero .home__actions {
+  justify-content: center;
+}
+/* the mascot looks out from behind this line, instead of being cut off */
+.hero .hero__edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
 }
 /* the body is a mask, so it takes the ink colour in both modes; the beak and brows are drawn over it */
 .hero__mascot {
-  /* fits the first screen, feet a little above the end of the scroll hint */
-  width: min(100%, 480px, calc((100dvh - 101px) * 0.66));
-  margin: auto auto 36px;
   aspect-ratio: 1339 / 1734;
   position: relative;
+  top: calc(var(--lift) * -1);
   color: var(--sk-ink);
 }
 .hero__mascot::before {
@@ -444,16 +468,16 @@ main {
   transform: scaleY(0);
   transform-origin: 700px 712px;
 }
-.hero__mascot:hover .mascot__mouth {
+.hero__stage:hover .mascot__mouth {
   transform: none;
 }
-.hero__mascot:hover .mascot__brows {
+.hero__stage:hover .mascot__brows {
   transform: translateY(-30px);
 }
-.hero__mascot:hover .mascot__upper {
+.hero__stage:hover .mascot__upper {
   transform: translateY(-14px);
 }
-.hero__mascot:hover .mascot__lower {
+.hero__stage:hover .mascot__lower {
   transform: translateY(46px);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -461,11 +485,10 @@ main {
     transition: none;
   }
 }
-/* lines up with the button above it */
 a.scroll-hint {
   position: absolute;
   bottom: 16px;
-  left: 40px;
+  right: 40px;
   width: 77px;
 }
 .scroll-hint svg {
@@ -720,7 +743,6 @@ a.scroll-hint {
   opacity: 0.65;
 }
 @media (max-width: 760px) {
-  .hero,
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -746,25 +768,36 @@ a.scroll-hint {
   .home__body {
     padding-inline: 20px;
   }
+  /* wider than the phone, so the face stays big; the arrow sits below the belly */
   .hero {
-    gap: 28px;
-    padding-block: 40px;
-    text-align: center;
+    --mascot: min(150vw, 900px);
+    --lift: 0px;
+    height: auto;
+    padding: 0;
+  }
+  .hero__stage {
+    height: calc(var(--mascot) * 1.02);
   }
   .hero__words {
-    padding-bottom: 0;
+    /* as wide as the screen, not as the mascot */
+    inset-inline: calc((var(--mascot) - 100vw) / 2 + 16px);
   }
-  .hero .home__actions {
-    justify-content: center;
+  .hero h1 {
+    font-size: calc(var(--mascot) * 0.075);
   }
-  .hero__mascot {
-    width: min(88%, 360px);
+  .hero .lead {
+    font-size: 16px;
+  }
+  .hero .hero__edge {
+    position: relative;
+    margin-top: -4px;
   }
   a.scroll-hint {
     position: relative;
     bottom: auto;
-    left: auto;
-    justify-self: center;
+    right: auto;
+    display: block;
+    margin: 24px auto 0;
   }
   /* no mouse on a phone */
   .scroll-hint svg {
