@@ -1,3 +1,4 @@
+import { Heading } from '../../../../components/heading';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ComponentGrid } from '../../../../components/component-grid';
@@ -27,6 +28,12 @@ export default async function Page({ params }: PageProps<'/[lang]/components'>) 
           <ComponentGrid lang={lang} group={group} />
         </section>
       ))}
+      <Heading id="limits">{t.limits}</Heading>
+      <ul>
+        {t.limitList.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
     </div>
   );
 }

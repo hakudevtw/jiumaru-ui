@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
 import { Heading } from '../../../../../components/heading';
 import { InlineCode } from '../../../../../components/inline-code';
+import { SetupNotes } from '../../../../../components/setup-notes';
 import { say } from '../../../../../lib/demo-words';
 import { ASTRO_PAGE, CHECKED, FRAMEWORKS, GUIDE } from '../../../../../lib/guide';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
@@ -99,6 +100,7 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
           )}
         </li>
       </ol>
+      <SetupNotes lang={lang} head={found.head} />
       <Heading id="optimize">{g.optimize}</Heading>
       <p>
         <InlineCode
