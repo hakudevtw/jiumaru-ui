@@ -32,6 +32,10 @@ const LIGHT = {
   '--sk-highlight': '#ffd23f',
   '--sk-focus': '#6892ee',
   '--sk-bg': '#ffffff',
+  '--sk-bad': '#c62a29',
+  '--sk-success': '#55a17b',
+  '--sk-warning': '#c1870a',
+  '--sk-info': '#5897d5',
 };
 /** What each colour paints, so nobody has to guess from the variable name. */
 const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
@@ -66,6 +70,15 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
     ja: '背景とポップアップ',
     ko: '배경과 팝업',
   },
+  '--sk-bad': {
+    'zh-Hant': '危險、錯誤',
+    en: 'Danger and errors',
+    ja: '危険、エラー',
+    ko: '위험, 오류',
+  },
+  '--sk-success': { 'zh-Hant': '成功', en: 'Success', ja: '成功', ko: '성공' },
+  '--sk-warning': { 'zh-Hant': '警告', en: 'Warning', ja: '警告', ko: '경고' },
+  '--sk-info': { 'zh-Hant': '資訊', en: 'Information', ja: 'お知らせ', ko: '정보' },
 };
 const DARK: typeof LIGHT = {
   '--sk-ink': '#ededed',
@@ -74,6 +87,10 @@ const DARK: typeof LIGHT = {
   '--sk-highlight': '#e0a800',
   '--sk-focus': '#6892ee',
   '--sk-bg': '#121212',
+  '--sk-bad': '#c62a29',
+  '--sk-success': '#5ba881',
+  '--sk-warning': '#f7c965',
+  '--sk-info': '#83b2e0',
 };
 const FONTS = {
   'LXGW WenKai': "'LXGW WenKai Mono TC', 'Kaiti TC', serif",
@@ -231,6 +248,9 @@ export function ThemePanel({
   };
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
+  // a changed red colours its text too; untouched, the text keeps tokens.css's lighter one on dark
+  if (colors['--sk-bad'] !== (isDark ? DARK : LIGHT)['--sk-bad'])
+    tokens['--sk-bad-text'] = tokens['--sk-bad'];
   const vars = {
     ...tokens,
     '--sk-control-height': `${height}px`,

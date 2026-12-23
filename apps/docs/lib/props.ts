@@ -113,6 +113,7 @@ export const PROPS: Record<string, Prop[]> = {
   'input-group': [],
   alert: [
     pAlert('type', "'info' | 'success' | 'warning' | 'error'", "'info'"),
+    pAlert('rich', 'boolean', 'false'),
     pAlert('rough', '1 | 2 | 3'),
   ],
   collapsible: [
