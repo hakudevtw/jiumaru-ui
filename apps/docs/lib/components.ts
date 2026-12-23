@@ -313,10 +313,10 @@ export const COMPONENTS: Component[] = [
     name: 'Drawer',
     group: 'overlays',
     text: {
-      'zh-Hant': '從底部拉出、可往下拖關閉。',
-      en: 'Comes up from the bottom; drag to close.',
-      ja: '下から出て、ドラッグで閉じる。',
-      ko: '아래에서 올라오고, 끌어서 닫습니다.',
+      'zh-Hant': '從畫面任一邊拉出、可以拖著關閉。',
+      en: 'Comes in from any edge; drag to close.',
+      ja: '画面の端から出て、ドラッグで閉じる。',
+      ko: '화면 가장자리에서 나오고, 끌어서 닫습니다.',
     },
   },
   {
