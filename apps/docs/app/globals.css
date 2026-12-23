@@ -15,6 +15,8 @@
 }
 /* everything else, down to the titles inside components, is in the face of the text around it */
 body {
+  /* every drawn line that only divides the page */
+  --drawn-line: color-mix(in srgb, var(--sk-ink) 14%, var(--sk-bg));
   --sk-font-heading: initial;
   --sk-heading-scale: 1;
 }
@@ -233,7 +235,7 @@ a:not([class*='sk-']):focus-visible::after {
 }
 /* one size for everything on the right: 22px icons and short light lines */
 .site-header__tools > .sk-sep.sk-sep {
-  --sk-ink: var(--sk-fill);
+  --sk-ink: var(--drawn-line);
   height: 22px;
 }
 .site-header__tools .sk-btn {
@@ -281,7 +283,7 @@ main {
 /* drawn lines where the layout would have had ruled ones */
 .sidebar > .sidebar__edge,
 .theme > .theme__edge {
-  opacity: 0.45;
+  --sk-ink: var(--drawn-line);
 }
 .sidebar > .sidebar__edge.sk-sep {
   position: absolute;
@@ -320,7 +322,7 @@ main {
 .sidebar__body > * + div::before,
 .theme .playground__controls > span:not(:first-child)::before {
   top: 0;
-  opacity: 0.45;
+  background: var(--drawn-line);
 }
 .sidebar__body a {
   position: relative;
