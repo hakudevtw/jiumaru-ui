@@ -43,6 +43,10 @@
   font-size: 13px;
   line-height: 1.4;
 }
+/* nothing with a focus frame between these two */
+.sk-field__description + .sk-field__error {
+  margin-top: -4px;
+}
 .sk-field-group {
   display: flex;
   flex-direction: column;
