@@ -14,6 +14,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HomeTry } from '../../components/home-try';
+import { IconTrail } from '../../components/icon-trail';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
 
@@ -42,21 +43,23 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
   const t = STRINGS[lang];
   return (
     <main className="home">
-      <div className="hero">
-        <div>
-          <h1>tegaki-ui</h1>
-          <p className="lead">{t.tagline}</p>
-          <div className="home__actions">
-            <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
-              {t.start}
-            </Link>
-            <Link className="sk-btn sk-btn--outline" href={`/${lang}/components`}>
-              {t.components}
-            </Link>
+      <IconTrail>
+        <div className="hero">
+          <div>
+            <h1>tegaki-ui</h1>
+            <p className="lead">{t.tagline}</p>
+            <div className="home__actions">
+              <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
+                {t.start}
+              </Link>
+              <Link className="sk-btn sk-btn--outline" href={`/${lang}/components`}>
+                {t.components}
+              </Link>
+            </div>
           </div>
+          <div className="hero__mascot" aria-hidden="true" />
         </div>
-        <div className="hero__mascot" aria-hidden="true" />
-      </div>
+      </IconTrail>
       <div className="home__body">
         <section>
           <HomeTry lang={lang} />
