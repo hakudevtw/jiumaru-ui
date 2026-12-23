@@ -31,6 +31,7 @@ const LIGHT = {
   '--sk-ink': '#111111',
   '--sk-on-ink': '#ffffff',
   '--sk-fill': '#e0e0e0',
+  '--sk-highlight': '#ffd23f',
   '--sk-focus': '#6892ee',
   '--sk-bg': '#ffffff',
 };
@@ -49,6 +50,12 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
     ja: '薄い塗り（押下、アバター）',
     ko: '연한 채움(누름, 아바타)',
   },
+  '--sk-highlight': {
+    'zh-Hant': '螢光筆（選中的分頁）',
+    en: 'Highlighter (current tab)',
+    ja: '蛍光ペン（選択中のタブ）',
+    ko: '형광펜(선택한 탭)',
+  },
   '--sk-focus': {
     'zh-Hant': '鍵盤 focus 框',
     en: 'Keyboard focus ring',
@@ -66,6 +73,7 @@ const DARK: typeof LIGHT = {
   '--sk-ink': '#ededed',
   '--sk-on-ink': '#121212',
   '--sk-fill': '#2d2d2d',
+  '--sk-highlight': '#e0a800',
   '--sk-focus': '#6892ee',
   '--sk-bg': '#121212',
 };
