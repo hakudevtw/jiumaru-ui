@@ -955,10 +955,17 @@ html[lang='zh-Hant'] body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 6px 2px 16px;
+  padding: 8px 14px 8px 16px;
   border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 10%, transparent);
   font-size: 12px;
   opacity: 0.85;
+}
+/* a smaller spark, so the box's corner does not cut it off */
+.source__bar .sk-spark {
+  top: -7px;
+  right: -10px;
+  width: 17px;
+  height: 13px;
 }
 .source pre {
   max-height: 420px;
