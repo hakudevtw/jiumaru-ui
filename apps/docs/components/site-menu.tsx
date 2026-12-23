@@ -1,5 +1,5 @@
 'use client';
-import { MenuIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon, MenuIcon } from '@tegaki-ui/icons';
 import { Button, DialogTitle, Sheet, SheetContent, SheetTrigger } from '@tegaki-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -38,7 +38,8 @@ export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] 
             ))}
             <span>
               <a href={REPO_URL} target="_blank" rel="noreferrer">
-                GitHub ↗
+                GitHub
+                <ExternalLinkIcon className="external" />
               </a>
             </span>
             <ComponentLinks lang={lang} />

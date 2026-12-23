@@ -1,5 +1,5 @@
 'use client';
-import { GlobeIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon, GlobeIcon } from '@tegaki-ui/icons';
 import {
   Button,
   DropdownMenu,
@@ -55,7 +55,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
         <a className="site-header__github" href={REPO_URL} target="_blank" rel="noreferrer">
-          GitHub ↗
+          GitHub
+          <ExternalLinkIcon className="external" />
         </a>
         <DropdownMenu>
           <DropdownMenuTrigger

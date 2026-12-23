@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from '@tegaki-ui/icons';
 import { Fragment } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { baseUiUrl, PROPS, PROP_TEXT } from '../lib/props';
@@ -48,7 +49,8 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
         <p>
           {t.apiMore}{' '}
           <a href={url} target="_blank" rel="noreferrer">
-            {url.replace('https://', '')} ↗
+            {url.replace('https://', '')}
+            <ExternalLinkIcon className="external" />
           </a>
         </p>
       )}

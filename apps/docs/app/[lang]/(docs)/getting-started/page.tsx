@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from '@tegaki-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -96,7 +97,8 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {font} ↗
+                    {font}
+                    <ExternalLinkIcon className="external" />
                   </a>
                 </td>
               </tr>
@@ -120,7 +122,8 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       <p>
         {t.aiText}{' '}
         <a href="/llms.txt" target="_blank" rel="noreferrer">
-          /llms.txt ↗
+          /llms.txt
+          <ExternalLinkIcon className="external" />
         </a>
       </p>
       <h2 id="limits">{t.limits}</h2>
