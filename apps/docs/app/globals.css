@@ -338,9 +338,9 @@ main {
 .hero,
 .home__body {
   box-sizing: border-box;
-  max-width: 1120px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 40px;
 }
 .hero {
   position: relative;
@@ -349,7 +349,7 @@ main {
   gap: 48px;
   align-items: center;
   min-height: min(700px, calc(100dvh - 61px));
-  padding-block: 40px;
+  padding-block: 20px;
 }
 .hero h1 {
   margin: 0;
@@ -363,7 +363,8 @@ main {
 }
 /* her drawing as a mask, so it takes the ink colour in both modes */
 .hero__mascot {
-  width: min(100%, 430px);
+  /* as large as the first screen allows */
+  width: min(100%, 640px, calc((100dvh - 101px) * 0.772));
   margin: auto;
   aspect-ratio: 1339 / 1734;
   background: var(--sk-ink);
@@ -373,7 +374,7 @@ main {
 a.scroll-hint {
   position: absolute;
   bottom: 16px;
-  left: 24px;
+  left: 40px;
   width: 77px;
 }
 .scroll-hint svg {
@@ -490,8 +491,8 @@ a.scroll-hint {
   justify-content: space-between;
   margin: 0;
 }
-.home__tapes {
 /* the three tapes share one spot and take turns */
+.home__tapes {
   position: relative;
   width: 92px;
   height: 41px;
@@ -613,15 +614,20 @@ a.scroll-hint {
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
+  .hero,
+  .home__body {
+    padding-inline: 20px;
+  }
   .hero {
     gap: 28px;
+    padding-block: 40px;
     text-align: center;
   }
   .hero .home__actions {
     justify-content: center;
   }
   .hero__mascot {
-    width: min(74%, 300px);
+    width: min(88%, 360px);
   }
   a.scroll-hint {
     position: relative;
