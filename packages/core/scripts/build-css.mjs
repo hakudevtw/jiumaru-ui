@@ -387,6 +387,8 @@ emit(
 );
 
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
+// the drawer's handle again, with fixed ends because a thumb can be any length
+emit('scroll-area', vars({ scroll: [read('drawer-handle-1')] }, 8), []);
 
 // these have no drawings of their own
 for (const name of [
@@ -414,6 +416,5 @@ for (const name of [
   'navigation-menu',
   'menubar',
   'toolbar',
-  'scroll-area',
 ])
   writeFileSync(new URL(`dist/${name}.css`, root), readFileSync(new URL(`src/${name}.css`, root)));

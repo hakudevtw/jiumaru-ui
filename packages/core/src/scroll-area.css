@@ -14,10 +14,29 @@
   width: 10px;
   padding: 2px 0;
 }
+/* the drawing is horizontal: lay it out along the height, then turn it */
 .sk-scroll__thumb {
-  width: 8px;
+  position: relative;
+  width: 10px;
+  container-type: size;
 }
-.sk-scroll__thumb > .sk-sep[data-orientation='vertical'] {
-  display: block;
-  height: 100%;
+.sk-scroll__thumb::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(90deg);
+  background: var(--sk-fill);
+  mask:
+    var(--sk-scroll-l) left / 8px 100% no-repeat,
+    var(--sk-scroll-m) center / calc(100% - 14px) 100% no-repeat,
+    var(--sk-scroll-r) right / 8px 100% no-repeat;
+}
+@media (forced-colors: active) {
+  .sk-scroll__thumb::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }
