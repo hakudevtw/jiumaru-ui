@@ -26,7 +26,7 @@ export default function Example() {
             <FieldLabel>Password</FieldLabel>
             <Input type="password" />
           </Field>
-          <div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <Button type="submit" variant="primary">
               Sign in
             </Button>
