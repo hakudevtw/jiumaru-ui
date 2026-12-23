@@ -1,5 +1,6 @@
 import '@tegaki-ui/core/tokens.css';
 import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/selected.css';
 import '@tegaki-ui/core/navigation-menu.css';
 import '@tegaki-ui/core/focus.css';
 import { NavigationMenu as Base } from '@base-ui/react/navigation-menu';
@@ -53,7 +54,12 @@ export function NavigationMenuContent({
 
 export function NavigationMenuLink({
   className,
+  children,
   ...props
 }: Styled<ComponentProps<typeof Base.Link>>) {
-  return <Base.Link {...props} className={cx('sk-nav__link', className)} />;
+  return (
+    <Base.Link {...props} className={cx('sk-nav__link', className)}>
+      {children}
+    </Base.Link>
+  );
 }
