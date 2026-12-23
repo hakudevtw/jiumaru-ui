@@ -5,6 +5,7 @@ import {
   TableBody,
   TableCaption,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -56,5 +57,26 @@ export const Default: Story = {
     await expect(x(canvas.getAllByRole('cell').slice(0, 3))).toEqual(
       x(canvas.getAllByRole('columnheader')),
     );
+  },
+};
+
+export const WithFooter: Story = {
+  render: () => (
+    <Table>
+      <TableBody>
+        <TableRow>
+          <TableCell>貼紙</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableCell>合計</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  ),
+  play: async ({ canvas }) => {
+    const [body] = canvas.getAllByRole('row');
+    await expect(getComputedStyle(body, '::after').maskImage).toContain('url(');
   },
 };

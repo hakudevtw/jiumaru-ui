@@ -2,7 +2,16 @@ export { Button, type ButtonProps } from './button';
 export { Input, type InputProps } from './input';
 export { Label } from './label';
 export { Textarea, type TextareaProps } from './textarea';
-export { Card, CardTitle, CardDescription, type CardProps } from './card';
+export {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  type CardProps,
+} from './card';
 export { Separator, type SeparatorProps } from './separator';
 export { Badge, type BadgeProps } from './badge';
 export { Avatar, type AvatarProps } from './avatar';
@@ -75,6 +84,7 @@ export {
   TableBody,
   TableCaption,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -166,6 +176,8 @@ export {
   DrawerClose,
   DrawerContent,
   DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
   type DrawerContentProps,

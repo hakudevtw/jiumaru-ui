@@ -71,3 +71,13 @@ export function DrawerDescription({
 }: Styled<ComponentProps<typeof Base.Description>>) {
   return <Base.Description {...props} className={cx('sk-card__description', className)} />;
 }
+
+/** Stays at the top of a drawer while the rest scrolls under it. */
+export function DrawerHeader({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-drawer__header', className].filter(Boolean).join(' ')} />;
+}
+
+/** Stays at the bottom of a drawer while the rest scrolls above it. */
+export function DrawerFooter({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-drawer__footer', className].filter(Boolean).join(' ')} />;
+}

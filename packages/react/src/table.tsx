@@ -26,6 +26,7 @@ export function TableCaption({ className, ...props }: ComponentProps<'caption'>)
 
 export const TableHeader = (props: ComponentProps<'thead'>) => <thead {...props} />;
 export const TableBody = (props: ComponentProps<'tbody'>) => <tbody {...props} />;
+export const TableFooter = (props: ComponentProps<'tfoot'>) => <tfoot {...props} />;
 export const TableRow = (props: ComponentProps<'tr'>) => <tr {...props} />;
 export const TableHead = (props: ComponentProps<'th'>) => <th {...props} />;
 export const TableCell = (props: ComponentProps<'td'>) => <td {...props} />;

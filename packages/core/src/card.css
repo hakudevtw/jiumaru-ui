@@ -77,6 +77,28 @@
 .sk-card__description:not(:last-child) {
   margin-bottom: 16px;
 }
+.sk-card__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  margin-bottom: 16px;
+}
+.sk-card__header > * {
+  grid-column: 1;
+}
+.sk-card__header > .sk-card__description {
+  margin-bottom: 0;
+}
+.sk-card__header > .sk-card__action {
+  grid-area: 1 / 2 / span 2;
+  align-self: start;
+}
+.sk-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
 [data-rough='1'] .sk-card,
 .sk-card[data-rough='1'] {
   --b-tl: none;

@@ -21,3 +21,23 @@ export function CardTitle({ className, ...props }: ComponentProps<'h3'>) {
 export function CardDescription({ className, ...props }: ComponentProps<'p'>) {
   return <p {...props} className={['sk-card__description', className].filter(Boolean).join(' ')} />;
 }
+
+/** Title and description, with room for a `CardAction` beside them. */
+export function CardHeader({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-card__header', className].filter(Boolean).join(' ')} />;
+}
+
+/** A control at the far end of the header. */
+export function CardAction({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-card__action', className].filter(Boolean).join(' ')} />;
+}
+
+/** The body of the card. */
+export function CardContent({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-card__content', className].filter(Boolean).join(' ')} />;
+}
+
+/** A row for buttons under the content. */
+export function CardFooter({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={['sk-card__footer', className].filter(Boolean).join(' ')} />;
+}

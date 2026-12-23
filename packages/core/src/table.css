@@ -39,8 +39,17 @@
 .sk-table thead tr::after {
   mask: var(--sk-sep1) left center / 100% 8px no-repeat;
 }
-.sk-table tbody tr:last-child::after {
+.sk-table tbody tr:last-child::after,
+.sk-table tfoot tr:last-child::after {
   content: none;
+}
+/* a total is set off by the same solid line as the headings */
+.sk-table:has(tfoot) tbody tr:last-child::after {
+  content: '';
+  mask: var(--sk-sep1) left center / 100% 8px no-repeat;
+}
+.sk-table tfoot td {
+  font-weight: 700;
 }
 /* on the first cell, not the row: Chrome gives tr::before its own column */
 .sk-table tbody tr > :first-child::before {

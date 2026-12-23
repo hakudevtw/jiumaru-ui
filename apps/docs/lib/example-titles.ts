@@ -236,4 +236,36 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '`SheetHeader`와 `SheetFooter`는 고정되고 가운데만 스크롤됩니다',
       },
     },
+    parts: {
+      title: { 'zh-Hant': '卡片的分區', en: 'Card parts', ja: 'カードの構成', ko: '카드의 구성' },
+      note: {
+        'zh-Hant': '`CardHeader`、`CardContent`、`CardFooter`，右上角放 `CardAction`',
+        en: '`CardHeader`, `CardContent` and `CardFooter`, with `CardAction` in the corner',
+        ja: '`CardHeader`、`CardContent`、`CardFooter` と右上の `CardAction`',
+        ko: '`CardHeader`, `CardContent`, `CardFooter`와 오른쪽 위의 `CardAction`',
+      },
+    },
+    'header-footer': {
+      title: {
+        'zh-Hant': '固定頁首和頁尾',
+        en: 'Header and footer',
+        ja: 'ヘッダーとフッター',
+        ko: '머리글과 바닥글',
+      },
+      note: {
+        'zh-Hant': '`DrawerHeader` 和 `DrawerFooter` 固定在上下，只有中間捲動',
+        en: '`DrawerHeader` and `DrawerFooter` stay put; only the middle scrolls',
+        ja: '`DrawerHeader` と `DrawerFooter` は固定され、中央だけがスクロールします',
+        ko: '`DrawerHeader`와 `DrawerFooter`는 고정되고 가운데만 스크롤됩니다',
+      },
+    },
+    total: {
+      title: { 'zh-Hant': '合計列', en: 'Totals', ja: '合計行', ko: '합계' },
+      note: {
+        'zh-Hant': '`TableFooter` 放合計',
+        en: '`TableFooter` holds the totals',
+        ja: '`TableFooter` に合計を置きます',
+        ko: '`TableFooter`에 합계를 넣습니다',
+      },
+    },
   };
