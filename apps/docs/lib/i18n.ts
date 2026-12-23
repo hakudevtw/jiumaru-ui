@@ -11,7 +11,6 @@ export const isLang = (value: string): value is Lang =>
 
 const zh = {
   themeOpen: '試試看並複製 CSS',
-  useCss: '每個元件自帶樣式，只有用到的元件會進到你的網站',
   installNote: '引入元件就好，需要的 CSS 會一起載入',
   language: '切換語言',
   goodFor: '適合用在',
@@ -38,8 +37,6 @@ const zh = {
   principles: '碎碎念',
   principlesText:
     '我們喜歡手畫的東西 線會歪、會抖 偶爾還會斷掉但看起來就是比較親切\n希望你用的時候覺得有點好玩也真的好用<3',
-  run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
-  use: '引入元件和它的樣式',
   ai: '給 AI 助手',
   aiText: '把 /llms.txt 給它，裡面有全部元件的用法和範例',
   seoHome: '手繪風格的 React UI 元件庫與 icon，建立在 Base UI 上',
@@ -93,7 +90,6 @@ export type Strings = typeof zh;
 
 const en: Strings = {
   themeOpen: 'Try it and copy the CSS',
-  useCss: 'Each component brings its own CSS, and only the components you use reach your site',
   installNote: 'Import the component; the CSS it needs comes with it',
   language: 'Language',
   goodFor: 'Use it for',
@@ -120,8 +116,6 @@ const en: Strings = {
   principles: 'Just rambling',
   principlesText:
     'We like things drawn by hand, the lines lean, shake and sometimes break, but they just feel friendlier\nWe hope you find it a little fun and really easy to use <3',
-  run: 'Not on npm yet. For now, use it inside this repository:',
-  use: 'Import a component and its styles',
   ai: 'For AI assistants',
   aiText: 'Give it /llms.txt: usage and examples for every component',
   seoHome: 'Hand-drawn React UI components and icons, built on Base UI',
@@ -175,7 +169,6 @@ const en: Strings = {
 
 const ja: Strings = {
   themeOpen: '試して CSS をコピー',
-  useCss: '各コンポーネントがスタイルを持っていて、使うコンポーネントだけがサイトに含まれます',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります',
   language: '言語',
   goodFor: '向いている場面',
@@ -202,8 +195,6 @@ const ja: Strings = {
   principles: 'ひとりごと',
   principlesText:
     '手で描いたものが好きです 線は曲がるし、ふるえるし、ときどき途切れるけれど、そのほうがなんだか親しみやすい\n使っていてちょっと楽しくて、ちゃんと使いやすいと感じてもらえますように<3',
-  run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
-  use: 'コンポーネントとスタイルを読み込む',
   ai: 'AI アシスタント向け',
   aiText: '/llms.txt を渡すと、全コンポーネントの使い方と例が分かります',
   seoHome: 'Base UI で作った手描き風の React UI コンポーネントとアイコン',
@@ -261,7 +252,6 @@ const ja: Strings = {
 
 const ko: Strings = {
   themeOpen: '직접 해 보고 CSS 복사',
-  useCss: '컴포넌트마다 CSS를 갖고 있으며, 사용하는 컴포넌트만 사이트에 포함됩니다',
   installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다',
   language: '언어 변경',
   goodFor: '적합한 경우',
@@ -288,8 +278,6 @@ const ko: Strings = {
   principles: '혼잣말',
   principlesText:
     '우리는 손으로 그린 것을 좋아해요 선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n쓰면서 조금은 재미있고, 정말 쓰기 편했으면 좋겠어요 <3',
-  run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
-  use: '컴포넌트와 스타일 가져오기',
   ai: 'AI 도우미용',
   aiText: '/llms.txt를 전달하면 모든 컴포넌트의 사용법과 예제를 알 수 있습니다',
   seoHome: 'Base UI로 만든 손그림 스타일의 React UI 컴포넌트와 아이콘',

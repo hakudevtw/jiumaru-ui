@@ -50,10 +50,10 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: t.components, path: '/components', words: 'components' },
         { name: t.icons, path: '/icons', words: 'icons' },
-        { name: t.fonts, path: '/installation#fonts', words: `${t.fontsText} fonts` },
+        { name: t.fonts, path: '/installation/next#fonts', words: `${t.fontsText} fonts` },
         { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
-        { name: t.ai, path: '/installation#ai', words: `${t.aiText} llms.txt` },
-        { name: t.limits, path: '/installation#limits', words: t.limitList.join(' ') },
+        { name: t.ai, path: '/installation/next#ai', words: `${t.aiText} llms.txt` },
+        { name: t.limits, path: '/components#limits', words: t.limitList.join(' ') },
       ],
     },
     {

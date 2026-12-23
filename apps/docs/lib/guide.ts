@@ -4,6 +4,7 @@ import type { Lang } from './i18n';
 export const FRAMEWORKS = [
   {
     slug: 'next',
+    head: 'app/layout.tsx',
     tested: 'Next.js 16.5.3',
     docs: 'https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports',
     docsUpdated: '2025-12-19',
@@ -12,6 +13,7 @@ export const FRAMEWORKS = [
   },
   {
     slug: 'vite',
+    head: 'index.html',
     tested: 'Vite 8.4',
     docs: 'https://vite.dev/config/dep-optimization-options',
     name: 'Vite',
@@ -19,6 +21,7 @@ export const FRAMEWORKS = [
   },
   {
     slug: 'tanstack-start',
+    head: 'src/routes/__root.tsx',
     tested: 'TanStack Start 1.170.1',
     docs: 'https://vite.dev/config/ssr-options',
     name: 'TanStack Start',
@@ -37,6 +40,7 @@ export default defineConfig({
   },
   {
     slug: 'laravel',
+    head: 'resources/views/app.blade.php',
     tested: 'laravel-vite-plugin 3.2.1',
     docs: 'https://laravel.com/docs/vite',
     name: 'Laravel',
@@ -51,6 +55,7 @@ export default defineConfig({
   },
   {
     slug: 'react-router',
+    head: 'app/root.tsx',
     tested: 'React Router 8.5.5',
     docs: 'https://vite.dev/config/ssr-options',
     name: 'React Router',
@@ -68,6 +73,7 @@ export default defineConfig({
   },
   {
     slug: 'astro',
+    head: 'src/pages/index.astro',
     tested: 'Astro 7.5.3',
     docs: 'https://docs.astro.build/en/reference/configuration-reference/#vite',
     name: 'Astro',

@@ -1,0 +1,112 @@
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
+import Link from 'next/link';
+import { STRINGS, type Lang } from '../lib/i18n';
+import { CodeBlock } from './code-block';
+import { Heading } from './heading';
+import { InlineCode } from './inline-code';
+
+// what every framework needs after installing: fonts, theme and the file for assistants
+
+const FONTS = [
+  ['中文', 'LXGW WenKai Mono TC + ChenYuluoyan'],
+  ['English', 'Shantell Sans'],
+  ['日本語', 'Klee One + HuiFont'],
+  ['한국어', 'Gowun Dodum + Gamja Flower'],
+];
+
+const FONT_LINKS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
+/>`;
+
+const FONT_LINKS_JSX = `<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
+/>`;
+
+const FONT_FACES = `@font-face {
+  font-family: 'ChenYuluoyan';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
+}
+@font-face {
+  font-family: 'HuiFont';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
+}`;
+
+// a selector stronger than the :where() in tokens.css
+const CHANGE_FONTS = `[lang|='zh'] {
+  --sk-font: 'Noto Sans TC', sans-serif;
+  --sk-letter-spacing: 0.02em;
+}`;
+
+export function SetupNotes({ lang, head }: { lang: Lang; head: string }) {
+  const t = STRINGS[lang];
+  const code = (text: string, label?: string) => (
+    <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
+  );
+  return (
+    <>
+      <Heading id="fonts">{t.fonts}</Heading>
+      <p>{t.fontsText}</p>
+      <div className="props">
+        <table>
+          <thead>
+            <tr>
+              <th>{t.fontsLang}</th>
+              <th>{t.fontsName}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FONTS.map(([language, font]) => (
+              <tr key={font}>
+                <td>{language}</td>
+                <td>
+                  <a
+                    href={`https://fonts.google.com/specimen/${font.replaceAll(' ', '+')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {font}
+                    <ExternalLinkIcon className="external" />
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ol className="steps">
+        <li>
+          <strong>
+            <InlineCode text={t.fontsLoad} />
+          </strong>
+          {code(head.endsWith('x') ? FONT_LINKS_JSX : FONT_LINKS, head)}
+          {code(FONT_FACES, 'css')}
+        </li>
+        <li>
+          <strong>{t.fontsChange}</strong>
+          {code(CHANGE_FONTS, 'css')}
+        </li>
+      </ol>
+      <Heading id="theme">{t.theme}</Heading>
+      <p>
+        <InlineCode text={t.themeText} />
+      </p>
+      <p>
+        <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
+      </p>
+      <Heading id="ai">{t.ai}</Heading>
+      <p>
+        {t.aiText}{' '}
+        <a href="/llms.txt" target="_blank" rel="noreferrer">
+          /llms.txt
+          <ExternalLinkIcon className="external" />
+        </a>
+      </p>
+    </>
+  );
+}
