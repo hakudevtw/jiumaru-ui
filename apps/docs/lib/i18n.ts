@@ -38,15 +38,9 @@ const zh = {
   menu: '選單',
   principles: '設計理念',
   principleList: [
-    {
-      title: '先有畫，才有程式',
-      text: '元件的線是一筆一筆畫出來的，歪一點、斷一點都留著，看得出是人畫的',
-    },
-    {
-      title: '好玩，但不擋路',
-      text: '按下去會叮叮叮，開關會動一下，然後就安靜讓開，不耽誤正事',
-    },
-    { title: '可愛，也要好用', text: '只用鍵盤也能操作，填錯時除了變紅，旁邊還有記號提醒' },
+    { title: '先畫，再寫程式', text: '每個元件都是先畫出來的，線歪了就讓它歪，手畫的本來就這樣' },
+    { title: '好玩，但不吵', text: '滑鼠移過去按鈕會叮叮叮，玩一下就好，不會煩你' },
+    { title: '可愛歸可愛，還是要能用', text: '不用滑鼠也能操作，填錯了會變紅，旁邊再畫一個驚嘆號' },
   ],
   run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
   use: '引入元件和它的樣式',
@@ -125,16 +119,16 @@ const en: Strings = {
   principles: 'Design principles',
   principleList: [
     {
-      title: 'Drawn first, coded second',
-      text: 'Every component line was drawn stroke by stroke, and the wobbles and gaps stay, because that is what a hand looks like',
+      title: 'Draw first, code later',
+      text: 'Every component started as a drawing, and if a line came out crooked, it stayed crooked',
     },
     {
-      title: 'Playful, never in the way',
-      text: 'Buttons spark, switches wiggle, then everything goes quiet and lets you get on with it',
+      title: 'Fun, not noisy',
+      text: 'Hover a button and it sparks for a moment, then it leaves you alone',
     },
     {
-      title: 'Cute, and it works',
-      text: 'You can use it with just a keyboard, and errors get a mark as well as a colour',
+      title: 'Cute, but it still has to work',
+      text: 'It works without a mouse, and a wrong answer turns red with a hand-drawn exclamation mark next to it',
     },
   ],
   run: 'Not on npm yet. For now, use it inside this repository:',
@@ -215,16 +209,16 @@ const ja: Strings = {
   principles: 'デザインの考え方',
   principleList: [
     {
-      title: 'まず描いて、それからコード',
-      text: 'コンポーネントの線は一本ずつ手で描き、ゆがみも途切れもそのまま残しています',
+      title: '描いてから、コードを書く',
+      text: 'どのコンポーネントもまず絵から始めて、線が曲がったら曲がったまま使っています',
     },
     {
-      title: '楽しく、でも邪魔はしない',
-      text: '押すとキラッと弾けて、スイッチはちょこんと動き、あとは静かにやりたいことを邪魔しません',
+      title: '楽しいけど、うるさくない',
+      text: 'ボタンにマウスをのせるとキラッと光って、それでおしまい',
     },
     {
-      title: 'かわいくて、ちゃんと使える',
-      text: 'キーボードだけでも操作でき、エラーは色だけでなく印でも伝えます',
+      title: 'かわいくても、ちゃんと使える',
+      text: 'マウスがなくても操作できて、入力を間違えると赤くなり、横にビックリマークが出ます',
     },
   ],
   run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
@@ -309,16 +303,16 @@ const ko: Strings = {
   principles: '디자인 원칙',
   principleList: [
     {
-      title: '그림이 먼저, 코드는 그다음',
-      text: '컴포넌트의 선은 한 획씩 손으로 그렸고, 삐뚤빼뚤하고 끊긴 곳도 그대로 남겨 두었어요',
+      title: '먼저 그리고, 코드는 나중에',
+      text: '모든 컴포넌트는 그림에서 시작했어요, 선이 삐뚤어지면 삐뚤어진 대로 뒀어요',
     },
     {
-      title: '재미있게, 방해는 되지 않게',
-      text: '버튼은 톡톡 튀고 스위치는 살짝 움직이고, 그러고는 조용히 비켜나요',
+      title: '재미있지만 시끄럽지 않게',
+      text: '버튼에 마우스를 올리면 잠깐 반짝, 그걸로 끝이에요',
     },
     {
-      title: '귀엽고, 쓰기도 좋게',
-      text: '키보드만으로도 쓸 수 있고, 오류는 색뿐 아니라 표시로도 알려 줘요',
+      title: '귀여워도 쓸 수 있어야 하니까',
+      text: '마우스 없이도 쓸 수 있고, 잘못 입력하면 빨갛게 변하고 옆에 느낌표가 생겨요',
     },
   ],
   run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
