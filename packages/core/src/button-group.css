@@ -1,5 +1,8 @@
+/* Framework-free. Needs button.css. DOM: div.sk-button-group > button.sk-btn */
+
 .sk-button-group {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  /* the strokes of a hovered button reach 13px out */
+  gap: 16px;
 }
