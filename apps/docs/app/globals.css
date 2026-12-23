@@ -23,6 +23,26 @@ h2 {
 a {
   color: inherit;
 }
+/* links of the site itself get the drawn focus frame too */
+a:not([class*='sk-']) {
+  position: relative;
+}
+a:not([class*='sk-'])::after {
+  content: '';
+  position: absolute;
+  inset: -4px -8px;
+  pointer-events: none;
+  background: var(--sk-focus);
+  mask: conic-gradient(from 290deg, #000 var(--sk-sweep), transparent 0), var(--sk-focus-frame);
+  mask-composite: var(--sk-focus-composite);
+}
+a:not([class*='sk-']):focus-visible {
+  outline: none;
+}
+a:not([class*='sk-']):focus-visible::after {
+  --sk-sweep: 360deg;
+  transition: --sk-sweep 0.25s ease-out;
+}
 .search {
   width: 320px;
   max-width: 100%;
