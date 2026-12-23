@@ -9,7 +9,7 @@
     --sk-ink: #111;
     --sk-on-ink: #fff;
     --sk-fill: #e0e0e0;
-    --sk-focus: #6b95ef;
+    --sk-focus: #6892ee;
     --sk-bad: #c62a29;
     --sk-on-bad: #fff;
     /* small red text, which needs more contrast than the lines on dark */
@@ -41,7 +41,7 @@
     --sk-ink: #ededed;
     --sk-on-ink: #121212;
     --sk-fill: #2d2d2d;
-    --sk-focus: #6b95ef;
+    --sk-focus: #6892ee;
     --sk-bad-text: #e05a59;
     --sk-highlight: #e0a800;
     --sk-highlight-opacity: 0.5;
