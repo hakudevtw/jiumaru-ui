@@ -180,7 +180,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 | `design-principles` | 首頁的設計理念，只有「還在寫」                                                | `apps/docs/app/[lang]/page.tsx`                                     |
 | `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
 
-另外 favicon、banner、OG image 都還沒有。首頁 hero 已放上吉祥物（`apps/docs/public/mascot.svg`）。
+另外 banner、OG image 都還沒有。首頁 hero、favicon、左上角已放上吉祥物（`apps/docs/public/mascot.svg`、`mascot-head.svg`）。
 
 ### 網站用圖
 
