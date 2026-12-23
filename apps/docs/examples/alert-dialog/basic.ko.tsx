@@ -16,7 +16,7 @@ export default function Example() {
       <AlertDialogTrigger render={<Button />}>삭제</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>이 메모를 삭제할까요?</AlertDialogTitle>
-        <AlertDialogDescription>삭제하면 되돌릴 수 없습니다.</AlertDialogDescription>
+        <AlertDialogDescription>삭제하면 되돌릴 수 없습니다</AlertDialogDescription>
         <AlertDialogFooter>
           <AlertDialogClose render={<Button />}>취소</AlertDialogClose>
           <AlertDialogClose render={<Button variant="destructive" />}>삭제</AlertDialogClose>

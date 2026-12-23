@@ -15,7 +15,7 @@ export default function Example() {
   return (
     <Card style={{ maxWidth: 340 }}>
       <CardTitle>Sign in</CardTitle>
-      <CardDescription>Use the email you booked with.</CardDescription>
+      <CardDescription>Use the email you booked with</CardDescription>
       <Form onSubmit={(e) => e.preventDefault()}>
         <FieldGroup>
           <Field name="email">

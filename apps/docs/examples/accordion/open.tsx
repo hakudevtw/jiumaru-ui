@@ -6,11 +6,11 @@ export default function Example() {
     <Accordion style={{ maxWidth: 360 }} defaultValue={['ship']}>
       <AccordionItem value="ship">
         <AccordionTrigger>When does it ship?</AccordionTrigger>
-        <AccordionContent>Within three days.</AccordionContent>
+        <AccordionContent>Within three days</AccordionContent>
       </AccordionItem>
       <AccordionItem value="return">
         <AccordionTrigger>Can I return it?</AccordionTrigger>
-        <AccordionContent>Within seven days.</AccordionContent>
+        <AccordionContent>Within seven days</AccordionContent>
       </AccordionItem>
     </Accordion>
   );

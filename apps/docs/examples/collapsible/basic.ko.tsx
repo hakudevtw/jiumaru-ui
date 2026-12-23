@@ -6,7 +6,7 @@ export default function Example() {
     <Collapsible>
       <CollapsibleTrigger render={<Button />}>주문 내역</CollapsibleTrigger>
       <CollapsiblePanel>
-        <p>스티커 2장, 엽서 1장.</p>
+        <p>스티커 2장, 엽서 1장</p>
       </CollapsiblePanel>
     </Collapsible>
   );

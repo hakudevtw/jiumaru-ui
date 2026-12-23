@@ -6,7 +6,7 @@ export default function Example() {
     <Field orientation="horizontal" style={{ maxWidth: 340 }}>
       <FieldContent>
         <FieldLabel>Airplane mode</FieldLabel>
-        <FieldDescription>Turns off all connections.</FieldDescription>
+        <FieldDescription>Turns off all connections</FieldDescription>
       </FieldContent>
       <Switch />
     </Field>

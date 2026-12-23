@@ -9,9 +9,9 @@ import {
 } from '@tegaki-ui/react';
 
 const plans = [
-  { value: 'free', label: 'Free', text: 'One project.' },
-  { value: 'plus', label: 'Plus', text: 'Unlimited projects.' },
-  { value: 'team', label: 'Team', text: 'Shared with everyone.' },
+  { value: 'free', label: 'Free', text: 'One project' },
+  { value: 'plus', label: 'Plus', text: 'Unlimited projects' },
+  { value: 'team', label: 'Team', text: 'Shared with everyone' },
 ];
 
 export default function Example() {

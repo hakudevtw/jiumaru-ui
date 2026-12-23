@@ -14,7 +14,7 @@ export default function Example() {
       <PopoverTrigger render={<Button />}>通知</PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>通知</PopoverTitle>
-        <PopoverDescription>沒有新消息。</PopoverDescription>
+        <PopoverDescription>沒有新消息</PopoverDescription>
       </PopoverContent>
     </Popover>
   );

@@ -8,7 +8,7 @@ export default function Example() {
         <Field name="email">
           <FieldLabel>電子郵件</FieldLabel>
           <Input type="email" placeholder="you@example.com" />
-          <FieldDescription>只用來寄收據。</FieldDescription>
+          <FieldDescription>只用來寄收據</FieldDescription>
         </Field>
       </FieldGroup>
     </Form>

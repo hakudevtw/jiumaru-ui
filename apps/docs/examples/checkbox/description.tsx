@@ -7,7 +7,7 @@ export default function Example() {
       <Checkbox defaultChecked />
       <FieldContent>
         <FieldLabel>Newsletter</FieldLabel>
-        <FieldDescription>Once a month. Unsubscribe any time.</FieldDescription>
+        <FieldDescription>Once a month. Unsubscribe any time</FieldDescription>
       </FieldContent>
     </Field>
   );

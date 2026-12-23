@@ -14,7 +14,7 @@ export default function Example() {
       <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
       <DialogContent closeLabel="Close">
         <DialogTitle>Edit note</DialogTitle>
-        <DialogDescription>Press × when you are done.</DialogDescription>
+        <DialogDescription>Press × when you are done</DialogDescription>
       </DialogContent>
     </Dialog>
   );

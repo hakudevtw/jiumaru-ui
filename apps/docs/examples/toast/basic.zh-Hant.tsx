@@ -4,7 +4,7 @@ import { Button, ToastProvider, Toaster, useToast } from '@tegaki-ui/react';
 function Show() {
   const toast = useToast();
   return (
-    <Button onClick={() => toast.add({ title: '已儲存', description: '滑動即可關閉。' })}>
+    <Button onClick={() => toast.add({ title: '已儲存', description: '滑動即可關閉' })}>
       顯示通知
     </Button>
   );

@@ -7,7 +7,7 @@ export default function Example() {
     <Empty
       icon={<InboxIcon />}
       title="メッセージはありません"
-      description="新しいメッセージはここに表示されます。"
+      description="新しいメッセージはここに表示されます"
     >
       <Button>更新</Button>
     </Empty>

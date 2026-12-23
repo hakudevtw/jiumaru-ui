@@ -18,7 +18,7 @@ export default function Example() {
           <Checkbox required />
           <FieldContent>
             <FieldLabel>Accept the terms</FieldLabel>
-            <FieldError match="valueMissing">You need to accept the terms.</FieldError>
+            <FieldError match="valueMissing">You need to accept the terms</FieldError>
           </FieldContent>
         </Field>
         <div>

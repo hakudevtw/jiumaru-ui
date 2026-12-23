@@ -14,7 +14,7 @@ export default function Example() {
       <SheetTrigger render={<Button />}>Open from the left</SheetTrigger>
       <SheetContent side="left" closeLabel="Close">
         <DialogTitle>Menu</DialogTitle>
-        <DialogDescription>On the left side.</DialogDescription>
+        <DialogDescription>On the left side</DialogDescription>
       </SheetContent>
     </Sheet>
   );

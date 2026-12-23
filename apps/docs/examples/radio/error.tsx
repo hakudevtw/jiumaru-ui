@@ -30,7 +30,7 @@ export default function Example() {
               </label>
             </FieldItem>
           </RadioGroup>
-          <FieldError match="valueMissing">Please pick a plan.</FieldError>
+          <FieldError match="valueMissing">Please pick a plan</FieldError>
         </Field>
         <div>
           <Button type="submit">Continue</Button>

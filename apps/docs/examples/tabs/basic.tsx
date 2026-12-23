@@ -8,8 +8,8 @@ export default function Example() {
         <TabsTrigger value="info">About</TabsTrigger>
         <TabsTrigger value="stalls">Stalls</TabsTrigger>
       </TabsList>
-      <TabsContent value="info">Saturday 2pm, at the east gate.</TabsContent>
-      <TabsContent value="stalls">Twenty handmade stalls.</TabsContent>
+      <TabsContent value="info">Saturday 2pm, at the east gate</TabsContent>
+      <TabsContent value="stalls">Twenty handmade stalls</TabsContent>
     </Tabs>
   );
 }

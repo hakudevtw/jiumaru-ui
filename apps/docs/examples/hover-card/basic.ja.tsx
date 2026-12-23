@@ -10,7 +10,7 @@ export default function Example() {
           <Avatar alt="さくら" />
           <div>
             <strong>さくら</strong>
-            <div>週末は公園で出店しています。</div>
+            <div>週末は公園で出店しています</div>
           </div>
         </div>
       </HoverCardContent>

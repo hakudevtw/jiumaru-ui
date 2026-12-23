@@ -26,8 +26,8 @@ export default function Example() {
               <SelectItem value="Banana">Banana</SelectItem>
             </SelectContent>
           </Select>
-          <FieldDescription>Added to your weekly box.</FieldDescription>
-          <FieldError match="valueMissing">Please pick a fruit.</FieldError>
+          <FieldDescription>Added to your weekly box</FieldDescription>
+          <FieldError match="valueMissing">Please pick a fruit</FieldError>
         </Field>
         <div>
           <Button type="submit">Save</Button>

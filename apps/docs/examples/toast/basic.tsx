@@ -4,7 +4,7 @@ import { Button, ToastProvider, Toaster, useToast } from '@tegaki-ui/react';
 function Show() {
   const toast = useToast();
   return (
-    <Button onClick={() => toast.add({ title: 'Saved', description: 'Swipe to close.' })}>
+    <Button onClick={() => toast.add({ title: 'Saved', description: 'Swipe to close' })}>
       Show toast
     </Button>
   );

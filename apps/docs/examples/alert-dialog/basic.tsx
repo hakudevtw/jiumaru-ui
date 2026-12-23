@@ -16,7 +16,7 @@ export default function Example() {
       <AlertDialogTrigger render={<Button />}>Delete</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Delete this note?</AlertDialogTitle>
-        <AlertDialogDescription>You cannot get it back.</AlertDialogDescription>
+        <AlertDialogDescription>You cannot get it back</AlertDialogDescription>
         <AlertDialogFooter>
           <AlertDialogClose render={<Button />}>Cancel</AlertDialogClose>
           <AlertDialogClose render={<Button variant="destructive" />}>Delete</AlertDialogClose>

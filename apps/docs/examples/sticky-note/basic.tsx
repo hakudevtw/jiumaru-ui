@@ -6,7 +6,7 @@ export default function Example() {
     <StickyNote>
       <Tape position="top" />
       <h3>Remember</h3>
-      <p>Buy paint, reply to mail, sort the folder.</p>
+      <p>Buy paint, reply to mail, sort the folder</p>
     </StickyNote>
   );
 }

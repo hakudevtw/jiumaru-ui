@@ -8,7 +8,7 @@ export default function Example() {
         <Field name="email">
           <FieldLabel>이메일</FieldLabel>
           <Input type="email" placeholder="you@example.com" />
-          <FieldDescription>영수증 발송에만 사용합니다.</FieldDescription>
+          <FieldDescription>영수증 발송에만 사용합니다</FieldDescription>
         </Field>
       </FieldGroup>
     </Form>
