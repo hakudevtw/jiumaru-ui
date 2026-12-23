@@ -351,6 +351,10 @@ main {
   min-height: min(760px, calc(100dvh - 61px));
   padding-block: 20px;
 }
+/* sits above the middle, level with the mascot's face */
+.hero__words {
+  padding-bottom: 100px;
+}
 .hero h1 {
   margin: 0;
   font-size: clamp(40px, 6vw, 68px);
@@ -659,6 +663,9 @@ a.scroll-hint {
     gap: 28px;
     padding-block: 40px;
     text-align: center;
+  }
+  .hero__words {
+    padding-bottom: 0;
   }
   .hero .home__actions {
     justify-content: center;
