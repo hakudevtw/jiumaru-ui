@@ -47,6 +47,12 @@
 .sk-menu__item--destructive {
   color: var(--sk-bad-text);
 }
+.sk-menu__item--destructive::before {
+  background: var(--sk-bad);
+}
+.sk-menu__item--destructive[data-highlighted]::before {
+  opacity: 0.16;
+}
 .sk-menu__list {
   max-height: calc(var(--available-height) - 24px);
   overflow-y: auto;
