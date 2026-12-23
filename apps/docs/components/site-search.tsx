@@ -81,6 +81,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         }}
       >
         <ComboboxInput aria-label={t.siteSearch} placeholder={t.siteSearch} showTrigger={false} />
+        <icons.SearchIcon className="site-search__icon" />
         <ComboboxContent emptyText={t.noResult}>
           {(group: Group) => (
             <ComboboxGroup key={group.label} items={group.items}>
