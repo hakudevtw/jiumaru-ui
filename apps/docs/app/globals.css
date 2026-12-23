@@ -59,7 +59,7 @@ h2,
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
 html[lang='en'] :is(h1, h2, h3, .steps strong):not([class*='sk-']),
-html[lang='en'] :is(.component-grid .sk-card__title, .site-header__brand, .sidebar p) {
+html[lang='en'] :is(.component-grid .sk-card__title, .site-header__brand, .sidebar__body h2) {
   font-weight: 500;
 }
 h2 {
@@ -293,9 +293,9 @@ main {
   height: 100%;
 }
 /* a group is told apart by a bigger name, indented entries and one line across above it */
-.sidebar p,
+.sidebar__body h2,
 .theme .playground__controls > span {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 700;
 }
 .sidebar__body > * + div,
@@ -355,16 +355,15 @@ main {
   align-items: flex-start;
   gap: 2px;
 }
-.sidebar p {
+.sidebar__body h2 {
   margin: 0 0 6px;
-  opacity: 1;
 }
 .sidebar__body div > span {
   display: block;
   padding: 6px 0 6px 10px;
   line-height: 1.5;
 }
-.sidebar__body > div:first-of-type p {
+.sidebar__body > div:first-of-type h2 {
   margin-top: 8px;
 }
 .doc {
@@ -1519,6 +1518,23 @@ html[lang='zh-Hant'] body {
 .checked {
   font-size: 13px;
   opacity: 0.65;
+}
+/* the highlighter's yellow, kept inside the drawn frame */
+.sk-card.unpublished {
+  align-items: center;
+  margin-block: 20px 28px;
+  background: linear-gradient(color-mix(in srgb, var(--sk-highlight) 45%, transparent) 0 0) center /
+    calc(100% - 10px) calc(100% - 10px) no-repeat;
+  font-size: 17px;
+  font-weight: 700;
+}
+/* the command's own box is frame enough, so the tab panel draws none */
+.install .sk-card.sk-tabs__panel {
+  padding: 0;
+}
+.install .sk-card.sk-tabs__panel::before,
+.install .sk-card.sk-tabs__panel::after {
+  display: none;
 }
 /* the menu sheet reuses the sidebar's list */
 .sk-sheet .site-search {

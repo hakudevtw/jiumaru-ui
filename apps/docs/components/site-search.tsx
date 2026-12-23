@@ -52,7 +52,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         { name: t.icons, path: '/icons', words: 'icons' },
         { name: t.fonts, path: '/installation/next#fonts', words: `${t.fontsText} fonts` },
         { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
-        { name: t.ai, path: '/installation/next#ai', words: `${t.aiText} llms.txt` },
+        { name: t.ai, path: '/installation#ai', words: `${t.aiText} llms.txt` },
         { name: t.limits, path: '/components#limits', words: t.limitList.join(' ') },
       ],
     },

@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
 import { Heading } from '../../../../../components/heading';
+import { InstallCommand } from '../../../../../components/install-command';
+import { Unpublished } from '../../../../../components/unpublished';
 import { InlineCode } from '../../../../../components/inline-code';
 import { SetupNotes } from '../../../../../components/setup-notes';
 import { say } from '../../../../../lib/demo-words';
@@ -47,7 +49,7 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
   return (
     <div className="page">
       <h1>{found.name}</h1>
-      <p>{g.unpublished}</p>
+      <Unpublished lang={lang} />
       <ol className="steps">
         {found.slug === 'laravel' && (
           <li>
@@ -57,7 +59,7 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
         )}
         <li>
           <strong>{g.addPackages}</strong>
-          {code('npm install @jiumaru-ui/react @jiumaru-ui/icons', 'bash')}
+          <InstallCommand lang={lang} />
         </li>
         {'config' in found && (
           <li>
