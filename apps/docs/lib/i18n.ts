@@ -10,7 +10,7 @@ export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
 const zh = {
-  themeOpen: '試試看並複製 CSS',
+  themeOpen: '打開主題編輯器',
   installNote: '引入元件就好，需要的 CSS 會一起載入',
   language: '切換語言',
   goodFor: '適合用在',
@@ -89,7 +89,7 @@ const zh = {
 export type Strings = typeof zh;
 
 const en: Strings = {
-  themeOpen: 'Try it and copy the CSS',
+  themeOpen: 'Open the theme editor',
   installNote: 'Import the component; the CSS it needs comes with it',
   language: 'Language',
   goodFor: 'Use it for',
@@ -168,7 +168,7 @@ const en: Strings = {
 };
 
 const ja: Strings = {
-  themeOpen: '試して CSS をコピー',
+  themeOpen: 'テーマエディターを開く',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります',
   language: '言語',
   goodFor: '向いている場面',
@@ -251,7 +251,7 @@ const ja: Strings = {
 };
 
 const ko: Strings = {
-  themeOpen: '직접 해 보고 CSS 복사',
+  themeOpen: '테마 편집기 열기',
   installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다',
   language: '언어 변경',
   goodFor: '적합한 경우',

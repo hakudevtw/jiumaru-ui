@@ -1519,6 +1519,10 @@ html[lang='zh-Hant'] body {
   font-size: 13px;
   opacity: 0.65;
 }
+/* a link drawn as a button is not underlined like a sentence's link */
+a.sk-btn {
+  text-decoration: none;
+}
 /* the highlighter's yellow, kept inside the drawn frame */
 .sk-card.unpublished {
   align-items: center;
