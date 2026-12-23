@@ -950,7 +950,12 @@ a.scroll-hint {
     padding: 0;
   }
   .hero__stage {
-    height: calc(var(--mascot) * 1.02);
+    /* ends under the buttons, room for a tagline of two lines */
+    height: calc(var(--mascot) * 0.6825 + 142px);
+  }
+  /* without the fringe under the belly */
+  .hero__mascot::before {
+    clip-path: inset(0 0 36%);
   }
   .hero__words {
     /* as wide as the screen, not as the mascot */
