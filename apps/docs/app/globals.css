@@ -153,6 +153,14 @@ a {
   gap: 12px;
   margin-inline-start: auto;
 }
+.site-header__mode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-header__mode > svg {
+  font-size: 22px;
+}
 .site-header a[aria-current],
 .sidebar__body a[aria-current] {
   font-weight: 700;
