@@ -119,15 +119,14 @@
   cursor: not-allowed;
 }
 
-/* shifted by half the spinner, so the pair sits centred and the button keeps its width */
+/* the spinner takes its own room, so the space at both ends stays the same as without it */
 .sk-btn__label {
-  position: relative;
-  translate: 9px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .sk-btn__spinner {
-  position: absolute;
-  top: calc(50% - 8px);
-  right: calc(100% + 2px);
+  flex: none;
   width: 16px;
   height: 16px;
   background: currentColor;
