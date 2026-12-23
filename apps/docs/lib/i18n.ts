@@ -36,7 +36,7 @@ const zh = {
   prev: '上一個',
   next: '下一個',
   menu: '選單',
-  principles: '設計理念',
+  principles: '碎碎念',
   principlesText:
     '我們喜歡手畫的東西 線會歪、會抖 偶爾還會斷掉但看起來就是比較親切\n希望你用的時候覺得有點好玩也真的好用<3',
   run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
@@ -113,7 +113,7 @@ const en: Strings = {
   prev: 'Previous',
   next: 'Next',
   menu: 'Menu',
-  principles: 'Design principles',
+  principles: 'Just rambling',
   principlesText:
     'We like things drawn by hand, the lines lean, shake and sometimes break, but they just feel friendlier\nWe hope you find it a little fun and really easy to use <3',
   run: 'Not on npm yet. For now, use it inside this repository:',
@@ -191,7 +191,7 @@ const ja: Strings = {
   prev: '前へ',
   next: '次へ',
   menu: 'メニュー',
-  principles: 'デザインの考え方',
+  principles: 'ひとりごと',
   principlesText:
     '手で描いたものが好きです 線は曲がるし、ふるえるし、ときどき途切れるけれど、そのほうがなんだか親しみやすい\n使っていてちょっと楽しくて、ちゃんと使いやすいと感じてもらえますように<3',
   run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
@@ -273,7 +273,7 @@ const ko: Strings = {
   prev: '이전',
   next: '다음',
   menu: '메뉴',
-  principles: '디자인 원칙',
+  principles: '혼잣말',
   principlesText:
     '우리는 손으로 그린 것을 좋아해요 선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n쓰면서 조금은 재미있고, 정말 쓰기 편했으면 좋겠어요 <3',
   run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
