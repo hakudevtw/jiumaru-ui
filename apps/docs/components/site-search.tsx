@@ -1,43 +1,99 @@
 'use client';
-import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem } from '@tegaki-ui/react';
+import * as icons from '@tegaki-ui/icons';
+import {
+  Combobox,
+  ComboboxCollection,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+} from '@tegaki-ui/react';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { COMPONENTS, type Component } from '../lib/components';
+import { useState, type FunctionComponent } from 'react';
+import { COMPONENTS } from '../lib/components';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { iconSlug } from '../lib/icon-slug';
 
-export function SiteSearch({ lang }: { lang: Lang }) {
+type Entry = {
+  name: string;
+  /** After `/<lang>`. */
+  path: string;
+  /** What it is found by, besides its name. */
+  words?: string;
+  Icon?: FunctionComponent;
+};
+type Group = { label: string; items: Entry[] };
+
+const ICONS: Entry[] = Object.entries(icons).map(([key, Icon]) => {
+  const name = iconSlug(key);
+  return { name, path: `/icons?icon=${name}`, words: name.replaceAll('-', ' '), Icon };
+});
+
+/** Finds pages, components and icons. Icons only show up once something is typed. */
+export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }) {
   const t = STRINGS[lang];
   const router = useRouter();
   const [query, setQuery] = useState('');
+
+  const groups: Group[] = [
+    {
+      label: t.pages,
+      items: [
+        { name: t.start, path: '/getting-started', words: `${t.install} install` },
+        { name: t.components, path: '/components', words: 'components' },
+        { name: t.icons, path: '/icons', words: 'icons' },
+        { name: t.fonts, path: '/getting-started#fonts', words: `${t.fontsText} fonts` },
+        { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
+        { name: t.ai, path: '/getting-started#ai', words: `${t.aiText} llms.txt` },
+        { name: t.limits, path: '/getting-started#limits', words: t.limitList.join(' ') },
+      ],
+    },
+    {
+      label: t.components,
+      items: COMPONENTS.map((c) => ({
+        name: c.name,
+        path: `/components/${c.slug}`,
+        // the slug covers the English name; the summary lets people search in their language
+        words: `${c.slug} ${c.text[lang]}`,
+      })),
+    },
+    ...(query.trim() ? [{ label: t.icons, items: ICONS }] : []),
+  ];
+
   return (
     <div className="site-search">
       <Combobox
-        items={COMPONENTS}
+        items={groups}
         value={null}
         inputValue={query}
         onInputValueChange={setQuery}
         autoHighlight
-        itemToStringLabel={(c: Component) => c.name}
-        // the slug covers the English name; the summary lets people search in their language
-        filter={(c: Component, typed) =>
-          `${c.name} ${c.slug} ${c.text[lang]}`.toLowerCase().includes(typed.trim().toLowerCase())
+        itemToStringLabel={(entry: Entry) => entry.name}
+        filter={(entry: Entry, typed) =>
+          `${entry.name} ${entry.words ?? ''}`.toLowerCase().includes(typed.trim().toLowerCase())
         }
-        onValueChange={(c: Component | null) => {
-          if (!c) return;
+        onValueChange={(entry: Entry | null) => {
+          if (!entry) return;
           setQuery('');
-          router.push(`/${lang}/components/${c.slug}`);
+          router.push(`/${lang}${entry.path}`);
+          onPick?.();
         }}
       >
-        <ComboboxInput
-          aria-label={t.siteSearch}
-          placeholder={t.siteSearch}
-          triggerLabel={t.components}
-        />
+        <ComboboxInput aria-label={t.siteSearch} placeholder={t.siteSearch} showTrigger={false} />
         <ComboboxContent emptyText={t.noResult}>
-          {(c: Component) => (
-            <ComboboxItem key={c.slug} value={c}>
-              {c.name}
-            </ComboboxItem>
+          {(group: Group) => (
+            <ComboboxGroup key={group.label} items={group.items}>
+              <ComboboxLabel>{group.label}</ComboboxLabel>
+              <ComboboxCollection>
+                {(entry: Entry) => (
+                  <ComboboxItem key={entry.path} value={entry}>
+                    {entry.Icon && <entry.Icon />}
+                    {entry.name}
+                  </ComboboxItem>
+                )}
+              </ComboboxCollection>
+            </ComboboxGroup>
           )}
         </ComboboxContent>
       </Combobox>
