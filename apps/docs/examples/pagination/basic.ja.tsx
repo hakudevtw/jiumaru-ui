@@ -7,24 +7,32 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@tegaki-ui/react';
+import { useState } from 'react';
+
+const PAGES = [1, 2, 3];
 
 export default function Example() {
+  const [page, setPage] = useState(1);
+  // when each page has its own address, pass href instead
+  const go = (to: number) => ({
+    render: <button type="button" />,
+    onClick: () => setPage(Math.min(3, Math.max(1, to))),
+  });
   return (
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious href="#" aria-label="前のページ" />
+          <PaginationPrevious {...go(page - 1)} aria-label="前のページ" />
         </PaginationItem>
+        {PAGES.map((n) => (
+          <PaginationItem key={n}>
+            <PaginationLink {...go(n)} isActive={n === page}>
+              {n}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
         <PaginationItem>
-          <PaginationLink href="#" isActive>
-            1
-          </PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink href="#">2</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationNext href="#" aria-label="次のページ" />
+          <PaginationNext {...go(page + 1)} aria-label="次のページ" />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
