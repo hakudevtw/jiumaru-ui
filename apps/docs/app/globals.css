@@ -827,10 +827,6 @@ a.scroll-hint {
 }
 /* a phone has one column: the desktop's air would leave half a screen blank */
 @media (max-width: 760px) {
-  /* break the tagline between its two halves, not inside a word */
-  .hero .lead:lang(zh) {
-    word-break: keep-all;
-  }
   .home__body section,
   .home__body .home__end {
     padding-top: 56px;
