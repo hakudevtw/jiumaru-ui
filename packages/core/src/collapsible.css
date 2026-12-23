@@ -1,3 +1,61 @@
+/*
+ * Framework-free. Needs card.css (how the frame is laid out), separator.css (the line),
+ * arrow.css and focus.css. DOM:
+ *   div.sk-card.sk-collapsible > button.sk-collapsible__trigger.sk-framed + div.sk-collapsible__panel > div
+ * The frame is on the outside, so it grows with the panel.
+ */
+.sk-card.sk-collapsible {
+  padding: 0;
+}
+.sk-collapsible__trigger {
+  /* so the focus frame is placed around the whole block, not the trigger */
+  position: static;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+.sk-collapsible__trigger.sk-framed::after {
+  inset: -7px;
+}
+.sk-collapsible__trigger[data-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sk-collapsible__body {
+  position: relative;
+  padding: 14px 22px 22px;
+  font-size: 15px;
+}
+/* between the title and what it opens */
+.sk-collapsible__body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 4px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) 0 0 / 100% 100% no-repeat;
+}
+@media (forced-colors: active) {
+  .sk-collapsible__body::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}
 .sk-collapsible__panel {
   overflow: hidden;
   height: var(--collapsible-panel-height);

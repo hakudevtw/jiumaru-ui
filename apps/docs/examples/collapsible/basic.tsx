@@ -1,12 +1,25 @@
 'use client';
-import { Button, Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@tegaki-ui/react';
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@tegaki-ui/react';
+
+const row = { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '4px 0' };
 
 export default function Example() {
   return (
-    <Collapsible>
-      <CollapsibleTrigger render={<Button />}>Order details</CollapsibleTrigger>
+    <Collapsible style={{ maxWidth: 360 }}>
+      <CollapsibleTrigger>Order #4189</CollapsibleTrigger>
       <CollapsiblePanel>
-        <p>2 stickers, 1 postcard</p>
+        <div style={row}>
+          <span>Status</span>
+          <span>Shipped</span>
+        </div>
+        <div style={row}>
+          <span>Ship to</span>
+          <span>12 Garden Road</span>
+        </div>
+        <div style={row}>
+          <span>Items</span>
+          <span>2 stickers, 1 postcard</span>
+        </div>
       </CollapsiblePanel>
     </Collapsible>
   );
