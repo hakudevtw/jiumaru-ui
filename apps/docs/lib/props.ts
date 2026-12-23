@@ -406,7 +406,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   rough: d(
     '線條粗糙度，越大筆觸越多',
     'Roughness: higher adds pen strokes',
-    '線の粗さ。大きいほど線が重なる',
+    '線の粗さ　大きいほど線が重なる',
     '선의 거친 정도. 클수록 획이 늘어남',
   ),
   variant: d('樣式', 'Look', '見た目', '스타일'),
@@ -414,7 +414,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   loading: d(
     '載入中，同時擋住點擊',
     'Shows a spinner and blocks presses',
-    '読み込み中。押せなくなる',
+    '読み込み中　押せなくなる',
     '로딩 중 표시. 클릭도 막음',
   ),
   disabled: d('停用', 'Disabled', '無効', '비활성화'),
@@ -510,7 +510,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   alt: d(
     '名字；沒有圖時顯示第一個字',
     'Name; its first letter shows without a picture',
-    '名前。画像がなければ頭文字',
+    '名前　画像がなければ頭文字',
     '이름. 사진이 없으면 첫 글자 표시',
   ),
   src: d('圖片網址', 'Picture URL', '画像の URL', '이미지 주소'),
@@ -542,10 +542,10 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '목록을 여는 화살표 표시',
   ),
   swipeDirection: {
-    'zh-Hant': '貼在哪一邊（down 是下面），往同一邊拖就關閉。',
-    en: 'The edge it sits on (down is the bottom); drag that way to close.',
-    ja: 'どの端に付くか（down は下）。その向きにドラッグすると閉じる。',
-    ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힙니다.',
+    'zh-Hant': '貼在哪一邊（down 是下面），往同一邊拖就關閉',
+    en: 'The edge it sits on (down is the bottom); drag that way to close',
+    ja: 'どの端に付くか（down は下）　その向きにドラッグすると閉じる',
+    ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힙니다',
   },
   showHandle: d(
     '是否顯示可以拖的橫桿，只有從下面出來時才有',

@@ -86,15 +86,15 @@ const GOOGLE: Partial<Record<Font, string>> = {
 };
 // the face and spacing tokens.css gives each language
 const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample: string }> = {
-  'zh-Hant': { font: 'LXGW WenKai', spacing: 0.05, name: '中文', sample: '週末市集，下午兩點見。' },
+  'zh-Hant': { font: 'LXGW WenKai', spacing: 0.05, name: '中文', sample: '週末市集，下午兩點見' },
   en: {
     font: 'Shantell Sans',
     spacing: 0,
     name: 'English',
-    sample: 'Weekend market, see you at two.',
+    sample: 'Weekend market, see you at two',
   },
-  ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に。' },
-  ko: { font: 'Gaegu', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요.' },
+  ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に' },
+  ko: { font: 'Gaegu', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
 };
 const CHOICES: Record<Lang, Font[]> = {
   'zh-Hant': ['LXGW WenKai', 'System'],
@@ -116,7 +116,7 @@ const STEPS = {
     '引入元件（CSS 會一起載入）',
     '把字型貼到 `<head>`',
     '把這段加進你的 CSS',
-    '系統字型不用載入，這步可以跳過。',
+    '系統字型不用載入，這步可以跳過',
   ],
   en: [
     'Languages and fonts',
@@ -124,7 +124,7 @@ const STEPS = {
     'Import a component; its CSS comes with it',
     'Paste the fonts into `<head>`',
     'Add this to your CSS',
-    'System fonts need no loading, so skip this step.',
+    'System fonts need no loading, so skip this step',
   ],
   ja: [
     '言語とフォント',
@@ -132,7 +132,7 @@ const STEPS = {
     'コンポーネントを読み込む（CSS も一緒に入ります）',
     'フォントを `<head>` に貼る',
     'この CSS を追加する',
-    'システムフォントは読み込み不要です。',
+    'システムフォントは読み込み不要です',
   ],
   ko: [
     '언어와 글꼴',
@@ -140,7 +140,7 @@ const STEPS = {
     '컴포넌트 가져오기(CSS도 함께 들어옵니다)',
     '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
-    '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다.',
+    '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다',
   ],
 };
 const usage = (save: string) => `import { Button } from '@tegaki-ui/react';
@@ -371,8 +371,8 @@ export function ThemePanel({
                 <TabsTrigger value="all">{t('All')}</TabsTrigger>
                 <TabsTrigger value="sent">{t('Sent')}</TabsTrigger>
               </TabsList>
-              <TabsContent value="all">{t('3 orders this week.')}</TabsContent>
-              <TabsContent value="sent">{t('1 order on its way.')}</TabsContent>
+              <TabsContent value="all">{t('3 orders this week')}</TabsContent>
+              <TabsContent value="sent">{t('1 order on its way')}</TabsContent>
             </Tabs>
             <Progress value={60} aria-label={t('Packing')} />
             <Slider defaultValue={40} aria-label={t('Volume')} />
