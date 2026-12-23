@@ -11,11 +11,10 @@ import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';
 import { splitPositioner, type PositionerProps } from './positioner';
 import { Scroller } from './scroll-area';
+import { cx } from './cx';
 
 export const Select = Base.Root;
 export const SelectGroup = Base.Group;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type SelectTriggerProps = Styled<Omit<ComponentProps<typeof Base.Trigger>, 'children'>> & {

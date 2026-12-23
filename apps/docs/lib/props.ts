@@ -2,7 +2,7 @@ import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
 
-export type Prop = { part: string; name: string; type: string; fallback?: string };
+type Prop = { part: string; name: string; type: string; fallback?: string };
 
 // Typed against the real components, so `vp check` fails when a listed prop disappears.
 const of =

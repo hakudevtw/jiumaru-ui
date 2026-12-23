@@ -9,6 +9,7 @@ import { Dialog as Base } from '@base-ui/react/dialog';
 import type { ComponentProps } from 'react';
 import { CloseArt } from './close';
 import { Scroller } from './scroll-area';
+import { cx } from './cx';
 
 export const Dialog = Base.Root;
 export const DialogTrigger = Base.Trigger;
@@ -16,8 +17,6 @@ export const DialogClose = Base.Close;
 export const Sheet = Base.Root;
 export const SheetTrigger = Base.Trigger;
 export const SheetClose = Base.Close;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {

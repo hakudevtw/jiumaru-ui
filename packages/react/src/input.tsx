@@ -3,6 +3,7 @@ import '@jiumaru-ui/core/input.css';
 import '@jiumaru-ui/core/focus.css';
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type InputProps = Omit<ComponentProps<typeof BaseInput>, 'className'> & {
   rough?: 1 | 2 | 3;
@@ -12,7 +13,7 @@ export type InputProps = Omit<ComponentProps<typeof BaseInput>, 'className'> & {
 
 export function Input({ rough, className, ...props }: InputProps) {
   return (
-    <span className={['sk-input', className].filter(Boolean).join(' ')} data-rough={rough}>
+    <span className={cx('sk-input', className)} data-rough={rough}>
       <BaseInput {...props} className="sk-input__control" />
     </span>
   );

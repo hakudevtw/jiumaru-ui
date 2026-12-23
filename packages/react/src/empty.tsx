@@ -1,6 +1,7 @@
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/empty.css';
 import type { ComponentProps, ReactNode } from 'react';
+import { cx } from './cx';
 
 export type EmptyProps = Omit<ComponentProps<'div'>, 'title'> & {
   /** Usually an icon from @jiumaru-ui/icons. */
@@ -12,7 +13,7 @@ export type EmptyProps = Omit<ComponentProps<'div'>, 'title'> & {
 /** What a list or a search shows when it has nothing. `children` hold the next step. */
 export function Empty({ icon, title, description, className, children, ...props }: EmptyProps) {
   return (
-    <div {...props} className={['sk-empty', className].filter(Boolean).join(' ')}>
+    <div {...props} className={cx('sk-empty', className)}>
       {icon ? (
         <span className="sk-empty__icon" aria-hidden="true">
           {icon}

@@ -14,8 +14,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Strings } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
-export const jsxOf = (Icon: FunctionComponent) => renderToStaticMarkup(<Icon />);
-export const svgOf = (Icon: FunctionComponent) =>
+const jsxOf = (Icon: FunctionComponent) => renderToStaticMarkup(<Icon />);
+const svgOf = (Icon: FunctionComponent) =>
   jsxOf(Icon).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
 
 function download(name: string, svg: string) {

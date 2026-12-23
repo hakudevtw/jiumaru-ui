@@ -5,12 +5,11 @@ import '@jiumaru-ui/core/focus.css';
 import { AlertDialog as Base } from '@base-ui/react/alert-dialog';
 import type { ComponentProps } from 'react';
 import { Scroller } from './scroll-area';
+import { cx } from './cx';
 
 export const AlertDialog = Base.Root;
 export const AlertDialogTrigger = Base.Trigger;
 export const AlertDialogClose = Base.Close;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type AlertDialogContentProps = Styled<ComponentProps<typeof Base.Popup>> & {

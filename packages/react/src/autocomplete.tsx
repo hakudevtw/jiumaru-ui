@@ -10,8 +10,8 @@ import { Autocomplete as Base } from '@base-ui/react/autocomplete';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
 import { Scroller } from './scroll-area';
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
+import { cx } from './cx';
 
 export const Autocomplete = Base.Root;
 

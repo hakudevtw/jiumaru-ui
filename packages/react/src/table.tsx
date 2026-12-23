@@ -4,8 +4,7 @@ import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/table.css';
 import type { ComponentProps } from 'react';
 import { Scroller } from './scroll-area';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 export type TableProps = ComponentProps<'table'> & { rough?: 1 | 2 | 3 };
 

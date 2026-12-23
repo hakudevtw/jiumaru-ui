@@ -3,8 +3,7 @@ import '@jiumaru-ui/core/card.css';
 import '@jiumaru-ui/core/alert.css';
 import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 const ICONS = {
   info: InfoIcon,
   success: CircleCheckIcon,

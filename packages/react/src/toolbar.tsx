@@ -4,8 +4,8 @@ import '@jiumaru-ui/core/toolbar.css';
 import '@jiumaru-ui/core/focus.css';
 import { Toolbar as Base } from '@base-ui/react/toolbar';
 import type { ComponentProps } from 'react';
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
+import { cx } from './cx';
 
 /** Controls reached with the arrow keys. Name it with `aria-label`. */
 export function Toolbar({ className, ...props }: Styled<ComponentProps<typeof Base.Root>>) {

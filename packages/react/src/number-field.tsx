@@ -8,8 +8,7 @@ import { NumberField as Base } from '@base-ui/react/number-field';
 import { MinusIcon, PlusIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
 import { Spark } from './spark';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type NumberFieldProps = Styled<ComponentProps<typeof Base.Root>> & {

@@ -6,8 +6,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 export function Pagination({ className, ...props }: ComponentProps<'nav'>) {
   return <nav aria-label="pagination" {...props} className={cx('sk-pagination', className)} />;

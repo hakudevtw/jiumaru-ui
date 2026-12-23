@@ -6,8 +6,7 @@ import { Field as Base } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { Form as BaseForm } from '@base-ui/react/form';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 /** Collects the fields' validity; `errors` shows messages from a server, keyed by field name. */

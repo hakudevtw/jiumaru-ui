@@ -5,8 +5,8 @@ import '@jiumaru-ui/core/focus.css';
 import { Menubar as Base } from '@base-ui/react/menubar';
 import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
+import { cx } from './cx';
 
 /** A row of `DropdownMenu`s, each opened by a `MenubarTrigger`. */
 export function Menubar({ className, ...props }: Styled<ComponentProps<typeof Base>>) {

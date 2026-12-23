@@ -4,6 +4,7 @@ import '@jiumaru-ui/core/popover.css';
 import { Popover as Base } from '@base-ui/react/popover';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { cx } from './cx';
 
 export const Popover = Base.Root;
 export const PopoverTrigger = Base.Trigger;
@@ -23,7 +24,7 @@ export function PopoverContent({ sideOffset = 8, ...all }: PopoverContentProps) 
         <Base.Popup
           {...props}
           data-rough={rough}
-          className={['sk-card', 'sk-popover', className].filter(Boolean).join(' ')}
+          className={cx('sk-card', 'sk-popover', className)}
         />
       </Base.Positioner>
     </Base.Portal>
@@ -34,19 +35,12 @@ export function PopoverTitle({
   className,
   ...props
 }: Omit<ComponentProps<typeof Base.Title>, 'className'> & { className?: string }) {
-  return (
-    <Base.Title {...props} className={['sk-card__title', className].filter(Boolean).join(' ')} />
-  );
+  return <Base.Title {...props} className={cx('sk-card__title', className)} />;
 }
 
 export function PopoverDescription({
   className,
   ...props
 }: Omit<ComponentProps<typeof Base.Description>, 'className'> & { className?: string }) {
-  return (
-    <Base.Description
-      {...props}
-      className={['sk-card__description', className].filter(Boolean).join(' ')}
-    />
-  );
+  return <Base.Description {...props} className={cx('sk-card__description', className)} />;
 }

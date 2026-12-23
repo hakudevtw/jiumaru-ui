@@ -9,6 +9,7 @@ import { Toast as Base } from '@base-ui/react/toast';
 import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@jiumaru-ui/icons';
 import { Button } from './button';
 import { CloseArt } from './close';
+import { cx } from './cx';
 
 export const ToastProvider = Base.Provider;
 export const useToast = Base.useToastManager;
@@ -62,7 +63,7 @@ export function Toaster({
         data-rough={rough}
         data-position={position}
         data-expand={expand || undefined}
-        className={['sk-toast-viewport', className].filter(Boolean).join(' ')}
+        className={cx('sk-toast-viewport', className)}
       >
         {toasts.map((toast) => {
           const Icon = icons[toast.type ?? ''];
@@ -72,15 +73,13 @@ export function Toaster({
               toast={toast}
               swipeDirection={side === 'center' ? vertical : [vertical, side]}
               data-type={toast.type}
-              className={[
+              className={cx(
                 'sk-card',
                 'sk-toast',
                 Icon && 'sk-toast--icon',
                 rich && 'sk-toast--rich',
                 closeButton && 'sk-toast--closable',
-              ]
-                .filter(Boolean)
-                .join(' ')}
+              )}
             >
               <Base.Content className="sk-toast__content">
                 {Icon && <Icon className="sk-toast__icon" />}

@@ -6,8 +6,8 @@ import '@jiumaru-ui/core/focus.css';
 import { NavigationMenu as Base } from '@base-ui/react/navigation-menu';
 import { ChevronDownIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
+import { cx } from './cx';
 
 export const NavigationMenuItem = Base.Item;
 

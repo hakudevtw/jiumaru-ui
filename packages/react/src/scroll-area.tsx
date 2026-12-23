@@ -3,8 +3,8 @@ import '@jiumaru-ui/core/scroll-area.css';
 import '@jiumaru-ui/core/focus.css';
 import { ScrollArea as Base } from '@base-ui/react/scroll-area';
 import type { ComponentProps, ReactNode } from 'react';
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
+import { cx } from './cx';
 
 // Watched, so the thumb follows when what is inside changes. Words wrap unless it scrolls sideways.
 const Content = ({ fit, children }: { fit?: boolean; children?: ReactNode }) => (

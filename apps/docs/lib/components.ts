@@ -3,7 +3,7 @@ import type { Lang } from './i18n';
 export const GROUPS = ['forms', 'display', 'navigation', 'overlays'] as const;
 export type Group = (typeof GROUPS)[number];
 
-export type Component = {
+type Component = {
   slug: string;
   name: string;
   group: Group;

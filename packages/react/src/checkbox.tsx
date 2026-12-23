@@ -4,6 +4,7 @@ import '@jiumaru-ui/core/choice.css';
 import '@jiumaru-ui/core/focus.css';
 import { Checkbox as Base } from '@base-ui/react/checkbox';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type CheckboxProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'children'> & {
   rough?: 1 | 2 | 3;
@@ -13,11 +14,7 @@ export type CheckboxProps = Omit<ComponentProps<typeof Base.Root>, 'className' |
 /** Name it with a wrapping `<label>` or `aria-label`. */
 export function Checkbox({ rough, className, ...props }: CheckboxProps) {
   return (
-    <Base.Root
-      {...props}
-      data-rough={rough}
-      className={['sk-checkbox', 'sk-framed', className].filter(Boolean).join(' ')}
-    >
+    <Base.Root {...props} data-rough={rough} className={cx('sk-checkbox', 'sk-framed', className)}>
       <span className="sk-checkbox__art" aria-hidden="true" />
     </Base.Root>
   );
