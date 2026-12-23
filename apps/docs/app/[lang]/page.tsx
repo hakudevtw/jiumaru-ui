@@ -48,7 +48,12 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           </div>
         </section>
         <section>
-          <h2 data-placeholder="design-principles">{t.principles}</h2>
+          <div className="home__bar">
+            <h2 data-placeholder="design-principles">{t.principles}</h2>
+            <Link className="sk-btn sk-btn--primary" href={`/${lang}/getting-started`}>
+              {t.start}
+            </Link>
+          </div>
           <p>{t.principlesTodo}</p>
         </section>
         <p className="home__status">{t.status}</p>
