@@ -465,8 +465,8 @@ a.scroll-hint {
   justify-content: space-between;
 }
 .home__principles {
-  display: grid;
-  gap: 28px;
+  max-width: 640px;
+  margin: 0;
   font-size: 18px;
   line-height: 2;
   white-space: pre-line;
@@ -478,14 +478,6 @@ a.scroll-hint {
   padding: 0 44px 4px 38px;
   font-size: 26px;
   --sk-cap: 25.7px;
-}
-.home__principles h3 {
-  margin: 0 0 8px;
-  font-size: 20px;
-  line-height: 1.4;
-}
-.home__principles p {
-  margin: 0;
 }
 .home__actions {
   display: flex;

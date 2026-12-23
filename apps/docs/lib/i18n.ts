@@ -37,11 +37,8 @@ const zh = {
   next: '下一個',
   menu: '選單',
   principles: '設計理念',
-  principleList: [
-    { title: '先畫，再寫程式', text: '每個元件都是先畫出來的，線歪了就讓它歪，手畫的本來就這樣' },
-    { title: '好玩，但不吵', text: '滑鼠移過去按鈕會叮叮叮，玩一下就好，不會煩你' },
-    { title: '可愛歸可愛，還是要能用', text: '不用滑鼠也能操作，填錯了會變紅，旁邊再畫一個驚嘆號' },
-  ],
+  principlesText:
+    '我們喜歡手畫的東西，線會歪、會抖，偶爾還會斷掉，但看起來就是比較親切\n所以這裡的元件都是先畫好，才寫成程式，歪掉的地方也沒有修\n希望你用的時候覺得有點好玩，也真的好用',
   run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
   use: '引入元件和它的樣式',
   ai: '給 AI 助手',
@@ -117,20 +114,8 @@ const en: Strings = {
   next: 'Next',
   menu: 'Menu',
   principles: 'Design principles',
-  principleList: [
-    {
-      title: 'Draw first, code later',
-      text: 'Every component started as a drawing, and if a line came out crooked, it stayed crooked',
-    },
-    {
-      title: 'Fun, not noisy',
-      text: 'Hover a button and it sparks for a moment, then it leaves you alone',
-    },
-    {
-      title: 'Cute, but it still has to work',
-      text: 'It works without a mouse, and a wrong answer turns red with a hand-drawn exclamation mark next to it',
-    },
-  ],
+  principlesText:
+    'We like things drawn by hand\nThe lines lean, shake and sometimes break, and that is what makes them friendly\nSo every component here was drawn first and coded later, and we left the crooked parts alone\nWe hope it feels a little fun to use, and that it simply works',
   run: 'Not on npm yet. For now, use it inside this repository:',
   use: 'Import a component and its styles',
   ai: 'For AI assistants',
@@ -207,20 +192,8 @@ const ja: Strings = {
   next: '次へ',
   menu: 'メニュー',
   principles: 'デザインの考え方',
-  principleList: [
-    {
-      title: '描いてから、コードを書く',
-      text: 'どのコンポーネントもまず絵から始めて、線が曲がったら曲がったまま使っています',
-    },
-    {
-      title: '楽しいけど、うるさくない',
-      text: 'ボタンにマウスをのせるとキラッと光って、それでおしまい',
-    },
-    {
-      title: 'かわいくても、ちゃんと使える',
-      text: 'マウスがなくても操作できて、入力を間違えると赤くなり、横にビックリマークが出ます',
-    },
-  ],
+  principlesText:
+    '手で描いたものが好きです\n線は曲がるし、ふるえるし、ときどき途切れるけれど、そのほうが親しみやすい気がします\nだからここのコンポーネントは、まず絵を描いてからコードにして、曲がったところも直していません\n使っていてちょっと楽しくて、ちゃんと使いやすいと感じてもらえたらうれしいです',
   run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
   use: 'コンポーネントとスタイルを読み込む',
   ai: 'AI アシスタント向け',
@@ -301,20 +274,8 @@ const ko: Strings = {
   next: '다음',
   menu: '메뉴',
   principles: '디자인 원칙',
-  principleList: [
-    {
-      title: '먼저 그리고, 코드는 나중에',
-      text: '모든 컴포넌트는 그림에서 시작했어요, 선이 삐뚤어지면 삐뚤어진 대로 뒀어요',
-    },
-    {
-      title: '재미있지만 시끄럽지 않게',
-      text: '버튼에 마우스를 올리면 잠깐 반짝, 그걸로 끝이에요',
-    },
-    {
-      title: '귀여워도 쓸 수 있어야 하니까',
-      text: '마우스 없이도 쓸 수 있고, 잘못 입력하면 빨갛게 변하고 옆에 느낌표가 생겨요',
-    },
-  ],
+  principlesText:
+    '우리는 손으로 그린 것을 좋아해요\n선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n그래서 여기 있는 컴포넌트는 먼저 그림으로 그린 다음 코드로 만들었고, 삐뚤어진 곳도 고치지 않았어요\n쓰면서 조금은 재미있고, 쓰기도 편했으면 좋겠어요',
   run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
   use: '컴포넌트와 스타일 가져오기',
   ai: 'AI 도우미용',

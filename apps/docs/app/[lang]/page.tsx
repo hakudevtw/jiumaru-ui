@@ -48,14 +48,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <section className="home__end">
           <div>
             <h2>{t.principles}</h2>
-            <div className="home__principles">
-              {t.principleList.map(({ title, text }) => (
-                <div key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              ))}
-            </div>
+            <p className="home__principles">{t.principlesText}</p>
           </div>
           <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
             {t.start}
