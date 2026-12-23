@@ -29,8 +29,12 @@ h3 {
   font-family: var(--sk-font-heading, var(--sk-font));
 }
 /* the Chinese and Korean title faces draw small; component titles scale themselves */
-:is(h1, h2, h3):lang(zh):not(.sk-card__title, .sk-note h3) {
+:is(h1, h2, h3):lang(zh):not(.sk-card__title, .sk-note h3, .doc section > h3) {
   font-size-adjust: 0.59;
+}
+/* on Chinese pages the small name above an example reads as text, not as a title */
+.doc section > h3:lang(zh) {
+  font-family: inherit;
 }
 :is(h1, h2, h3):lang(ko):not(.sk-card__title, .sk-note h3) {
   font-size-adjust: 0.42;
