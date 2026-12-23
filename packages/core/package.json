@@ -49,6 +49,7 @@
     "./input-group.css": "./dist/input-group.css",
     "./alert.css": "./dist/alert.css",
     "./collapsible.css": "./dist/collapsible.css",
+    "./meter.css": "./dist/meter.css",
     "./spinner.css": "./dist/spinner.css",
     "./empty.css": "./dist/empty.css",
     "./navigation-menu.css": "./dist/navigation-menu.css",

@@ -11,5 +11,6 @@ export const Default: StoryObj<typeof meta> = {
       'aria-valuenow',
       '72',
     );
+    await expect(canvas.getByText('72%')).toBeVisible();
   },
 };

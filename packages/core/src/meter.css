@@ -1,0 +1,19 @@
+/*
+ * Framework-free. Needs progress.css, which draws the bar. DOM:
+ *   div.sk-meter > div.sk-meter__text > span + span.sk-meter__value, then div.sk-progress
+ */
+.sk-meter {
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-meter__text {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.sk-meter__value {
+  margin-inline-start: auto;
+}
