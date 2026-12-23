@@ -25,20 +25,23 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
     <main className="home">
       <IconTrail>
         <div className="hero">
-          <div className="hero__words">
-            <h1>TEGAKI-UI</h1>
-            <p className="lead">{t.tagline}</p>
-            <div className="home__actions">
-              <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
-                {t.start}
-                <PlayIcon />
-              </ButtonLink>
-              <ButtonLink variant="outline" href={`/${lang}/components`}>
-                {t.components}
-              </ButtonLink>
+          <div className="hero__stage">
+            <Mascot />
+            <div className="hero__words">
+              <h1>TEGAKI-UI</h1>
+              <p className="lead">{t.tagline}</p>
+              <div className="home__actions">
+                <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
+                  {t.start}
+                  <PlayIcon />
+                </ButtonLink>
+                <ButtonLink variant="outline" href={`/${lang}/components`}>
+                  {t.components}
+                </ButtonLink>
+              </div>
             </div>
           </div>
-          <Mascot />
+          <Separator className="hero__edge" />
           <ScrollHint href="#play" />
         </div>
       </IconTrail>
