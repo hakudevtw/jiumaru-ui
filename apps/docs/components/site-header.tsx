@@ -6,6 +6,7 @@ import {
   DropdownMenuContent,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
+  Separator,
   Switch,
 } from '@tegaki-ui/react';
 import Link from 'next/link';
@@ -56,10 +57,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       </nav>
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
+        <Separator orientation="vertical" />
         <a className="site-header__github" href={REPO_URL} target="_blank" rel="noreferrer">
           GitHub
           <ExternalLinkIcon className="external" />
         </a>
+        <Separator orientation="vertical" />
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button variant="ghost" size="sm" aria-label={t.language} />}
@@ -80,6 +83,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
+        <Separator orientation="vertical" />
         <label className="site-header__mode">
           <Mode aria-hidden="true" />
           <Switch checked={dark} onCheckedChange={change} aria-label={t.dark} />
