@@ -62,6 +62,12 @@
   content: none;
 }
 
+/* the letters sit low in their line; so does the icon */
+.sk-badge__label > svg {
+  position: relative;
+  top: 2px;
+}
+
 @media (forced-colors: active) {
   .sk-badge {
     color: CanvasText;
