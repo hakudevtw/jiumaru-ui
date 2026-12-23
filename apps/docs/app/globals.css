@@ -593,13 +593,13 @@ a.scroll-hint {
   }
   /* no mouse on a phone */
   .scroll-hint svg {
-    margin-bottom: -40px;
+    margin-bottom: -46px;
   }
   .scroll-hint__mouse {
     display: none;
   }
   .scroll-hint__arrow {
-    translate: 0 -540px;
+    translate: 0 -590px;
   }
   .home__try {
     gap: 28px;
