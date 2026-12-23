@@ -23,6 +23,7 @@ import {
 } from '@jiumaru-ui/react';
 import { useState, type CSSProperties } from 'react';
 import { say } from '../lib/demo-words';
+import { allFontsSheet } from '../lib/fonts';
 import { InlineCode } from './inline-code';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -267,6 +268,8 @@ export function ThemePanel({
       data-rough={rough === 3 ? undefined : rough}
       style={vars}
     >
+      {/* the other languages' faces, which the rest of the site leaves out */}
+      <link rel="stylesheet" href={allFontsSheet} precedence="default" />
       <aside className="theme__side">
         <h1>{title}</h1>
         <p>
