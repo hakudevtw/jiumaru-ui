@@ -124,7 +124,7 @@ const zh = {
   reference: '參考文件',
   docsUpdated: '文件頁更新於',
   ssrHint:
-    '已經熟悉你的框架的話，上面兩步就夠了；Astro、React Router、TanStack Start 和開 SSR 的 Laravel 要多一行設定',
+    '已經熟悉你的框架的話，照上面裝好就能用；Astro、React Router、TanStack Start 和開 SSR 的 Laravel 要多一行設定',
   customize: '自訂顏色和字型',
   customizeText: '在主題編輯器調顏色、字型和尺寸，畫面會馬上跟著變；調好後複製 CSS 貼進你的專案',
   useIt: '使用元件',
@@ -199,7 +199,7 @@ const en: typeof zh = {
   docsUpdated: 'page updated',
   ssrHint:
     'If you know your framework, the steps above are enough. Astro, React Router, TanStack Start and Laravel with SSR need one more setting',
-  customize: 'Make it your colours and fonts',
+  customize: 'Change colours and fonts',
   customizeText:
     'Adjust colours, fonts and sizes in the theme editor and see it change at once, then copy the CSS into your project',
   useIt: 'Use a component',
