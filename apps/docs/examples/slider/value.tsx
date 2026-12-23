@@ -1,5 +1,5 @@
 'use client';
-import { Label, Slider } from '@tegaki-ui/react';
+import { Label, Slider } from '@jiumaru-ui/react';
 import { useState } from 'react';
 
 export default function Example() {

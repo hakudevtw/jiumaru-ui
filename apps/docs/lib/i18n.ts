@@ -12,7 +12,7 @@ export const isLang = (value: string): value is Lang =>
 const zh = {
   themeOpen: '試試看並複製 CSS',
   useCss:
-    '元件需要的 CSS 會自動載入，Next.js 只會帶用到的；其他打包工具請改從單一元件匯入，例如 `@tegaki-ui/react/button`，否則會帶進全部 CSS',
+    '元件需要的 CSS 會自動載入，Next.js 只會帶用到的；其他打包工具請改從單一元件匯入，例如 `@jiumaru-ui/react/button`，否則會帶進全部 CSS',
   installNote: '引入元件就好，需要的 CSS 會一起載入',
   language: '切換語言',
   goodFor: '適合用在',
@@ -89,7 +89,7 @@ export type Strings = typeof zh;
 const en: Strings = {
   themeOpen: 'Try it and copy the CSS',
   useCss:
-    'Each component brings its own CSS. Next.js ships only what you use; with other bundlers import one component at a time, such as `@tegaki-ui/react/button`, or all the CSS comes along',
+    'Each component brings its own CSS. Next.js ships only what you use; with other bundlers import one component at a time, such as `@jiumaru-ui/react/button`, or all the CSS comes along',
   installNote: 'Import the component; the CSS it needs comes with it',
   language: 'Language',
   goodFor: 'Use it for',
@@ -167,7 +167,7 @@ const en: Strings = {
 const ja: Strings = {
   themeOpen: '試して CSS をコピー',
   useCss:
-    '必要な CSS はコンポーネントと一緒に読み込まれます　Next.js は使う分だけを含めます　他のバンドラーでは `@tegaki-ui/react/button` のように個別に読み込んでください　そうしないと全 CSS が含まれます',
+    '必要な CSS はコンポーネントと一緒に読み込まれます　Next.js は使う分だけを含めます　他のバンドラーでは `@jiumaru-ui/react/button` のように個別に読み込んでください　そうしないと全 CSS が含まれます',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります',
   language: '言語',
   goodFor: '向いている場面',
@@ -249,7 +249,7 @@ const ja: Strings = {
 const ko: Strings = {
   themeOpen: '직접 해 보고 CSS 복사',
   useCss:
-    '컴포넌트에 필요한 CSS는 함께 불러옵니다. Next.js는 사용한 것만 포함합니다. 다른 번들러에서는 `@tegaki-ui/react/button`처럼 하나씩 가져오세요. 그렇지 않으면 모든 CSS가 포함됩니다',
+    '컴포넌트에 필요한 CSS는 함께 불러옵니다. Next.js는 사용한 것만 포함합니다. 다른 번들러에서는 `@jiumaru-ui/react/button`처럼 하나씩 가져오세요. 그렇지 않으면 모든 CSS가 포함됩니다',
   installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다',
   language: '언어 변경',
   goodFor: '이럴 때 사용합니다',

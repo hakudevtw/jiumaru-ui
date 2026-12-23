@@ -7,7 +7,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

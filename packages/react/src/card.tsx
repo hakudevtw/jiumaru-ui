@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
 import type { ComponentProps } from 'react';
 
 export type CardProps = ComponentProps<'div'> & { rough?: 1 | 2 | 3 };

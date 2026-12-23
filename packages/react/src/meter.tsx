@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/progress.css';
-import '@tegaki-ui/core/meter.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/progress.css';
+import '@jiumaru-ui/core/meter.css';
 import { Meter as Base } from '@base-ui/react/meter';
 import type { ComponentProps, ReactNode } from 'react';
 

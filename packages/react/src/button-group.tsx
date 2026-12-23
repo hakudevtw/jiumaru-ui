@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button-group.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button-group.css';
 import type { ComponentProps } from 'react';
 
 /** Buttons that belong together. Name it with `aria-label`. */

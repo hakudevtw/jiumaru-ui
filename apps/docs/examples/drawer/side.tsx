@@ -6,7 +6,7 @@ import {
   DrawerDescription,
   DrawerTitle,
   DrawerTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const sides = [
   ['down', 'Bottom'],

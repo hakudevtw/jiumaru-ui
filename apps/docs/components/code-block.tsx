@@ -1,6 +1,6 @@
 'use client';
-import { CheckIcon, CopyIcon } from '@tegaki-ui/icons';
-import { Button } from '@tegaki-ui/react';
+import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
+import { Button } from '@jiumaru-ui/react';
 import { useState } from 'react';
 import { highlight } from 'sugar-high';
 

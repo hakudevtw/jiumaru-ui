@@ -9,7 +9,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = { pages: number; rough: 1 | 2 | 3 };
 

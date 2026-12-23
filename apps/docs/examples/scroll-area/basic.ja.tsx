@@ -1,5 +1,5 @@
 'use client';
-import { ScrollArea } from '@tegaki-ui/react';
+import { ScrollArea } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 'use client';
-import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet, Input } from '@tegaki-ui/react';
+import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet, Input } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

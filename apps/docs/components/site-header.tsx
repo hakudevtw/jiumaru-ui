@@ -1,5 +1,5 @@
 'use client';
-import { GlobeIcon, MoonIcon, SunIcon } from '@tegaki-ui/icons';
+import { GlobeIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
 import {
   Button,
   DropdownMenu,
@@ -11,7 +11,7 @@ import {
   NavigationMenuLink,
   Separator,
   Switch,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -47,7 +47,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     <header className="site-header">
       <Link href={`/${lang}`} className="site-header__brand">
         <span className="site-header__mascot" aria-hidden="true" />
-        TEGAKI-UI
+        JIUMARU UI
       </Link>
       <NavigationMenu aria-label="main">
         {sections.map(([section, label]) => (

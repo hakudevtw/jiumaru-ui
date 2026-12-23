@@ -7,7 +7,7 @@ import {
   SmileIcon,
   StarIcon,
   Trash2Icon,
-} from '@tegaki-ui/icons';
+} from '@jiumaru-ui/icons';
 import {
   Button,
   Checkbox,
@@ -29,7 +29,7 @@ import {
   Toggle,
   ToggleGroup,
   useToast,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { useEffect, useState } from 'react';
 import { say } from '../lib/demo-words';
 import type { Lang } from '../lib/i18n';

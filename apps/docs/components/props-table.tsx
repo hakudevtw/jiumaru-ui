@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Fragment } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { baseUiUrl, PROPS, PROP_TEXT } from '../lib/props';

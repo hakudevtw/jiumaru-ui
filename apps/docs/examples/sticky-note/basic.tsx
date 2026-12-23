@@ -1,5 +1,5 @@
 'use client';
-import { StickyNote, Tape } from '@tegaki-ui/react';
+import { StickyNote, Tape } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

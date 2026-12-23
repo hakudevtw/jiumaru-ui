@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/selected.css';
-import '@tegaki-ui/core/skeleton.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/skeleton.css';
 import type { ComponentProps } from 'react';
 
 export type SkeletonProps = ComponentProps<'div'> & { shape?: 'line' | 'circle' };

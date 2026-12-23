@@ -7,7 +7,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { Fragment, useState } from 'react';
 
 const LAST = 10;

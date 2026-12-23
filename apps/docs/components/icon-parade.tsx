@@ -23,7 +23,7 @@ import {
   StarIcon,
   SunIcon,
   ThumbsUpIcon,
-} from '@tegaki-ui/icons';
+} from '@jiumaru-ui/icons';
 
 // enough of them to be wider than a very wide screen
 const ICONS = [

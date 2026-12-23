@@ -1,5 +1,5 @@
 'use client';
-import { Switch } from '@tegaki-ui/react';
+import { Switch } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

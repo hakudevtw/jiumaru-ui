@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/field.css';
-import '@tegaki-ui/core/input.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/field.css';
+import '@jiumaru-ui/core/input.css';
+import '@jiumaru-ui/core/focus.css';
 import { Field as Base } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { Form as BaseForm } from '@base-ui/react/form';

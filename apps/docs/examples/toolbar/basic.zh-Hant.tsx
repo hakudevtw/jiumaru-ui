@@ -1,5 +1,5 @@
 'use client';
-import { Toggle, ToggleGroup, Toolbar, ToolbarButton, ToolbarSeparator } from '@tegaki-ui/react';
+import { Toggle, ToggleGroup, Toolbar, ToolbarButton, ToolbarSeparator } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

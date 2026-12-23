@@ -1,10 +1,10 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/separator.css';
-import '@tegaki-ui/core/selected.css';
-import '@tegaki-ui/core/dropdown-menu.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/separator.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/dropdown-menu.css';
 import { Menu as Base } from '@base-ui/react/menu';
-import { ChevronRightIcon } from '@tegaki-ui/icons';
+import { ChevronRightIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
 import { Scroller } from './scroll-area';

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Slider } from '@tegaki-ui/react';
+import { Slider } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Slider',

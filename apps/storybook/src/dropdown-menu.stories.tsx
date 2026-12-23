@@ -16,7 +16,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   type DropdownMenuContentProps,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = DropdownMenuContentProps & {
   modal: boolean;

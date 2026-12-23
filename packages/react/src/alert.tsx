@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/alert.css';
-import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@tegaki-ui/icons';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/alert.css';
+import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
 
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

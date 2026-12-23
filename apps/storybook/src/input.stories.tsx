@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
-import { Input, Label } from '@tegaki-ui/react';
+import { Input, Label } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Input',

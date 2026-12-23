@@ -6,7 +6,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { useState } from 'react';
 
 const PAGES = [1, 2, 3];

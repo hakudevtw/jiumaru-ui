@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@tegaki-ui/react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@jiumaru-ui/react';
 
 type Args = { rough: 1 | 2 | 3; multiple: boolean; disabled: boolean; loopFocus: boolean };
 

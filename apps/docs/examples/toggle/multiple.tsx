@@ -1,5 +1,5 @@
 'use client';
-import { Toggle, ToggleGroup } from '@tegaki-ui/react';
+import { Toggle, ToggleGroup } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

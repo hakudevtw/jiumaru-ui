@@ -1,1 +1,1 @@
-export const REPO_URL = 'https://github.com/hakudevtw/tegaki-ui';
+export const REPO_URL = 'https://github.com/hakudevtw/jiumaru-ui';

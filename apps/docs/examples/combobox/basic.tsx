@@ -1,5 +1,5 @@
 'use client';
-import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem } from '@tegaki-ui/react';
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem } from '@jiumaru-ui/react';
 
 const fruits = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
 

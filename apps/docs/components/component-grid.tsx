@@ -1,4 +1,4 @@
-import { Card, CardDescription, CardTitle } from '@tegaki-ui/react';
+import { Card, CardDescription, CardTitle } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { COMPONENTS, type Group } from '../lib/components';
 import type { Lang } from '../lib/i18n';

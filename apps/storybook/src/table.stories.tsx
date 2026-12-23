@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = { rough: 1 | 2 | 3; rows: number; caption: string };
 

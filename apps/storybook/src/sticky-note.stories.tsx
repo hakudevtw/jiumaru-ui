@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { StickyNote, Tape } from '@tegaki-ui/react';
+import { StickyNote, Tape } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Sticky Note',

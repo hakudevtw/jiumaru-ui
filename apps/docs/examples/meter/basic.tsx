@@ -1,5 +1,5 @@
 'use client';
-import { Meter } from '@tegaki-ui/react';
+import { Meter } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

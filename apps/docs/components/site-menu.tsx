@@ -1,5 +1,5 @@
 'use client';
-import { ExternalLinkIcon, MenuIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon, MenuIcon } from '@jiumaru-ui/icons';
 import {
   Button,
   DialogTitle,
@@ -7,7 +7,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';

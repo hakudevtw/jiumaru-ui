@@ -9,7 +9,7 @@ export const importedNames = (sources: string[]) =>
   [
     ...new Set(
       sources.flatMap(
-        (s) => s.match(/import \{([^}]*)\} from '@tegaki-ui\/react'/)?.[1].match(/\w+/g) ?? [],
+        (s) => s.match(/import \{([^}]*)\} from '@jiumaru-ui\/react'/)?.[1].match(/\w+/g) ?? [],
       ),
     ),
   ].sort();

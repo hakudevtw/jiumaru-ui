@@ -1,9 +1,9 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/empty.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/empty.css';
 import type { ComponentProps, ReactNode } from 'react';
 
 export type EmptyProps = Omit<ComponentProps<'div'>, 'title'> & {
-  /** Usually an icon from @tegaki-ui/icons. */
+  /** Usually an icon from @jiumaru-ui/icons. */
   icon?: ReactNode;
   title: ReactNode;
   description?: ReactNode;

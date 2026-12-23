@@ -1,5 +1,5 @@
 'use client';
-import { Avatar } from '@tegaki-ui/react';
+import { Avatar } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

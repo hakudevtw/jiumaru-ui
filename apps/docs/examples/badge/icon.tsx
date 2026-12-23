@@ -1,6 +1,6 @@
 'use client';
-import { CheckIcon, ClockIcon } from '@tegaki-ui/icons';
-import { Badge } from '@tegaki-ui/react';
+import { CheckIcon, ClockIcon } from '@jiumaru-ui/icons';
+import { Badge } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

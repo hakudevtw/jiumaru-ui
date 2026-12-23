@@ -1,12 +1,12 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/toast.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/close.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/spark.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/toast.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/close.css';
+import '@jiumaru-ui/core/focus.css';
+import '@jiumaru-ui/core/spark.css';
 import { Toast as Base } from '@base-ui/react/toast';
-import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@tegaki-ui/icons';
+import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from '@jiumaru-ui/icons';
 import { Button } from './button';
 import { CloseArt } from './close';
 

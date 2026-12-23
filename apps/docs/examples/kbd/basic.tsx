@@ -1,5 +1,5 @@
 'use client';
-import { Kbd } from '@tegaki-ui/react';
+import { Kbd } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 'use client';
-import { CopyIcon, PencilIcon, Trash2Icon } from '@tegaki-ui/icons';
+import { CopyIcon, PencilIcon, Trash2Icon } from '@jiumaru-ui/icons';
 import {
   Button,
   DropdownMenu,
@@ -7,7 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

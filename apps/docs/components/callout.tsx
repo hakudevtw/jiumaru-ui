@@ -1,5 +1,5 @@
-import { CircleCheckIcon, CircleXIcon } from '@tegaki-ui/icons';
-import { Card } from '@tegaki-ui/react';
+import { CircleCheckIcon, CircleXIcon } from '@jiumaru-ui/icons';
+import { Card } from '@jiumaru-ui/react';
 
 // The frame is the ordinary Card for now; a drawing of its own would replace it here.
 export function Callout({

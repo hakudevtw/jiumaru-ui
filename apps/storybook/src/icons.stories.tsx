@@ -1,6 +1,6 @@
-import * as regular from '@tegaki-ui/icons';
-import * as thick from '@tegaki-ui/icons/thick';
-import * as thin from '@tegaki-ui/icons/thin';
+import * as regular from '@jiumaru-ui/icons';
+import * as thick from '@jiumaru-ui/icons/thick';
+import * as thin from '@jiumaru-ui/icons/thin';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 

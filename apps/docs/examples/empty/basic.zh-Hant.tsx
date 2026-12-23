@@ -1,6 +1,6 @@
 'use client';
-import { InboxIcon } from '@tegaki-ui/icons';
-import { Button, Empty } from '@tegaki-ui/react';
+import { InboxIcon } from '@jiumaru-ui/icons';
+import { Button, Empty } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

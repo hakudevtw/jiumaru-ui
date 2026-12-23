@@ -1,5 +1,5 @@
 'use client';
-import { Button, Field, FieldError, FieldGroup, FieldLabel, Form, Input } from '@tegaki-ui/react';
+import { Button, Field, FieldError, FieldGroup, FieldLabel, Form, Input } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

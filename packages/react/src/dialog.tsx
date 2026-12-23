@@ -1,10 +1,10 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/alert-dialog.css';
-import '@tegaki-ui/core/dialog.css';
-import '@tegaki-ui/core/close.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/spark.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/alert-dialog.css';
+import '@jiumaru-ui/core/dialog.css';
+import '@jiumaru-ui/core/close.css';
+import '@jiumaru-ui/core/focus.css';
+import '@jiumaru-ui/core/spark.css';
 import { Dialog as Base } from '@base-ui/react/dialog';
 import type { ComponentProps } from 'react';
 import { CloseArt } from './close';

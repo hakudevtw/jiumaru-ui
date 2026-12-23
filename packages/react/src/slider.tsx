@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/slider.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/slider.css';
+import '@jiumaru-ui/core/focus.css';
 import { Slider as Base } from '@base-ui/react/slider';
 import type { ComponentProps } from 'react';
 

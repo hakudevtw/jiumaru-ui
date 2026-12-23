@@ -6,7 +6,7 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

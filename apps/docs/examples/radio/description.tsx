@@ -6,7 +6,7 @@ import {
   FieldLabel,
   Radio,
   RadioGroup,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const plans = [
   { value: 'free', label: 'Free', text: 'One project' },

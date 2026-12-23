@@ -1,5 +1,5 @@
 'use client';
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@tegaki-ui/react';
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

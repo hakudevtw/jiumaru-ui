@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
-import { Button, Toaster, ToastProvider, useToast, type ToastPosition } from '@tegaki-ui/react';
+import { Button, Toaster, ToastProvider, useToast, type ToastPosition } from '@jiumaru-ui/react';
 
 type Args = {
   rough: 1 | 2 | 3;

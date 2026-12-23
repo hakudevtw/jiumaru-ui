@@ -1,4 +1,4 @@
-import type * as ui from '@tegaki-ui/react';
+import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
 

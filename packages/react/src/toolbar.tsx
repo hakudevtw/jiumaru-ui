@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/separator.css';
-import '@tegaki-ui/core/toolbar.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/separator.css';
+import '@jiumaru-ui/core/toolbar.css';
+import '@jiumaru-ui/core/focus.css';
 import { Toolbar as Base } from '@base-ui/react/toolbar';
 import type { ComponentProps } from 'react';
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

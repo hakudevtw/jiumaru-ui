@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Card, CardDescription, CardTitle, Tape } from '@tegaki-ui/react';
+import { Card, CardDescription, CardTitle, Tape } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Tape',

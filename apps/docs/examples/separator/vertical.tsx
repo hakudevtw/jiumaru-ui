@@ -1,5 +1,5 @@
 'use client';
-import { Separator } from '@tegaki-ui/react';
+import { Separator } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

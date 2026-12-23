@@ -4,7 +4,7 @@ import {
   AutocompleteContent,
   AutocompleteInput,
   AutocompleteItem,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const cities = ['Kaohsiung', 'Taichung', 'Tainan', 'Taipei'];
 

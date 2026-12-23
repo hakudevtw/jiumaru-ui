@@ -1,5 +1,5 @@
 'use client';
-import { Checkbox, Field, FieldContent, FieldDescription, FieldLabel } from '@tegaki-ui/react';
+import { Checkbox, Field, FieldContent, FieldDescription, FieldLabel } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

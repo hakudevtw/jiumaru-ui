@@ -1,6 +1,6 @@
 'use client';
-import { CopyIcon, PencilIcon, SaveIcon, Trash2Icon } from '@tegaki-ui/icons';
-import * as ui from '@tegaki-ui/react';
+import { CopyIcon, PencilIcon, SaveIcon, Trash2Icon } from '@jiumaru-ui/icons';
+import * as ui from '@jiumaru-ui/react';
 import { useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
 import { say, type Say } from '../lib/demo-words';
@@ -877,9 +877,9 @@ function snippet({ code, controls }: Demo, values: Record<string, Value>, t: Say
   const from = (list: string[], pkg: string) =>
     list.length ? `import { ${list.join(', ')} } from '${pkg}';\n` : '';
   const isIcon = (name: string) => name.endsWith('Icon');
-  return `${from(names.filter(isIcon), '@tegaki-ui/icons')}${from(
+  return `${from(names.filter(isIcon), '@jiumaru-ui/icons')}${from(
     names.filter((name) => !isIcon(name)),
-    '@tegaki-ui/react',
+    '@jiumaru-ui/react',
   )}\n${usage}`;
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@tegaki-ui/storybook",
+  "name": "@jiumaru-ui/storybook",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,9 +8,9 @@
     "test": "vp test --run"
   },
   "dependencies": {
-    "@tegaki-ui/core": "workspace:*",
-    "@tegaki-ui/icons": "workspace:*",
-    "@tegaki-ui/react": "workspace:*",
+    "@jiumaru-ui/core": "workspace:*",
+    "@jiumaru-ui/icons": "workspace:*",
+    "@jiumaru-ui/react": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

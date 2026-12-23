@@ -1,5 +1,5 @@
 'use client';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@tegaki-ui/react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/spinner.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/spinner.css';
 import type { ComponentProps } from 'react';
 
 export type SpinnerProps = ComponentProps<'span'> & { label?: string };

@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/toggle.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/toggle.css';
+import '@jiumaru-ui/core/focus.css';
 import { Toggle as Base } from '@base-ui/react/toggle';
 import { ToggleGroup as BaseGroup } from '@base-ui/react/toggle-group';
 import type { ComponentProps } from 'react';

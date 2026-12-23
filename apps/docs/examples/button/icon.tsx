@@ -1,6 +1,6 @@
 'use client';
-import { ChevronRightIcon, PlusIcon, SettingsIcon } from '@tegaki-ui/icons';
-import { Button } from '@tegaki-ui/react';
+import { ChevronRightIcon, PlusIcon, SettingsIcon } from '@jiumaru-ui/icons';
+import { Button } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

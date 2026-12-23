@@ -1,5 +1,5 @@
 {
-  "name": "@tegaki-ui/docs",
+  "name": "@jiumaru-ui/docs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,9 +9,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
-    "@tegaki-ui/core": "workspace:*",
-    "@tegaki-ui/icons": "workspace:*",
-    "@tegaki-ui/react": "workspace:*",
+    "@jiumaru-ui/core": "workspace:*",
+    "@jiumaru-ui/icons": "workspace:*",
+    "@jiumaru-ui/react": "workspace:*",
     "next": "^16.5.3",
     "react": "catalog:",
     "react-dom": "catalog:",

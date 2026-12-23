@@ -945,6 +945,19 @@ a.scroll-hint {
   .site-header__tools {
     gap: 12px;
   }
+  .site-header__brand {
+    gap: 6px;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .site-header {
+    padding-inline: 10px;
+  }
+  .site-header__tools {
+    gap: 6px;
+  }
 }
 /* wide type strings scroll inside the table's box */
 .props {

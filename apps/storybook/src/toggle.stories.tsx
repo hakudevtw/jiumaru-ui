@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Toggle, ToggleGroup } from '@tegaki-ui/react';
+import { Toggle, ToggleGroup } from '@jiumaru-ui/react';
 
 type Args = {
   rough: 1 | 2 | 3;

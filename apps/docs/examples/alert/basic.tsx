@@ -1,5 +1,5 @@
 'use client';
-import { Alert, AlertDescription, AlertTitle } from '@tegaki-ui/react';
+import { Alert, AlertDescription, AlertTitle } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

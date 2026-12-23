@@ -1,1 +1,1 @@
-TEGAKI-UI, hand-drawn React components: a round chick in sunglasses
+JIUMARU UI, hand-drawn React components: a round chick in sunglasses

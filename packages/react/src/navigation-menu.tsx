@@ -1,10 +1,10 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/selected.css';
-import '@tegaki-ui/core/navigation-menu.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/navigation-menu.css';
+import '@jiumaru-ui/core/focus.css';
 import { NavigationMenu as Base } from '@base-ui/react/navigation-menu';
-import { ChevronDownIcon } from '@tegaki-ui/icons';
+import { ChevronDownIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };

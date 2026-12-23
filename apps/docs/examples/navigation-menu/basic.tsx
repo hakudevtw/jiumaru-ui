@@ -5,7 +5,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { useState } from 'react';
 
 export default function Example() {

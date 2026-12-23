@@ -1,5 +1,5 @@
 'use client';
-import { NumberField } from '@tegaki-ui/react';
+import { NumberField } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

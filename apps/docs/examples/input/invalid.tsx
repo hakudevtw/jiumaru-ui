@@ -1,5 +1,5 @@
 'use client';
-import { Input } from '@tegaki-ui/react';
+import { Input } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

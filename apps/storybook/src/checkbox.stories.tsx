@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Checkbox } from '@tegaki-ui/react';
+import { Checkbox } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Checkbox',

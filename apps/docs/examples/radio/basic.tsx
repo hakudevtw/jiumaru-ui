@@ -1,5 +1,5 @@
 'use client';
-import { Radio, RadioGroup } from '@tegaki-ui/react';
+import { Radio, RadioGroup } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

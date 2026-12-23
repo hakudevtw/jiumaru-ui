@@ -1,5 +1,5 @@
 'use client';
-import { Button, ToastProvider, Toaster, useToast } from '@tegaki-ui/react';
+import { Button, ToastProvider, Toaster, useToast } from '@jiumaru-ui/react';
 
 function Show() {
   const toast = useToast();
