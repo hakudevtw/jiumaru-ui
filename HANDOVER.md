@@ -159,7 +159,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] **按鈕文字**：為了看起來置中，上下左右留白不是對稱的。維持現在這樣。
 - [x] **Select 打開時**：箭頭是整個轉 180°，陰影換成妳畫的朝上版。本體轉過去和朝上版幾乎一樣，維持現在的做法。
 - [x] **尺寸**：按鈕高度、字級、卡片內距、表單間距可以用 CSS 變數改（`packages/core/src/tokens.css`）。改太多線條會變形；主題頁的控制項高度維持 38～48px。
-- [x] **字型**：標題和內文分開。標題：中文辰宇落雁體、日文 ふい字、韓文 Gamja Flower、英文 Shantell Sans。內文：中文 LXGW WenKai Mono TC、日文 Klee One、韓文 Gowun Dodum、英文 Shantell Sans。字距中文 0.05em、日文 0.02em。
+- [x] **字型**：標題和內文分開。標題：中文辰宇落雁體、日文 ふい字、韓文 Gamja Flower、英文 Shantell Sans。內文：中文 LXGW WenKai Mono TC、日文 Klee One、韓文 Gowun Dodum、英文 Shantell Sans。字距中文 0.05em、日文 0.02em。文件站的 demo（按鈕、選單、卡片和對話框標題）全部跟內文同一款字，只有頁面標題用標題字；這條只寫在文件站的 `globals.css`，套件裡 Card、Dialog 這類標題的預設還是標題字。
 - [ ] **ふい字授權**（公開前）：作者官網連不上，整理站說可商用、禁止改作和販售字型檔，要找到原始條款確認。兩款標題字目前從 jsDelivr 整檔載入（辰宇 9.5 MB、ふい字 3 MB），之後要瘦身。
 - [x] **Number Field**：focus 框只包數字，− 和 + 是旁邊獨立的按鈕。
 - [x] **文件站的中文內文**：用非等寬的 LXGW WenKai TC（元件仍是 Mono）。
