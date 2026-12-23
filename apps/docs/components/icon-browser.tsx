@@ -3,19 +3,27 @@ import * as regular from '@tegaki-ui/icons';
 import * as thick from '@tegaki-ui/icons/thick';
 import * as thin from '@tegaki-ui/icons/thin';
 import { Button, Input } from '@tegaki-ui/react';
-import { useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { iconSlug as slug } from '../lib/icon-slug';
 import { IconDialog } from './icon-dialog';
 
 const WEIGHTS = { thin, regular, thick };
 type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
-const slug = (name: string) =>
-  name
-    .replace(/Icon$/, '')
-    .replace(/([a-z])([A-Z0-9])/g, '$1-$2')
-    .toLowerCase();
+
+/** Opens the icon named in `?icon=`, which is how the site search links to one. */
+function IconFromUrl({ onIcon }: { onIcon: (name: (typeof NAMES)[number]) => void }) {
+  const wanted = useSearchParams().get('icon');
+  useEffect(() => {
+    const name = NAMES.find((n) => slug(n) === wanted);
+    if (name) onIcon(name);
+    // only a new address opens an icon, not a new callback
+  }, [wanted]);
+  return null;
+}
 
 export function IconBrowser({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -53,6 +61,9 @@ export function IconBrowser({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <Suspense>
+        <IconFromUrl onIcon={select} />
+      </Suspense>
       <h1>{t.iconCount(NAMES.length)}</h1>
       <p>{t.iconText}</p>
       <div className="row">
@@ -94,7 +105,12 @@ export function IconBrowser({ lang }: { lang: Lang }) {
             Icon: icons[selected],
           }
         }
-        onClose={() => select(null)}
+        onClose={() => {
+          select(null);
+          // so that picking the same icon again is a new address
+          if (window.location.search)
+            window.history.replaceState(null, '', window.location.pathname);
+        }}
         onCopy={copy}
         status={copied}
         weights={tabs}
