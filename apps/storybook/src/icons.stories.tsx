@@ -33,7 +33,7 @@ export const FollowsTextSizeAndColor: Story = {
   args: { size: 40, color: 'rgb(198, 42, 41)' },
   play: async ({ canvasElement }) => {
     const icons = canvasElement.querySelectorAll('svg');
-    await expect(icons).toHaveLength(109);
+    await expect(icons).toHaveLength(141);
     await expect(icons[0].getBoundingClientRect().width).toBe(40);
     await expect(icons[0].getBoundingClientRect().height).toBe(40);
     await expect(getComputedStyle(icons[0]).fill).toBe('rgb(198, 42, 41)');
