@@ -6,21 +6,28 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from '@tegaki-ui/react';
+import { useState } from 'react';
 
 export default function Example() {
+  // on a real site this is the page's own address
+  const [page, setPage] = useState('about');
+  const link = (name: string) => ({
+    href: `#${name}`,
+    active: page === name,
+    closeOnClick: true,
+    onClick: () => setPage(name),
+  });
   return (
     <NavigationMenu aria-label="ショップ">
       <NavigationMenuItem>
-        <NavigationMenuTrigger>グッズ</NavigationMenuTrigger>
+        <NavigationMenuTrigger active={page !== 'about'}>グッズ</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <NavigationMenuLink href="#">ステッカー</NavigationMenuLink>
-          <NavigationMenuLink href="#">ポストカード</NavigationMenuLink>
+          <NavigationMenuLink {...link('stickers')}>ステッカー</NavigationMenuLink>
+          <NavigationMenuLink {...link('postcards')}>ポストカード</NavigationMenuLink>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink active href="#">
-          概要
-        </NavigationMenuLink>
+        <NavigationMenuLink {...link('about')}>概要</NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenu>
   );
