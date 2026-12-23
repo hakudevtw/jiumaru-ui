@@ -19,7 +19,7 @@ export function MenubarTrigger({
   ...props
 }: Styled<ComponentProps<typeof Menu.Trigger>>) {
   return (
-    <Menu.Trigger {...props} className={cx('sk-menubar__trigger', className)}>
+    <Menu.Trigger {...props} className={cx('sk-menubar__trigger', 'sk-framed', className)}>
       {children}
     </Menu.Trigger>
   );

@@ -1,4 +1,4 @@
-/* Framework-free. Needs card.css and selected.css. */
+/* Framework-free. Needs card.css, selected.css and focus.css. */
 
 .sk-nav__list {
   display: flex;
@@ -32,8 +32,8 @@
 .sk-nav__link[data-popup-open] > svg {
   rotate: 180deg;
 }
-.sk-nav__link:focus-visible {
-  outline: 2px solid var(--sk-focus);
+.sk-nav__link.sk-framed::after {
+  inset: -2px;
 }
 .sk-nav__content {
   display: grid;

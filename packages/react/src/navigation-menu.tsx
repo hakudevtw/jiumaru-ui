@@ -45,7 +45,7 @@ export function NavigationMenuTrigger({
     <Base.Trigger
       {...props}
       data-active={active ? '' : undefined}
-      className={cx('sk-nav__link', className)}
+      className={cx('sk-nav__link', 'sk-framed', className)}
     >
       {children}
       <ChevronDownIcon aria-hidden="true" />
@@ -66,7 +66,7 @@ export function NavigationMenuLink({
   ...props
 }: Styled<ComponentProps<typeof Base.Link>>) {
   return (
-    <Base.Link {...props} className={cx('sk-nav__link', className)}>
+    <Base.Link {...props} className={cx('sk-nav__link', 'sk-framed', className)}>
       {children}
     </Base.Link>
   );
