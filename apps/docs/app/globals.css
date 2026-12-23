@@ -467,6 +467,17 @@ a.scroll-hint {
 .home__principles {
   display: grid;
   gap: 28px;
+  font-size: 18px;
+  line-height: 2;
+  white-space: pre-line;
+}
+/* the last button on the page, half as large again as lg */
+.home__end > .sk-btn {
+  flex: none;
+  height: 72px;
+  padding: 0 44px 4px 38px;
+  font-size: 26px;
+  --sk-cap: 25.7px;
 }
 .home__principles h3 {
   margin: 0 0 8px;
