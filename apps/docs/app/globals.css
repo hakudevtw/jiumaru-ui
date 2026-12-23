@@ -169,7 +169,12 @@ a:not([class*='sk-']):focus-visible::after {
   gap: 14px;
   margin-inline-start: auto;
 }
-/* one size for everything on the right: 22px icons, the navigation's text, short light lines */
+/* the site's reading face, not the components' monospaced one */
+.site-header .sk-nav__link {
+  font-family: inherit;
+  font-size: 15px;
+}
+/* one size for everything on the right: 22px icons and short light lines */
 .site-header__tools > .sk-sep.sk-sep {
   --sk-ink: var(--sk-fill);
   height: 22px;
@@ -845,15 +850,16 @@ strong code {
   margin-inline-start: 4px;
   vertical-align: -0.2em;
 }
-.site-header__github.site-header__github,
 .sidebar__body a:has(> .external) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .site-header__github {
-  color: inherit;
-  text-decoration: none;
-  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
 }
 @media (max-width: 760px) {
   /* the menu carries it instead */
