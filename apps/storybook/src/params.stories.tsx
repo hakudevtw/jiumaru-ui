@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import * as ui from '@jiumaru-ui/react';
 
 const meta = { title: 'Params', tags: ['!dev', '!autodocs'] } satisfies Meta;
@@ -352,3 +352,216 @@ export const Values: Story = {
     }
   },
 };
+
+/** Renders, lets `run` act on the live tree, then cleans up. */
+async function live(node: ReactNode, run: () => Promise<void>) {
+  const host = document.body.appendChild(document.createElement('div'));
+  const root = createRoot(host);
+  root.render(node);
+  try {
+    await run();
+  } finally {
+    root.unmount();
+    host.remove();
+    await waitFor(() => expect(document.querySelector('[data-side], .sk-toast')).toBeNull());
+  }
+}
+const found = (selector: string) =>
+  waitFor(() => {
+    const el = document.querySelector<HTMLElement>(selector);
+    if (!el) throw new Error(`nothing matches ${selector}`);
+    return el;
+  });
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+const corner = (child: ReactNode) => (
+  <div style={{ position: 'fixed', left: 0, top: 200 }}>{child}</div>
+);
+
+export const Collision: Story = {
+  render: () => <div />,
+  play: async () => {
+    // against the left edge, the popup is pushed in by the padding
+    for (const collisionPadding of [5, 40]) {
+      await live(
+        corner(
+          <ui.Popover open>
+            {/* wide enough that the popup can move by the padding and still touch it */}
+            <ui.PopoverTrigger style={{ width: 100 }}>a</ui.PopoverTrigger>
+            <ui.PopoverContent collisionPadding={collisionPadding}>
+              a popup much wider than its button
+            </ui.PopoverContent>
+          </ui.Popover>,
+        ),
+        async () => {
+          const popup = await found('.sk-popover[data-side]');
+          await waitFor(() =>
+            expect(Math.round(popup.parentElement!.getBoundingClientRect().left)).toBe(
+              collisionPadding,
+            ),
+          );
+        },
+      );
+    }
+    for (const positionMethod of ['absolute', 'fixed'] as const) {
+      await live(
+        <ui.Popover open>
+          <ui.PopoverTrigger>a</ui.PopoverTrigger>
+          <ui.PopoverContent positionMethod={positionMethod}>b</ui.PopoverContent>
+        </ui.Popover>,
+        async () => {
+          const popup = await found('.sk-popover[data-side]');
+          await waitFor(() =>
+            expect(getComputedStyle(popup.parentElement!).position).toBe(positionMethod),
+          );
+        },
+      );
+    }
+    // the arrow keeps this far from the bubble's corners
+    for (const arrowPadding of [5, 30]) {
+      await live(
+        corner(
+          <ui.Tooltip open>
+            <ui.TooltipTrigger>a</ui.TooltipTrigger>
+            <ui.TooltipContent arrowPadding={arrowPadding}>
+              a long enough tooltip to hang past its button
+            </ui.TooltipContent>
+          </ui.Tooltip>,
+        ),
+        async () => {
+          const popup = await found('.sk-tooltip[data-side]');
+          const arrow = await found('.sk-tooltip__arrow');
+          await waitFor(() =>
+            expect(Math.round(arrow.offsetLeft)).toBeGreaterThanOrEqual(
+              Math.min(arrowPadding, popup.offsetWidth),
+            ),
+          );
+        },
+      );
+    }
+  },
+};
+
+export const Delays: Story = {
+  render: () => <div />,
+  play: async () => {
+    await live(
+      <div style={{ padding: 100 }}>
+        <ui.Tooltip>
+          <ui.TooltipTrigger id="t-tip" delay={700}>
+            hover me
+          </ui.TooltipTrigger>
+          <ui.TooltipContent>b</ui.TooltipContent>
+        </ui.Tooltip>
+      </div>,
+      async () => {
+        const trigger = await found('#t-tip');
+        await userEvent.hover(trigger);
+        await pause(350);
+        await expect(document.querySelector('.sk-tooltip')).toBeNull();
+        await found('.sk-tooltip');
+        await userEvent.unhover(trigger);
+      },
+    );
+    await live(
+      <div style={{ padding: 100 }}>
+        <ui.HoverCard>
+          <ui.HoverCardTrigger delay={0} closeDelay={700} href="#a">
+            link
+          </ui.HoverCardTrigger>
+          <ui.HoverCardContent>b</ui.HoverCardContent>
+        </ui.HoverCard>
+      </div>,
+      async () => {
+        const link = await found('a[href="#a"]');
+        await userEvent.hover(link);
+        await found('.sk-popover[data-open]');
+        await userEvent.unhover(link);
+        await pause(300);
+        await expect(document.querySelector('.sk-popover[data-open]')).not.toBeNull();
+        await waitFor(() => expect(document.querySelector('.sk-popover[data-open]')).toBeNull(), {
+          timeout: 2000,
+        });
+      },
+    );
+  },
+};
+
+export const LoopFocus: Story = {
+  render: () => <div />,
+  play: async () => {
+    for (const loopFocus of [true, false]) {
+      await live(
+        <ui.DropdownMenu loopFocus={loopFocus}>
+          <ui.DropdownMenuTrigger id="t-menu">open</ui.DropdownMenuTrigger>
+          <ui.DropdownMenuContent>
+            <ui.DropdownMenuItem>one</ui.DropdownMenuItem>
+            <ui.DropdownMenuItem>two</ui.DropdownMenuItem>
+          </ui.DropdownMenuContent>
+        </ui.DropdownMenu>,
+        async () => {
+          (await found('#t-menu')).focus();
+          await userEvent.keyboard('{ArrowDown}');
+          await waitFor(() => expect(document.activeElement?.textContent).toBe('one'));
+          await userEvent.keyboard('{ArrowDown}');
+          await waitFor(() => expect(document.activeElement?.textContent).toBe('two'));
+          await userEvent.keyboard('{ArrowDown}');
+          await waitFor(() =>
+            expect(document.activeElement?.textContent).toBe(loopFocus ? 'one' : 'two'),
+          );
+          await userEvent.keyboard('{Escape}');
+        },
+      );
+    }
+  },
+};
+
+export const ToastOptions: Story = {
+  render: () => <div />,
+  play: async () => {
+    const all = () => [...document.querySelectorAll<HTMLElement>('.sk-toast')];
+    for (const expand of [false, true]) {
+      await live(<Toasts count={3} expand={expand} />, async () => {
+        await waitFor(() => expect(all().length).toBe(3));
+        // stacked toasts sit a few px apart; spread out, a whole toast apart
+        await waitFor(async () => {
+          const tops = all()
+            .map((el) => el.getBoundingClientRect().top)
+            .sort((a, b) => a - b);
+          const gap = tops[1] - tops[0];
+          if (expand) await expect(gap).toBeGreaterThan(40);
+          else await expect(gap).toBeLessThan(30);
+        });
+      });
+    }
+    // the provider allows five; more are kept but marked as over the limit
+    await live(<Toasts count={7} />, async () => {
+      await waitFor(() =>
+        expect(all().filter((el) => !el.hasAttribute('data-limited')).length).toBe(5),
+      );
+    });
+    for (const rich of [false, true]) {
+      await live(<Success rich={rich} />, async () => {
+        const toast = await found('.sk-toast');
+        await expect(toast.classList.contains('sk-toast--rich')).toBe(rich);
+        const ink = getComputedStyle(document.body).getPropertyValue('--sk-ink').trim();
+        const own = getComputedStyle(toast).getPropertyValue('--sk-ink').trim();
+        await expect(own === ink).toBe(!rich);
+      });
+    }
+  },
+};
+
+function AddSuccess() {
+  const { add } = ui.useToast();
+  useEffect(() => void add({ id: 's', title: 'a', type: 'success' }), [add]);
+  return null;
+}
+function Success({ rich }: { rich: boolean }) {
+  return (
+    <ui.ToastProvider timeout={0}>
+      <AddSuccess />
+      <ui.Toaster rich={rich} />
+    </ui.ToastProvider>
+  );
+}
