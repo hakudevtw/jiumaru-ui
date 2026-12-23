@@ -368,6 +368,60 @@ main {
   background: var(--sk-ink);
   mask: url('/mascot.svg') center / contain no-repeat;
 }
+a.scroll-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  width: 96px;
+  translate: -50%;
+}
+.scroll-hint svg {
+  display: block;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.scroll-hint) {
+    scroll-behavior: smooth;
+  }
+  .scroll-hint__wheel {
+    animation: scroll-hint-wheel 1.8s ease-in-out infinite;
+  }
+  .scroll-hint [class*='chevron'] {
+    animation: scroll-hint-chevron 1.8s ease-in-out infinite;
+  }
+  .scroll-hint .scroll-hint__chevron2 {
+    animation-delay: 0.2s;
+  }
+  .scroll-hint .scroll-hint__chevron3 {
+    animation-delay: 0.4s;
+  }
+}
+/* the drawing is upside down inside, so minus is down; 16 units to a px */
+@keyframes scroll-hint-wheel {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    translate: 0 -144px;
+    opacity: 0;
+  }
+}
+@keyframes scroll-hint-chevron {
+  0%,
+  100% {
+    translate: 0 40px;
+    opacity: 0.2;
+  }
+  45% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
 .home__body {
   padding-bottom: 64px;
 }
@@ -488,6 +542,20 @@ main {
   }
   .hero__mascot {
     width: min(74%, 300px);
+  }
+  a.scroll-hint {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    justify-self: center;
+    translate: none;
+  }
+  /* no mouse on a phone */
+  .scroll-hint svg {
+    margin-top: -38px;
+  }
+  .scroll-hint :is(.scroll-hint__mouse, .scroll-hint__wheel) {
+    display: none;
   }
   .home__try {
     gap: 28px;
