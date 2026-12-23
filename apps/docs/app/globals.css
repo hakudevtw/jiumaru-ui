@@ -370,7 +370,7 @@ a.scroll-hint {
   position: absolute;
   bottom: 16px;
   left: 24px;
-  width: 112px;
+  width: 84px;
 }
 .scroll-hint svg {
   display: block;
@@ -479,6 +479,7 @@ a.scroll-hint {
   gap: 32px;
   width: 100%;
 }
+  container-type: inline-size;
 /* every row reaches both edges */
 .home__try > .row {
   gap: 16px 24px;
@@ -489,6 +490,24 @@ a.scroll-hint {
   flex: 1 1 auto;
 }
 .home__try .sk-btn svg {
+.home__tapes {
+  display: flex;
+  gap: 8px;
+}
+.home__tapes .sk-tape {
+  position: relative;
+  width: 58px;
+  transform: rotate(-6deg);
+}
+.home__tapes .sk-tape:nth-child(2) {
+  transform: translateY(3px) rotate(4deg);
+}
+/* only where they fit in the gap between the toggles and the number */
+@container (max-width: 570px) {
+  .home__tapes {
+    display: none;
+  }
+}
   font-size: 20px;
 }
 .home__pair {
@@ -570,15 +589,18 @@ a.scroll-hint {
   }
   /* no mouse on a phone */
   .scroll-hint svg {
-    margin-top: -40px;
+    margin-bottom: -40px;
   }
-  .scroll-hint :is(.scroll-hint__mouse, .scroll-hint__wheel) {
+  .scroll-hint__mouse {
     display: none;
   }
   .home__try {
     gap: 28px;
   }
 }
+  .scroll-hint__arrow {
+    translate: 0 -540px;
+  }
 .home .sk-btn {
   text-decoration: none;
 }
