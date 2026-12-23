@@ -176,7 +176,6 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 | `callout`           | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
 | `sidebar`           | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
 | `mobile-menu`       | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                                |
-| `theme-toggle`      | 深色／淺色是一個文字按鈕、直接切換。想做切換動畫                              | `apps/docs/components/site-header.tsx`                              |
 | `theme-panel`       | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme`   |
 | `design-principles` | 首頁的設計理念，只有「還在寫」                                                | `apps/docs/app/[lang]/page.tsx`                                     |
 | `avatar-photo`      | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |

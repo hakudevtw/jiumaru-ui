@@ -1,11 +1,12 @@
 'use client';
-import { ExternalLinkIcon, GlobeIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon, GlobeIcon, MoonIcon, SunIcon } from '@tegaki-ui/icons';
 import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
+  Switch,
 } from '@tegaki-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -25,11 +26,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     setDark(stored);
     document.documentElement.classList.toggle('dark', stored);
   }, [lang]);
-  const toggle = () => {
-    setDark(!dark);
-    localStorage.setItem('theme', dark ? 'light' : 'dark');
-    document.documentElement.classList.toggle('dark', !dark);
+  const change = (on: boolean) => {
+    setDark(on);
+    localStorage.setItem('theme', on ? 'dark' : 'light');
+    document.documentElement.classList.toggle('dark', on);
   };
+  const Mode = dark ? MoonIcon : SunIcon;
   const sections = [
     ['getting-started', t.start],
     ['components', t.components],
@@ -78,9 +80,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Button size="sm" onClick={toggle} data-placeholder="theme-toggle">
-          {dark ? t.light : t.dark}
-        </Button>
+        <label className="site-header__mode">
+          <Mode aria-hidden="true" />
+          <Switch checked={dark} onCheckedChange={change} aria-label={t.dark} />
+        </label>
         <SiteMenu lang={lang} sections={sections} />
       </div>
     </header>
