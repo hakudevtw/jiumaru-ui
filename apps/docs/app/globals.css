@@ -8,6 +8,30 @@
   font-display: swap;
   src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
 }
+/* the title face is for the site's own titles; read it here, before the body turns it off */
+:root {
+  --docs-title: var(--sk-font-heading, var(--sk-font));
+  --docs-title-scale: var(--sk-heading-scale, 1);
+}
+/* everything in the demos, titles and popups included, is in the face of the text around it */
+body {
+  --sk-font-heading: initial;
+  --sk-heading-scale: 1;
+}
+html[lang='zh-Hant'] body {
+  --sk-font: 'LXGW WenKai TC', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
+}
+/* some examples are in English; they follow the page too */
+.preview-box {
+  --sk-font: inherit;
+  --sk-font-heading: inherit;
+  --sk-heading-scale: inherit;
+  --sk-letter-spacing: inherit;
+}
+.component-grid {
+  --sk-font-heading: var(--docs-title);
+  --sk-heading-scale: var(--docs-title-scale);
+}
 body {
   margin: 0;
   padding: 0;
@@ -26,17 +50,17 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--sk-font-heading, var(--sk-font));
+  font-family: var(--docs-title);
 }
 /* the Chinese and Korean title faces draw small; component titles scale themselves */
-:is(h1, h2, h3):lang(zh):not(.sk-card__title, .sk-note h3, .doc section > h3) {
+:is(h1, h2, h3):lang(zh):not([class*='sk-'], .sk-note h3, .doc section > h3) {
   font-size-adjust: 0.59;
 }
 /* on Chinese pages the small name above an example reads as text, not as a title */
 .doc section > h3:lang(zh) {
   font-family: inherit;
 }
-:is(h1, h2, h3):lang(ko):not(.sk-card__title, .sk-note h3) {
+:is(h1, h2, h3):lang(ko):not([class*='sk-'], .sk-note h3) {
   font-size-adjust: 0.42;
 }
 h2 {
@@ -920,7 +944,6 @@ a.scroll-hint {
 }
 /* Chinese prose reads better in the proportional cut; components keep their own font */
 html[lang='zh-Hant'] body {
-  font-family: 'LXGW WenKai TC', var(--sk-font);
   letter-spacing: 0.02em;
 }
 .callout {
@@ -1048,8 +1071,8 @@ html[lang='zh-Hant'] body {
 .steps strong {
   display: block;
   margin-bottom: 8px;
-  font-family: var(--sk-font-heading, var(--sk-font));
-  font-size: calc(20px * var(--sk-heading-scale, 1));
+  font-family: var(--docs-title);
+  font-size: calc(20px * var(--docs-title-scale));
   line-height: 28px;
 }
 .sk-menu__item[aria-current] {
