@@ -19,17 +19,29 @@ export default function App() {
 }`;
 
 const FONTS = [
-  ['中文', 'LXGW WenKai Mono TC'],
+  ['中文', 'LXGW WenKai Mono TC + ChenYuluoyan'],
   ['English', 'Shantell Sans'],
-  ['日本語', 'Klee One'],
-  ['한국어', 'Gaegu'],
+  ['日本語', 'Klee One + HuiFont'],
+  ['한국어', 'Gowun Dodum + Gamja Flower'],
 ];
 
 const LOAD_FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gaegu:wght@400;700&display=swap"
-/>`;
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
+/>
+<style>
+@font-face {
+  font-family: 'ChenYuluoyan';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
+}
+@font-face {
+  font-family: 'HuiFont';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
+}
+</style>`;
 
 // a selector stronger than the :where() in tokens.css
 const CHANGE_FONTS = `[lang|='zh'] {

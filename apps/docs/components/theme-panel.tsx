@@ -82,6 +82,7 @@ const FONTS = {
   'Shantell Sans': "'Shantell Sans', 'LXGW WenKai Mono TC', cursive",
   'Klee One': "'Klee One', 'LXGW WenKai Mono TC', serif",
   Gaegu: "'Gaegu', cursive",
+  'Gowun Dodum': "'Gowun Dodum', sans-serif",
   System: 'system-ui, sans-serif',
 };
 type Font = keyof typeof FONTS;
@@ -91,6 +92,25 @@ const GOOGLE: Partial<Record<Font, string>> = {
   'Shantell Sans': 'Shantell+Sans:wght@400;700',
   'Klee One': 'Klee+One:wght@400;600',
   Gaegu: 'Gaegu:wght@400;700',
+  'Gowun Dodum': 'Gowun+Dodum',
+};
+// the title face tokens.css gives each language: from Google Fonts, or a file to declare
+const HEADING: Partial<Record<Lang, { google?: string; face?: string }>> = {
+  'zh-Hant': {
+    face: `@font-face {
+  font-family: 'ChenYuluoyan';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
+}`,
+  },
+  ja: {
+    face: `@font-face {
+  font-family: 'HuiFont';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
+}`,
+  },
+  ko: { google: 'Gamja+Flower' },
 };
 // the face and spacing tokens.css gives each language
 const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample: string }> = {
@@ -102,13 +122,13 @@ const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample
     sample: 'Weekend market, see you at two',
   },
   ja: { font: 'Klee One', spacing: 0.02, name: '日本語', sample: '週末の市場、午後二時に' },
-  ko: { font: 'Gaegu', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
+  ko: { font: 'Gowun Dodum', spacing: 0, name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
 };
 const CHOICES: Record<Lang, Font[]> = {
   'zh-Hant': ['LXGW WenKai', 'System'],
   en: ['Shantell Sans', 'LXGW WenKai', 'System'],
   ja: ['Klee One', 'LXGW WenKai', 'System'],
-  ko: ['Gaegu', 'System'],
+  ko: ['Gowun Dodum', 'Gaegu', 'System'],
 };
 // how tokens.css selects each language
 const SELECTOR: Record<Lang, string> = {
@@ -227,12 +247,18 @@ export function ThemePanel({
   ]
     .filter(Boolean)
     .join('\n\n');
-  const families = [...new Set(langs.map((l) => GOOGLE[faceOf(l)]).filter(Boolean))];
-  const link = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  const families = [
+    ...new Set(langs.flatMap((l) => [GOOGLE[faceOf(l)], HEADING[l]?.google]).filter(Boolean)),
+  ];
+  const faces = langs.flatMap((l) => HEADING[l]?.face ?? []).join('\n');
+  const sheet = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
   href="https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap"
 />`;
+  const link = [families.length ? sheet : '', faces && `<style>\n${faces}\n</style>`]
+    .filter(Boolean)
+    .join('\n');
 
   return (
     // the variables apply to this whole page, controls and focus rings included
@@ -397,7 +423,7 @@ export function ThemePanel({
             <strong>
               <InlineCode text={linkT} />
             </strong>
-            {families.length ? (
+            {families.length || faces ? (
               <CodeBlock code={link} label="html" copy={copy} copied={copied} />
             ) : (
               <p>{noLinkT}</p>

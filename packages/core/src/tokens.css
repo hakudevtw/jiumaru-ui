@@ -26,6 +26,9 @@
     --sk-tape-black: #111;
     --sk-tape-black-dots: #fff;
     --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+    /* titles only; unset, they take --sk-font. Faces that draw small are scaled up. */
+    --sk-font-heading: 'ChenYuluoyan', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
+    --sk-heading-scale: 1.3;
     --sk-letter-spacing: 0.05em;
     /* Sizes. The drawings stretch to fit, so large changes distort the line a little. */
     --sk-control-height-sm: 39.6px;
@@ -58,31 +61,30 @@
   :root:where([lang|='zh']),
   :where([lang|='zh']) {
     --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
+    --sk-font-heading: 'ChenYuluoyan', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
+    --sk-heading-scale: 1.3;
     --sk-letter-spacing: 0.05em;
   }
   /* Chinese inside an English page falls through to the second face */
   :root:where([lang|='en']),
   :where([lang|='en']) {
     --sk-font: 'Shantell Sans', 'LXGW WenKai Mono TC', cursive;
+    --sk-font-heading: initial;
+    --sk-heading-scale: 1;
     --sk-letter-spacing: normal;
   }
   :root:where([lang|='ja']),
   :where([lang|='ja']) {
     --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
+    --sk-font-heading: 'HuiFont', 'Klee One', serif;
+    --sk-heading-scale: 1.05;
     --sk-letter-spacing: 0.02em;
   }
   :root:where([lang|='ko']),
   :where([lang|='ko']) {
-    --sk-font: 'Gaegu', cursive;
+    --sk-font: 'Gowun Dodum', sans-serif;
+    --sk-font-heading: 'Gamja Flower', 'Gowun Dodum', cursive;
+    --sk-heading-scale: 1.15;
     --sk-letter-spacing: normal;
-  }
-  /*
-   * Gaegu draws small for its size: scale it to sit level with the other faces.
-   * !important because components' `font` shorthand resets it; with another face,
-   * set --sk-ko-size-adjust: none.
-   */
-  :where([lang|='ko']),
-  :where([lang|='ko']) * {
-    font-size-adjust: var(--sk-ko-size-adjust, 0.45) !important;
   }
 }

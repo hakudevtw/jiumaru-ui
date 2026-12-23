@@ -65,7 +65,8 @@
 }
 .sk-card__title {
   margin: 0 0 4px;
-  font-size: 18px;
+  font-family: var(--sk-font-heading, var(--sk-font));
+  font-size: calc(18px * var(--sk-heading-scale, 1));
 }
 .sk-card__description {
   margin: 0;

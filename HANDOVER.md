@@ -146,7 +146,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 要再看的：
 
-- （目前沒有）
+- Card、Sticky Note、Dialog、Alert Dialog、Sheet、Drawer、Popover、Toast：標題換了字型和大小
 
 在文件站照左邊選單一頁一頁看，深色和手機寬度也看一下。下面這些是沒有問過妳、先決定的做法，請特別看：
 
@@ -157,12 +157,13 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] **按鈕文字**：為了看起來置中，上下左右留白不是對稱的。維持現在這樣。
 - [x] **Select 打開時**：箭頭是整個轉 180°，陰影換成妳畫的朝上版。本體轉過去和朝上版幾乎一樣，維持現在的做法。
 - [x] **尺寸**：按鈕高度、字級、卡片內距、表單間距可以用 CSS 變數改（`packages/core/src/tokens.css`）。改太多線條會變形；主題頁的控制項高度維持 38～48px。
-- [x] **字型**：中文 LXGW WenKai Mono TC、日文 Klee One、英文 Shantell Sans；字距中文 0.05em、日文 0.02em。日、英文確認可以。
+- [x] **字型**：標題和內文分開。標題：中文辰宇落雁體、日文 ふい字、韓文 Gamja Flower、英文 Shantell Sans。內文：中文 LXGW WenKai Mono TC、日文 Klee One、韓文 Gowun Dodum、英文 Shantell Sans。字距中文 0.05em、日文 0.02em。
+- [ ] **ふい字授權**（公開前）：作者官網連不上，整理站說可商用、禁止改作和販售字型檔，要找到原始條款確認。兩款標題字目前從 jsDelivr 整檔載入（辰宇 9.5 MB、ふい字 3 MB），之後要瘦身。
 - [x] **Number Field**：focus 框只包數字，− 和 + 是旁邊獨立的按鈕。
 - [x] **文件站的中文內文**：用非等寬的 LXGW WenKai TC（元件仍是 Mono）。
 - [x] **日文、英文的文案**：網站上的翻譯順不順（`apps/docs/lib/`）。
 - [x] **示範元件的中日韓文字**（每個元件頁最上面那一個）：用詞自不自然。
-- [x] **韓文**：字型 Gaegu（字面偏小，已放大）、字距不加，確認可以。韓文文案是 Claude 翻的、沒有人校過，公開前請懂韓文的人看一次。
+- [x] **韓文**：字距不加。韓文文案是 Claude 翻的、沒有人校過，公開前請懂韓文的人看一次。
 
 看的時候也想一下：
 

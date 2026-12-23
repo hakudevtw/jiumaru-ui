@@ -1,3 +1,13 @@
+@font-face {
+  font-family: 'ChenYuluoyan';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
+}
+@font-face {
+  font-family: 'HuiFont';
+  font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
+}
 body {
   margin: 0;
   padding: 0;
@@ -12,6 +22,18 @@ body {
   gap: 20px;
   align-items: center;
   margin: 0 0 24px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--sk-font-heading, var(--sk-font));
+}
+/* the Chinese and Korean title faces draw small; component titles scale themselves */
+:is(h1, h2, h3):lang(zh):not(.sk-card__title, .sk-note h3) {
+  font-size-adjust: 0.59;
+}
+:is(h1, h2, h3):lang(ko):not(.sk-card__title, .sk-note h3) {
+  font-size-adjust: 0.42;
 }
 h2 {
   margin-top: 32px;
