@@ -35,6 +35,7 @@
     "./alert-dialog.css": "./dist/alert-dialog.css",
     "./toast.css": "./dist/toast.css",
     "./checkbox.css": "./dist/checkbox.css",
+    "./choice.css": "./dist/choice.css",
     "./radio.css": "./dist/radio.css",
     "./switch.css": "./dist/switch.css",
     "./arrow.css": "./dist/arrow.css",

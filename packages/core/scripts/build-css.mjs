@@ -408,6 +408,7 @@ for (const name of [
   'number-field',
   'otp-field',
   'button-group',
+  'choice',
   'input-group',
   'alert',
   'meter',
