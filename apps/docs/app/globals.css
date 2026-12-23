@@ -631,6 +631,9 @@ a.scroll-hint {
   .home__body section {
     padding-top: 96px;
   }
+  .home__principles {
+    font-size: 17px;
+  }
   .hero,
   .home__body {
     padding-inline: 20px;

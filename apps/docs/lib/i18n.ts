@@ -38,7 +38,7 @@ const zh = {
   menu: '選單',
   principles: '設計理念',
   principlesText:
-    '我們喜歡手畫的東西，線會歪、會抖，偶爾還會斷掉，但看起來就是比較親切\n所以這裡的元件都是先畫好，才寫成程式，歪掉的地方也沒有修\n希望你用的時候覺得有點好玩，也真的好用',
+    '我們喜歡手畫的東西 線會歪、會抖 偶爾還會斷掉但看起來就是比較親切\n希望你用的時候覺得有點好玩也真的好用<3',
   run: '還沒有發到 npm，目前要在這個 repo 裡使用：',
   use: '引入元件和它的樣式',
   ai: '給 AI 助手',
@@ -115,7 +115,7 @@ const en: Strings = {
   menu: 'Menu',
   principles: 'Design principles',
   principlesText:
-    'We like things drawn by hand\nThe lines lean, shake and sometimes break, and that is what makes them friendly\nSo every component here was drawn first and coded later, and we left the crooked parts alone\nWe hope it feels a little fun to use, and that it simply works',
+    'We like things drawn by hand, the lines lean, shake and sometimes break, but they just feel friendlier\nWe hope you find it a little fun and really easy to use <3',
   run: 'Not on npm yet. For now, use it inside this repository:',
   use: 'Import a component and its styles',
   ai: 'For AI assistants',
@@ -193,7 +193,7 @@ const ja: Strings = {
   menu: 'メニュー',
   principles: 'デザインの考え方',
   principlesText:
-    '手で描いたものが好きです\n線は曲がるし、ふるえるし、ときどき途切れるけれど、そのほうが親しみやすい気がします\nだからここのコンポーネントは、まず絵を描いてからコードにして、曲がったところも直していません\n使っていてちょっと楽しくて、ちゃんと使いやすいと感じてもらえたらうれしいです',
+    '手で描いたものが好きです 線は曲がるし、ふるえるし、ときどき途切れるけれど、そのほうがなんだか親しみやすい\n使っていてちょっと楽しくて、ちゃんと使いやすいと感じてもらえますように<3',
   run: 'npm にはまだ公開していません　今はこのリポジトリ内で使います：',
   use: 'コンポーネントとスタイルを読み込む',
   ai: 'AI アシスタント向け',
@@ -275,7 +275,7 @@ const ko: Strings = {
   menu: '메뉴',
   principles: '디자인 원칙',
   principlesText:
-    '우리는 손으로 그린 것을 좋아해요\n선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n그래서 여기 있는 컴포넌트는 먼저 그림으로 그린 다음 코드로 만들었고, 삐뚤어진 곳도 고치지 않았어요\n쓰면서 조금은 재미있고, 쓰기도 편했으면 좋겠어요',
+    '우리는 손으로 그린 것을 좋아해요 선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n쓰면서 조금은 재미있고, 정말 쓰기 편했으면 좋겠어요 <3',
   run: '아직 npm에 올리지 않았습니다. 지금은 이 저장소 안에서 사용합니다:',
   use: '컴포넌트와 스타일 가져오기',
   ai: 'AI 도우미용',
