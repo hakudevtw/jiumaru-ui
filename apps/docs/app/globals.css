@@ -160,8 +160,18 @@ a:not([class*='sk-']):focus-visible::after {
   text-decoration: none;
 }
 .site-header__brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
   font-size: 20px;
   font-weight: 700;
+}
+/* the favicon's crop, in the ink colour */
+.site-header__mascot {
+  width: 38px;
+  aspect-ratio: 1;
+  background: var(--sk-ink);
+  mask: url('/mascot-head.svg') center / contain no-repeat;
 }
 .site-header__tools {
   display: flex;

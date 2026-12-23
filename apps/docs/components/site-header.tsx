@@ -46,6 +46,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   return (
     <header className="site-header">
       <Link href={`/${lang}`} className="site-header__brand">
+        <span className="site-header__mascot" aria-hidden="true" />
         tegaki-ui
       </Link>
       <NavigationMenu aria-label="main">
