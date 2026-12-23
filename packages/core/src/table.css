@@ -46,8 +46,7 @@
 .sk-table tbody tr > :first-child::before {
   content: '';
   position: absolute;
-  inset: auto 0 13px;
-  height: 13px;
+  inset: 3px 0 6px;
   pointer-events: none;
   background: var(--sk-ink);
   mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
@@ -55,7 +54,7 @@
 }
 @media (hover: hover) {
   .sk-table tbody tr:hover > :first-child::before {
-    opacity: var(--sk-hover-opacity);
+    opacity: 0.08;
   }
 }
 .sk-table__caption {

@@ -1,7 +1,7 @@
 /*
  * Framework-free. The highlighter. Grey: hovered, reached by keyboard, or open. Yellow: the one you
  * are on, with no hover of its own.
- * It runs under the lower half of the words. Only the options inside a menu are covered whole.
+ * It runs under the lower half of the words. Whole rows, a menu's options and a table's, are covered.
  */
 .sk-menu__item,
 .sk-nav__link,
