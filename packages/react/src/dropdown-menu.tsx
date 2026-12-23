@@ -7,6 +7,7 @@ import { Menu as Base } from '@base-ui/react/menu';
 import { ChevronRightIcon } from '@tegaki-ui/icons';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { Scroller } from './scroll-area';
 import { Separator, type SeparatorProps } from './separator';
 
 export const DropdownMenu = Base.Root;
@@ -31,7 +32,9 @@ export function DropdownMenuContent(all: DropdownMenuContentProps) {
       >
         <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-menu', className)}>
           {/* scrolls inside the frame, which stays put */}
-          <div className="sk-menu__list">{children}</div>
+          <Scroller className="sk-menu__list" tabIndex={undefined}>
+            {children}
+          </Scroller>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

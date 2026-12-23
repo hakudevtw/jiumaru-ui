@@ -3,6 +3,7 @@ import '@tegaki-ui/core/card.css';
 import '@tegaki-ui/core/selected.css';
 import '@tegaki-ui/core/table.css';
 import type { ComponentProps } from 'react';
+import { Scroller } from './scroll-area';
 
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 
@@ -12,9 +13,9 @@ export type TableProps = ComponentProps<'table'> & { rough?: 1 | 2 | 3 };
 export function Table({ rough, className, ...props }: TableProps) {
   return (
     <div className="sk-card sk-table-frame" data-rough={rough}>
-      <div className="sk-table-scroll">
+      <Scroller className="sk-table-scroll" orientation="horizontal">
         <table {...props} className={cx('sk-table', className)} />
-      </div>
+      </Scroller>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import '@tegaki-ui/core/spark.css';
 import { Drawer as Base } from '@base-ui/react/drawer';
 import type { ComponentProps } from 'react';
 import { CloseArt } from './close';
+import { Scroller } from './scroll-area';
 
 export const Drawer = Base.Root;
 export const DrawerTrigger = Base.Trigger;
@@ -51,7 +52,9 @@ export function DrawerContent({
               <CloseArt />
             </Base.Close>
           )}
-          <Base.Content className="sk-drawer__body">{children}</Base.Content>
+          <Base.Content className="sk-drawer__content">
+            <Scroller className="sk-drawer__body">{children}</Scroller>
+          </Base.Content>
         </Base.Popup>
       </Base.Viewport>
     </Base.Portal>

@@ -11,6 +11,7 @@ import { Combobox as Base } from '@base-ui/react/combobox';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { Scroller } from './scroll-area';
 
 export const Combobox = Base.Root;
 export const ComboboxGroup = Base.Group;
@@ -70,7 +71,9 @@ export function ComboboxContent(all: ComboboxContentProps) {
           className={cx('sk-card', 'sk-menu', 'sk-select__popup', className)}
         >
           <Base.Empty className="sk-combobox__empty">{emptyText}</Base.Empty>
-          <Base.List className="sk-select__list">{children}</Base.List>
+          <Scroller className="sk-select__list" tabIndex={undefined}>
+            <Base.List>{children}</Base.List>
+          </Scroller>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

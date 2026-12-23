@@ -39,16 +39,24 @@
 /* the panel spans the screen; what is in it stays a readable width */
 .sk-drawer__body {
   box-sizing: border-box;
-  max-width: 560px;
   max-height: calc(85dvh - 20px);
-  margin-inline: auto;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 20px 34px 26px;
+  padding: 20px max(34px, calc(50% - 246px)) 26px;
   touch-action: auto;
 }
-:is([data-swipe-direction='left'], [data-swipe-direction='right']) > .sk-drawer__body {
+.sk-drawer .sk-scroll {
+  --sk-scroll-out: -10px;
+}
+/* starts under the × */
+.sk-drawer .sk-scroll > .sk-scroll__bar {
+  margin-block: 28px 6px;
+}
+:is([data-swipe-direction='left'], [data-swipe-direction='right'])
+  :is(.sk-drawer__content, .sk-scroll, .sk-drawer__body) {
   height: 100%;
+}
+:is([data-swipe-direction='left'], [data-swipe-direction='right']) .sk-drawer__body {
   max-height: none;
   /* sideways is the drawer's, up and down scrolls */
   touch-action: pan-y;
@@ -70,11 +78,14 @@
 .sk-card.sk-dialog.sk-drawer[data-swipe-direction='down']:has(> .sk-drawer__handle) {
   padding-top: 26px;
 }
-.sk-drawer[data-swipe-direction='down'] > .sk-drawer__handle ~ .sk-drawer__body {
+.sk-drawer[data-swipe-direction='down']
+  > .sk-drawer__handle
+  ~ .sk-drawer__content
+  .sk-drawer__body {
   max-height: calc(85dvh - 36px);
   padding-top: 12px;
 }
-.sk-drawer > .sk-close ~ .sk-drawer__body > .sk-card__title {
+.sk-drawer > .sk-close ~ .sk-drawer__content .sk-card__title {
   padding-inline-end: 36px;
 }
 .sk-card.sk-dialog.sk-drawer[data-swiping] {
