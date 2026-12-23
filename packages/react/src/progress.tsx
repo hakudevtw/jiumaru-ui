@@ -5,14 +5,15 @@ import type { CSSProperties, ComponentProps } from 'react';
 
 export type ProgressProps = Omit<
   ComponentProps<typeof Base.Root>,
-  'className' | 'children' | 'style'
+  'className' | 'children' | 'style' | 'value'
 > & {
+  value: number;
   rough?: 1 | 2 | 3;
   className?: string;
   style?: CSSProperties;
 };
 
-/** `value={null}` is indeterminate. Name it with `aria-label`. */
+/** Name it with `aria-label`. */
 export function Progress({
   value,
   min = 0,
@@ -22,8 +23,7 @@ export function Progress({
   style,
   ...props
 }: ProgressProps) {
-  const known = value !== null;
-  const ratio = known ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+  const ratio = Math.min(1, Math.max(0, (value - min) / (max - min)));
   return (
     <Base.Root
       {...props}
@@ -37,7 +37,7 @@ export function Progress({
       <Base.Track className="sk-progress__track">
         <Base.Indicator
           className="sk-progress__indicator"
-          style={known ? { width: 'calc(10.5px + (100% - 23.25px) * var(--v))' } : undefined}
+          style={{ width: 'calc(10.5px + (100% - 23.25px) * var(--v))' }}
         />
       </Base.Track>
       <span className="sk-progress__spinner" aria-hidden="true" />

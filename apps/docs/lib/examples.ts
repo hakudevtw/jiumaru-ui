@@ -34,7 +34,7 @@ export const EXAMPLES: Record<string, string[]> = {
   avatar: ['basic', 'user'],
   separator: ['basic', 'variants', 'vertical'],
   skeleton: ['basic', 'profile'],
-  progress: ['basic', 'label', 'indeterminate'],
+  progress: ['basic', 'label'],
   table: ['basic', 'actions', 'caption'],
   tabs: ['basic', 'disabled'],
   accordion: ['basic', 'open', 'disabled'],
