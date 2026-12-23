@@ -259,8 +259,8 @@ ${PLANS.map(
   },
   avatar: {
     controls: [rough],
-    render: (v, t) => <ui.Avatar {...v} alt={t('Ming')} data-placeholder="avatar-photo" />,
-    code: (p, t) => `<Avatar alt="${t('Ming')}"${p} />`,
+    render: (v, t) => <ui.Avatar {...v} src="/mascot-avatar.svg" alt={t('Ming')} />,
+    code: (p, t) => `<Avatar src="/mascot-avatar.svg" alt="${t('Ming')}"${p} />`,
   },
   separator: {
     controls: [pick('variant', 'solid', 'dashed', 'dotted')],
@@ -571,7 +571,7 @@ ${FAQ.map(
         <ui.HoverCardTrigger href="#ming">{t('Hover over Ming')}</ui.HoverCardTrigger>
         <ui.HoverCardContent {...v}>
           <div style={{ display: 'flex', gap: 12 }}>
-            <ui.Avatar alt={t('Ming')} />
+            <ui.Avatar src="/mascot-avatar.svg" alt={t('Ming')} />
             <div>
               <strong>{t('Ming')}</strong>
               <div>{t('Has a stall in the park on weekends')}</div>
@@ -584,7 +584,7 @@ ${FAQ.map(
   <HoverCardTrigger href="#ming">${t('Hover over Ming')}</HoverCardTrigger>
   <HoverCardContent${p}>
     <div style={{ display: 'flex', gap: 12 }}>
-      <Avatar alt="${t('Ming')}" />
+      <Avatar src="/mascot-avatar.svg" alt="${t('Ming')}" />
       <div>
         <strong>${t('Ming')}</strong>
         <div>${t('Has a stall in the park on weekends')}</div>
