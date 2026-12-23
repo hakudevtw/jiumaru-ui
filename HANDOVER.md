@@ -120,7 +120,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 - [ ] 逐一確認現有的 icon：[icon-檢查清單.md](icon-檢查清單.md)。裡面有一部分是 Claude 照妳的風格生的；想要有特色就稍微古怪一點。看完把問題和想法列成待辦，再往下做。
 - [ ] 粗細：細、一般、粗三種要不要都留？要調整線的粗細，還是限制某些大小只能用某一種？
-- [ ] 要畫 GitHub 連結用的圖示（GitHub 的貓是他們的商標，不照畫）。header 現在有點擠，換成圖示也能省寬度。
+- [x] GitHub 連結用的圖示：用開源的 Simple Icons（CC0），只用來連到 GitHub，不算在 icon 庫裡。
 - [ ] 建議之後補的常用 icon（挑想畫的）：
   - 編輯工具列：bold、italic、underline、align-left、align-center、align-right、list-ordered、palette
   - 開發和裝置：code、terminal、monitor、smartphone
@@ -203,7 +203,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [ ] 雙頭滑桿中間標示「已選範圍」的線（目前沒有）。
 - [x] Drawer 頂端的拖曳小橫條：用分隔線加粗做的。
 - [ ] 紙紋：一張靜態的紙張紋理（規格書原本列的，還沒畫）。
-- [ ] header 的 GitHub 連結目前是文字。想要圖示的話要畫一個（GitHub 的貓是他們的商標，不照畫）。公開前 repo 是私有的，沒被邀請的人點了會看到 404。
+- [x] header 的 GitHub 連結：用開源圖示。公開前 repo 是私有的，沒被邀請的人點了會看到 404。
 - [ ] Avatar 範例的頭像圖（想順便宣傳妳的 LINE 貼圖，可以直接用貼圖的角色）。
 - [ ] 印章（Stamp）、迴紋針（PaperClip）：還是候選，想做的話要畫。
 - [ ] Stepper（步驟條）：想做的話，數字圓圈（未完成、目前、已完成）和連接線要畫。

@@ -1,5 +1,5 @@
 'use client';
-import { ExternalLinkIcon, GlobeIcon, MoonIcon, SunIcon } from '@tegaki-ui/icons';
+import { GlobeIcon, MoonIcon, SunIcon } from '@tegaki-ui/icons';
 import {
   Button,
   DropdownMenu,
@@ -17,6 +17,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
+import { GitHubMark } from './github-mark';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
@@ -62,9 +63,14 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
         <Separator orientation="vertical" />
-        <a className="site-header__github" href={REPO_URL} target="_blank" rel="noreferrer">
-          GitHub
-          <ExternalLinkIcon className="external" />
+        <a
+          className="site-header__github"
+          href={REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="GitHub"
+        >
+          <GitHubMark />
         </a>
         <Separator orientation="vertical" />
         <DropdownMenu>
