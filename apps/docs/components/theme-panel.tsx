@@ -2,33 +2,22 @@
 import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
-  Badge,
   Button,
-  Card,
-  CardTitle,
   Checkbox,
-  Input,
-  Progress,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   Slider,
-  Switch,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  Textarea,
   Toggle,
   ToggleGroup,
   Separator,
 } from '@jiumaru-ui/react';
 import { useState, type CSSProperties } from 'react';
-import { say } from '../lib/demo-words';
 import { allFontsSheet } from '../lib/fonts';
 import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
+import { ThemeSamples } from './theme-samples';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
@@ -178,11 +167,12 @@ const OUTPUT = {
   ],
 };
 const HEIGHT = 41;
+const GROUPS = ['colors', 'fonts', 'shape'];
 const TEXT = {
-  'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
-  en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview'],
-  ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー'],
-  ko: ['색상', '자간', '거칠기', '컨트롤 높이', '초기화', '미리보기'],
+  'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽', '形狀'],
+  en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview', 'Shape'],
+  ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー', '形'],
+  ko: ['색상', '자간', '거칠기', '컨트롤 높이', '초기화', '미리보기', '모양'],
 };
 
 const first = (v: number | readonly number[]) => (typeof v === 'number' ? v : v[0]);
@@ -208,14 +198,15 @@ export function ThemePanel({
   const [isDark, setDark] = useState(false);
   // the colour whose value was just copied
   const [copiedVar, setCopiedVar] = useState('');
+  // narrow screens: which group of settings is unfolded
+  const [open, setOpen] = useState('');
   const [langs, setLangs] = useState<Lang[]>([lang]);
   // only the languages given another face than tokens.css gives them
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
   const [spacing, setSpacing] = useState<number | null>(null);
   const [rough, setRough] = useState<1 | 2 | 3>(3);
   const [height, setHeight] = useState(HEIGHT);
-  const t = say(lang);
-  const [colorsT, spacingT, roughT, heightT, resetT, previewT] = TEXT[lang];
+  const [colorsT, spacingT, roughT, heightT, resetT, previewT, shapeT] = TEXT[lang];
 
   const [langsT, outputT, linkT, cssT, installT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
@@ -289,115 +280,122 @@ export function ThemePanel({
             {resetT}
           </Button>
         </div>
-        {/* narrow screens: what you are changing stays in sight above the controls */}
-        <div className="theme__peek" aria-hidden="true" inert>
-          <Card>
-            <Input aria-label={t('Email')} placeholder={DEFAULTS[lang].sample} />
-            <div className="row">
-              <Checkbox defaultChecked aria-label={t('Remind me')} />
-              <Switch defaultChecked aria-label={t('Notify me')} />
-              <Button variant="primary">{t('Join')}</Button>
-              <Button>{t('Later')}</Button>
-            </div>
-          </Card>
-        </div>
-        <div className="playground__controls">
-          <span>{colorsT}</span>
-          <div className="theme__colors">
-            {Object.entries(colors).map(([k, v]) => (
-              <div key={k} className="theme__color">
-                <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
-                  <input
-                    type="color"
-                    id={k}
-                    value={v}
-                    onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
-                  />
-                </span>
-                <label htmlFor={k}>
-                  {COLOR_USE[k as keyof typeof LIGHT][lang]}
-                  <code>{k}</code>
-                </label>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label={`${copiedVar === k ? copied : copy} ${tokens[k]}`}
-                  title={tokens[k]}
-                  onClick={async () => {
-                    await navigator.clipboard.writeText(tokens[k]);
-                    setCopiedVar(k);
-                    setTimeout(() => setCopiedVar(''), 1500);
-                  }}
-                >
-                  {copiedVar === k ? <CheckIcon /> : <CopyIcon />}
-                </Button>
-              </div>
-            ))}
-          </div>
-          <span>{langsT}</span>
-          <div className="theme__langs">
-            {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
-              <div key={l} className="theme__lang">
-                <label>
-                  <Checkbox
-                    checked={langs.includes(l)}
-                    // at least one language stays on
-                    disabled={langs.length === 1 && langs[0] === l}
-                    onCheckedChange={(on) =>
-                      setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
-                    }
-                  />
-                  {DEFAULTS[l].name}
-                </label>
-                {langs.includes(l) && (
-                  <Select
-                    value={faceOf(l)}
-                    onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
-                  >
-                    <SelectTrigger aria-label={DEFAULTS[l].name} />
-                    {/* the list opens outside this page's box, so it needs the variables too */}
-                    <SelectContent className={isDark ? 'dark' : ''} style={vars}>
-                      {CHOICES[l].map((face) => (
-                        <SelectItem key={face} value={face}>
-                          {face}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-              </div>
-            ))}
-          </div>
-          <span>{spacingT}</span>
-          <Slider
-            aria-label={spacingT}
-            min={0}
-            max={0.15}
-            step={0.01}
-            value={spacing ?? DEFAULTS[lang].spacing}
-            onValueChange={(v) => setSpacing(first(v))}
-          />
-          <span>{roughT}</span>
+        <div className="playground__controls theme__dock">
+          {/* narrow screens only */}
           <ToggleGroup
-            aria-label={roughT}
-            className="row"
-            value={[String(rough)]}
-            onValueChange={([next]) => next !== undefined && setRough(Number(next) as 1 | 2 | 3)}
+            aria-label={title}
+            className="theme__tabs"
+            value={[open]}
+            onValueChange={([next]) => setOpen(next ?? '')}
           >
-            {['1', '2', '3'].map((n) => (
-              <Toggle key={n} value={n} size="sm">
-                {n}
+            {[colorsT, langsT, shapeT].map((name, i) => (
+              <Toggle key={name} value={GROUPS[i]} size="sm">
+                {name}
               </Toggle>
             ))}
           </ToggleGroup>
-          <span>{heightT}</span>
-          <Slider
-            aria-label={heightT}
-            min={38}
-            max={48}
-            value={height}
-            onValueChange={(v) => setHeight(first(v))}
-          />
+          <div className="theme__group" data-open={open === 'colors' || undefined}>
+            <span>{colorsT}</span>
+            <div className="theme__colors">
+              {Object.entries(colors).map(([k, v]) => (
+                <div key={k} className="theme__color">
+                  <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
+                    <input
+                      type="color"
+                      id={k}
+                      value={v}
+                      onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
+                    />
+                  </span>
+                  <label htmlFor={k}>
+                    {COLOR_USE[k as keyof typeof LIGHT][lang]}
+                    <code>{k}</code>
+                  </label>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-label={`${copiedVar === k ? copied : copy} ${tokens[k]}`}
+                    title={tokens[k]}
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(tokens[k]);
+                      setCopiedVar(k);
+                      setTimeout(() => setCopiedVar(''), 1500);
+                    }}
+                  >
+                    {copiedVar === k ? <CheckIcon /> : <CopyIcon />}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="theme__group" data-open={open === 'fonts' || undefined}>
+            <span>{langsT}</span>
+            <div className="theme__langs">
+              {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
+                <div key={l} className="theme__lang">
+                  <label>
+                    <Checkbox
+                      checked={langs.includes(l)}
+                      // at least one language stays on
+                      disabled={langs.length === 1 && langs[0] === l}
+                      onCheckedChange={(on) =>
+                        setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
+                      }
+                    />
+                    {DEFAULTS[l].name}
+                  </label>
+                  {langs.includes(l) && (
+                    <Select
+                      value={faceOf(l)}
+                      onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
+                    >
+                      <SelectTrigger aria-label={DEFAULTS[l].name} />
+                      {/* the list opens outside this page's box, so it needs the variables too */}
+                      <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                        {CHOICES[l].map((face) => (
+                          <SelectItem key={face} value={face}>
+                            {face}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="theme__group" data-open={open === 'shape' || undefined}>
+            <span>{spacingT}</span>
+            <Slider
+              aria-label={spacingT}
+              min={0}
+              max={0.15}
+              step={0.01}
+              value={spacing ?? DEFAULTS[lang].spacing}
+              onValueChange={(v) => setSpacing(first(v))}
+            />
+            <span>{roughT}</span>
+            <ToggleGroup
+              aria-label={roughT}
+              className="row"
+              value={[String(rough)]}
+              onValueChange={([next]) => next !== undefined && setRough(Number(next) as 1 | 2 | 3)}
+            >
+              {['1', '2', '3'].map((n) => (
+                <Toggle key={n} value={n} size="sm">
+                  {n}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+            <span>{heightT}</span>
+            <Slider
+              aria-label={heightT}
+              min={38}
+              max={48}
+              value={height}
+              onValueChange={(v) => setHeight(first(v))}
+            />
+          </div>
         </div>
       </aside>
       <div className="theme__main">
@@ -413,31 +411,7 @@ export function ThemePanel({
               </p>
             ))}
           </div>
-          <Card>
-            <CardTitle>
-              {t('Weekend market')} <Badge>{t('badge:New')}</Badge>
-            </CardTitle>
-            <Input aria-label={t('Email')} placeholder="you@example.com" />
-            <div className="row">
-              <Checkbox defaultChecked aria-label={t('Remind me')} />
-              <Switch defaultChecked aria-label={t('Notify me')} />
-              <Button variant="primary">{t('Join')}</Button>
-              <Button>{t('Later')}</Button>
-            </div>
-          </Card>
-          <Card>
-            <Tabs defaultValue="all">
-              <TabsList aria-label={t('Orders')}>
-                <TabsTrigger value="all">{t('All')}</TabsTrigger>
-                <TabsTrigger value="sent">{t('Sent')}</TabsTrigger>
-              </TabsList>
-              <TabsContent value="all">{t('3 orders this week')}</TabsContent>
-              <TabsContent value="sent">{t('1 order on its way')}</TabsContent>
-            </Tabs>
-            <Progress value={60} aria-label={t('Packing')} />
-            <Slider defaultValue={40} aria-label={t('Volume')} />
-            <Textarea aria-label={t('Note')} placeholder={t('Leave a note')} />
-          </Card>
+          <ThemeSamples lang={lang} />
         </div>
         <h2>{outputT}</h2>
         {link && (

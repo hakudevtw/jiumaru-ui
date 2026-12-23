@@ -56,7 +56,7 @@ const zh = {
   groups: { forms: '表單', display: '顯示', navigation: '導覽', overlays: '彈出' },
   copy: '複製',
   copied: '已複製',
-  theme: '主題',
+  theme: '主題編輯器',
   light: '淺色',
   dark: '深色',
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 `:root` 覆寫即可；深色模式加上 `.dark`',
@@ -135,7 +135,7 @@ const en: Strings = {
   groups: { forms: 'Forms', display: 'Display', navigation: 'Navigation', overlays: 'Overlays' },
   copy: 'Copy',
   copied: 'Copied',
-  theme: 'Theme',
+  theme: 'Theme editor',
   light: 'Light',
   dark: 'Dark',
   themeText:
@@ -218,7 +218,7 @@ const ja: Strings = {
   },
   copy: 'コピー',
   copied: 'コピーしました',
-  theme: 'テーマ',
+  theme: 'テーマエディター',
   light: 'ライト',
   dark: 'ダーク',
   themeText:
@@ -297,7 +297,7 @@ const ko: Strings = {
   groups: { forms: '입력', display: '표시', navigation: '내비게이션', overlays: '오버레이' },
   copy: '복사',
   copied: '복사했습니다',
-  theme: '테마',
+  theme: '테마 편집기',
   light: '라이트',
   dark: '다크',
   themeText:

@@ -1,0 +1,123 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  CardTitle,
+  Checkbox,
+  Input,
+  Meter,
+  Progress,
+  Radio,
+  RadioGroup,
+  Slider,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from '@jiumaru-ui/react';
+import { say } from '../lib/demo-words';
+import type { Lang } from '../lib/i18n';
+
+/** Cards a real app might have, so a change of colour or face shows on most components. */
+export function ThemeSamples({ lang }: { lang: Lang }) {
+  const t = say(lang);
+  return (
+    <>
+      <Card>
+        <CardTitle>
+          {t('Weekend market')} <Badge>{t('badge:New')}</Badge>
+        </CardTitle>
+        <Input aria-label={t('Email')} placeholder="you@example.com" />
+        <div className="row">
+          <Checkbox defaultChecked aria-label={t('Remind me')} />
+          <Switch defaultChecked aria-label={t('Notify me')} />
+          <Button variant="primary">{t('Join')}</Button>
+          <Button>{t('Later')}</Button>
+        </div>
+      </Card>
+      <Card>
+        <Tabs defaultValue="all">
+          <TabsList aria-label={t('Orders')}>
+            <TabsTrigger value="all">{t('All')}</TabsTrigger>
+            <TabsTrigger value="sent">{t('Sent')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="all">{t('3 orders this week')}</TabsContent>
+          <TabsContent value="sent">{t('1 order on its way')}</TabsContent>
+        </Tabs>
+        <Progress value={60} aria-label={t('Packing')} />
+        <Slider defaultValue={40} aria-label={t('Volume')} />
+        <Textarea aria-label={t('Note')} placeholder={t('Leave a note')} />
+      </Card>
+      <Card>
+        <CardTitle>{t('Profile')}</CardTitle>
+        <div className="row">
+          <Avatar alt={t('Ming')} />
+          <Input aria-label={t('Display name')} defaultValue={t('Ming')} />
+        </div>
+        <RadioGroup defaultValue="week" aria-label={t('Profile')}>
+          <label className="row">
+            <Radio value="week" />
+            {t('Weekly digest')}
+          </label>
+          <label className="row">
+            <Radio value="day" />
+            {t('Daily digest')}
+          </label>
+        </RadioGroup>
+        <Button variant="primary">{t('Save changes')}</Button>
+      </Card>
+      <Card>
+        <CardTitle>{t('Stall list')}</CardTitle>
+        <Table aria-label={t('Stall list')}>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Stall')}</TableHead>
+              <TableHead>{t('Status')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {[
+              ['Postcards', 'Paid'],
+              ['Stickers', 'Paid'],
+              ['Tote bags', 'Waiting'],
+            ].map(([stall, status]) => (
+              <TableRow key={stall}>
+                <TableCell>{t(stall)}</TableCell>
+                <TableCell>{t(status)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <Meter label={t('Spots taken')} value={72} showValue />
+      </Card>
+      <Card>
+        <CardTitle>{t('Common questions')}</CardTitle>
+        <Accordion defaultValue={['rain']}>
+          <AccordionItem value="rain">
+            <AccordionTrigger>{t('What if it rains?')}</AccordionTrigger>
+            <AccordionContent>{t('We move indoors, next to the east gate.')}</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="dog">
+            <AccordionTrigger>{t('Can I bring my dog?')}</AccordionTrigger>
+            <AccordionContent>{t('Yes, on a lead.')}</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <Alert>{t('Doors close at 6pm')}</Alert>
+      </Card>
+    </>
+  );
+}
