@@ -2,6 +2,7 @@ import '@tegaki-ui/core/tokens.css';
 import '@tegaki-ui/core/input.css';
 import '@tegaki-ui/core/arrow.css';
 import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/selected.css';
 import '@tegaki-ui/core/dropdown-menu.css';
 import '@tegaki-ui/core/select.css';
 import '@tegaki-ui/core/combobox.css';

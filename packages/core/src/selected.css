@@ -1,1 +1,44 @@
-/* Framework-free. Only the --sk-selected variable above. */
+/*
+ * Framework-free. The highlighter, drawn under the lower half of the words so they stay readable.
+ * Yellow: the one you are on. Grey: hovered, reached by keyboard, or open. A yellow one has no hover.
+ */
+.sk-menu__item,
+.sk-nav__link,
+.sk-menubar__trigger,
+.sk-tabs__tab {
+  position: relative;
+  isolation: isolate;
+}
+.sk-menu__item::before,
+.sk-nav__link::before,
+.sk-menubar__trigger::before,
+.sk-tabs__tab::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 13px;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+.sk-menu__item[data-highlighted]::before,
+.sk-menu__item[data-popup-open]::before,
+.sk-nav__link[data-popup-open]::before,
+.sk-menubar__trigger[data-popup-open]::before {
+  opacity: var(--sk-hover-opacity);
+}
+@media (hover: hover) {
+  .sk-nav__link:hover::before,
+  .sk-menubar__trigger:hover::before,
+  .sk-tabs__tab:hover:not([data-disabled])::before {
+    opacity: var(--sk-hover-opacity);
+  }
+}
+.sk-nav__link.sk-nav__link[data-active]::before,
+.sk-tabs__tab.sk-tabs__tab[data-active]::before {
+  background: var(--sk-highlight);
+  opacity: var(--sk-highlight-opacity);
+}
