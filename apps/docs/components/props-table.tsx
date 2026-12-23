@@ -14,7 +14,7 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
   const url = baseUiUrl(slug);
   return (
     <>
-      <div className="props" tabIndex={0}>
+      <div className="props props--api" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -38,7 +38,7 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
                     </Fragment>
                   ))}
                 </td>
-                <td>{fallback && <code>{fallback}</code>}</td>
+                <td data-label={t.apiDefault}>{fallback && <code>{fallback}</code>}</td>
                 <td>{PROP_TEXT[name][lang]}</td>
               </tr>
             ))}
