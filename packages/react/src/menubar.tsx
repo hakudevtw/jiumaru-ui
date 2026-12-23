@@ -1,4 +1,5 @@
 import '@tegaki-ui/core/tokens.css';
+import '@tegaki-ui/core/selected.css';
 import '@tegaki-ui/core/menubar.css';
 import '@tegaki-ui/core/focus.css';
 import { Menubar as Base } from '@base-ui/react/menubar';
@@ -14,7 +15,12 @@ export function Menubar({ className, ...props }: Styled<ComponentProps<typeof Ba
 
 export function MenubarTrigger({
   className,
+  children,
   ...props
 }: Styled<ComponentProps<typeof Menu.Trigger>>) {
-  return <Menu.Trigger {...props} className={cx('sk-menubar__trigger', className)} />;
+  return (
+    <Menu.Trigger {...props} className={cx('sk-menubar__trigger', className)}>
+      {children}
+    </Menu.Trigger>
+  );
 }
