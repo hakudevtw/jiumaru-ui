@@ -1507,6 +1507,14 @@ html[lang='zh-Hant'] body {
     display: block;
   }
 }
+.frameworks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.frameworks a {
+  text-decoration: none;
+}
 /* the menu sheet reuses the sidebar's list */
 .sk-sheet .site-search {
   width: 100%;

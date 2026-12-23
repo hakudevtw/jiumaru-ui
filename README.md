@@ -30,7 +30,8 @@ pnpm check
 Tested from packed tarballs with React 19: Next.js and Vite work as they are.
 Astro, React Router and TanStack Start render on the server, where Node cannot
 load the CSS the components import. Add this to their Vite config
-(in Astro, under `vite`):
+(in Astro, under `vite`). The docs site has a page per framework under
+`/installation`:
 
 ```js
 export default defineConfig({

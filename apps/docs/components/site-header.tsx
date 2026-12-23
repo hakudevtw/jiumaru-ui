@@ -38,7 +38,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   };
   const Mode = dark ? MoonIcon : SunIcon;
   const sections = [
-    ['getting-started', t.start],
+    ['installation', t.start],
     ['components', t.components],
     ['icons', t.icons],
     ['theme', t.theme],

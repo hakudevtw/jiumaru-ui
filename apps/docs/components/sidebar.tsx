@@ -4,12 +4,17 @@ import { Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { COMPONENTS, GROUPS } from '../lib/components';
+import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 
 export function ComponentLinks({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
-  return GROUPS.map((group) => (
+  const guides = [
+    ['installation', t.start],
+    ['performance', GUIDE[lang].performance],
+  ];
+  const components = GROUPS.map((group) => (
     <div key={group}>
       <p>{t.groups[group]}</p>
       {COMPONENTS.filter((c) => c.group === group).map((c) => {
@@ -24,6 +29,24 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
       })}
     </div>
   ));
+  return (
+    <>
+      <div>
+        <p>{GUIDE[lang].guides}</p>
+        {guides.map(([section, label]) => {
+          const href = `/${lang}/${section}`;
+          return (
+            <span key={section}>
+              <Link href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+                {label}
+              </Link>
+            </span>
+          );
+        })}
+      </div>
+      {components}
+    </>
+  );
 }
 
 export function Sidebar({ lang }: { lang: Lang }) {

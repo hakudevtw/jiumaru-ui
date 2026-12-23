@@ -31,7 +31,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <h1>JIUMARU UI</h1>
             <p className="lead">{t.tagline}</p>
             <div className="home__actions">
-              <ButtonLink variant="primary" href={`/${lang}/getting-started`}>
+              <ButtonLink variant="primary" href={`/${lang}/installation`}>
                 {t.start}
                 <PlayIcon />
               </ButtonLink>
@@ -53,7 +53,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <section className="home__end">
           <h2>{t.principles}</h2>
           <p className="home__principles">{t.principlesText}</p>
-          <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
+          <ButtonLink variant="primary" size="lg" href={`/${lang}/installation`}>
             {t.start}
             <PlayIcon />
           </ButtonLink>
