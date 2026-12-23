@@ -1,4 +1,5 @@
 'use client';
+import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
   Badge,
@@ -205,6 +206,8 @@ export function ThemePanel({
 }) {
   const [colors, setColors] = useState(LIGHT);
   const [isDark, setDark] = useState(false);
+  // the colour whose value was just copied
+  const [copiedVar, setCopiedVar] = useState('');
   const [langs, setLangs] = useState<Lang[]>([lang]);
   // only the languages given another face than tokens.css gives them
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
@@ -302,17 +305,33 @@ export function ThemePanel({
           <span>{colorsT}</span>
           <div className="theme__colors">
             {Object.entries(colors).map(([k, v]) => (
-              <label key={k} className="theme__color">
-                <input
-                  type="color"
-                  value={v}
-                  onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
-                />
-                <span>
+              <div key={k} className="theme__color">
+                <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
+                  <input
+                    type="color"
+                    id={k}
+                    value={v}
+                    onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
+                  />
+                </span>
+                <label htmlFor={k}>
                   {COLOR_USE[k as keyof typeof LIGHT][lang]}
                   <code>{k}</code>
-                </span>
-              </label>
+                </label>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`${copiedVar === k ? copied : copy} ${tokens[k]}`}
+                  title={tokens[k]}
+                  onClick={async () => {
+                    await navigator.clipboard.writeText(tokens[k]);
+                    setCopiedVar(k);
+                    setTimeout(() => setCopiedVar(''), 1500);
+                  }}
+                >
+                  {copiedVar === k ? <CheckIcon /> : <CopyIcon />}
+                </Button>
+              </div>
             ))}
           </div>
           <span>{langsT}</span>
