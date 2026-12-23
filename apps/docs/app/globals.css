@@ -215,10 +215,10 @@ main {
 }
 /* anchors must land below the sticky header */
 .doc h2,
-.doc h3 {
+:where(.doc) h3 {
   scroll-margin-top: 76px;
 }
-.doc h3 {
+:where(.doc) h3 {
   margin-top: 28px;
   font-size: 15px;
 }
@@ -412,7 +412,7 @@ main {
   font-size: 22px;
   line-height: 1.4;
 }
-.doc h3 {
+:where(.doc) h3 {
   margin: 32px 0 8px;
   font-size: 17px;
   line-height: 1.5;
