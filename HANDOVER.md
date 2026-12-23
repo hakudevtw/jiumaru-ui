@@ -27,6 +27,8 @@
 | CI            | 每次傳到 GitHub 時，自動幫忙檢查有沒有改壞                                           |
 | placeholder   | 先暫時放著、等妳設計的東西                                                           |
 
+分給工程師做的事在[給工程師的交接](給工程師.md)。
+
 ## 建議的順序
 
 不用一次做完。每一步看到什麼就跟 Claude 說，或直接寫在這份文件裡。
@@ -153,7 +155,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] 哪些元件看起來不像妳的風格，或是不需要。
 - [x] 預設的主題：黑白、粗糙度 3，focus 用 `#6892ee`。
 - [x] 主題頁開放使用者自己調：六個顏色（含螢光筆）、各語言的字型、字距、粗糙度、控制項高度。不另外提供配好的配色。
-- [ ] 主題頁的調色盤要換成妳畫的（見[素材清單](給她的素材清單.md)）。
+- [ ] 主題頁的調色盤改用 OKLCH，由工程師處理（見[給工程師的交接](給工程師.md)）。
 - [x] 每個元件頁的「什麼時候用、什麼時候不用」是 Claude 先寫的，看看對不對（`apps/docs/lib/guidance.ts`）。
 
 ## 第 5 步：網站
@@ -171,13 +173,12 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 程式碼裡暫用的東西，畫面上看不出來；搜尋 `data-placeholder` 就找得到。換完一塊就把那個屬性刪掉。
 
-| `data-placeholder` | 現在是什麼                                                                    | 換的位置                                                            |
-| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `callout`          | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`     |
-| `sidebar`          | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`     |
-| `mobile-menu`      | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                                |
-| `theme-panel`      | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme`   |
-| `avatar-photo`     | Avatar 頁最上面的範例，只顯示名字首字；要換成妳的頭像圖並附 LINE 貼圖連結     | `apps/docs/components/playground.tsx`、`apps/docs/examples/avatar/` |
+| `data-placeholder` | 現在是什麼                                                                    | 換的位置                                                          |
+| ------------------ | ----------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `callout`          | 元件頁的「適合／不適合」提示框：一般 Card 框加勾、叉 icon，文字是 Claude 寫的 | `apps/docs/components/callout.tsx`、`apps/docs/lib/guidance.ts`   |
+| `sidebar`          | 純文字清單，間距由 Claude 暫定；分組、字級、選中狀態                          | `apps/docs/components/sidebar.tsx`、`globals.css` 的 `.sidebar`   |
+| `mobile-menu`      | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                              |
+| `theme-panel`      | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme` |
 
 另外 banner 還沒有。OG image 已放（`apps/docs/app/[lang]/opengraph-image.png`），公開時要在 `layout.tsx` 設 `metadataBase` 成正式網址，預覽圖才會出現。首頁 hero、favicon、左上角已放上吉祥物（`apps/docs/public/mascot.svg`、`mascot-head.svg`）。
 
@@ -203,7 +204,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] Drawer 頂端的拖曳小橫條：用分隔線加粗做的。
 - [ ] 紙紋：一張靜態的紙張紋理（規格書原本列的，還沒畫）。
 - [x] header 的 GitHub 連結：用開源圖示。公開前 repo 是私有的，沒被邀請的人點了會看到 404。
-- [ ] Avatar 範例的頭像圖（想順便宣傳妳的 LINE 貼圖，可以直接用貼圖的角色）。
+- [x] Avatar 範例的頭像圖：用吉祥物的頭（`apps/docs/public/mascot-avatar.svg`）。
 - [ ] 印章（Stamp）、迴紋針（PaperClip）：還是候選，想做的話要畫。
 - [ ] Stepper（步驟條）：想做的話，數字圓圈（未完成、目前、已完成）和連接線要畫。
 - [x] 捲軸（Scroll Area）的滑塊：用 Drawer 橫桿那條加粗的線，一直顯示。
