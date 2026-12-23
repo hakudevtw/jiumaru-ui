@@ -76,7 +76,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
       <p>
         <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
       </p>
-      <h2>{t.fonts}</h2>
+      <h2 id="fonts">{t.fonts}</h2>
       <p>{t.fontsText}</p>
       <div className="props">
         <table>
@@ -116,14 +116,14 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           {code(CHANGE_FONTS, 'css')}
         </li>
       </ol>
-      <h2>{t.ai}</h2>
+      <h2 id="ai">{t.ai}</h2>
       <p>
         {t.aiText}{' '}
         <a href="/llms.txt" target="_blank" rel="noreferrer">
           /llms.txt ↗
         </a>
       </p>
-      <h2>{t.limits}</h2>
+      <h2 id="limits">{t.limits}</h2>
       <ul>
         {t.limitList.map((item) => (
           <li key={item}>{item}</li>
