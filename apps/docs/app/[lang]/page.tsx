@@ -1,35 +1,11 @@
-import {
-  CalendarIcon,
-  HeartIcon,
-  HouseIcon,
-  MailIcon,
-  PigIcon,
-  RabbitIcon,
-  SearchIcon,
-  SmileIcon,
-  StarIcon,
-  ZapIcon,
-} from '@tegaki-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
 import { IconTrail } from '../../components/icon-trail';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
-
-const ICONS = [
-  HeartIcon,
-  StarIcon,
-  SmileIcon,
-  RabbitIcon,
-  PigIcon,
-  HouseIcon,
-  MailIcon,
-  CalendarIcon,
-  ZapIcon,
-  SearchIcon,
-];
 
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
@@ -61,18 +37,15 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </div>
       </IconTrail>
       <div className="home__body">
-        <section>
-          <HomeTry lang={lang} />
-          <Link href={`/${lang}/components`}>{t.allComponents}</Link>
-        </section>
-        <section>
-          <h2>{t.icons}</h2>
-          <div className="home__icons" aria-hidden="true">
-            {ICONS.map((Icon, i) => (
-              <Icon key={i} />
-            ))}
+        <section className="home__play">
+          <div>
+            <HomeTry lang={lang} />
+            <Link href={`/${lang}/components`}>{t.allComponents}</Link>
           </div>
-          <Link href={`/${lang}/icons`}>{t.allIcons}</Link>
+          <div>
+            <HomeIcons lang={lang} />
+            <Link href={`/${lang}/icons`}>{t.allIcons}</Link>
+          </div>
         </section>
         <section>
           <h2 data-placeholder="design-principles">{t.principles}</h2>
