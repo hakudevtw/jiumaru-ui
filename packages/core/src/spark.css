@@ -1,6 +1,6 @@
 /*
  * The three strokes that pop up over a hovered button. Mouse only.
- * DOM: span.sk-spark > i + i + i, inside a positioned .sk-btn or .sk-close
+ * DOM: span.sk-spark > i + i + i, inside a positioned .sk-btn, .sk-close or .sk-number__step
  */
 .sk-spark {
   position: absolute;
@@ -35,7 +35,13 @@
   scale: -1 1;
 }
 @media (hover: hover) {
-  :is(.sk-btn, .sk-close):hover:not(:disabled, [aria-disabled='true']) > .sk-spark > i {
+  :is(.sk-btn, .sk-close, .sk-number__step):hover:not(
+      :disabled,
+      [aria-disabled='true'],
+      [data-disabled]
+    )
+    > .sk-spark
+    > i {
     animation-name: sk-spark;
     animation-duration: 0.12s;
     animation-timing-function: ease-out;

@@ -1,29 +1,43 @@
 .sk-number__group {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  /* clear of the focus frame, which reaches 9px past the field */
+  gap: 12px;
 }
+/* room for four or five digits; set --sk-number-width for longer numbers */
 .sk-number .sk-input {
-  width: 96px;
+  width: var(--sk-number-width, 56px);
 }
 .sk-number .sk-input__control {
   text-align: center;
 }
 .sk-number__step {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   color: var(--sk-ink);
   font-size: 18px;
   cursor: pointer;
 }
-.sk-number__step:hover:not([data-disabled]) {
-  background: var(--sk-fill);
+.sk-number__step:active:not([data-disabled]) {
+  transform: translate(1px, 2px);
+}
+/* on the outer side of each, away from the field */
+.sk-number__step > .sk-spark {
+  top: -4px;
+  right: -8px;
+  width: 16px;
+  height: 12px;
+}
+.sk-number__step:first-child > .sk-spark {
+  right: auto;
+  left: -8px;
+  scale: -1 1;
 }
 .sk-number__step:focus-visible {
   outline: 2px solid var(--sk-focus);

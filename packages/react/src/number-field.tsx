@@ -3,9 +3,12 @@ import '@tegaki-ui/core/input.css';
 import '@tegaki-ui/core/button.css';
 import '@tegaki-ui/core/focus.css';
 import '@tegaki-ui/core/number-field.css';
+import '@tegaki-ui/core/spark.css';
 import { NumberField as Base } from '@base-ui/react/number-field';
 import { MinusIcon, PlusIcon } from '@tegaki-ui/icons';
 import type { ComponentProps } from 'react';
+import { Spark } from './spark';
+
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
@@ -29,12 +32,14 @@ export function NumberField({
     <Base.Root {...props} className={cx('sk-number', className)}>
       <Base.Group className="sk-number__group">
         <Base.Decrement className="sk-number__step" aria-label={decrementLabel}>
+          <Spark />
           <MinusIcon />
         </Base.Decrement>
         <span className="sk-input" data-rough={rough}>
           <Base.Input className="sk-input__control" aria-label={ariaLabel} />
         </span>
         <Base.Increment className="sk-number__step" aria-label={incrementLabel}>
+          <Spark />
           <PlusIcon />
         </Base.Increment>
       </Base.Group>
