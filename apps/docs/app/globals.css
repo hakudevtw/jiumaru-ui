@@ -472,6 +472,9 @@ main {
   top: calc(var(--mascot) * 0.6 - var(--lift));
   left: 0;
   right: 0;
+  /* only as wide as the words: the mascot reacts to the pointer on them, not beside them */
+  width: fit-content;
+  margin-inline: auto;
   text-align: center;
 }
 .hero h1 {
@@ -523,16 +526,16 @@ main {
   transform: scaleY(0);
   transform-origin: 700px 712px;
 }
-.hero__stage:hover .mascot__mouth {
+.hero__stage:has(.hero__words:hover) .mascot__mouth {
   transform: scaleY(0.5);
 }
-.hero__stage:hover .mascot__brows {
+.hero__stage:has(.hero__words:hover) .mascot__brows {
   transform: translateY(-30px);
 }
-.hero__stage:hover .mascot__upper {
+.hero__stage:has(.hero__words:hover) .mascot__upper {
   transform: translateY(-7px);
 }
-.hero__stage:hover .mascot__lower {
+.hero__stage:has(.hero__words:hover) .mascot__lower {
   transform: translateY(22px);
 }
 @media (prefers-reduced-motion: reduce) {
