@@ -84,6 +84,22 @@ function Buttons({ lang }: { lang: Lang }) {
   );
 }
 
+/** The same stops as on the Progress page, one after another. */
+const STOPS = [0, 25, 60, 100];
+
+/** Fills up by itself, then starts again from empty. */
+function Uploading({ label }: { label: string }) {
+  const [step, setStep] = useState(2);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => setStep((now) => now + 1), 1500);
+    return () => clearInterval(timer);
+  }, []);
+  // a new key each round, so it empties at once instead of sliding back
+  const round = Math.floor(step / STOPS.length);
+  return <Progress key={round} value={STOPS[step % STOPS.length]} aria-label={label} />;
+}
+
 /** Components to play with on the home page. */
 export function HomeTry({ lang }: { lang: Lang }) {
   const [value, setValue] = useState(60);
@@ -139,9 +155,9 @@ export function HomeTry({ lang }: { lang: Lang }) {
         <Slider
           value={value}
           onValueChange={(next) => setValue(typeof next === 'number' ? next : next[0])}
-          aria-label={w('Upload')}
+          aria-label={w('Volume')}
         />
-        <Progress value={value} aria-label={w('Upload')} />
+        <Uploading label={w('Upload')} />
       </div>
       <Collapsible>
         <CollapsibleTrigger>{w('Order #4189')}</CollapsibleTrigger>
