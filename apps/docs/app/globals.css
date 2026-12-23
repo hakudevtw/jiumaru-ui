@@ -421,7 +421,8 @@ main {
 .doc h2 + section > h3 {
   margin-top: 8px;
 }
-.doc p {
+/* no weight of its own, or it would push the components apart in the previews */
+:where(.doc) p {
   margin: 0 0 12px;
 }
 .doc .lead {
