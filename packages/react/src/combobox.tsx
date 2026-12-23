@@ -20,6 +20,8 @@ type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type ComboboxInputProps = Styled<ComponentProps<typeof Base.Input>> & {
   rough?: 1 | 2 | 3;
+  /** The arrow that opens the list. Leave it out for a plain search box. */
+  showTrigger?: boolean;
   /** Names the button that opens the list. */
   triggerLabel?: string;
 };
@@ -27,15 +29,18 @@ export type ComboboxInputProps = Styled<ComponentProps<typeof Base.Input>> & {
 export function ComboboxInput({
   rough,
   className,
+  showTrigger = true,
   triggerLabel = 'Open',
   ...props
 }: ComboboxInputProps) {
   return (
     <Base.InputGroup data-rough={rough} className={cx('sk-input', 'sk-combobox', className)}>
       <Base.Input {...props} className="sk-input__control" />
-      <Base.Trigger className="sk-combobox__trigger" aria-label={triggerLabel}>
-        <Arrow />
-      </Base.Trigger>
+      {showTrigger && (
+        <Base.Trigger className="sk-combobox__trigger" aria-label={triggerLabel}>
+          <Arrow />
+        </Base.Trigger>
+      )}
     </Base.InputGroup>
   );
 }
