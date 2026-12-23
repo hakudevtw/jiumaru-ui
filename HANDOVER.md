@@ -142,7 +142,8 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] **Select 打開時**：箭頭是整個轉 180°，陰影換成妳畫的朝上版。本體轉過去和朝上版幾乎一樣，維持現在的做法。
 - [x] **尺寸**：按鈕高度、字級、卡片內距、表單間距可以用 CSS 變數改（`packages/core/src/tokens.css`）。改太多線條會變形；主題頁的控制項高度維持 38～48px。
 - [x] **字型**：中文 LXGW WenKai Mono TC、日文 Klee One、英文 Shantell Sans；字距中文 0.05em、日文 0.02em。日、英文確認可以。
-- [ ] **文件站的中文內文**改用非等寬的 LXGW WenKai TC 了（元件仍是 Mono），這樣可以嗎？
+- [x] **Number Field**：focus 框只包數字，− 和 + 是旁邊獨立的按鈕。
+- [x] **文件站的中文內文**：用非等寬的 LXGW WenKai TC（元件仍是 Mono）。
 - [ ] **日文、英文的文案**：網站上的翻譯順不順（`apps/docs/lib/`）。
 - [ ] **示範元件的中日韓文字**（每個元件頁最上面那一個）：用詞自不自然。
 - [ ] **韓文**：字型 Gaegu（字面偏小，已放大）、字距不加，確認可以。韓文文案是 Claude 翻的、沒有人校過，公開前請懂韓文的人看一次。
