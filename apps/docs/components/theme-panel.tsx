@@ -4,6 +4,10 @@ import Link from 'next/link';
 import {
   Button,
   Checkbox,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
   Select,
   SelectContent,
   SelectItem,
@@ -135,7 +139,7 @@ const SELECTOR: Record<Lang, string> = {
   ja: "[lang|='ja']",
   ko: "[lang|='ko']",
 };
-// below the preview: only what changes with the settings, the rest is on the installation page
+// the code dialog: only what changes with the settings, the rest is on the installation page
 const OUTPUT = {
   'zh-Hant': [
     '語言與字型',
@@ -143,6 +147,9 @@ const OUTPUT = {
     '把字型貼到 `<head>`',
     '把這段加進你的 CSS',
     '還沒裝套件？看開始使用',
+    '取得程式碼',
+    '字型',
+    '關閉',
   ],
   en: [
     'Languages and fonts',
@@ -150,6 +157,9 @@ const OUTPUT = {
     'Paste the fonts into `<head>`',
     'Add this to your CSS',
     'Not installed yet? Getting started',
+    'Get code',
+    'Fonts',
+    'Close',
   ],
   ja: [
     '言語とフォント',
@@ -157,6 +167,9 @@ const OUTPUT = {
     'フォントを `<head>` に貼る',
     'この CSS を追加する',
     'まだインストールしていなければ「はじめに」へ',
+    'コードを取得',
+    'フォント',
+    '閉じる',
   ],
   ko: [
     '언어와 글꼴',
@@ -164,6 +177,9 @@ const OUTPUT = {
     '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
     '아직 설치하지 않았다면 시작하기 보기',
+    '코드 받기',
+    '글꼴',
+    '닫기',
   ],
 };
 const HEIGHT = 41;
@@ -208,7 +224,7 @@ export function ThemePanel({
   const [height, setHeight] = useState(HEIGHT);
   const [colorsT, spacingT, roughT, heightT, resetT, previewT, shapeT] = TEXT[lang];
 
-  const [langsT, outputT, linkT, cssT, installT] = OUTPUT[lang];
+  const [langsT, outputT, linkT, cssT, installT, getT, fontsT, closeT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   const tracking = spacing !== null && {
     '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal',
@@ -281,19 +297,40 @@ export function ThemePanel({
           </Button>
         </div>
         <div className="playground__controls theme__dock">
-          {/* narrow screens only */}
-          <ToggleGroup
-            aria-label={title}
-            className="theme__tabs"
-            value={[open]}
-            onValueChange={([next]) => setOpen(next ?? '')}
-          >
-            {[colorsT, langsT, shapeT].map((name, i) => (
-              <Toggle key={name} value={GROUPS[i]} size="sm">
-                {name}
-              </Toggle>
-            ))}
-          </ToggleGroup>
+          <div className="theme__bar">
+            {/* narrow screens only */}
+            <ToggleGroup
+              aria-label={title}
+              className="theme__tabs"
+              value={[open]}
+              onValueChange={([next]) => setOpen(next ?? '')}
+            >
+              {[colorsT, fontsT, shapeT].map((name, i) => (
+                <Toggle key={name} value={GROUPS[i]} size="sm">
+                  {name}
+                </Toggle>
+              ))}
+            </ToggleGroup>
+            <Dialog>
+              <DialogTrigger render={<Button variant="primary" size="sm" />}>{getT}</DialogTrigger>
+              <DialogContent className="theme__code" closeLabel={closeT}>
+                <DialogTitle>{outputT}</DialogTitle>
+                {link && (
+                  <>
+                    <p>
+                      <InlineCode text={linkT} />
+                    </p>
+                    <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+                  </>
+                )}
+                <p>{cssT}</p>
+                <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                <p>
+                  <Link href={`/${lang}/installation`}>{installT} →</Link>
+                </p>
+              </DialogContent>
+            </Dialog>
+          </div>
           <div className="theme__group" data-open={open === 'colors' || undefined}>
             <span>{colorsT}</span>
             <div className="theme__colors">
@@ -413,20 +450,6 @@ export function ThemePanel({
           </div>
           <ThemeSamples lang={lang} />
         </div>
-        <h2>{outputT}</h2>
-        {link && (
-          <>
-            <p>
-              <InlineCode text={linkT} />
-            </p>
-            <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-          </>
-        )}
-        <p>{cssT}</p>
-        <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-        <p>
-          <Link href={`/${lang}/installation`}>{installT} →</Link>
-        </p>
       </div>
     </div>
   );
