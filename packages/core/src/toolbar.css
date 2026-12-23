@@ -7,3 +7,27 @@
 .sk-toolbar > .sk-sep[data-orientation='vertical'] {
   height: 32px;
 }
+/* a light grey behind an outline button, in the button's own shape, instead of the strokes;
+   a pressed one is the full grey */
+.sk-toolbar .sk-btn--outline:hover:not(:disabled, [aria-disabled='true'])::before {
+  content: '';
+  opacity: 0.5;
+}
+.sk-toolbar .sk-spark {
+  display: none;
+}
+.sk-toolbar .sk-btn--outline {
+  --f-l: var(--sk-paper-l);
+  --f-m: var(--sk-paper-m);
+  --f-r: var(--sk-paper-r);
+}
+.sk-toolbar .sk-btn--outline.sk-btn--sm {
+  --f-l: var(--sk-paper-sm-l);
+  --f-m: var(--sk-paper-sm-m);
+  --f-r: var(--sk-paper-sm-r);
+}
+.sk-toolbar .sk-btn--outline.sk-btn--lg {
+  --f-l: var(--sk-paper-lg-l);
+  --f-m: var(--sk-paper-lg-m);
+  --f-r: var(--sk-paper-lg-r);
+}
