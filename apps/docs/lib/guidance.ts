@@ -208,10 +208,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '화면의 대상에 자주 쓰는 도구',
     },
     avoid: {
-      'zh-Hant': '只有兩三個按鈕時用 Button Group',
-      en: 'Use Button Group for two or three buttons',
-      ja: '2〜3 個なら Button Group',
-      ko: '버튼이 두세 개면 Button Group을 사용합니다',
+      'zh-Hant': '只有一組開關時用 Toggle Group，只有一組動作時用 Button Group',
+      en: 'Use Toggle Group for one set of toggles, Button Group for one set of actions',
+      ja: 'オン／オフが 1 組だけなら Toggle Group、操作が 1 組だけなら Button Group',
+      ko: '토글 한 묶음에는 Toggle Group, 동작 한 묶음에는 Button Group을 사용합니다',
     },
   },
   'scroll-area': {
