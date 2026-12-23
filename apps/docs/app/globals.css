@@ -887,7 +887,11 @@ a.scroll-hint {
 .page h1 {
   margin: 8px 0 4px;
   font-size: 32px;
-  line-height: 1.3;
+  line-height: 1.5;
+}
+/* no lead line follows here, so the title keeps its own distance */
+.page h1 {
+  margin-bottom: 28px;
 }
 .doc h2,
 .page h2 {
@@ -1006,7 +1010,7 @@ html[lang='zh-Hant'] body {
 }
 .steps > li {
   position: relative;
-  padding: 0 0 12px 46px;
+  padding: 0 0 28px 46px;
   counter-increment: step;
 }
 .steps > li::before {
@@ -1030,9 +1034,13 @@ html[lang='zh-Hant'] body {
   left: 14px;
   border-left: 1px solid color-mix(in srgb, var(--sk-ink) 14%, transparent);
 }
+/* a step's name is a title: the title face, a size up from the text under it */
 .steps strong {
   display: block;
   margin-bottom: 8px;
+  font-family: var(--sk-font-heading, var(--sk-font));
+  font-size: calc(20px * var(--sk-heading-scale, 1));
+  line-height: 28px;
 }
 .sk-menu__item[aria-current] {
   font-weight: 700;
