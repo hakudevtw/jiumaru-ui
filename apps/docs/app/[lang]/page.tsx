@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
     <main className="home">
       <IconTrail>
         <div className="hero">
-          <div>
+          <div className="hero__words">
             <h1>TEGAKI-UI</h1>
             <p className="lead">{t.tagline}</p>
             <div className="home__actions">
