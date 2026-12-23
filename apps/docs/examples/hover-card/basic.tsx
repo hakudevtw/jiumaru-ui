@@ -7,7 +7,7 @@ export default function Example() {
       <HoverCardTrigger href="#">Hover over Ming</HoverCardTrigger>
       <HoverCardContent>
         <div style={{ display: 'flex', gap: 12 }}>
-          <Avatar alt="Ming" />
+          <Avatar src="/mascot-avatar.svg" alt="Ming" />
           <div>
             <strong>Ming</strong>
             <div>Has a stall in the park on weekends</div>

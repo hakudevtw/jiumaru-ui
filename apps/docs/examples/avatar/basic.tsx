@@ -4,7 +4,7 @@ import { Avatar } from '@tegaki-ui/react';
 export default function Example() {
   return (
     <div className="row">
-      <Avatar alt="Ming" />
+      <Avatar src="/mascot-avatar.svg" alt="Ming" />
       <Avatar alt="Hana" />
     </div>
   );
