@@ -4,7 +4,6 @@
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
 All rights reserved, no commercial use: see [LICENSE](LICENSE).
-協作與待確認事項：[給設計師.md](給設計師.md)。
 
 | Path             | What                                                         |
 | ---------------- | ------------------------------------------------------------ |
@@ -23,7 +22,22 @@ pnpm docs:dev
 pnpm storybook
 pnpm test
 pnpm check
+pnpm build:standalone   # one jiumaru.js and jiumaru.css, after build
+pnpm build:registry     # shadcn registry, after build
 ```
+
+## Documents
+
+| File                                           | For                                        |
+| ---------------------------------------------- | ------------------------------------------ |
+| [給設計師.md](給設計師.md)                     | What waits for the designer                |
+| [給工程師.md](給工程師.md)                     | What waits for the engineer                |
+| [docs/打包與安裝.md](docs/打包與安裝.md)       | Single file, shadcn command, AI assistants |
+| [docs/已決定.md](docs/已決定.md)               | Settled questions                          |
+| [docs/授權草稿.md](docs/授權草稿.md)           | License draft, not in effect               |
+| [docs/之後的想法.md](docs/之後的想法.md)       | Ideas for later                            |
+| [docs/文件站研究.md](docs/文件站研究.md)       | What makes component docs readable         |
+| [docs/icon-檢查清單.md](docs/icon-檢查清單.md) | The designer's icon review                 |
 
 ## Using the packages in another app
 
@@ -37,4 +51,13 @@ load the CSS the components import. Add this to their Vite config
 export default defineConfig({
   ssr: { noExternal: [/^@jiumaru-ui\//] },
 });
+```
+
+## AI assistants
+
+The docs site serves `/llms.txt`, and each component page has a button that copies it as Markdown.
+With `pnpm storybook` running, Storybook also serves an MCP server:
+
+```bash
+claude mcp add --transport http jiumaru-storybook http://localhost:6006/mcp
 ```
