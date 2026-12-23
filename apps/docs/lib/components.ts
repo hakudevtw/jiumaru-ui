@@ -16,10 +16,10 @@ export const COMPONENTS: Component[] = [
     name: 'Button',
     group: 'forms',
     text: {
-      'zh-Hant': '按鈕，六種樣式、三種大小、載入中。',
-      en: 'Six looks, three sizes, and a loading state.',
-      ja: '6 種類の見た目、3 サイズ、読み込み中の状態。',
-      ko: '여섯 가지 스타일, 세 가지 크기, 로딩 상태.',
+      'zh-Hant': '按鈕，六種樣式、三種大小、載入中',
+      en: 'Six looks, three sizes, and a loading state',
+      ja: '6 種類の見た目、3 サイズ、読み込み中の状態',
+      ko: '여섯 가지 스타일, 세 가지 크기, 로딩 상태',
     },
   },
   {
@@ -27,10 +27,10 @@ export const COMPONENTS: Component[] = [
     name: 'Field / Form',
     group: 'forms',
     text: {
-      'zh-Hant': '表單欄位、說明與錯誤訊息。',
-      en: 'Fields with labels, help text and errors.',
-      ja: 'ラベル、説明、エラーを持つ入力欄。',
-      ko: '레이블, 도움말, 오류 메시지가 있는 입력 항목.',
+      'zh-Hant': '表單欄位、說明與錯誤訊息',
+      en: 'Fields with labels, help text and errors',
+      ja: 'ラベル、説明、エラーを持つ入力欄',
+      ko: '레이블, 도움말, 오류 메시지가 있는 입력 항목',
     },
   },
   {
@@ -38,10 +38,10 @@ export const COMPONENTS: Component[] = [
     name: 'Input',
     group: 'forms',
     text: {
-      'zh-Hant': '單行輸入框。',
-      en: 'A single line of text.',
-      ja: '1 行の入力欄。',
-      ko: '한 줄 입력란.',
+      'zh-Hant': '單行輸入框',
+      en: 'A single line of text',
+      ja: '1 行の入力欄',
+      ko: '한 줄 입력란',
     },
   },
   {
@@ -49,10 +49,10 @@ export const COMPONENTS: Component[] = [
     name: 'Textarea',
     group: 'forms',
     text: {
-      'zh-Hant': '多行輸入框，隨內容長高。',
-      en: 'Multi-line text that grows as you type.',
-      ja: '入力に合わせて伸びる複数行の入力欄。',
-      ko: '내용에 따라 늘어나는 여러 줄 입력란.',
+      'zh-Hant': '多行輸入框，隨內容長高',
+      en: 'Multi-line text that grows as you type',
+      ja: '入力に合わせて伸びる複数行の入力欄',
+      ko: '내용에 따라 늘어나는 여러 줄 입력란',
     },
   },
   {
@@ -60,10 +60,10 @@ export const COMPONENTS: Component[] = [
     name: 'Select',
     group: 'forms',
     text: {
-      'zh-Hant': '下拉單選。',
-      en: 'Pick one from a list.',
-      ja: 'リストから 1 つ選ぶ。',
-      ko: '목록에서 하나를 고릅니다.',
+      'zh-Hant': '下拉單選',
+      en: 'Pick one from a list',
+      ja: 'リストから 1 つ選ぶ',
+      ko: '목록에서 하나를 고릅니다',
     },
   },
   {
@@ -71,10 +71,10 @@ export const COMPONENTS: Component[] = [
     name: 'Combobox',
     group: 'forms',
     text: {
-      'zh-Hant': '可以打字搜尋的下拉選單。',
-      en: 'A list you can search by typing.',
-      ja: '入力して絞り込めるリスト。',
-      ko: '입력해서 검색할 수 있는 목록.',
+      'zh-Hant': '可以打字搜尋的下拉選單',
+      en: 'A list you can search by typing',
+      ja: '入力して絞り込めるリスト',
+      ko: '입력해서 검색할 수 있는 목록',
     },
   },
   {
@@ -82,10 +82,10 @@ export const COMPONENTS: Component[] = [
     name: 'Checkbox',
     group: 'forms',
     text: {
-      'zh-Hant': '勾選框，含部分勾選。',
-      en: 'On, off, or partly on.',
-      ja: 'オン、オフ、一部選択。',
-      ko: '선택, 해제, 일부 선택.',
+      'zh-Hant': '勾選框，含部分勾選',
+      en: 'On, off, or partly on',
+      ja: 'オン、オフ、一部選択',
+      ko: '선택, 해제, 일부 선택',
     },
   },
   {
@@ -93,10 +93,10 @@ export const COMPONENTS: Component[] = [
     name: 'Radio',
     group: 'forms',
     text: {
-      'zh-Hant': '單選鈕。',
-      en: 'One choice out of a few.',
-      ja: '少数の選択肢から 1 つ。',
-      ko: '몇 가지 중 하나를 고릅니다.',
+      'zh-Hant': '單選鈕',
+      en: 'One choice out of a few',
+      ja: '少数の選択肢から 1 つ',
+      ko: '몇 가지 중 하나를 고릅니다',
     },
   },
   {
@@ -104,10 +104,10 @@ export const COMPONENTS: Component[] = [
     name: 'Switch',
     group: 'forms',
     text: {
-      'zh-Hant': '開關。',
-      en: 'Turns one setting on or off.',
-      ja: '設定のオン・オフ。',
-      ko: '설정 하나를 켜거나 끕니다.',
+      'zh-Hant': '開關',
+      en: 'Turns one setting on or off',
+      ja: '設定のオン・オフ',
+      ko: '설정 하나를 켜거나 끕니다',
     },
   },
   {
@@ -115,10 +115,10 @@ export const COMPONENTS: Component[] = [
     name: 'Slider',
     group: 'forms',
     text: {
-      'zh-Hant': '單頭或雙頭滑桿。',
-      en: 'One thumb, or two for a range.',
-      ja: '1 つまみ、または範囲指定の 2 つまみ。',
-      ko: '손잡이 하나, 범위를 고를 때는 두 개.',
+      'zh-Hant': '單頭或雙頭滑桿',
+      en: 'One thumb, or two for a range',
+      ja: '1 つまみ、または範囲指定の 2 つまみ',
+      ko: '손잡이 하나, 범위를 고를 때는 두 개',
     },
   },
   {
@@ -126,10 +126,10 @@ export const COMPONENTS: Component[] = [
     name: 'Toggle',
     group: 'forms',
     text: {
-      'zh-Hant': '按下去會停住的按鈕。',
-      en: 'Buttons that stay pressed.',
-      ja: '押した状態を保つボタン。',
-      ko: '누른 상태가 유지되는 버튼.',
+      'zh-Hant': '按下去會停住的按鈕',
+      en: 'Buttons that stay pressed',
+      ja: '押した状態を保つボタン',
+      ko: '누른 상태가 유지되는 버튼',
     },
   },
   {
@@ -137,10 +137,10 @@ export const COMPONENTS: Component[] = [
     name: 'Card',
     group: 'display',
     text: {
-      'zh-Hant': '手繪外框的卡片。',
-      en: 'A hand-drawn frame for content.',
-      ja: '手描きの枠のカード。',
-      ko: '내용을 담는 손그림 테두리.',
+      'zh-Hant': '手繪外框的卡片',
+      en: 'A hand-drawn frame for content',
+      ja: '手描きの枠のカード',
+      ko: '내용을 담는 손그림 테두리',
     },
   },
   {
@@ -148,10 +148,10 @@ export const COMPONENTS: Component[] = [
     name: 'Sticky Note',
     group: 'display',
     text: {
-      'zh-Hant': '便利貼。',
-      en: 'A note with a folded corner.',
-      ja: '角が折れた付箋。',
-      ko: '모서리가 접힌 메모지.',
+      'zh-Hant': '便利貼',
+      en: 'A note with a folded corner',
+      ja: '角が折れた付箋',
+      ko: '모서리가 접힌 메모지',
     },
   },
   {
@@ -159,10 +159,10 @@ export const COMPONENTS: Component[] = [
     name: 'Tape',
     group: 'display',
     text: {
-      'zh-Hant': '貼在任何元件上的膠帶。',
-      en: 'Tape to stick on anything.',
-      ja: 'どこにでも貼れるテープ。',
-      ko: '어디에나 붙일 수 있는 테이프.',
+      'zh-Hant': '貼在任何元件上的膠帶',
+      en: 'Tape to stick on anything',
+      ja: 'どこにでも貼れるテープ',
+      ko: '어디에나 붙일 수 있는 테이프',
     },
   },
   {
@@ -170,10 +170,10 @@ export const COMPONENTS: Component[] = [
     name: 'Badge',
     group: 'display',
     text: {
-      'zh-Hant': '標籤。',
-      en: 'A small tag.',
-      ja: '小さなタグ。',
-      ko: '작은 태그.',
+      'zh-Hant': '標籤',
+      en: 'A small tag',
+      ja: '小さなタグ',
+      ko: '작은 태그',
     },
   },
   {
@@ -181,10 +181,10 @@ export const COMPONENTS: Component[] = [
     name: 'Avatar',
     group: 'display',
     text: {
-      'zh-Hant': '頭像。',
-      en: 'A picture or an initial.',
-      ja: '画像またはイニシャル。',
-      ko: '사진 또는 이름 첫 글자.',
+      'zh-Hant': '頭像',
+      en: 'A picture or an initial',
+      ja: '画像またはイニシャル',
+      ko: '사진 또는 이름 첫 글자',
     },
   },
   {
@@ -192,10 +192,10 @@ export const COMPONENTS: Component[] = [
     name: 'Separator',
     group: 'display',
     text: {
-      'zh-Hant': '分隔線：實線、虛線、點線。',
-      en: 'Solid, dashed or dotted lines.',
-      ja: '実線、破線、点線の区切り。',
-      ko: '실선, 파선, 점선.',
+      'zh-Hant': '分隔線：實線、虛線、點線',
+      en: 'Solid, dashed or dotted lines',
+      ja: '実線、破線、点線の区切り',
+      ko: '실선, 파선, 점선',
     },
   },
   {
@@ -203,10 +203,10 @@ export const COMPONENTS: Component[] = [
     name: 'Skeleton',
     group: 'display',
     text: {
-      'zh-Hant': '載入中的佔位塊。',
-      en: 'A placeholder while loading.',
-      ja: '読み込み中のプレースホルダー。',
-      ko: '로딩 중에 보이는 자리 표시.',
+      'zh-Hant': '載入中的佔位塊',
+      en: 'A placeholder while loading',
+      ja: '読み込み中のプレースホルダー',
+      ko: '로딩 중에 보이는 자리 표시',
     },
   },
   {
@@ -214,10 +214,10 @@ export const COMPONENTS: Component[] = [
     name: 'Progress',
     group: 'display',
     text: {
-      'zh-Hant': '進度條。',
-      en: 'How far along something is.',
-      ja: '進み具合を表示する。',
-      ko: '작업이 얼마나 진행됐는지 보여 줍니다.',
+      'zh-Hant': '進度條',
+      en: 'How far along something is',
+      ja: '進み具合を表示する',
+      ko: '작업이 얼마나 진행됐는지 보여 줍니다',
     },
   },
   {
@@ -225,10 +225,10 @@ export const COMPONENTS: Component[] = [
     name: 'Table',
     group: 'display',
     text: {
-      'zh-Hant': '表格，太寬時在框內捲動。',
-      en: 'Scrolls inside its frame when wide.',
-      ja: '幅が広いときは枠内でスクロール。',
-      ko: '넓으면 테두리 안에서 스크롤됩니다.',
+      'zh-Hant': '表格，太寬時在框內捲動',
+      en: 'Scrolls inside its frame when wide',
+      ja: '幅が広いときは枠内でスクロール',
+      ko: '넓으면 테두리 안에서 스크롤됩니다',
     },
   },
   {
@@ -236,10 +236,10 @@ export const COMPONENTS: Component[] = [
     name: 'Tabs',
     group: 'navigation',
     text: {
-      'zh-Hant': '頁籤，選中的用螢光筆標示。',
-      en: 'The active tab is marked with a highlighter.',
-      ja: '選択中のタブは蛍光ペンで示す。',
-      ko: '현재 탭은 형광펜으로 표시됩니다.',
+      'zh-Hant': '頁籤，選中的用螢光筆標示',
+      en: 'The active tab is marked with a highlighter',
+      ja: '選択中のタブは蛍光ペンで示す',
+      ko: '현재 탭은 형광펜으로 표시됩니다',
     },
   },
   {
@@ -247,10 +247,10 @@ export const COMPONENTS: Component[] = [
     name: 'Accordion',
     group: 'navigation',
     text: {
-      'zh-Hant': '可展開的段落。',
-      en: 'Sections that open and close.',
-      ja: '開閉できるセクション。',
-      ko: '열고 닫는 섹션.',
+      'zh-Hant': '可展開的段落',
+      en: 'Sections that open and close',
+      ja: '開閉できるセクション',
+      ko: '열고 닫는 섹션',
     },
   },
   {
@@ -258,10 +258,10 @@ export const COMPONENTS: Component[] = [
     name: 'Breadcrumb',
     group: 'navigation',
     text: {
-      'zh-Hant': '目前位置。',
-      en: 'Where you are.',
-      ja: '現在位置の表示。',
-      ko: '지금 있는 위치.',
+      'zh-Hant': '目前位置',
+      en: 'Where you are',
+      ja: '現在位置の表示',
+      ko: '지금 있는 위치',
     },
   },
   {
@@ -269,10 +269,10 @@ export const COMPONENTS: Component[] = [
     name: 'Pagination',
     group: 'navigation',
     text: {
-      'zh-Hant': '分頁。',
-      en: 'Move between pages.',
-      ja: 'ページの移動。',
-      ko: '페이지 사이를 이동합니다.',
+      'zh-Hant': '分頁',
+      en: 'Move between pages',
+      ja: 'ページの移動',
+      ko: '페이지 사이를 이동합니다',
     },
   },
   {
@@ -280,10 +280,10 @@ export const COMPONENTS: Component[] = [
     name: 'Dialog',
     group: 'overlays',
     text: {
-      'zh-Hant': '對話框。',
-      en: 'A window over the page.',
-      ja: 'ページの上に開くウィンドウ。',
-      ko: '화면 위에 뜨는 창.',
+      'zh-Hant': '對話框',
+      en: 'A window over the page',
+      ja: 'ページの上に開くウィンドウ',
+      ko: '화면 위에 뜨는 창',
     },
   },
   {
@@ -291,10 +291,10 @@ export const COMPONENTS: Component[] = [
     name: 'Alert Dialog',
     group: 'overlays',
     text: {
-      'zh-Hant': '需要確認的對話框。',
-      en: 'Asks before something irreversible.',
-      ja: '取り消せない操作の前の確認。',
-      ko: '되돌릴 수 없는 작업 전에 확인합니다.',
+      'zh-Hant': '需要確認的對話框',
+      en: 'Asks before something irreversible',
+      ja: '取り消せない操作の前の確認',
+      ko: '되돌릴 수 없는 작업 전에 확인합니다',
     },
   },
   {
@@ -302,10 +302,10 @@ export const COMPONENTS: Component[] = [
     name: 'Sheet',
     group: 'overlays',
     text: {
-      'zh-Hant': '從左右滑出的面板。',
-      en: 'A panel from the left or right.',
-      ja: '左右から出るパネル。',
-      ko: '왼쪽이나 오른쪽에서 나오는 패널.',
+      'zh-Hant': '從左右滑出的面板',
+      en: 'A panel from the left or right',
+      ja: '左右から出るパネル',
+      ko: '왼쪽이나 오른쪽에서 나오는 패널',
     },
   },
   {
@@ -313,10 +313,10 @@ export const COMPONENTS: Component[] = [
     name: 'Drawer',
     group: 'overlays',
     text: {
-      'zh-Hant': '從畫面任一邊拉出、可以拖著關閉。',
-      en: 'Comes in from any edge; drag to close.',
-      ja: '画面の端から出て、ドラッグで閉じる。',
-      ko: '화면 가장자리에서 나오고, 끌어서 닫습니다.',
+      'zh-Hant': '從畫面任一邊拉出、可以拖著關閉',
+      en: 'Comes in from any edge; drag to close',
+      ja: '画面の端から出て、ドラッグで閉じる',
+      ko: '화면 가장자리에서 나오고, 끌어서 닫습니다',
     },
   },
   {
@@ -324,10 +324,10 @@ export const COMPONENTS: Component[] = [
     name: 'Popover',
     group: 'overlays',
     text: {
-      'zh-Hant': '點擊後的彈出框。',
-      en: 'A small panel opened by a press.',
-      ja: '押すと開く小さなパネル。',
-      ko: '눌러서 여는 작은 패널.',
+      'zh-Hant': '點擊後的彈出框',
+      en: 'A small panel opened by a press',
+      ja: '押すと開く小さなパネル',
+      ko: '눌러서 여는 작은 패널',
     },
   },
   {
@@ -335,10 +335,10 @@ export const COMPONENTS: Component[] = [
     name: 'Hover Card',
     group: 'overlays',
     text: {
-      'zh-Hant': '滑過時的小卡。觸控裝置沒有滑過。',
-      en: 'Preview on hover. Touch screens have no hover.',
-      ja: 'ホバーで表示。タッチ端末にはホバーがない。',
-      ko: '마우스를 올리면 미리보기. 터치 화면에는 호버가 없습니다.',
+      'zh-Hant': '滑過時的小卡，觸控裝置沒有滑過',
+      en: 'Preview on hover. Touch screens have no hover',
+      ja: 'ホバーで表示　タッチ端末にはホバーがない',
+      ko: '마우스를 올리면 미리보기. 터치 화면에는 호버가 없습니다',
     },
   },
   {
@@ -346,10 +346,10 @@ export const COMPONENTS: Component[] = [
     name: 'Tooltip',
     group: 'overlays',
     text: {
-      'zh-Hant': '提示泡泡。觸控裝置沒有滑過。',
-      en: 'A hint on hover. Touch screens have no hover.',
-      ja: 'ホバーで出るヒント。タッチ端末にはホバーがない。',
-      ko: '마우스를 올리면 도움말. 터치 화면에는 호버가 없습니다.',
+      'zh-Hant': '提示泡泡，觸控裝置沒有滑過',
+      en: 'A hint on hover. Touch screens have no hover',
+      ja: 'ホバーで出るヒント　タッチ端末にはホバーがない',
+      ko: '마우스를 올리면 도움말. 터치 화면에는 호버가 없습니다',
     },
   },
   {
@@ -357,10 +357,10 @@ export const COMPONENTS: Component[] = [
     name: 'Dropdown Menu',
     group: 'overlays',
     text: {
-      'zh-Hant': '下拉選單，含勾選、單選與子選單。',
-      en: 'With checkboxes, radios and submenus.',
-      ja: 'チェック、ラジオ、サブメニューに対応。',
-      ko: '체크박스, 라디오, 하위 메뉴 지원.',
+      'zh-Hant': '下拉選單，含勾選、單選與子選單',
+      en: 'With checkboxes, radios and submenus',
+      ja: 'チェック、ラジオ、サブメニューに対応',
+      ko: '체크박스, 라디오, 하위 메뉴 지원',
     },
   },
   {
@@ -368,10 +368,10 @@ export const COMPONENTS: Component[] = [
     name: 'Context Menu',
     group: 'overlays',
     text: {
-      'zh-Hant': '右鍵選單。',
-      en: 'The menu on right-click.',
-      ja: '右クリックメニュー。',
-      ko: '마우스 오른쪽 클릭 메뉴.',
+      'zh-Hant': '右鍵選單',
+      en: 'The menu on right-click',
+      ja: '右クリックメニュー',
+      ko: '마우스 오른쪽 클릭 메뉴',
     },
   },
   {
@@ -379,10 +379,10 @@ export const COMPONENTS: Component[] = [
     name: 'Toast',
     group: 'overlays',
     text: {
-      'zh-Hant': '通知，可堆疊、可滑掉。',
-      en: 'Stacked notices you can swipe away.',
-      ja: '重なって表示され、スワイプで消せる通知。',
-      ko: '쌓이는 알림, 밀어서 없앨 수 있습니다.',
+      'zh-Hant': '通知，可堆疊、可滑掉',
+      en: 'Stacked notices you can swipe away',
+      ja: '重なって表示され、スワイプで消せる通知',
+      ko: '쌓이는 알림, 밀어서 없앨 수 있습니다',
     },
   },
   {
@@ -390,10 +390,10 @@ export const COMPONENTS: Component[] = [
     name: 'Checkbox Group',
     group: 'forms',
     text: {
-      'zh-Hant': '一組可複選的核取方塊。',
-      en: 'Several checkboxes that share one value.',
-      ja: '複数選択できるチェックボックスのまとまり。',
-      ko: '하나의 값을 함께 쓰는 여러 체크박스.',
+      'zh-Hant': '一組可複選的核取方塊',
+      en: 'Several checkboxes that share one value',
+      ja: '複数選択できるチェックボックスのまとまり',
+      ko: '하나의 값을 함께 쓰는 여러 체크박스',
     },
   },
   {
@@ -401,10 +401,10 @@ export const COMPONENTS: Component[] = [
     name: 'Number Field',
     group: 'forms',
     text: {
-      'zh-Hant': '可加減的數字欄位。',
-      en: 'A number with minus and plus buttons.',
-      ja: '増減ボタン付きの数値入力。',
-      ko: '빼기와 더하기 버튼이 있는 숫자 입력란.',
+      'zh-Hant': '可加減的數字欄位',
+      en: 'A number with minus and plus buttons',
+      ja: '増減ボタン付きの数値入力',
+      ko: '빼기와 더하기 버튼이 있는 숫자 입력란',
     },
   },
   {
@@ -412,10 +412,10 @@ export const COMPONENTS: Component[] = [
     name: 'OTP Field',
     group: 'forms',
     text: {
-      'zh-Hant': '一格一個字的驗證碼欄位。',
-      en: 'A code typed one character per box.',
-      ja: '1 マス 1 文字の認証コード入力。',
-      ko: '한 칸에 한 글자씩 입력하는 코드.',
+      'zh-Hant': '一格一個字的驗證碼欄位',
+      en: 'A code typed one character per box',
+      ja: '1 マス 1 文字の認証コード入力',
+      ko: '한 칸에 한 글자씩 입력하는 코드',
     },
   },
   {
@@ -423,10 +423,10 @@ export const COMPONENTS: Component[] = [
     name: 'Autocomplete',
     group: 'forms',
     text: {
-      'zh-Hant': '打字時給建議，也能自己輸入。',
-      en: 'Suggestions while typing; any text is allowed.',
-      ja: '入力中に候補を表示。自由入力もできる。',
-      ko: '입력하면 추천이 뜨고, 다른 글자도 입력할 수 있습니다.',
+      'zh-Hant': '打字時給建議，也能自己輸入',
+      en: 'Suggestions while typing; any text is allowed',
+      ja: '入力中に候補を表示　自由入力もできる',
+      ko: '입력하면 추천이 뜨고, 다른 글자도 입력할 수 있습니다',
     },
   },
   {
@@ -434,10 +434,10 @@ export const COMPONENTS: Component[] = [
     name: 'Button Group',
     group: 'forms',
     text: {
-      'zh-Hant': '相關按鈕排在一起。',
-      en: 'Related buttons kept together.',
-      ja: '関連するボタンをまとめる。',
-      ko: '관련 있는 버튼을 한데 묶습니다.',
+      'zh-Hant': '相關按鈕排在一起',
+      en: 'Related buttons kept together',
+      ja: '関連するボタンをまとめる',
+      ko: '관련 있는 버튼을 한데 묶습니다',
     },
   },
   {
@@ -445,10 +445,10 @@ export const COMPONENTS: Component[] = [
     name: 'Input Group',
     group: 'forms',
     text: {
-      'zh-Hant': '輸入框旁放單位、icon 或按鈕。',
-      en: 'An input with a unit, icon or button beside it.',
-      ja: '入力欄に単位やアイコン、ボタンを添える。',
-      ko: '옆에 단위, 아이콘, 버튼이 붙은 입력란.',
+      'zh-Hant': '輸入框旁放單位、icon 或按鈕',
+      en: 'An input with a unit, icon or button beside it',
+      ja: '入力欄に単位やアイコン、ボタンを添える',
+      ko: '옆에 단위, 아이콘, 버튼이 붙은 입력란',
     },
   },
   {
@@ -456,10 +456,10 @@ export const COMPONENTS: Component[] = [
     name: 'Alert',
     group: 'display',
     text: {
-      'zh-Hant': '留在頁面上的提示訊息。',
-      en: 'A message that stays on the page.',
-      ja: 'ページに残るお知らせ。',
-      ko: '페이지에 계속 남는 메시지.',
+      'zh-Hant': '留在頁面上的提示訊息',
+      en: 'A message that stays on the page',
+      ja: 'ページに残るお知らせ',
+      ko: '페이지에 계속 남는 메시지',
     },
   },
   {
@@ -467,10 +467,10 @@ export const COMPONENTS: Component[] = [
     name: 'Collapsible',
     group: 'display',
     text: {
-      'zh-Hant': '收合一段內容。',
-      en: 'Show and hide one section.',
-      ja: '1 つの内容を開閉する。',
-      ko: '섹션 하나를 펼치고 접습니다.',
+      'zh-Hant': '收合一段內容',
+      en: 'Show and hide one section',
+      ja: '1 つの内容を開閉する',
+      ko: '섹션 하나를 펼치고 접습니다',
     },
   },
   {
@@ -478,10 +478,10 @@ export const COMPONENTS: Component[] = [
     name: 'Meter',
     group: 'display',
     text: {
-      'zh-Hant': '顯示用量這類固定範圍的數值。',
-      en: 'An amount within a known range.',
-      ja: '決まった範囲内の量を示す。',
-      ko: '정해진 범위 안의 수치.',
+      'zh-Hant': '顯示用量這類固定範圍的數值',
+      en: 'An amount within a known range',
+      ja: '決まった範囲内の量を示す',
+      ko: '정해진 범위 안의 수치',
     },
   },
   {
@@ -489,10 +489,10 @@ export const COMPONENTS: Component[] = [
     name: 'Spinner',
     group: 'display',
     text: {
-      'zh-Hant': '轉圈的載入圖示。',
-      en: 'A loading mark.',
-      ja: '読み込み中の印。',
-      ko: '로딩 표시.',
+      'zh-Hant': '轉圈的載入圖示',
+      en: 'A loading mark',
+      ja: '読み込み中の印',
+      ko: '로딩 표시',
     },
   },
   {
@@ -500,10 +500,10 @@ export const COMPONENTS: Component[] = [
     name: 'Kbd',
     group: 'display',
     text: {
-      'zh-Hant': '鍵盤按鍵。',
-      en: 'A key on the keyboard.',
-      ja: 'キーボードのキー。',
-      ko: '키보드의 키.',
+      'zh-Hant': '鍵盤按鍵',
+      en: 'A key on the keyboard',
+      ja: 'キーボードのキー',
+      ko: '키보드의 키',
     },
   },
   {
@@ -511,10 +511,10 @@ export const COMPONENTS: Component[] = [
     name: 'Empty',
     group: 'display',
     text: {
-      'zh-Hant': '沒有資料時的畫面。',
-      en: 'What shows when there is nothing.',
-      ja: 'データがないときの表示。',
-      ko: '내용이 없을 때 보여 줍니다.',
+      'zh-Hant': '沒有資料時的畫面',
+      en: 'What shows when there is nothing',
+      ja: 'データがないときの表示',
+      ko: '내용이 없을 때 보여 줍니다',
     },
   },
   {
@@ -522,10 +522,10 @@ export const COMPONENTS: Component[] = [
     name: 'Navigation Menu',
     group: 'navigation',
     text: {
-      'zh-Hant': '網站主選單，可展開子選單。',
-      en: 'A site menu with drop-down panels.',
-      ja: '展開パネルを持つサイトメニュー。',
-      ko: '드롭다운 패널이 있는 사이트 메뉴.',
+      'zh-Hant': '網站主選單，可展開子選單',
+      en: 'A site menu with drop-down panels',
+      ja: '展開パネルを持つサイトメニュー',
+      ko: '드롭다운 패널이 있는 사이트 메뉴',
     },
   },
   {
@@ -533,10 +533,10 @@ export const COMPONENTS: Component[] = [
     name: 'Menubar',
     group: 'navigation',
     text: {
-      'zh-Hant': '像桌面軟體的選單列。',
-      en: 'A desktop-style row of menus.',
-      ja: 'デスクトップ風のメニューバー。',
-      ko: '데스크톱 프로그램 같은 메뉴 줄.',
+      'zh-Hant': '像桌面軟體的選單列',
+      en: 'A desktop-style row of menus',
+      ja: 'デスクトップ風のメニューバー',
+      ko: '데스크톱 프로그램 같은 메뉴 줄',
     },
   },
   {
@@ -544,10 +544,10 @@ export const COMPONENTS: Component[] = [
     name: 'Toolbar',
     group: 'navigation',
     text: {
-      'zh-Hant': '一排工具按鈕，可用方向鍵移動。',
-      en: 'A row of tools moved through with arrow keys.',
-      ja: '矢印キーで移動できるツールの列。',
-      ko: '방향키로 이동하는 도구 모음.',
+      'zh-Hant': '一排工具按鈕，可用方向鍵移動',
+      en: 'A row of tools moved through with arrow keys',
+      ja: '矢印キーで移動できるツールの列',
+      ko: '방향키로 이동하는 도구 모음',
     },
   },
   {
@@ -555,10 +555,10 @@ export const COMPONENTS: Component[] = [
     name: 'Scroll Area',
     group: 'navigation',
     text: {
-      'zh-Hant': '固定高度、手繪捲軸的捲動區。',
-      en: 'A scrolling box with a drawn scrollbar.',
-      ja: '手描きのスクロールバーを持つ領域。',
-      ko: '손으로 그린 스크롤바가 있는 스크롤 영역.',
+      'zh-Hant': '固定高度、手繪捲軸的捲動區',
+      en: 'A scrolling box with a drawn scrollbar',
+      ja: '手描きのスクロールバーを持つ領域',
+      ko: '손으로 그린 스크롤바가 있는 스크롤 영역',
     },
   },
 ];

@@ -123,10 +123,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '오류 메시지',
       },
       note: {
-        'zh-Hant': '沒選就按送出，看訊息出現。',
-        en: 'Submit without choosing to see the message.',
-        ja: '選ばずに送信するとメッセージが出ます。',
-        ko: '선택하지 않고 제출하면 메시지가 나타납니다.',
+        'zh-Hant': '沒選就按送出，看訊息出現',
+        en: 'Submit without choosing to see the message',
+        ja: '選ばずに送信するとメッセージが出ます',
+        ko: '선택하지 않고 제출하면 메시지가 나타납니다',
       },
     },
     groups: {
@@ -144,10 +144,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     invalid: {
       title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '잘못된 값' },
       note: {
-        'zh-Hant': '要連同錯誤訊息一起顯示時，改用 Field。',
-        en: 'To show a message with it, use Field.',
-        ja: 'メッセージも出すときは Field を使います。',
-        ko: '메시지를 함께 보여 주려면 Field를 사용합니다.',
+        'zh-Hant': '要連同錯誤訊息一起顯示時，改用 Field',
+        en: 'To show a message with it, use Field',
+        ja: 'メッセージも出すときは Field を使います',
+        ko: '메시지를 함께 보여 주려면 Field를 사용합니다',
       },
     },
     left: {
@@ -177,10 +177,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '× 버튼 없이',
       },
       note: {
-        'zh-Hant': '`Esc` 和點外面仍然可以關閉。',
-        en: 'Escape and outside presses still close it.',
-        ja: '`Esc` と外側のクリックでは閉じられます。',
-        ko: 'Esc 키나 바깥 클릭으로도 닫힙니다.',
+        'zh-Hant': '`Esc` 和點外面仍然可以關閉',
+        en: 'Escape and outside presses still close it',
+        ja: '`Esc` と外側のクリックでは閉じられます',
+        ko: 'Esc 키나 바깥 클릭으로도 닫힙니다',
       },
     },
     open: {
@@ -206,10 +206,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     range: {
       title: { 'zh-Hant': '選一個範圍', en: 'Range', ja: '範囲を選ぶ', ko: '범위' },
       note: {
-        'zh-Hant': '傳陣列就有兩個滑塊。',
-        en: 'Pass an array to get two thumbs.',
-        ja: '配列を渡すとつまみが 2 つになります。',
-        ko: '배열을 전달하면 손잡이가 두 개가 됩니다.',
+        'zh-Hant': '傳陣列就有兩個滑塊',
+        en: 'Pass an array to get two thumbs',
+        ja: '配列を渡すとつまみが 2 つになります',
+        ko: '배열을 전달하면 손잡이가 두 개가 됩니다',
       },
     },
     rows: {
