@@ -22,7 +22,7 @@ export function NavigationMenu({
     <Base.Root {...props} className={cx('sk-nav', className)}>
       <Base.List className="sk-nav__list">{children}</Base.List>
       <Base.Portal>
-        <Base.Positioner sideOffset={8} className="sk-popup-positioner">
+        <Base.Positioner align="start" sideOffset={8} className="sk-popup-positioner">
           <Base.Popup data-rough={rough} className="sk-card sk-nav__popup">
             <Base.Viewport />
           </Base.Popup>
