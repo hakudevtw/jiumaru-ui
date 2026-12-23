@@ -1139,6 +1139,20 @@ a.scroll-hint {
   .site-header__mode > svg {
     display: none;
   }
+  /* both buttons stay on one row; a second one would fall below the belly */
+  .hero .home__actions {
+    gap: 8px;
+  }
+  .hero .home__actions .sk-btn {
+    padding-inline: 12px 14px;
+    font-size: 14px;
+  }
+  .home__end > .sk-btn {
+    height: 60px;
+    padding: 0 34px 4px 28px;
+    font-size: 21px;
+    --sk-cap: 21.4px;
+  }
 }
 /* the header stays on one row: first the search box gives way, then the menu takes it over */
 @media (min-width: 761px) and (max-width: 1199px) {
@@ -1712,6 +1726,14 @@ strong code {
   .theme__peek .row {
     margin: 0;
     flex-wrap: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .theme__peek .row {
+    gap: 6px;
+  }
+  .theme__peek .sk-btn {
+    padding-inline: 12px 14px;
   }
 }
 .theme__langs {
