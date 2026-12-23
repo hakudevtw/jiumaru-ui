@@ -97,7 +97,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 ### 吉祥物和名字
 
-- [ ] 為這個 UI 設計一個吉祥物（像 Bun 的包子那樣，讓人一看就記得）。可以做娃娃和周邊，favicon、hero、banner、OG image、插圖點綴都以牠為中心。
+- [x] 為這個 UI 設計一個吉祥物（像 Bun 的包子那樣，讓人一看就記得）。可以做娃娃和周邊，favicon、hero、banner、OG image、插圖點綴都以牠為中心。
   - 建議先畫：角色正面、幾種表情和動作、縮到 16×16 還認得出來的頭像版。
   - LINE 貼圖的角色算「其他作品」，放在插畫／合作頁，和吉祥物分開。
   - 角色的權利歸妳；這個專案和周邊可以怎麼用，公開前先講好（見「授權和公開」）。
@@ -120,7 +120,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 ## 第 3 步：看 icon
 
-- [ ] 逐一確認現有的 icon：[icon-檢查清單.md](icon-檢查清單.md)。裡面有一部分是 Claude 照妳的風格生的；想要有特色就稍微古怪一點。看完把問題和想法列成待辦，再往下做。
+- [x] 逐一確認現有的 icon：[icon-檢查清單.md](icon-檢查清單.md)。裡面有一部分是 Claude 照妳的風格生的；想要有特色就稍微古怪一點。看完把問題和想法列成待辦，再往下做。
 - [ ] 粗細：細、一般、粗三種要不要都留？要調整線的粗細，還是限制某些大小只能用某一種？
 - [x] GitHub 連結用的圖示：用開源的 Simple Icons（CC0），只用來連到 GitHub，不算在 icon 庫裡。
 - [ ] 建議之後補的常用 icon（挑想畫的）：
@@ -133,6 +133,19 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [ ] Icon 頁要不要有「考慮中」區塊讓大家投票？公開後可以一個 icon 開一個 GitHub issue、用 👍 當票數，不用自己做後台。票數只當參考，畫不畫由妳決定。
 
 ## 第 4 步：看元件
+
+**12/23 已經全部看過一遍**（到 `8a837aa` 為止），不用再從頭看。之後只看這兩種：
+
+- 新加的元件
+- 看過之後外觀或動作有改到的元件：改的人把名字記在下面「要再看的」
+
+看過的 50 個：Button、Field / Form、Input、Textarea、Select、Combobox、Checkbox、Radio、Switch、Slider、Toggle、Card、Sticky Note、Tape、Badge、Avatar、Separator、Skeleton、Progress、Table、Tabs、Accordion、Breadcrumb、Pagination、Dialog、Alert Dialog、Sheet、Drawer、Popover、Hover Card、Tooltip、Dropdown Menu、Context Menu、Toast、Checkbox Group、Number Field、OTP Field、Autocomplete、Button Group、Input Group、Alert、Collapsible、Meter、Spinner、Kbd、Empty、Navigation Menu、Menubar、Toolbar、Scroll Area
+
+看過的 icon：109 個（細、一般、粗）。
+
+要再看的：
+
+- （目前沒有）
 
 在文件站照左邊選單一頁一頁看，深色和手機寬度也看一下。下面這些是沒有問過妳、先決定的做法，請特別看：
 
@@ -249,6 +262,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 ## 給 Claude 的規則
 
+- 不要請她重看已經看過的元件和 icon（清單在「第 4 步」）。改到看過的元件時，把名字加進「要再看的」，只請她看那幾個。
 - 不要自己畫圖、生圖或拿別的圖庫代替她的圖；缺圖就列出來。
 - 不要發布到 npm、不要部署、不要把 repo 改成公開。
 - 修改保持小範圍，沿用現有寫法。只有使用者要求時才 commit。
