@@ -1,9 +1,11 @@
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
+import { Heading } from '../../../../../components/heading';
 import { InlineCode } from '../../../../../components/inline-code';
 import { say } from '../../../../../lib/demo-words';
-import { ASTRO_PAGE, FRAMEWORKS, GUIDE } from '../../../../../lib/guide';
+import { ASTRO_PAGE, CHECKED, FRAMEWORKS, GUIDE } from '../../../../../lib/guide';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
 import { pageMetadata } from '../../../../../lib/seo';
 
@@ -46,6 +48,12 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
       <h1>{found.name}</h1>
       <p>{g.unpublished}</p>
       <ol className="steps">
+        {found.slug === 'laravel' && (
+          <li>
+            <strong>{g.createLaravel}</strong>
+            {code('laravel new my-app', 'bash')}
+          </li>
+        )}
         <li>
           <strong>{g.addPackages}</strong>
           {code('npm install @jiumaru-ui/react @jiumaru-ui/icons', 'bash')}
@@ -54,7 +62,15 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
           <li>
             <strong>{g.config}</strong>
             <p>
-              <InlineCode text={g.configText} />
+              <InlineCode
+                text={
+                  found.slug === 'laravel'
+                    ? g.laravelConfig
+                    : found.slug === 'astro'
+                      ? g.configText.replace('ssr.noExternal', 'resolve.noExternal')
+                      : g.configText
+                }
+              />
             </p>
             {found.slug === 'astro' && (
               <>
@@ -83,6 +99,26 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
           )}
         </li>
       </ol>
+      <Heading id="optimize">{g.optimize}</Heading>
+      <p>
+        <InlineCode
+          text={
+            found.slug === 'next'
+              ? g.optimizeNext
+              : found.slug === 'vite'
+                ? g.optimizeVite
+                : g.optimizeRest
+          }
+        />
+      </p>
+      <p className="checked">
+        {g.updated} {CHECKED} · {g.testedWith} {found.tested} ·{' '}
+        <a href={found.docs} target="_blank" rel="noreferrer">
+          {g.reference}
+          <ExternalLinkIcon className="external" />
+        </a>
+        {'docsUpdated' in found && ` (${g.docsUpdated} ${found.docsUpdated})`}
+      </p>
     </div>
   );
 }

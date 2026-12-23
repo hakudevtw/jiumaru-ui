@@ -1,4 +1,5 @@
 import { ExternalLinkIcon } from '@jiumaru-ui/icons';
+import { Card, CardTitle } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -8,7 +9,7 @@ import { say } from '../../../../lib/demo-words';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 import { Heading } from '../../../../components/heading';
-import { ButtonLink } from '../../../../components/button-link';
+import { FrameworkLogo } from '../../../../components/framework-logo';
 import { FRAMEWORKS, GUIDE } from '../../../../lib/guide';
 
 const RUN = `pnpm install
@@ -87,14 +88,18 @@ export default async function Page({ params }: PageProps<'/[lang]/installation'>
         </li>
       </ol>
       <Heading id="frameworks">{g.frameworks}</Heading>
-      <p>{g.frameworksText}</p>
-      <p className="frameworks">
+      <ul className="component-grid frameworks">
         {FRAMEWORKS.map(({ slug, name }) => (
-          <ButtonLink key={slug} variant="outline" href={`/${lang}/installation/${slug}`}>
-            {name}
-          </ButtonLink>
+          <li key={slug}>
+            <Link href={`/${lang}/installation/${slug}`}>
+              <Card>
+                <FrameworkLogo slug={slug} />
+                <CardTitle>{name}</CardTitle>
+              </Card>
+            </Link>
+          </li>
         ))}
-      </p>
+      </ul>
       <Heading id="theme">{t.theme}</Heading>
       <p>
         <InlineCode text={t.themeText} />

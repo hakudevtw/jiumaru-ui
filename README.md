@@ -28,9 +28,9 @@ pnpm check
 ## Using the packages in another app
 
 Tested from packed tarballs with React 19: Next.js and Vite work as they are.
-Astro, React Router and TanStack Start render on the server, where Node cannot
+Astro, React Router, TanStack Start and Laravel with SSR render on the server, where Node cannot
 load the CSS the components import. Add this to their Vite config
-(in Astro, under `vite`). The docs site has a page per framework under
+(Astro wants `vite.resolve.noExternal` instead). The docs site has a page per framework under
 `/installation`:
 
 ```js
