@@ -9,6 +9,8 @@ import {
   DialogTrigger,
   Sheet,
   SheetContent,
+  SheetFooter,
+  SheetHeader,
   SheetTrigger,
 } from '@tegaki-ui/react';
 
@@ -63,4 +65,34 @@ export const FromTheSide: Story = {
     </Sheet>
   ),
   play: openAndClose,
+};
+
+export const HeaderAndFooter: Story = {
+  render: ({ rough, side }) => (
+    <Sheet>
+      <SheetTrigger render={<Button rough={rough} />}>打開</SheetTrigger>
+      <SheetContent rough={rough} side={side}>
+        <SheetHeader>
+          <DialogTitle>訂單</DialogTitle>
+        </SheetHeader>
+        {Array.from({ length: 40 }, (_, i) => (
+          <p key={i}>訂單 {i + 1}</p>
+        ))}
+        <SheetFooter>
+          <Button>儲存</Button>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: '打開' }));
+    const title = await screen.findByRole('heading', { name: '訂單' });
+    const body = title.closest('.sk-sheet__body')!;
+    await waitFor(() => expect(screen.getByRole('button', { name: '儲存' })).toBeVisible());
+    const top = title.getBoundingClientRect().top;
+    body.scrollTop = body.scrollHeight;
+    await waitFor(() => expect(body.scrollTop).toBeGreaterThan(0));
+    await expect(Math.abs(title.getBoundingClientRect().top - top)).toBeLessThan(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  },
 };

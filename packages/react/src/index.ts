@@ -131,6 +131,8 @@ export {
   Sheet,
   SheetClose,
   SheetContent,
+  SheetFooter,
+  SheetHeader,
   SheetTrigger,
   type DialogContentProps,
   type SheetContentProps,

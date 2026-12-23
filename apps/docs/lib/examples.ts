@@ -42,7 +42,7 @@ export const EXAMPLES: Record<string, string[]> = {
   pagination: ['basic', 'ellipsis'],
   dialog: ['basic', 'form', 'noclose'],
   'alert-dialog': ['basic'],
-  sheet: ['basic', 'left'],
+  sheet: ['basic', 'left', 'footer'],
   drawer: ['basic', 'side'],
   popover: ['basic', 'form', 'side'],
   'hover-card': ['basic'],
