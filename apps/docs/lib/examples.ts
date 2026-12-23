@@ -16,7 +16,7 @@ export const EXAMPLES: Record<string, string[]> = {
   menubar: ['basic'],
   toolbar: ['basic'],
   'scroll-area': ['basic'],
-  button: ['basic', 'variants', 'sizes', 'icon', 'loading', 'link'],
+  button: ['basic', 'variants', 'sizes', 'icon', 'loading'],
   field: ['basic', 'validation', 'horizontal', 'fieldset'],
   input: ['basic', 'button', 'invalid'],
   textarea: ['basic', 'rows', 'invalid'],
