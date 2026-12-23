@@ -55,3 +55,24 @@ export const Filters: Story = {
     await waitFor(() => expect(screen.getByText('沒有符合的項目')).toBeVisible());
   },
 };
+
+export const WithoutArrow: Story = {
+  render: () => (
+    <Combobox items={fruits}>
+      <ComboboxInput aria-label="搜尋" showTrigger={false} />
+      <ComboboxContent>
+        {(fruit: string) => (
+          <ComboboxItem key={fruit} value={fruit}>
+            {fruit}
+          </ComboboxItem>
+        )}
+      </ComboboxContent>
+    </Combobox>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button')).toBeNull();
+    await userEvent.click(canvas.getByRole('combobox', { name: '搜尋' }));
+    // it fades in
+    await waitFor(() => expect(screen.getByRole('option', { name: '香蕉' })).toBeVisible());
+  },
+};

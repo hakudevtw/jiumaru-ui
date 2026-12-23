@@ -191,6 +191,7 @@ export const PROPS: Record<string, Prop[]> = {
     combobox('defaultValue', 'Item'),
     combobox('onValueChange', '(value) => void'),
     comboboxInput('placeholder', 'string'),
+    comboboxInput('showTrigger', 'boolean', 'true'),
     comboboxInput('triggerLabel', 'string', "'Open'"),
     comboboxContent('emptyText', 'string', "'No results'"),
     comboboxContent('rough', ROUGH),
@@ -530,6 +531,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'Called when it opens or closes',
     '開閉で呼ばれる',
     '열리거나 닫힐 때 호출',
+  ),
+  showTrigger: d(
+    '是否顯示打開清單的箭頭',
+    'Show the arrow that opens the list',
+    '一覧を開く矢印を表示',
+    '목록을 여는 화살표 표시',
   ),
   showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示', '× 버튼 표시'),
   closeLabel: d(
