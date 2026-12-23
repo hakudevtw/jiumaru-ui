@@ -35,10 +35,18 @@ export function NavigationMenu({
 export function NavigationMenuTrigger({
   className,
   children,
+  active,
   ...props
-}: Styled<ComponentProps<typeof Base.Trigger>>) {
+}: Styled<ComponentProps<typeof Base.Trigger>> & {
+  /** The page you are on is inside this one's panel. */
+  active?: boolean;
+}) {
   return (
-    <Base.Trigger {...props} className={cx('sk-nav__link', className)}>
+    <Base.Trigger
+      {...props}
+      data-active={active ? '' : undefined}
+      className={cx('sk-nav__link', className)}
+    >
       {children}
       <ChevronDownIcon aria-hidden="true" />
     </Base.Trigger>
