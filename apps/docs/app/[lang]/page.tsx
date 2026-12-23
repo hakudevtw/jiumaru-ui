@@ -45,22 +45,22 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           <HomeTry lang={lang} />
           <HomeIcons />
         </section>
-        <section>
-          <div className="home__bar">
+        <section className="home__end">
+          <div>
             <h2>{t.principles}</h2>
-            <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
-              {t.start}
-              <PlayIcon />
-            </ButtonLink>
+            <div className="home__principles">
+              {t.principleList.map(({ title, text }) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="home__principles">
-            {t.principleList.map(({ title, text }) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
+          <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
+            {t.start}
+            <PlayIcon />
+          </ButtonLink>
         </section>
         <p className="home__status">{t.status}</p>
       </div>
