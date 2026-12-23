@@ -1308,6 +1308,20 @@ a.scroll-hint {
 .doc h2 + section > h3 {
   margin-top: 8px;
 }
+/* a section title is its own link: the drawn link shows beside it under the pointer */
+.anchor {
+  color: inherit;
+  text-decoration: none;
+}
+.anchor svg {
+  margin-inline-start: 8px;
+  font-size: 0.8em;
+  vertical-align: -0.1em;
+  opacity: 0;
+}
+.anchor:is(:hover, :focus-visible) svg {
+  opacity: 0.6;
+}
 /* no weight of its own, or it would push the components apart in the previews */
 :where(.doc) p {
   margin: 0 0 12px;

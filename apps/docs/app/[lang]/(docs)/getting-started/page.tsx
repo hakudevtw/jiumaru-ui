@@ -7,6 +7,7 @@ import { InlineCode } from '../../../../components/inline-code';
 import { say } from '../../../../lib/demo-words';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
+import { Heading } from '../../../../components/heading';
 
 const RUN = `pnpm install
 pnpm build
@@ -82,14 +83,14 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           {code(usage(say(lang)('Save')))}
         </li>
       </ol>
-      <h2>{t.theme}</h2>
+      <Heading id="theme">{t.theme}</Heading>
       <p>
         <InlineCode text={t.themeText} />
       </p>
       <p>
         <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
       </p>
-      <h2 id="fonts">{t.fonts}</h2>
+      <Heading id="fonts">{t.fonts}</Heading>
       <p>{t.fontsText}</p>
       <div className="props">
         <table>
@@ -130,7 +131,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           {code(CHANGE_FONTS, 'css')}
         </li>
       </ol>
-      <h2 id="ai">{t.ai}</h2>
+      <Heading id="ai">{t.ai}</Heading>
       <p>
         {t.aiText}{' '}
         <a href="/llms.txt" target="_blank" rel="noreferrer">
@@ -138,7 +139,7 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           <ExternalLinkIcon className="external" />
         </a>
       </p>
-      <h2 id="limits">{t.limits}</h2>
+      <Heading id="limits">{t.limits}</Heading>
       <ul>
         {t.limitList.map((item) => (
           <li key={item}>{item}</li>
