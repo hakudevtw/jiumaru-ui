@@ -23,9 +23,8 @@ class Titles(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in VOID:
             return
-        classes = (dict(attrs).get('class') or '').split()
         inside = self.stack[-1][1] if self.stack else False
-        title = tag in ('h1', 'h2', 'h3') or 'component-grid' in classes or 'steps' in classes and tag == 'ol'
+        title = tag in ('h1', 'h2')
         self.stack.append((tag, inside or title))
 
     def handle_endtag(self, tag):

@@ -116,6 +116,10 @@ const HEADING: Partial<Record<Lang, { google?: string; face?: string }>> = {
   ko: { google: 'Gamja+Flower' },
 };
 // the face and spacing tokens.css gives each language
+/** The samples read in the site's own cut of WenKai, like the page around them. */
+const sampleFace = (font: Font) =>
+  font === 'LXGW WenKai' ? `'LXGW WenKai TC', ${FONTS[font]}` : FONTS[font];
+
 const DEFAULTS: Record<Lang, { font: Font; spacing: number; name: string; sample: string }> = {
   'zh-Hant': { font: 'LXGW WenKai', spacing: 0.05, name: '中文', sample: '週末市集，下午兩點見' },
   en: {
@@ -389,7 +393,7 @@ export function ThemePanel({
               <p
                 key={l}
                 lang={l}
-                style={{ '--sk-font': FONTS[faceOf(l)], ...tracking } as CSSProperties}
+                style={{ '--sk-font': sampleFace(faceOf(l)), ...tracking } as CSSProperties}
               >
                 {DEFAULTS[l].sample}
               </p>
