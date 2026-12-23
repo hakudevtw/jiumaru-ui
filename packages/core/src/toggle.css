@@ -18,3 +18,10 @@
   --c-m: none;
   --c-r: none;
 }
+/* hover hints at the pressed grey; a pressed one is already grey */
+@media (hover: hover) {
+  .sk-toggle.sk-btn--outline:hover:not(:disabled, [aria-disabled='true'])::before {
+    content: '';
+    opacity: 0.5;
+  }
+}
