@@ -552,7 +552,7 @@ a.scroll-hint {
   .home__icon-row {
     animation: home-icons 40s linear infinite;
   }
-  .home__icon-window:nth-child(2) .home__icon-row {
+  .home__icon-window:nth-of-type(2) .home__icon-row {
     animation-direction: reverse;
   }
   .home__icons:hover .home__icon-row {

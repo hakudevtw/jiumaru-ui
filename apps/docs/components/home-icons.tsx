@@ -27,7 +27,7 @@ import {
   TagIcon,
   ZapIcon,
 } from '@tegaki-ui/icons';
-import { Card } from '@tegaki-ui/react';
+import { Card, Tape } from '@tegaki-ui/react';
 
 const ROWS = [
   [
@@ -69,6 +69,7 @@ const ROWS = [
 export function HomeIcons() {
   return (
     <Card className="home__icons" aria-hidden="true">
+      <Tape position="top" />
       {ROWS.map((row, r) => (
         <div key={r} className="home__icon-window">
           <div className="home__icon-row">
