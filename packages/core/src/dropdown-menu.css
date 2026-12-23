@@ -51,7 +51,7 @@
   background: var(--sk-bad);
 }
 .sk-menu__item--destructive[data-highlighted]::before {
-  opacity: 0.16;
+  opacity: 0.1;
 }
 .sk-menu__list {
   max-height: calc(var(--available-height) - 24px);
