@@ -43,7 +43,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <Link href={`/${lang}/components`}>{t.allComponents}</Link>
           </div>
           <div>
-            <HomeIcons lang={lang} />
+            <HomeIcons />
             <Link href={`/${lang}/icons`}>{t.allIcons}</Link>
           </div>
         </section>
