@@ -156,7 +156,7 @@ const zh = {
   ],
   limits: '限制和還沒解決的',
   limitsList: [
-    '`Button` 的樣式 gzip 後約 50 KB：三種尺寸、各三種粗糙度、還分外框和實心，只用一種也會全部載入',
+    '`Button` 的樣式 gzip 後約 44 KB：三種尺寸、各三種粗糙度、還分外框和實心，只用一種也會全部載入',
     '列印時瀏覽器預設不印背景，手繪線條不會出現',
     '很多元件放在同一頁的繪製成本還沒量過，請用你的頁面實測',
     'Windows 高對比模式只在 Chrome 模擬環境看過按鈕，沒有逐一測過所有元件',
@@ -234,7 +234,7 @@ const en: typeof zh = {
   ],
   limits: 'Limits and open problems',
   limitsList: [
-    '`Button` styles are about 50 KB gzipped: three sizes, three levels of roughness, outlined and solid, and all of it loads even if you use one',
+    '`Button` styles are about 44 KB gzipped: three sizes, three levels of roughness, outlined and solid, and all of it loads even if you use one',
     'Browsers skip backgrounds when printing by default, so the hand-drawn lines do not print',
     'Painting cost with very many components on one page has not been measured, so test your own page',
     'Windows high contrast was only checked on buttons, in Chrome’s emulation, not on every component',
@@ -312,7 +312,7 @@ const ja: typeof zh = {
   ],
   limits: '制限と未解決の点',
   limitsList: [
-    '`Button` のスタイルは gzip で約 50 KB：三サイズ、三段階のラフさ、枠線と塗りがあり、一種類しか使わなくても全部読み込まれる',
+    '`Button` のスタイルは gzip で約 44 KB：三サイズ、三段階のラフさ、枠線と塗りがあり、一種類しか使わなくても全部読み込まれる',
     '印刷ではブラウザーが初期設定で背景を省くため、手描きの線は印刷されない',
     '大量のコンポーネントを一画面に置いたときの描画コストは未計測なので、ご自身のページで確認してください',
     'Windows のハイコントラストは Chrome のエミュレーションでボタンを確認しただけで、全コンポーネントは未確認',
@@ -391,7 +391,7 @@ const ko: typeof zh = {
   ],
   limits: '제약과 아직 해결하지 못한 점',
   limitsList: [
-    '`Button` 스타일은 gzip 기준 약 50 KB입니다: 세 가지 크기, 세 단계의 거칠기, 외곽선과 채움이 있으며 하나만 써도 전부 불러옵니다',
+    '`Button` 스타일은 gzip 기준 약 44 KB입니다: 세 가지 크기, 세 단계의 거칠기, 외곽선과 채움이 있으며 하나만 써도 전부 불러옵니다',
     '브라우저는 인쇄할 때 기본적으로 배경을 생략하므로 손그림 선이 인쇄되지 않습니다',
     '한 페이지에 아주 많은 컴포넌트를 둘 때의 렌더링 비용은 아직 측정하지 않았으니 직접 확인해 주세요',
     'Windows 고대비 모드는 Chrome 에뮬레이션에서 버튼만 확인했고 모든 컴포넌트를 확인하지는 않았습니다',

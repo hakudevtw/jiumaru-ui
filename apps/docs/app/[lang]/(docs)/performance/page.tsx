@@ -20,9 +20,9 @@ export default async function Page({ params }: PageProps<'/[lang]/performance'>)
   const g = GUIDE[lang];
   // measured on a Vite 8 build of the packed packages, gzipped, minus a React-only app
   const sizes = [
-    [g.oneButton, '60 KB', '4 KB'],
-    [g.oneIcon, '0 KB', '2 KB'],
-    [g.everything, '238 KB', '142 KB'],
+    [g.oneButton, '54 KB', '3 KB'],
+    [g.oneIcon, '0 KB', '1 KB'],
+    [g.everything, '232 KB', '142 KB'],
   ];
   return (
     <div className="page">
