@@ -469,16 +469,16 @@ main {
   transform-origin: 700px 712px;
 }
 .hero__stage:hover .mascot__mouth {
-  transform: none;
+  transform: scaleY(0.5);
 }
 .hero__stage:hover .mascot__brows {
   transform: translateY(-30px);
 }
 .hero__stage:hover .mascot__upper {
-  transform: translateY(-14px);
+  transform: translateY(-7px);
 }
 .hero__stage:hover .mascot__lower {
-  transform: translateY(46px);
+  transform: translateY(22px);
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__mascot svg :is(path, g) {
