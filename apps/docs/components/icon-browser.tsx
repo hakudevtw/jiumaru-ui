@@ -86,7 +86,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           return (
             <li key={name}>
               <button type="button" onClick={() => select(name)}>
-                <span className="tile">
+                <span className="sk-card tile">
                   <Icon />
                 </span>
                 {slug(name)}

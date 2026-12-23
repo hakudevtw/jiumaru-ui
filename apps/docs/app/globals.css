@@ -82,19 +82,18 @@ a:not([class*='sk-']):focus-visible::after {
   font: inherit;
   cursor: pointer;
 }
-.tile {
+/* the grey under the pointer stays inside the drawn frame */
+.sk-card.tile {
   display: grid;
   place-items: center;
-  height: 144px;
+  height: 150px;
   margin-bottom: 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
   color: var(--sk-ink);
   font-size: 34px;
   transition: background-color 0.12s;
 }
 .icons li button:hover .tile {
-  background: color-mix(in srgb, var(--sk-ink) 5%, transparent);
+  background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
 }
 .icons li button:focus-visible {
   outline: none;
@@ -117,8 +116,6 @@ a:not([class*='sk-']):focus-visible::after {
   place-items: center;
   height: 240px;
   margin-bottom: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
   font-size: 128px;
 }
 .side .tabs {
