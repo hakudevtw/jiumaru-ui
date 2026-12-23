@@ -103,6 +103,9 @@
 .sk-toast .sk-card__title {
   font-size: 16px;
 }
+.sk-toast .sk-card__description {
+  margin: 0;
+}
 .sk-card.sk-toast--icon {
   padding-inline-start: 58px;
 }

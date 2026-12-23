@@ -72,6 +72,10 @@
   font-size: 14px;
   opacity: 0.7;
 }
+/* clears the focus frame of a field right below */
+.sk-card__description:not(:last-child) {
+  margin-bottom: 16px;
+}
 [data-rough='1'] .sk-card,
 .sk-card[data-rough='1'] {
   --b-tl: none;
