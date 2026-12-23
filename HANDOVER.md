@@ -79,6 +79,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 - [ ] 名字怎麼寫（本名或筆名、要不要附連結）。
 - [ ] [LICENSE](LICENSE) 的內容：目前是「保留所有權利、不可使用、不可商用」的草稿。
+- [ ] 公開時要附上 [Lucide 的授權聲明](https://lucide.dev/license)（ISC，其中一部分圖示來自 Feather，是 MIT）：大部分 icon 的骨架來自開源的 Lucide，再用程式照妳的筆觸畫，可以用，但要附聲明。LICENSE 草稿寫 icon 都是原創手繪，這句也要改。
 - [ ] 要不要公開、公開到什麼程度。公開的 repo 或網站，圖一定抓得到，聲明只能禁止、擋不住。
 - [ ] 要不要讓別人用一個指令安裝元件（像 shadcn 的 `npx shadcn add`）、發到 npm、把文件站放上網。這些都會讓圖流出去。
 - [ ] 要不要放 Buy me a coffee，用誰的帳號。
