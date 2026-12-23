@@ -54,6 +54,7 @@ const sheetContent = of<P<'SheetContent'>>('SheetContent');
 const drawer = of<P<'Drawer'>>('Drawer');
 const drawerContent = of<P<'DrawerContent'>>('DrawerContent');
 const popoverContent = of<P<'PopoverContent'>>('PopoverContent');
+const hoverTrigger = of<P<'HoverCardTrigger'>>('HoverCardTrigger');
 const hoverContent = of<P<'HoverCardContent'>>('HoverCardContent');
 const tooltipContent = of<P<'TooltipContent'>>('TooltipContent');
 const tooltipTrigger = of<P<'TooltipTrigger'>>('TooltipTrigger');
@@ -260,7 +261,7 @@ export const PROPS: Record<string, Prop[]> = {
   ],
   skeleton: [skeleton('shape', "'line' | 'circle'", "'line'")],
   progress: [
-    progress('value', 'number | null'),
+    progress('value', 'number'),
     progress('max', 'number', '100'),
     progress('rough', ROUGH),
   ],
@@ -313,6 +314,7 @@ export const PROPS: Record<string, Prop[]> = {
     popoverContent('rough', ROUGH),
   ],
   'hover-card': [
+    hoverTrigger('delay', 'number', '200'),
     hoverContent('side', SIDE, "'bottom'"),
     hoverContent('align', ALIGN, "'center'"),
     hoverContent('sideOffset', 'number', '8'),
