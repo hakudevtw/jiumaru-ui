@@ -43,9 +43,6 @@
   font-size: 13px;
   line-height: 1.4;
 }
-.sk-field[data-invalid] .sk-label {
-  color: var(--sk-bad-text);
-}
 .sk-field-group {
   display: flex;
   flex-direction: column;
