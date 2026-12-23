@@ -51,7 +51,7 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
             <DialogTitle>{icon.name}</DialogTitle>
             <div className="icon-dialog__columns">
               <div className="side">
-                <div className="preview">
+                <div className="sk-card preview">
                   <icon.Icon />
                 </div>
                 {weights}
