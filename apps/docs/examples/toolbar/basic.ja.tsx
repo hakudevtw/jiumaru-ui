@@ -1,13 +1,20 @@
 'use client';
-import { Button, Toggle, Toolbar, ToolbarButton, ToolbarSeparator } from '@tegaki-ui/react';
+import { Toggle, ToggleGroup, Toolbar, ToolbarButton, ToolbarSeparator } from '@tegaki-ui/react';
 
 export default function Example() {
   return (
     <Toolbar aria-label="テキスト">
-      <ToolbarButton render={<Toggle size="sm" />}>太字</ToolbarButton>
-      <ToolbarButton render={<Toggle size="sm" />}>斜体</ToolbarButton>
+      <ToggleGroup aria-label="スタイル" multiple>
+        <ToolbarButton render={<Toggle size="sm" value="bold" />}>太字</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="italic" />}>斜体</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="underline" />}>下線</ToolbarButton>
+      </ToggleGroup>
       <ToolbarSeparator orientation="vertical" />
-      <ToolbarButton render={<Button size="sm" />}>共有</ToolbarButton>
+      <ToggleGroup aria-label="配置" defaultValue={['left']}>
+        <ToolbarButton render={<Toggle size="sm" value="left" />}>左揃え</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="center" />}>中央揃え</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="right" />}>右揃え</ToolbarButton>
+      </ToggleGroup>
     </Toolbar>
   );
 }

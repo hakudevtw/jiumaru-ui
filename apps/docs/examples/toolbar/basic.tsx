@@ -1,13 +1,20 @@
 'use client';
-import { Button, Toggle, Toolbar, ToolbarButton, ToolbarSeparator } from '@tegaki-ui/react';
+import { Toggle, ToggleGroup, Toolbar, ToolbarButton, ToolbarSeparator } from '@tegaki-ui/react';
 
 export default function Example() {
   return (
     <Toolbar aria-label="Text">
-      <ToolbarButton render={<Toggle size="sm" />}>Bold</ToolbarButton>
-      <ToolbarButton render={<Toggle size="sm" />}>Italic</ToolbarButton>
+      <ToggleGroup aria-label="Style" multiple>
+        <ToolbarButton render={<Toggle size="sm" value="bold" />}>Bold</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="italic" />}>Italic</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="underline" />}>Underline</ToolbarButton>
+      </ToggleGroup>
       <ToolbarSeparator orientation="vertical" />
-      <ToolbarButton render={<Button size="sm" />}>Share</ToolbarButton>
+      <ToggleGroup aria-label="Alignment" defaultValue={['left']}>
+        <ToolbarButton render={<Toggle size="sm" value="left" />}>Left</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="center" />}>Center</ToolbarButton>
+        <ToolbarButton render={<Toggle size="sm" value="right" />}>Right</ToolbarButton>
+      </ToggleGroup>
     </Toolbar>
   );
 }
