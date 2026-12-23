@@ -31,7 +31,7 @@ const LIGHT = {
   '--sk-ink': '#111111',
   '--sk-on-ink': '#ffffff',
   '--sk-fill': '#e0e0e0',
-  '--sk-focus': '#6b95ef',
+  '--sk-focus': '#6892ee',
   '--sk-bg': '#ffffff',
 };
 /** What each colour paints, so nobody has to guess from the variable name. */
@@ -66,7 +66,7 @@ const DARK: typeof LIGHT = {
   '--sk-ink': '#ededed',
   '--sk-on-ink': '#121212',
   '--sk-fill': '#2d2d2d',
-  '--sk-focus': '#6b95ef',
+  '--sk-focus': '#6892ee',
   '--sk-bg': '#121212',
 };
 const FONTS = {
