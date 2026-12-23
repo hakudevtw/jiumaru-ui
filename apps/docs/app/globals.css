@@ -1784,8 +1784,19 @@ strong code {
   background: var(--sk-bg);
 }
 .sk-card.sk-dialog.theme__code {
+  display: flex;
+  flex-direction: column;
   width: min(680px, 100%);
   max-width: none;
+  max-height: calc(100dvh - 48px);
+}
+/* the frame, title and × stay; the code scrolls inside */
+.theme__code-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* keeps the scrollbar off the code boxes */
+  padding-inline-end: 10px;
 }
 .theme__code p {
   margin: 12px 0 8px;

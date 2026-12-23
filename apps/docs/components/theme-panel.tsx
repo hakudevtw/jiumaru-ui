@@ -315,19 +315,21 @@ export function ThemePanel({
               <DialogTrigger render={<Button variant="primary" size="sm" />}>{getT}</DialogTrigger>
               <DialogContent className="theme__code" closeLabel={closeT}>
                 <DialogTitle>{outputT}</DialogTitle>
-                {link && (
-                  <>
-                    <p>
-                      <InlineCode text={linkT} />
-                    </p>
-                    <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-                  </>
-                )}
-                <p>{cssT}</p>
-                <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-                <p>
-                  <Link href={`/${lang}/installation`}>{installT} →</Link>
-                </p>
+                <div className="theme__code-body">
+                  {link && (
+                    <>
+                      <p>
+                        <InlineCode text={linkT} />
+                      </p>
+                      <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+                    </>
+                  )}
+                  <p>{cssT}</p>
+                  <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                  <p>
+                    <Link href={`/${lang}/installation`}>{installT} →</Link>
+                  </p>
+                </div>
               </DialogContent>
             </Dialog>
           </div>
