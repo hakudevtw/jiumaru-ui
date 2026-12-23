@@ -1,5 +1,5 @@
 /* Framework-free. Needs card.css.
-   DOM: div.sk-dialog-backdrop + div.sk-dialog-viewport > div.sk-card.sk-dialog
+   DOM: div.sk-dialog-backdrop + div.sk-dialog-viewport > div.sk-dialog-scroll > div.sk-scroll__content > div.sk-card.sk-dialog
         > span.sk-dialog__pin + h3.sk-card__title + p.sk-card__description + div.sk-dialog__footer */
 
 .sk-dialog-backdrop {
@@ -14,9 +14,20 @@
   position: fixed;
   z-index: 50;
   inset: 0;
-  display: flex;
+}
+.sk-dialog-viewport > .sk-scroll {
+  --sk-scroll-out: -2px;
+  height: 100%;
+}
+.sk-dialog-scroll {
+  box-sizing: border-box;
+  height: 100%;
   overflow: auto;
   padding: 16px;
+}
+.sk-dialog-scroll > .sk-scroll__content {
+  display: flex;
+  min-height: 100%;
 }
 .sk-card.sk-dialog {
   box-sizing: border-box;

@@ -10,6 +10,7 @@ import { Select as Base } from '@base-ui/react/select';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { Scroller } from './scroll-area';
 
 export const Select = Base.Root;
 export const SelectGroup = Base.Group;
@@ -49,7 +50,9 @@ export function SelectContent(all: SelectContentProps) {
           data-rough={rough}
           className={cx('sk-card', 'sk-menu', 'sk-select__popup', className)}
         >
-          <Base.List className="sk-select__list">{children}</Base.List>
+          <Scroller className="sk-select__list" tabIndex={undefined}>
+            <Base.List>{children}</Base.List>
+          </Scroller>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

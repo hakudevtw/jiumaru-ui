@@ -1,3 +1,7 @@
+/*
+ * Needs JavaScript that sizes the thumb (the React package does). A list, panel or table also scrolls
+ * without it, with the browser's own scrollbar.
+ */
 .sk-scroll {
   position: relative;
 }
@@ -37,6 +41,31 @@
     var(--sk-scroll-l) left / 8px 100% no-repeat,
     var(--sk-scroll-m) center / calc(100% - 14px) 100% no-repeat,
     var(--sk-scroll-r) right / 8px 100% no-repeat;
+}
+/* across: the drawing already lies this way */
+.sk-scroll__bar[data-orientation='horizontal'] {
+  align-items: center;
+  width: auto;
+  height: 10px;
+  padding: 0 20px;
+}
+.sk-scroll__thumb[data-orientation='horizontal'] {
+  width: auto;
+  height: 10px;
+}
+.sk-scroll__thumb[data-orientation='horizontal']::before {
+  width: calc(100cqw + 36px);
+  transform: translate(-50%, -50%);
+}
+/* in a framed box: the bar runs in the frame's padding, so the content keeps its width */
+.sk-scroll--inside {
+  --sk-scroll-out: 6px;
+}
+.sk-scroll--inside > .sk-scroll__bar[data-orientation='vertical'] {
+  translate: var(--sk-scroll-out);
+}
+.sk-scroll--inside > .sk-scroll__bar[data-orientation='horizontal'] {
+  translate: 0 4px;
 }
 @media (forced-colors: active) {
   .sk-scroll__thumb::before {

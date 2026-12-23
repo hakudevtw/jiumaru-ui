@@ -24,13 +24,21 @@
   right: auto;
   left: 0;
 }
+.sk-sheet > .sk-scroll {
+  --sk-scroll-out: -10px;
+  height: 100%;
+}
+/* starts under the ×, clear of the pins */
+.sk-sheet > .sk-scroll > .sk-scroll__bar {
+  margin-block: 44px 14px;
+}
 .sk-sheet__body {
   box-sizing: border-box;
   height: 100%;
   overflow: auto;
   padding: 30px 34px 28px;
 }
-.sk-sheet > .sk-close ~ .sk-sheet__body > .sk-card__title {
+.sk-sheet > .sk-close ~ .sk-scroll .sk-card__title {
   padding-inline-end: 36px;
 }
 .sk-card.sk-dialog.sk-sheet[data-starting-style],

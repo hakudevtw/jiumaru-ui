@@ -4,6 +4,7 @@ import '@tegaki-ui/core/alert-dialog.css';
 import '@tegaki-ui/core/focus.css';
 import { AlertDialog as Base } from '@base-ui/react/alert-dialog';
 import type { ComponentProps } from 'react';
+import { Scroller } from './scroll-area';
 
 export const AlertDialog = Base.Root;
 export const AlertDialogTrigger = Base.Trigger;
@@ -26,10 +27,16 @@ export function AlertDialogContent({
     <Base.Portal>
       <Base.Backdrop className="sk-dialog-backdrop" />
       <Base.Viewport className="sk-dialog-viewport">
-        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-dialog', className)}>
-          <span className="sk-dialog__pin" aria-hidden="true" />
-          {children}
-        </Base.Popup>
+        <Scroller className="sk-dialog-scroll">
+          <Base.Popup
+            {...props}
+            data-rough={rough}
+            className={cx('sk-card', 'sk-dialog', className)}
+          >
+            <span className="sk-dialog__pin" aria-hidden="true" />
+            {children}
+          </Base.Popup>
+        </Scroller>
       </Base.Viewport>
     </Base.Portal>
   );

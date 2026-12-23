@@ -9,6 +9,7 @@ import '@tegaki-ui/core/focus.css';
 import { Autocomplete as Base } from '@base-ui/react/autocomplete';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { Scroller } from './scroll-area';
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
@@ -50,7 +51,9 @@ export function AutocompleteContent(all: AutocompleteContentProps) {
           className={cx('sk-card', 'sk-menu', 'sk-select__popup', className)}
         >
           <Base.Empty className="sk-combobox__empty">{emptyText}</Base.Empty>
-          <Base.List className="sk-select__list">{children}</Base.List>
+          <Scroller className="sk-select__list" tabIndex={undefined}>
+            <Base.List>{children}</Base.List>
+          </Scroller>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

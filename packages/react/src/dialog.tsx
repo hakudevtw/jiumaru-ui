@@ -8,6 +8,7 @@ import '@tegaki-ui/core/spark.css';
 import { Dialog as Base } from '@base-ui/react/dialog';
 import type { ComponentProps } from 'react';
 import { CloseArt } from './close';
+import { Scroller } from './scroll-area';
 
 export const Dialog = Base.Root;
 export const DialogTrigger = Base.Trigger;
@@ -44,11 +45,17 @@ export function DialogContent({
     <Base.Portal>
       <Base.Backdrop className="sk-dialog-backdrop" />
       <Base.Viewport className="sk-dialog-viewport">
-        <Base.Popup {...props} data-rough={rough} className={cx('sk-card', 'sk-dialog', className)}>
-          <span className="sk-dialog__pin" aria-hidden="true" />
-          {showClose && <Close label={closeLabel} />}
-          {children}
-        </Base.Popup>
+        <Scroller className="sk-dialog-scroll">
+          <Base.Popup
+            {...props}
+            data-rough={rough}
+            className={cx('sk-card', 'sk-dialog', className)}
+          >
+            <span className="sk-dialog__pin" aria-hidden="true" />
+            {showClose && <Close label={closeLabel} />}
+            {children}
+          </Base.Popup>
+        </Scroller>
       </Base.Viewport>
     </Base.Portal>
   );
@@ -76,7 +83,7 @@ export function SheetContent({
       >
         <span className="sk-dialog__pin" aria-hidden="true" />
         {showClose && <Close label={closeLabel} />}
-        <div className="sk-sheet__body">{children}</div>
+        <Scroller className="sk-sheet__body">{children}</Scroller>
       </Base.Popup>
     </Base.Portal>
   );
