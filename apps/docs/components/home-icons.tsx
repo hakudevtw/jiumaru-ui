@@ -27,6 +27,7 @@ import {
   TagIcon,
   ZapIcon,
 } from '@tegaki-ui/icons';
+import { Card } from '@tegaki-ui/react';
 
 const ROWS = [
   [
@@ -67,24 +68,26 @@ const ROWS = [
 /** Three rows of icons drifting left, right and left. Rests under the pointer. */
 export function HomeIcons() {
   return (
-    <div className="home__icons" aria-hidden="true">
+    <Card className="home__icons" aria-hidden="true">
       {ROWS.map((row, r) => (
-        <div key={r} className="home__icon-row">
-          {row.map((Icon, i) => (
-            <span key={i}>
-              <Icon id={`home-icon-${r}-${i}`} />
-            </span>
-          ))}
-          {/* the same nine again, so the loop has no seam; they point at the first ones */}
-          {row.map((_, i) => (
-            <span key={`again-${i}`}>
-              <svg width="1em" height="1em" fill="currentColor">
-                <use href={`#home-icon-${r}-${i}`} />
-              </svg>
-            </span>
-          ))}
+        <div key={r} className="home__icon-window">
+          <div className="home__icon-row">
+            {row.map((Icon, i) => (
+              <span key={i}>
+                <Icon id={`home-icon-${r}-${i}`} />
+              </span>
+            ))}
+            {/* the same nine again, so the loop has no seam; they point at the first ones */}
+            {row.map((_, i) => (
+              <span key={`again-${i}`}>
+                <svg width="1em" height="1em" fill="currentColor">
+                  <use href={`#home-icon-${r}-${i}`} />
+                </svg>
+              </span>
+            ))}
+          </div>
         </div>
       ))}
-    </div>
+    </Card>
   );
 }
