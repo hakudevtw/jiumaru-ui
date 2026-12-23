@@ -4,7 +4,6 @@ import {
   CopyIcon,
   HeartIcon,
   PencilIcon,
-  SaveIcon,
   SmileIcon,
   StarIcon,
   Trash2Icon,
@@ -22,21 +21,12 @@ import {
   DropdownMenuTrigger,
   NumberField,
   Progress,
-  Radio,
-  RadioGroup,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
   Slider,
   Switch,
   Toaster,
   ToastProvider,
   Toggle,
   ToggleGroup,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
   useToast,
 } from '@tegaki-ui/react';
 import { useEffect, useState } from 'react';
@@ -86,12 +76,6 @@ function Buttons({ lang }: { lang: Lang }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Tooltip>
-        <TooltipTrigger render={<Button aria-label={w('Save')} />}>
-          <SaveIcon />
-        </TooltipTrigger>
-        <TooltipContent>{w('Save to the cloud')}</TooltipContent>
-      </Tooltip>
     </>
   );
 }
@@ -104,7 +88,7 @@ export function HomeTry({ lang }: { lang: Lang }) {
   const rough = value < 34 ? 1 : value < 67 ? 2 : undefined;
   return (
     <div className="home__try" data-rough={rough}>
-      <div className="row">
+      <div className="row home__buttons">
         <ToastProvider>
           <Buttons lang={lang} />
           <Toaster closeLabel={w('Close')} />
@@ -141,17 +125,7 @@ export function HomeTry({ lang }: { lang: Lang }) {
         <label className="home__choice">
           <Checkbox defaultChecked /> {w('Remind me')}
         </label>
-        <label className="home__choice">
-          <Checkbox /> {w('Accept terms')}
-        </label>
       </div>
-      <RadioGroup className="row" aria-label={w('Plan')} defaultValue="Free">
-        {['Free', 'Plus', 'Team'].map((plan) => (
-          <label key={plan} className="home__choice">
-            <Radio value={plan} /> {w(plan)}
-          </label>
-        ))}
-      </RadioGroup>
       <div className="home__pair">
         <Slider
           value={value}
@@ -160,22 +134,10 @@ export function HomeTry({ lang }: { lang: Lang }) {
         />
         <Progress value={value} aria-label={w('Upload')} />
       </div>
-      <div className="home__pair">
-        <Collapsible>
-          <CollapsibleTrigger>{w('Order #4189')}</CollapsibleTrigger>
-          <CollapsiblePanel>{w('2 stickers, 1 postcard')}</CollapsiblePanel>
-        </Collapsible>
-        <Select>
-          <SelectTrigger placeholder={w('Pick a fruit')} aria-label={w('Fruit')} />
-          <SelectContent>
-            {['Apple', 'Banana', 'Grape'].map((fruit) => (
-              <SelectItem key={fruit} value={fruit}>
-                {w(fruit)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <Collapsible>
+        <CollapsibleTrigger>{w('Order #4189')}</CollapsibleTrigger>
+        <CollapsiblePanel>{w('2 stickers, 1 postcard')}</CollapsiblePanel>
+      </Collapsible>
     </div>
   );
 }
