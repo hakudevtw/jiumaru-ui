@@ -14,7 +14,7 @@ export default function Example() {
       <DrawerTrigger render={<Button />}>Open drawer</DrawerTrigger>
       <DrawerContent closeLabel="Close">
         <DrawerTitle>Cart</DrawerTitle>
-        <DrawerDescription>Drag down to close.</DrawerDescription>
+        <DrawerDescription>Drag down to close</DrawerDescription>
       </DrawerContent>
     </Drawer>
   );

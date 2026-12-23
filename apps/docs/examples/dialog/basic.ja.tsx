@@ -14,7 +14,7 @@ export default function Example() {
       <DialogTrigger render={<Button />}>ダイアログを開く</DialogTrigger>
       <DialogContent closeLabel="閉じる">
         <DialogTitle>メモを編集</DialogTitle>
-        <DialogDescription>終わったら × を押してください。</DialogDescription>
+        <DialogDescription>終わったら × を押してください</DialogDescription>
       </DialogContent>
     </Dialog>
   );

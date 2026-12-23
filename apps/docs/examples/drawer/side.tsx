@@ -23,7 +23,7 @@ export default function Example() {
           <DrawerTrigger render={<Button />}>{name}</DrawerTrigger>
           <DrawerContent closeLabel="Close">
             <DrawerTitle>{name}</DrawerTitle>
-            <DrawerDescription>Drag it back to close.</DrawerDescription>
+            <DrawerDescription>Drag it back to close</DrawerDescription>
           </DrawerContent>
         </Drawer>
       ))}

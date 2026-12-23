@@ -8,8 +8,8 @@ export default function Example() {
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
           <Input type="email" required placeholder="you@example.com" />
-          <FieldError match="valueMissing">Please enter your email.</FieldError>
-          <FieldError match="typeMismatch">That is not an email address.</FieldError>
+          <FieldError match="valueMissing">Please enter your email</FieldError>
+          <FieldError match="typeMismatch">That is not an email address</FieldError>
         </Field>
         <div>
           <Button type="submit">Send</Button>

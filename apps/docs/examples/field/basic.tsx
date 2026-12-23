@@ -8,7 +8,7 @@ export default function Example() {
         <Field name="email">
           <FieldLabel>Email</FieldLabel>
           <Input type="email" placeholder="you@example.com" />
-          <FieldDescription>We only use it for receipts.</FieldDescription>
+          <FieldDescription>We only use it for receipts</FieldDescription>
         </Field>
       </FieldGroup>
     </Form>

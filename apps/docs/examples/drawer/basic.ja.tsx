@@ -14,7 +14,7 @@ export default function Example() {
       <DrawerTrigger render={<Button />}>ドロワーを開く</DrawerTrigger>
       <DrawerContent closeLabel="閉じる">
         <DrawerTitle>カート</DrawerTitle>
-        <DrawerDescription>下にドラッグして閉じます。</DrawerDescription>
+        <DrawerDescription>下にドラッグして閉じます</DrawerDescription>
       </DrawerContent>
     </Drawer>
   );

@@ -14,7 +14,7 @@ export default function Example() {
       <SheetTrigger render={<Button />}>Open sheet</SheetTrigger>
       <SheetContent closeLabel="Close">
         <DialogTitle>Cart</DialogTitle>
-        <DialogDescription>Nothing here yet.</DialogDescription>
+        <DialogDescription>Nothing here yet</DialogDescription>
       </SheetContent>
     </Sheet>
   );

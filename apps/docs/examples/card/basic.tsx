@@ -5,7 +5,7 @@ export default function Example() {
   return (
     <Card style={{ maxWidth: 340 }}>
       <CardTitle>Weekend market</CardTitle>
-      <CardDescription>Saturday 2pm, at the east gate.</CardDescription>
+      <CardDescription>Saturday 2pm, at the east gate</CardDescription>
     </Card>
   );
 }

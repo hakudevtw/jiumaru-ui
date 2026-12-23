@@ -6,11 +6,11 @@ export default function Example() {
     <div style={{ display: 'grid', gap: 12, maxWidth: 360 }}>
       <Alert>
         <AlertTitle>Heads up</AlertTitle>
-        <AlertDescription>The market opens at 2pm.</AlertDescription>
+        <AlertDescription>The market opens at 2pm</AlertDescription>
       </Alert>
       <Alert type="error">
         <AlertTitle>Payment failed</AlertTitle>
-        <AlertDescription>Check the card number and try again.</AlertDescription>
+        <AlertDescription>Check the card number and try again</AlertDescription>
       </Alert>
     </div>
   );

@@ -16,7 +16,7 @@ export default function Example() {
       <AlertDialogTrigger render={<Button />}>削除</AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>このメモを削除しますか？</AlertDialogTitle>
-        <AlertDialogDescription>元に戻せません。</AlertDialogDescription>
+        <AlertDialogDescription>元に戻せません</AlertDialogDescription>
         <AlertDialogFooter>
           <AlertDialogClose render={<Button />}>キャンセル</AlertDialogClose>
           <AlertDialogClose render={<Button variant="destructive" />}>削除</AlertDialogClose>

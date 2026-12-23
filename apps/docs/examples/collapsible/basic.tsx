@@ -6,7 +6,7 @@ export default function Example() {
     <Collapsible>
       <CollapsibleTrigger render={<Button />}>Order details</CollapsibleTrigger>
       <CollapsiblePanel>
-        <p>2 stickers, 1 postcard.</p>
+        <p>2 stickers, 1 postcard</p>
       </CollapsiblePanel>
     </Collapsible>
   );

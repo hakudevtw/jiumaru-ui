@@ -17,7 +17,7 @@ export default function Example() {
           <Checkbox />
           <FieldContent>
             <FieldLabel>Newsletter</FieldLabel>
-            <FieldDescription>Once a month.</FieldDescription>
+            <FieldDescription>Once a month</FieldDescription>
           </FieldContent>
         </Field>
       </FieldGroup>

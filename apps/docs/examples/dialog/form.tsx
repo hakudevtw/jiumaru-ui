@@ -17,7 +17,7 @@ export default function Example() {
       <DialogTrigger render={<Button />}>Rename</DialogTrigger>
       <DialogContent closeLabel="Close">
         <DialogTitle>Rename note</DialogTitle>
-        <DialogDescription>Give it a short name.</DialogDescription>
+        <DialogDescription>Give it a short name</DialogDescription>
         <Input aria-label="Name" defaultValue="Shopping" />
         <DialogFooter>
           <DialogClose render={<Button variant="primary" />}>Save</DialogClose>

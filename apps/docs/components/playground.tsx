@@ -56,13 +56,13 @@ const DEMOS: Record<string, Demo> = {
       narrow(
         <ui.Card {...v}>
           <ui.CardTitle>{t('Weekend market')}</ui.CardTitle>
-          <ui.CardDescription>{t('Saturday 2pm, at the east gate.')}</ui.CardDescription>
+          <ui.CardDescription>{t('Saturday 2pm, at the east gate')}</ui.CardDescription>
           <ui.Button>{t('Join')}</ui.Button>
         </ui.Card>,
       ),
     code: (p, t) => `<Card${p}>
   <CardTitle>${t('Weekend market')}</CardTitle>
-  <CardDescription>${t('Saturday 2pm, at the east gate.')}</CardDescription>
+  <CardDescription>${t('Saturday 2pm, at the east gate')}</CardDescription>
   <Button>${t('Join')}</Button>
 </Card>`,
   },
@@ -72,13 +72,13 @@ const DEMOS: Record<string, Demo> = {
       <ui.StickyNote {...v}>
         <ui.Tape position="top" />
         <h3>{t('Remember')}</h3>
-        <p>{t('Buy paint.')}</p>
+        <p>{t('Buy paint')}</p>
       </ui.StickyNote>
     ),
     code: (p, t) => `<StickyNote${p}>
   <Tape position="top" />
   <h3>${t('Remember')}</h3>
-  <p>${t('Buy paint.')}</p>
+  <p>${t('Buy paint')}</p>
 </StickyNote>`,
   },
   tape: {
@@ -202,8 +202,8 @@ ${PLANS.map(
           <ui.TabsTrigger value="info">{t('About')}</ui.TabsTrigger>
           <ui.TabsTrigger value="stalls">{t('Stalls')}</ui.TabsTrigger>
         </ui.TabsList>
-        <ui.TabsContent value="info">{t('Saturday 2pm.')}</ui.TabsContent>
-        <ui.TabsContent value="stalls">{t('Twenty stalls.')}</ui.TabsContent>
+        <ui.TabsContent value="info">{t('Saturday 2pm')}</ui.TabsContent>
+        <ui.TabsContent value="stalls">{t('Twenty stalls')}</ui.TabsContent>
       </ui.Tabs>
     ),
     code: (p, t) => `<Tabs defaultValue="info"${p}>
@@ -211,8 +211,8 @@ ${PLANS.map(
     <TabsTrigger value="info">${t('About')}</TabsTrigger>
     <TabsTrigger value="stalls">${t('Stalls')}</TabsTrigger>
   </TabsList>
-  <TabsContent value="info">${t('Saturday 2pm.')}</TabsContent>
-  <TabsContent value="stalls">${t('Twenty stalls.')}</TabsContent>
+  <TabsContent value="info">${t('Saturday 2pm')}</TabsContent>
+  <TabsContent value="stalls">${t('Twenty stalls')}</TabsContent>
 </Tabs>`,
   },
   accordion: {
@@ -223,7 +223,7 @@ ${PLANS.map(
           {FAQ.map((question) => (
             <ui.AccordionItem key={question} value={question}>
               <ui.AccordionTrigger>{t(question)}</ui.AccordionTrigger>
-              <ui.AccordionContent>{t('Within seven days.')}</ui.AccordionContent>
+              <ui.AccordionContent>{t('Within seven days')}</ui.AccordionContent>
             </ui.AccordionItem>
           ))}
         </ui.Accordion>,
@@ -232,7 +232,7 @@ ${PLANS.map(
 ${FAQ.map(
   (question) => `  <AccordionItem value="${t(question)}">
     <AccordionTrigger>${t(question)}</AccordionTrigger>
-    <AccordionContent>${t('Within seven days.')}</AccordionContent>
+    <AccordionContent>${t('Within seven days')}</AccordionContent>
   </AccordionItem>`,
 ).join('\n')}
 </Accordion>`,

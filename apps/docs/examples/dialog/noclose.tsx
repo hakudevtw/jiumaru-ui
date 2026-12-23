@@ -14,7 +14,7 @@ export default function Example() {
       <DialogTrigger render={<Button />}>Open</DialogTrigger>
       <DialogContent showClose={false}>
         <DialogTitle>Heads up</DialogTitle>
-        <DialogDescription>Press Escape or click outside to close.</DialogDescription>
+        <DialogDescription>Press Escape or click outside to close</DialogDescription>
       </DialogContent>
     </Dialog>
   );

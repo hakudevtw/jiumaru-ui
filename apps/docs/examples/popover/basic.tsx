@@ -14,7 +14,7 @@ export default function Example() {
       <PopoverTrigger render={<Button />}>Notifications</PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>Notifications</PopoverTitle>
-        <PopoverDescription>Nothing new.</PopoverDescription>
+        <PopoverDescription>Nothing new</PopoverDescription>
       </PopoverContent>
     </Popover>
   );

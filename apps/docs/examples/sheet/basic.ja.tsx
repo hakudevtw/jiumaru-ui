@@ -14,7 +14,7 @@ export default function Example() {
       <SheetTrigger render={<Button />}>シートを開く</SheetTrigger>
       <SheetContent closeLabel="閉じる">
         <DialogTitle>カート</DialogTitle>
-        <DialogDescription>まだ何もありません。</DialogDescription>
+        <DialogDescription>まだ何もありません</DialogDescription>
       </SheetContent>
     </Sheet>
   );
