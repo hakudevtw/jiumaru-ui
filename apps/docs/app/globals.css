@@ -414,6 +414,58 @@ main {
   width: var(--mascot);
   margin-left: calc(var(--mascot) / -2);
 }
+/* icons walking past behind the mascot, just under its bow */
+.parade {
+  --top: calc(var(--mascot) * 0.235);
+  position: absolute;
+  top: calc(var(--top) - var(--lift));
+  left: 0;
+  right: 0;
+  height: calc(var(--mascot) * 0.13);
+  overflow: hidden;
+  color: color-mix(in srgb, var(--sk-ink) 20%, var(--sk-bg));
+  font-size: calc(var(--mascot) * 0.1);
+  line-height: 0;
+  /* the body is only an outline, so its shape (in the units of mascot.svg) is cut out of the row */
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1339 1734'%3E%3Cpath d='M490 340 500 300H885L880 375 965 435 1040 510 1110 585 1145 660 1205 720V1000H90V880L125 790 165 700 235 590 290 500 355 420 430 370z'/%3E%3C/svg%3E")
+      50% calc(var(--top) * -1) / var(--mascot) auto no-repeat exclude,
+    linear-gradient(#000 0 0);
+}
+.parade__row {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+}
+.parade__row > span {
+  padding: 0 0.3em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .parade__row {
+    animation: parade 70s linear infinite;
+  }
+  .parade__row svg {
+    animation: parade-sway 0.9s ease-in-out infinite alternate;
+  }
+  /* neighbours lean opposite ways */
+  .parade__row > span:nth-child(even) svg {
+    animation-delay: -0.9s;
+  }
+}
+@keyframes parade {
+  from {
+    translate: -50% 0;
+  }
+}
+@keyframes parade-sway {
+  from {
+    rotate: -12deg;
+  }
+  to {
+    rotate: 12deg;
+  }
+}
 /* the belly starts right under the beak */
 .hero__words {
   position: absolute;

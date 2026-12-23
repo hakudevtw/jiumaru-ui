@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../components/button-link';
 import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
+import { IconParade } from '../../components/icon-parade';
 import { IconTrail } from '../../components/icon-trail';
 import { Mascot } from '../../components/mascot';
 import { ScrollHint } from '../../components/scroll-hint';
@@ -25,6 +26,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
     <main className="home">
       <IconTrail>
         <div className="hero">
+          <IconParade />
           <div className="hero__stage">
             <Mascot />
             <div className="hero__words">
