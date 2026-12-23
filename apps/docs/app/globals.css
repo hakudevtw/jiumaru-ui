@@ -396,12 +396,12 @@ main {
 .hero {
   /* the tips of the hair go behind the header, so the rest can be bigger */
   /* the last value leaves room beside the body for the scroll hint */
-  --mascot: min(clamp(800px, calc((100dvh - 61px) * 1.38), 1400px), 104vw - 210px);
-  --lift: calc(var(--mascot) * 0.06);
+  --mascot: min(clamp(800px, calc((100dvh - 61px) * 1.38), 1400px), 102vw - 206px);
+  --lift: calc(var(--mascot) * 0.1);
   position: relative;
   max-width: none;
   /* never so short that the buttons touch the line */
-  --belly: max(var(--mascot) / 1.38, var(--mascot) * 0.54 + 168px);
+  --belly: max(var(--mascot) / 1.38, var(--mascot) * 0.5 + 200px);
   height: var(--belly);
   padding-block: 0;
   overflow: hidden;
@@ -413,6 +413,92 @@ main {
   left: 50%;
   width: var(--mascot);
   margin-left: calc(var(--mascot) / -2);
+}
+/* where its thought bubble points: the top left of the head */
+.hero__head {
+  position: absolute;
+  top: calc(var(--mascot) * 0.28 - var(--lift));
+  left: calc(var(--mascot) * 0.24);
+}
+/* the drawn tooltip in reverse, and enlarged so its line holds up next to the mascot's */
+.sk-tooltip.hero__hello[data-rough] {
+  --tw: 48px;
+  --th: 38px;
+  --corner: 30px;
+  --middle: calc(100% - 55px);
+  max-width: var(--available-width);
+  padding: 2em 1.3em 2.1em;
+  color: var(--sk-ink);
+  font-size: clamp(14px, 1.35vw, 24px);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.hero__hello:lang(ko) {
+  word-break: keep-all;
+}
+.hero__hello::after,
+.hero__hello .sk-tooltip__arrow::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  background: var(--sk-bg);
+  mask-repeat: no-repeat;
+}
+.hero__hello.sk-tooltip::before,
+.hero__hello::after {
+  inset: 0;
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom,
+    center center;
+  mask-size:
+    var(--corner) var(--corner),
+    var(--middle) var(--corner),
+    var(--corner) var(--corner),
+    var(--corner) var(--middle),
+    var(--corner) var(--middle),
+    var(--corner) var(--corner),
+    var(--middle) var(--corner),
+    var(--corner) var(--corner),
+    var(--middle) var(--middle);
+}
+.hero__hello.sk-tooltip::before {
+  mask-image:
+    var(--sk-tip-tl), var(--sk-tip-tc), var(--sk-tip-tr), var(--sk-tip-ml), var(--sk-tip-mr),
+    var(--sk-tip-bl), var(--sk-tip-bc), var(--sk-tip-br);
+}
+.hero__hello::after {
+  mask-image:
+    var(--sk-tipfill-tl), var(--sk-tipfill-tc), var(--sk-tipfill-tr), var(--sk-tipfill-ml),
+    var(--sk-tipfill-mr), var(--sk-tipfill-bl), var(--sk-tipfill-bc), var(--sk-tipfill-br),
+    var(--sk-tipfill-mc);
+}
+.hero__hello .sk-tooltip__arrow[data-side='left'] {
+  left: calc(100% - 14px);
+}
+.hero__hello .sk-tooltip__arrow[data-side='top'] {
+  top: calc(100% - 14px);
+}
+.hero__hello .sk-tooltip__arrow::before {
+  mask-image: var(--line);
+}
+.hero__hello .sk-tooltip__arrow::after {
+  top: 50%;
+  left: 50%;
+  width: var(--tw);
+  height: var(--th);
+  translate: -50% -50%;
+  mask-image: var(--fill);
+  mask-size: 100% 100%;
+}
+.hero__hello .sk-tooltip__arrow[data-side='left']::after {
+  rotate: -90deg;
 }
 /* icons walking past behind the mascot, just under its bow */
 .parade {
@@ -526,16 +612,16 @@ main {
   transform: scaleY(0);
   transform-origin: 700px 712px;
 }
-.hero__stage:has(.hero__words:hover) .mascot__mouth {
+.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__mouth {
   transform: scaleY(0.5);
 }
-.hero__stage:has(.hero__words:hover) .mascot__brows {
+.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__brows {
   transform: translateY(-30px);
 }
-.hero__stage:has(.hero__words:hover) .mascot__upper {
+.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__upper {
   transform: translateY(-7px);
 }
-.hero__stage:has(.hero__words:hover) .mascot__lower {
+.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__lower {
   transform: translateY(22px);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -547,7 +633,7 @@ a.scroll-hint {
   position: absolute;
   bottom: 16px;
   /* 40px in from the edge, less when the body needs the room */
-  right: clamp(16px, 50vw - var(--mascot) * 0.48 - 85px, 40px);
+  right: clamp(16px, 50vw - var(--mascot) * 0.49 - 85px, 40px);
   width: 77px;
 }
 /* no room beside the body: the hint goes below it, still on the first screen */
@@ -558,6 +644,15 @@ a.scroll-hint {
   }
   .hero__stage {
     height: var(--belly);
+  }
+  /* no room beside the head either, so the bubble sits on the brows and the bow */
+  .hero__head {
+    top: calc(var(--mascot) * 0.38 - var(--lift));
+    left: 50%;
+  }
+  .sk-tooltip.hero__hello[data-rough] {
+    padding-block: 1em 1.1em;
+    font-size: clamp(16px, 5vw, 24px);
   }
   .hero .hero__edge {
     position: relative;

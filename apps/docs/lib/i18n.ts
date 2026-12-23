@@ -48,6 +48,12 @@ const zh = {
   seoIcons: '手繪 icon（React、SVG）',
   seoStart: '安裝與開始使用',
   tagline: '手繪風格的 React 元件庫\n建立在 Base UI 上',
+  /** One of these at random each time the pointer comes back. */
+  mascotIntros: [
+    '嗨 我是啾丸！\n墨鏡不是耍帥 是眼睛太小啦',
+    '啾！我叫啾丸\n這裡的線都歪歪的 跟我一樣',
+    '我是啾丸 身體圓圓的\n工作是站在這裡可愛',
+  ],
   status: '還沒有發布；圖是手繪原作，未經同意不可使用，也不可商用',
   components: '元件',
   icons: 'Icon',
@@ -125,6 +131,11 @@ const en: Strings = {
   seoIcons: 'Hand-drawn icons for React and SVG',
   seoStart: 'Installation and getting started',
   tagline: 'Hand-drawn React components\nbuilt on Base UI',
+  mascotIntros: [
+    'Hi I’m jiumaru!\nThe shades hide my tiny eyes',
+    'Chirp! I’m jiumaru\nThe lines here wobble like me',
+    'I’m jiumaru and I’m round\nMy job is looking cute',
+  ],
   status:
     'Not released yet. The drawings are original art: no use without permission, no commercial use',
   components: 'Components',
@@ -203,6 +214,11 @@ const ja: Strings = {
   seoIcons: '手描きアイコン（React・SVG）',
   seoStart: 'インストールと使い方',
   tagline: 'Base UI で作った\n手描き風の React コンポーネント',
+  mascotIntros: [
+    'やあ じゅまるだよ！\n目が小さいから サングラス！',
+    'ちゅん！じゅまるだよ\n線がゆらゆら 体もゆらゆら',
+    'じゅまるだよ まんまるでしょ\nお仕事は かわいく立つこと',
+  ],
   status: 'まだ公開していません　絵は手描きのオリジナルです　無断使用と商用利用はできません',
   components: 'コンポーネント',
   icons: 'アイコン',
@@ -285,6 +301,11 @@ const ko: Strings = {
   seoIcons: '손그림 아이콘(React, SVG)',
   seoStart: '설치와 시작하기',
   tagline: 'Base UI로 만든\n손그림 스타일의 React 컴포넌트',
+  mascotIntros: [
+    '안녕 난 쮸마루야!\n선글라스 속 눈은 아주 작아',
+    '쮸! 난 쮸마루야\n여기 선들은 나처럼 삐뚤빼뚤해',
+    '난 쮸마루 몸이 동글동글해\n여기서 귀여운 게 내 일이야',
+  ],
   status:
     '아직 공개하지 않았습니다. 그림은 직접 그린 원작이며, 허락 없이 사용하거나 상업적으로 이용할 수 없습니다',
   components: '컴포넌트',
