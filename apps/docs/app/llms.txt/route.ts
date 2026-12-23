@@ -20,7 +20,7 @@ Hand-drawn React components built on Base UI. Not released: all rights reserved,
 
 - Import components from @jiumaru-ui/react and icons from @jiumaru-ui/icons (also /thin and /thick).
 - CSS comes with each component; there are no stylesheets to import. Only the components you use are bundled.
-- Astro, React Router and TanStack Start need ssr.noExternal: [/^@jiumaru-ui\\//] in the Vite config.
+- React Router, TanStack Start and Laravel with SSR need ssr.noExternal: [/^@jiumaru-ui\\//] in the Vite config; Astro needs vite.resolve.noExternal with the same value.
 - Theme with CSS variables (--sk-ink, --sk-bg, --sk-font, --sk-control-height, ...); add .dark for dark mode.
 - Most components take rough={1|2|3}. Props otherwise follow Base UI.
 `;

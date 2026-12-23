@@ -1,43 +1,26 @@
 import type { Lang } from './i18n';
 
-/** Only the frameworks that were actually tried from packed tarballs. */
+/** In the order shadcn lists them. */
 export const FRAMEWORKS = [
-  { slug: 'next', name: 'Next.js', file: 'app/page.tsx' },
-  { slug: 'vite', name: 'Vite', file: 'src/App.tsx' },
   {
-    slug: 'astro',
-    name: 'Astro',
-    file: 'src/components/Demo.tsx',
-    config: {
-      file: 'astro.config.mjs',
-      code: `import react from '@astrojs/react';
-import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  integrations: [react()],
-  vite: {
-    ssr: { noExternal: [/^@jiumaru-ui\\//] },
-  },
-});`,
-    },
+    slug: 'next',
+    tested: 'Next.js 16.5.3',
+    docs: 'https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports',
+    docsUpdated: '2025-12-19',
+    name: 'Next.js',
+    file: 'app/page.tsx',
   },
   {
-    slug: 'react-router',
-    name: 'React Router',
-    file: 'app/routes/home.tsx',
-    config: {
-      file: 'vite.config.ts',
-      code: `import { reactRouter } from '@react-router/dev/vite';
-import { defineConfig } from 'vite';
-
-export default defineConfig({
-  plugins: [reactRouter()],
-  ssr: { noExternal: [/^@jiumaru-ui\\//] },
-});`,
-    },
+    slug: 'vite',
+    tested: 'Vite 8.4',
+    docs: 'https://vite.dev/config/dep-optimization-options',
+    name: 'Vite',
+    file: 'src/App.tsx',
   },
   {
     slug: 'tanstack-start',
+    tested: 'TanStack Start 1.170.1',
+    docs: 'https://vite.dev/config/ssr-options',
     name: 'TanStack Start',
     file: 'src/routes/index.tsx',
     config: {
@@ -52,7 +35,60 @@ export default defineConfig({
 });`,
     },
   },
+  {
+    slug: 'laravel',
+    tested: 'laravel-vite-plugin 3.2.1',
+    docs: 'https://laravel.com/docs/vite',
+    name: 'Laravel',
+    file: 'resources/js/pages/welcome.tsx',
+    config: {
+      file: 'vite.config.ts',
+      code: `export default defineConfig({
+  // keep your plugins
+  ssr: { noExternal: [/^@jiumaru-ui\\//] },
+});`,
+    },
+  },
+  {
+    slug: 'react-router',
+    tested: 'React Router 8.5.5',
+    docs: 'https://vite.dev/config/ssr-options',
+    name: 'React Router',
+    file: 'app/routes/home.tsx',
+    config: {
+      file: 'vite.config.ts',
+      code: `import { reactRouter } from '@react-router/dev/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [reactRouter()],
+  ssr: { noExternal: [/^@jiumaru-ui\\//] },
+});`,
+    },
+  },
+  {
+    slug: 'astro',
+    tested: 'Astro 7.5.3',
+    docs: 'https://docs.astro.build/en/reference/configuration-reference/#vite',
+    name: 'Astro',
+    file: 'src/components/Demo.tsx',
+    config: {
+      file: 'astro.config.mjs',
+      code: `import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  integrations: [react()],
+  vite: {
+    resolve: { noExternal: [/^@jiumaru-ui\\//] },
+  },
+});`,
+    },
+  },
 ] as const;
+
+/** When the framework steps were last checked against the versions above. */
+export const CHECKED = '2026-12-24';
 
 export const ASTRO_PAGE = `---
 import Demo from '../components/Demo';
@@ -63,13 +99,24 @@ import Demo from '../components/Demo';
 const zh = {
   guides: '指南',
   frameworks: '選擇框架',
-  frameworksText: '下面這些都用打包好的套件實際測過（React 19）',
   unpublished: '套件還沒有發到 npm，下面是發佈後的步驟',
   addPackages: '安裝套件',
   config: '加一行設定',
   configText:
     '這個框架在伺服器端會直接讀套件，讀不了元件引入的 CSS；加上 `ssr.noExternal` 讓它跟著你的程式一起打包',
   addReact: '還沒裝 React 整合的話先執行',
+  createLaravel: '還沒有專案的話先建立，安裝時選 React',
+  laravelConfig:
+    '只有開啟伺服器端渲染（SSR）才需要；伺服器讀不了元件引入的 CSS，加上 `ssr.noExternal` 就可以',
+  optimize: '套件優化設定',
+  optimizeNext:
+    'Next.js 的 `optimizePackageImports`（實驗性）實測打包大小沒有差別，`transpilePackages` 是給沒編譯過的套件用的，兩個都不用設',
+  optimizeVite: 'Vite 的 `optimizeDeps` 只影響開發伺服器，這套元件不需要設定',
+  optimizeRest: '除了上面那行，不需要其他套件優化設定',
+  updated: '更新日期',
+  testedWith: '實測版本',
+  reference: '參考文件',
+  docsUpdated: '文件頁更新於',
   useIt: '使用元件',
   nextNote: 'Server Component 裡可以直接用；要傳事件處理函式時，那個檔案要加 `use client`',
   astroNote: '需要互動的元件要加 `client:load`，沒加只會輸出靜態 HTML',
@@ -121,13 +168,25 @@ const zh = {
 const en: typeof zh = {
   guides: 'Guides',
   frameworks: 'Pick your framework',
-  frameworksText: 'Each of these was tried with the packed packages (React 19)',
   unpublished: 'The packages are not on npm yet. These are the steps once they are',
   addPackages: 'Install the packages',
   config: 'Add one setting',
   configText:
     'This framework reads packages directly on the server, where the CSS a component imports cannot be loaded. `ssr.noExternal` bundles them with your code instead',
   addReact: 'If React is not set up yet, run',
+  createLaravel: 'No project yet? Create one and pick React',
+  laravelConfig:
+    'Only needed with server rendering (SSR) turned on: the server cannot load the CSS a component imports, and `ssr.noExternal` fixes that',
+  optimize: 'Package optimization',
+  optimizeNext:
+    'Next.js `optimizePackageImports` (experimental) made no difference to the build size when tried, and `transpilePackages` is for packages that ship uncompiled. Neither is needed',
+  optimizeVite:
+    'Vite’s `optimizeDeps` only affects the dev server, and these packages need nothing there',
+  optimizeRest: 'Nothing beyond the setting above is needed',
+  updated: 'Updated',
+  testedWith: 'Tried with',
+  reference: 'Documentation',
+  docsUpdated: 'page updated',
   useIt: 'Use a component',
   nextNote:
     'Components work inside a Server Component. A file that passes event handlers needs `use client`',
@@ -183,13 +242,24 @@ const en: typeof zh = {
 const ja: typeof zh = {
   guides: 'ガイド',
   frameworks: 'フレームワークを選ぶ',
-  frameworksText: 'どれもパッケージ化したもので実際に試しました（React 19）',
   unpublished: 'パッケージは npm にまだ公開していません　以下は公開後の手順です',
   addPackages: 'パッケージをインストール',
   config: '設定を一行追加',
   configText:
     'このフレームワークはサーバー側でパッケージを直接読むため、コンポーネントが読み込む CSS を扱えません。`ssr.noExternal` を指定するとアプリと一緒にバンドルされます',
   addReact: 'React の設定がまだなら実行します',
+  createLaravel: 'プロジェクトがまだなら作成し、React を選びます',
+  laravelConfig:
+    'サーバーサイドレンダリング（SSR）を有効にする場合だけ必要です　サーバーはコンポーネントの CSS を読めないため `ssr.noExternal` を指定します',
+  optimize: 'パッケージ最適化の設定',
+  optimizeNext:
+    'Next.js の `optimizePackageImports`（実験的）は試してもビルドサイズが変わりませんでした　`transpilePackages` は未コンパイルのパッケージ用で、どちらも不要です',
+  optimizeVite: 'Vite の `optimizeDeps` は開発サーバーにだけ影響し、このパッケージでは設定不要です',
+  optimizeRest: '上の一行のほかに必要な設定はありません',
+  updated: '更新日',
+  testedWith: '確認したバージョン',
+  reference: '参考ドキュメント',
+  docsUpdated: 'ページ更新日',
   useIt: 'コンポーネントを使う',
   nextNote:
     'Server Component でそのまま使えます。イベントハンドラーを渡すファイルには `use client` が必要です',
@@ -245,13 +315,25 @@ const ja: typeof zh = {
 const ko: typeof zh = {
   guides: '가이드',
   frameworks: '프레임워크 선택',
-  frameworksText: '모두 패키징한 결과물로 직접 확인했습니다 (React 19)',
   unpublished: '패키지는 아직 npm에 배포하지 않았습니다. 아래는 배포 후의 절차입니다',
   addPackages: '패키지 설치',
   config: '설정 한 줄 추가',
   configText:
     '이 프레임워크는 서버에서 패키지를 직접 읽기 때문에 컴포넌트가 불러오는 CSS를 처리하지 못합니다. `ssr.noExternal`을 지정하면 앱과 함께 번들됩니다',
   addReact: 'React를 아직 설정하지 않았다면 실행합니다',
+  createLaravel: '프로젝트가 아직 없다면 만들고 React를 선택합니다',
+  laravelConfig:
+    '서버 사이드 렌더링(SSR)을 켤 때만 필요합니다. 서버는 컴포넌트의 CSS를 읽지 못하므로 `ssr.noExternal`을 지정합니다',
+  optimize: '패키지 최적화 설정',
+  optimizeNext:
+    'Next.js의 `optimizePackageImports`(실험적 기능)는 직접 확인해 보니 빌드 크기에 차이가 없었고, `transpilePackages`는 컴파일되지 않은 패키지용입니다. 둘 다 필요 없습니다',
+  optimizeVite:
+    'Vite의 `optimizeDeps`는 개발 서버에만 영향을 주며 이 패키지에는 설정이 필요 없습니다',
+  optimizeRest: '위의 설정 한 줄 외에는 필요한 것이 없습니다',
+  updated: '업데이트',
+  testedWith: '확인한 버전',
+  reference: '참고 문서',
+  docsUpdated: '문서 업데이트',
   useIt: '컴포넌트 사용',
   nextNote:
     'Server Component 안에서 바로 사용할 수 있습니다. 이벤트 핸들러를 넘기는 파일에는 `use client`가 필요합니다',
