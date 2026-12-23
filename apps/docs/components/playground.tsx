@@ -26,6 +26,8 @@ const pick = (name: string, ...options: string[]): Control => ({
 const narrow = (children: ReactNode) => <div style={{ width: 'min(320px, 100%)' }}>{children}</div>;
 const beside = { display: 'flex', alignItems: 'center', gap: 8 } as const;
 const BESIDE = "style={{ display: 'flex', alignItems: 'center', gap: 8 }}";
+const end = { display: 'flex', justifyContent: 'flex-end' } as const;
+const END = "style={{ display: 'flex', justifyContent: 'flex-end' }}";
 const PLANS = [
   ['free', 'Free'],
   ['plus', 'Plus'],
@@ -57,13 +59,17 @@ const DEMOS: Record<string, Demo> = {
         <ui.Card {...v}>
           <ui.CardTitle>{t('Weekend market')}</ui.CardTitle>
           <ui.CardDescription>{t('Saturday 2pm, at the east gate')}</ui.CardDescription>
-          <ui.Button>{t('Join')}</ui.Button>
+          <div style={end}>
+            <ui.Button>{t('Join')}</ui.Button>
+          </div>
         </ui.Card>,
       ),
     code: (p, t) => `<Card${p}>
   <CardTitle>${t('Weekend market')}</CardTitle>
   <CardDescription>${t('Saturday 2pm, at the east gate')}</CardDescription>
-  <Button>${t('Join')}</Button>
+  <div ${END}>
+    <Button>${t('Join')}</Button>
+  </div>
 </Card>`,
   },
   'sticky-note': {
