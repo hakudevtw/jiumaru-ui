@@ -365,14 +365,48 @@ main {
   font-size: 19px;
   white-space: pre-line;
 }
-/* her drawing as a mask, so it takes the ink colour in both modes */
+/* the body is a mask, so it takes the ink colour in both modes; the beak is drawn over it */
 .hero__mascot {
   /* fits the first screen, feet a little above the end of the scroll hint */
   width: min(100%, 480px, calc((100dvh - 101px) * 0.66));
   margin: auto auto 36px;
   aspect-ratio: 1339 / 1734;
-  background: var(--sk-ink);
-  mask: url('/mascot.svg') center / contain no-repeat;
+  position: relative;
+  color: var(--sk-ink);
+}
+.hero__mascot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url('/mascot-body.svg') center / contain no-repeat;
+}
+.hero__mascot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__mascot svg :is(path, g) {
+  transition: transform 0.12s ease-out;
+}
+.mascot__mouth {
+  transform: scaleY(0);
+  transform-origin: 700px 712px;
+}
+.hero__mascot:hover .mascot__mouth {
+  transform: none;
+}
+.hero__mascot:hover .mascot__upper {
+  transform: translateY(-14px);
+}
+.hero__mascot:hover .mascot__lower {
+  transform: translateY(46px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__mascot svg :is(path, g) {
+    transition: none;
+  }
 }
 /* lines up with the button above it */
 a.scroll-hint {
