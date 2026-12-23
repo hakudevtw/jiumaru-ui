@@ -1344,6 +1344,10 @@ html[lang='zh-Hant'] body {
     monospace;
   letter-spacing: 0;
 }
+/* a browser gives code a face of its own */
+.source pre code {
+  font-family: inherit;
+}
 :root {
   --sh-keyword: oklch(48.6% 0.1649 359.66);
   --sh-string: oklch(46.69% 0.1125 150.85);
