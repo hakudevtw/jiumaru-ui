@@ -1,87 +1,90 @@
-'use client';
-import * as regular from '@tegaki-ui/icons';
-import * as thick from '@tegaki-ui/icons/thick';
-import * as thin from '@tegaki-ui/icons/thin';
-import { Toggle, ToggleGroup } from '@tegaki-ui/react';
-import { useState } from 'react';
-import { STRINGS, type Lang } from '../lib/i18n';
+import {
+  BellIcon,
+  BookmarkIcon,
+  CalendarIcon,
+  CameraIcon,
+  CloudIcon,
+  FlagIcon,
+  FolderIcon,
+  GiftIcon,
+  GlobeIcon,
+  HeartIcon,
+  HouseIcon,
+  KeyIcon,
+  MailIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  MoonIcon,
+  MusicIcon,
+  PencilIcon,
+  PigIcon,
+  RabbitIcon,
+  ShoppingBagIcon,
+  SmileIcon,
+  SparklesIcon,
+  StarIcon,
+  SunIcon,
+  TagIcon,
+  ZapIcon,
+} from '@tegaki-ui/icons';
 
-const WEIGHTS = { thin, regular, thick };
-type Weight = keyof typeof WEIGHTS;
-type Name = keyof typeof regular;
-
-const SHOWN = 12;
-// the first twelve show up first; pressing one brings in another
-const NAMES: Name[] = [
-  'RabbitIcon',
-  'PigIcon',
-  'SmileIcon',
-  'HeartIcon',
-  'StarIcon',
-  'HouseIcon',
-  'MailIcon',
-  'CameraIcon',
-  'GiftIcon',
-  'MusicIcon',
-  'SunIcon',
-  'ZapIcon',
-  'BellIcon',
-  'BookmarkIcon',
-  'CalendarIcon',
-  'CloudIcon',
-  'FlagIcon',
-  'FolderIcon',
-  'GlobeIcon',
-  'KeyIcon',
-  'MapPinIcon',
-  'MessageCircleIcon',
-  'MoonIcon',
-  'PencilIcon',
-  'ShoppingBagIcon',
-  'SparklesIcon',
-  'TagIcon',
-  'ThumbsUpIcon',
+const ROWS = [
+  [
+    RabbitIcon,
+    HeartIcon,
+    CameraIcon,
+    SunIcon,
+    MailIcon,
+    StarIcon,
+    KeyIcon,
+    CloudIcon,
+    BookmarkIcon,
+  ],
+  [
+    PigIcon,
+    GiftIcon,
+    MoonIcon,
+    HouseIcon,
+    SparklesIcon,
+    PencilIcon,
+    GlobeIcon,
+    TagIcon,
+    CalendarIcon,
+  ],
+  [
+    SmileIcon,
+    MusicIcon,
+    ZapIcon,
+    ShoppingBagIcon,
+    BellIcon,
+    FlagIcon,
+    MessageCircleIcon,
+    MapPinIcon,
+    FolderIcon,
+  ],
 ];
 
-/** Icons to play with on the home page: change the weight, press one to swap it. */
-export function HomeIcons({ lang }: { lang: Lang }) {
-  const t = STRINGS[lang];
-  const [weight, setWeight] = useState<Weight>('regular');
-  const [shown, setShown] = useState(NAMES.slice(0, SHOWN));
-  const swap = (at: number) => {
-    const rest = NAMES.filter((name) => !shown.includes(name));
-    const next = rest[Math.floor(Math.random() * rest.length)];
-    setShown(shown.map((name, i) => (i === at ? next : name)));
-  };
+/** Three rows of icons drifting left, right and left. Rests under the pointer. */
+export function HomeIcons() {
   return (
-    <>
-      <ToggleGroup
-        aria-label={t.icons}
-        value={[weight]}
-        onValueChange={([next]) => next && setWeight(next as Weight)}
-      >
-        {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
-          <Toggle key={key} value={key}>
-            {t.weights[key]}
-          </Toggle>
-        ))}
-      </ToggleGroup>
-      <div className="home__icons">
-        {shown.map((name, i) => {
-          const Icon = WEIGHTS[weight][name];
-          return (
-            <button
-              key={i}
-              type="button"
-              className="home__icon"
-              aria-label={t.swapIcon}
-              onClick={() => swap(i)}
-            >
-              <Icon key={name} />
-            </button>
-          );
-        })}
-      </div>
-    </>
+    <div className="home__icons" aria-hidden="true">
+      {ROWS.map((row, r) => (
+        <div key={r} className="home__icon-row">
+          {row.map((Icon, i) => (
+            <span key={i}>
+              <Icon id={`home-icon-${r}-${i}`} />
+            </span>
+          ))}
+          {/* the same nine again, so the loop has no seam; they point at the first ones */}
+          {row.map((_, i) => (
+            <span key={`again-${i}`}>
+              <svg width="1em" height="1em" fill="currentColor">
+                <use href={`#home-icon-${r}-${i}`} />
+              </svg>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }
