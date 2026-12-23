@@ -15,7 +15,8 @@
   max-width: none;
   max-height: 85dvh;
   margin: 0;
-  padding: 0;
+  /* the frame's lines, which scrolled content would otherwise cross */
+  padding: 10px 0;
   overflow: hidden;
   transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
   transition: transform 0.25s ease-out;
@@ -39,11 +40,11 @@
 .sk-drawer__body {
   box-sizing: border-box;
   max-width: 560px;
-  max-height: 85dvh;
+  max-height: calc(85dvh - 20px);
   margin-inline: auto;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 30px 34px 36px;
+  padding: 20px 34px 26px;
   touch-action: auto;
 }
 :is([data-swipe-direction='left'], [data-swipe-direction='right']) > .sk-drawer__body {
