@@ -9,7 +9,7 @@ const FAMILIES: Record<Lang, string[]> = {
 };
 
 const sheet = (families: string[]) =>
-  `https://fonts.googleapis.com/css2?${['Shantell+Sans:wght@400;700', ...families]
+  `https://fonts.googleapis.com/css2?${['Shantell+Sans:wght@400;500;700', ...families]
     .map((family) => `family=${family}`)
     .join('&')}&display=swap`;
 

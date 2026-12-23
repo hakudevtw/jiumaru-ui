@@ -54,6 +54,11 @@ h2 {
 :is(h1, h2):lang(ko):not([class*='sk-']) {
   font-size-adjust: 0.42;
 }
+/* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
+html[lang='en'] :is(h1, h2, h3, .steps strong):not([class*='sk-']),
+html[lang='en'] :is(.component-grid .sk-card__title, .site-header__brand, .sidebar p) {
+  font-weight: 500;
+}
 h2 {
   margin-top: 32px;
   font-size: 17px;
