@@ -16,7 +16,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
   ];
   const components = GROUPS.map((group) => (
     <div key={group}>
-      <p>{t.groups[group]}</p>
+      <h2>{t.groups[group]}</h2>
       {COMPONENTS.filter((c) => c.group === group).map((c) => {
         const href = `/${lang}/components/${c.slug}`;
         return (
@@ -32,7 +32,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
   return (
     <>
       <div>
-        <p>{GUIDE[lang].guides}</p>
+        <h2>{GUIDE[lang].guides}</h2>
         {guides.map(([section, label]) => {
           const href = `/${lang}/${section}`;
           return (
