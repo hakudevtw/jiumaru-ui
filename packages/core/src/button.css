@@ -155,6 +155,8 @@
   }
   .sk-btn--primary,
   .sk-btn--destructive {
+    /* without this the browser puts a Canvas plate behind the Canvas text */
+    forced-color-adjust: none;
     color: Canvas;
   }
 }

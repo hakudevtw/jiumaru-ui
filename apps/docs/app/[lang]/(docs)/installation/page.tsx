@@ -8,6 +8,8 @@ import { say } from '../../../../lib/demo-words';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 import { Heading } from '../../../../components/heading';
+import { ButtonLink } from '../../../../components/button-link';
+import { FRAMEWORKS, GUIDE } from '../../../../lib/guide';
 
 const RUN = `pnpm install
 pnpm build
@@ -52,17 +54,18 @@ const CHANGE_FONTS = `[lang|='zh'] {
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[lang]/getting-started'>): Promise<Metadata> {
+}: PageProps<'/[lang]/installation'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = STRINGS[lang];
-  return pageMetadata(lang, '/getting-started', t.seoStart, t.seoHome);
+  return pageMetadata(lang, '/installation', t.seoStart, t.seoHome);
 }
 
-export default async function Page({ params }: PageProps<'/[lang]/getting-started'>) {
+export default async function Page({ params }: PageProps<'/[lang]/installation'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
+  const g = GUIDE[lang];
   const code = (text: string, label?: string) => (
     <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
   );
@@ -83,6 +86,15 @@ export default async function Page({ params }: PageProps<'/[lang]/getting-starte
           {code(usage(say(lang)('Save')))}
         </li>
       </ol>
+      <Heading id="frameworks">{g.frameworks}</Heading>
+      <p>{g.frameworksText}</p>
+      <p className="frameworks">
+        {FRAMEWORKS.map(({ slug, name }) => (
+          <ButtonLink key={slug} variant="outline" href={`/${lang}/installation/${slug}`}>
+            {name}
+          </ButtonLink>
+        ))}
+      </p>
       <Heading id="theme">{t.theme}</Heading>
       <p>
         <InlineCode text={t.themeText} />

@@ -12,6 +12,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { useState, type FunctionComponent } from 'react';
 import { COMPONENTS } from '../lib/components';
+import { FRAMEWORKS, GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { iconSlug } from '../lib/icon-slug';
 
@@ -40,13 +41,19 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
     {
       label: t.pages,
       items: [
-        { name: t.start, path: '/getting-started', words: `${t.install} install` },
+        { name: t.start, path: '/installation', words: `${t.install} install` },
+        ...FRAMEWORKS.map(({ slug, name }) => ({
+          name,
+          path: `/installation/${slug}`,
+          words: `${t.install} install framework`,
+        })),
+        { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: t.components, path: '/components', words: 'components' },
         { name: t.icons, path: '/icons', words: 'icons' },
-        { name: t.fonts, path: '/getting-started#fonts', words: `${t.fontsText} fonts` },
+        { name: t.fonts, path: '/installation#fonts', words: `${t.fontsText} fonts` },
         { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
-        { name: t.ai, path: '/getting-started#ai', words: `${t.aiText} llms.txt` },
-        { name: t.limits, path: '/getting-started#limits', words: t.limitList.join(' ') },
+        { name: t.ai, path: '/installation#ai', words: `${t.aiText} llms.txt` },
+        { name: t.limits, path: '/installation#limits', words: t.limitList.join(' ') },
       ],
     },
     {

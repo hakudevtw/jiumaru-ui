@@ -1,0 +1,91 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { Heading } from '../../../../components/heading';
+import { InlineCode } from '../../../../components/inline-code';
+import { GUIDE } from '../../../../lib/guide';
+import { isLang } from '../../../../lib/i18n';
+import { pageMetadata } from '../../../../lib/seo';
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]/performance'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  return pageMetadata(lang, '/performance', GUIDE[lang].performance, GUIDE[lang].intro);
+}
+
+export default async function Page({ params }: PageProps<'/[lang]/performance'>) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const g = GUIDE[lang];
+  // measured on a Vite 8 build of the packed packages, gzipped, minus a React-only app
+  const sizes = [
+    [g.oneButton, '60 KB', '4 KB'],
+    [g.oneIcon, '0 KB', '2 KB'],
+    [g.everything, '238 KB', '142 KB'],
+  ];
+  return (
+    <div className="page">
+      <h1>{g.performance}</h1>
+      <p>{g.intro}</p>
+      <Heading id="sizes">{g.sizes}</Heading>
+      <p>{g.sizesText}</p>
+      <div className="props">
+        <table>
+          <thead>
+            <tr>
+              <th>{g.what}</th>
+              <th>CSS</th>
+              <th>JS</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sizes.map(([what, css, js]) => (
+              <tr key={what}>
+                <td>{what}</td>
+                <td>{css}</td>
+                <td>{js}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Heading id="drawings">{g.drawings}</Heading>
+      <p>{g.drawingsText}</p>
+      <ul>
+        {g.drawingsList.map((item) => (
+          <li key={item}>
+            <InlineCode text={item} />
+          </li>
+        ))}
+      </ul>
+      <Heading id="art">{g.art}</Heading>
+      <p>{g.artText}</p>
+      <Heading id="fonts">{g.fonts}</Heading>
+      <p>{g.fontsText}</p>
+      <ul>
+        {g.fontsList.map((item) => (
+          <li key={item}>
+            <InlineCode text={item} />
+          </li>
+        ))}
+      </ul>
+      <Heading id="tradeoffs">{g.tradeoffs}</Heading>
+      <ul>
+        {g.tradeoffsList.map((item) => (
+          <li key={item}>
+            <InlineCode text={item} />
+          </li>
+        ))}
+      </ul>
+      <Heading id="limits">{g.limits}</Heading>
+      <ul>
+        {g.limitsList.map((item) => (
+          <li key={item}>
+            <InlineCode text={item} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
