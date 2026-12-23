@@ -126,7 +126,7 @@ const zh = {
   ssrHint:
     '已經熟悉你的框架的話，上面兩步就夠了；Astro、React Router、TanStack Start 和開 SSR 的 Laravel 要多一行設定',
   customize: '自訂顏色和字型',
-  customizeText: '在主題頁調顏色、字型和尺寸，畫面會馬上跟著變；調好後複製 CSS 貼進你的專案',
+  customizeText: '在主題編輯器調顏色、字型和尺寸，畫面會馬上跟著變；調好後複製 CSS 貼進你的專案',
   useIt: '使用元件',
   nextNote: 'Server Component 裡可以直接用；要傳事件處理函式時，那個檔案要加 `use client`',
   astroNote: '需要互動的元件要加 `client:load`，沒加只會輸出靜態 HTML',
@@ -201,7 +201,7 @@ const en: typeof zh = {
     'If you know your framework, the steps above are enough. Astro, React Router, TanStack Start and Laravel with SSR need one more setting',
   customize: 'Make it your colours and fonts',
   customizeText:
-    'Adjust colours, fonts and sizes on the theme page and see it change at once, then copy the CSS into your project',
+    'Adjust colours, fonts and sizes in the theme editor and see it change at once, then copy the CSS into your project',
   useIt: 'Use a component',
   nextNote:
     'Components work inside a Server Component. A file that passes event handlers needs `use client`',
@@ -279,7 +279,7 @@ const ja: typeof zh = {
     'フレームワークに慣れていれば上の手順で十分です　Astro、React Router、TanStack Start、SSR を使う Laravel は設定が一行必要です',
   customize: '色とフォントを変える',
   customizeText:
-    'テーマページで色、フォント、サイズを調整するとすぐに反映されます　できた CSS をプロジェクトにコピーしてください',
+    'テーマエディターで色、フォント、サイズを調整するとすぐに反映されます　できた CSS をプロジェクトにコピーしてください',
   useIt: 'コンポーネントを使う',
   nextNote:
     'Server Component でそのまま使えます。イベントハンドラーを渡すファイルには `use client` が必要です',
@@ -358,7 +358,7 @@ const ko: typeof zh = {
     '프레임워크에 익숙하다면 위의 단계면 충분합니다. Astro, React Router, TanStack Start, SSR을 쓰는 Laravel은 설정 한 줄이 더 필요합니다',
   customize: '색과 글꼴 바꾸기',
   customizeText:
-    '테마 페이지에서 색, 글꼴, 크기를 조절하면 바로 반영됩니다. 완성한 CSS를 복사해 프로젝트에 붙여 넣으세요',
+    '테마 편집기에서 색, 글꼴, 크기를 조절하면 바로 반영됩니다. 완성한 CSS를 복사해 프로젝트에 붙여 넣으세요',
   useIt: '컴포넌트 사용',
   nextNote:
     'Server Component 안에서 바로 사용할 수 있습니다. 이벤트 핸들러를 넘기는 파일에는 `use client`가 필요합니다',
