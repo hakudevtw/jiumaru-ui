@@ -1,4 +1,5 @@
 import { PlayIcon } from '@tegaki-ui/icons';
+import { Separator } from '@tegaki-ui/react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../components/button-link';
@@ -45,6 +46,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           <HomeTry lang={lang} />
           <HomeIcons />
         </section>
+        <Separator />
         <section className="home__end">
           <div>
             <h2>{t.principles}</h2>
