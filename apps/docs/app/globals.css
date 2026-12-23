@@ -445,6 +445,8 @@ main {
   height: 12px;
   border-radius: 50%;
   background: var(--sk-ink);
+  /* so it still shows on the mascot's glasses */
+  box-shadow: 0 0 0 2px var(--sk-bg);
   pointer-events: none;
 }
 .home {
