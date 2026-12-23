@@ -869,7 +869,7 @@ a.scroll-hint {
   }
   /* no mouse on a phone */
   .scroll-hint svg {
-    margin-bottom: -46px;
+    margin-bottom: -40px;
   }
   .scroll-hint__mouse {
     display: none;
