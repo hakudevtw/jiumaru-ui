@@ -68,7 +68,7 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
           <Avatar alt={t('Ming')} />
           <Input aria-label={t('Display name')} defaultValue={t('Ming')} />
         </div>
-        <RadioGroup defaultValue="week" aria-label={t('Profile')}>
+        <RadioGroup defaultValue="week" aria-label={t('Notify me')}>
           <label className="row">
             <Radio value="week" />
             {t('Weekly digest')}
