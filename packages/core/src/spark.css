@@ -19,11 +19,11 @@
 }
 .sk-spark > i:nth-child(2) {
   mask-image: var(--sk-spark-2);
-  animation-delay: 0.18s;
+  animation-delay: 0.08s;
 }
 .sk-spark > i:nth-child(3) {
   mask-image: var(--sk-spark-3);
-  animation-delay: 0.36s;
+  animation-delay: 0.16s;
 }
 /* mirrored on the left of a ×, clear of the dialog's pin */
 .sk-close > .sk-spark {
@@ -43,7 +43,7 @@
     > .sk-spark
     > i {
     animation-name: sk-spark;
-    animation-duration: 0.12s;
+    animation-duration: 0.1s;
     animation-timing-function: ease-out;
     animation-fill-mode: forwards;
   }
