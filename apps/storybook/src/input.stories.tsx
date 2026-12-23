@@ -44,7 +44,9 @@ export const Invalid: Story = {
     await waitFor(() =>
       expect(getComputedStyle(wrapper, '::before').maskImage).toContain('360deg'),
     );
-    await expect(getComputedStyle(wrapper, '::before').backgroundColor).toBe('oklch(0.5402 0.1922 26.81)');
+    await expect(getComputedStyle(wrapper, '::before').backgroundColor).toBe(
+      'oklch(0.5402 0.1922 26.81)',
+    );
   },
 };
 export const Disabled: Story = { args: { disabled: true } };

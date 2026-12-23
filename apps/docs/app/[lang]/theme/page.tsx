@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<'/[lang]/theme'>) {
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
   return (
-    <main className="theme-page" data-placeholder="theme-panel">
+    <main className="theme-page">
       <ThemePanel
         lang={lang}
         title={t.theme}

@@ -20,6 +20,7 @@ import {
   Textarea,
   Toggle,
   ToggleGroup,
+  Separator,
 } from '@jiumaru-ui/react';
 import { useState, type CSSProperties } from 'react';
 import { say } from '../lib/demo-words';
@@ -273,6 +274,7 @@ export function ThemePanel({
     >
       {/* the other languages' faces, which the rest of the site leaves out */}
       <link rel="stylesheet" href={allFontsSheet} precedence="default" />
+      <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
       <aside className="theme__side">
         <h1>{title}</h1>
         <p>

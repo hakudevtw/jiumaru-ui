@@ -1,7 +1,7 @@
 import { CircleCheckIcon, CircleXIcon } from '@jiumaru-ui/icons';
-import { Card } from '@jiumaru-ui/react';
+import { StickyNote, Tape } from '@jiumaru-ui/react';
 
-// The frame is the ordinary Card for now; a drawing of its own would replace it here.
+/** A taped note: what the component is good for, or not. */
 export function Callout({
   tone,
   title,
@@ -11,14 +11,16 @@ export function Callout({
   title: string;
   children: React.ReactNode;
 }) {
-  const Icon = tone === 'use' ? CircleCheckIcon : CircleXIcon;
+  const use = tone === 'use';
+  const Icon = use ? CircleCheckIcon : CircleXIcon;
   return (
-    <Card className="callout" data-placeholder="callout">
+    <StickyNote className="callout">
+      <Tape position="top" variant={use ? 1 : 2} />
       <Icon className="callout__icon" />
       <div>
         <strong>{title}</strong>
         <p>{children}</p>
       </div>
-    </Card>
+    </StickyNote>
   );
 }

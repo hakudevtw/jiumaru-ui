@@ -254,8 +254,6 @@ a:not([class*='sk-']):focus-visible::after {
 }
 .sidebar__body a[aria-current] {
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .shell {
   display: grid;
@@ -275,12 +273,80 @@ main {
   position: sticky;
   top: 60px;
   align-self: start;
-  box-sizing: border-box;
   height: calc(100dvh - 60px);
+  font-size: 14px;
+}
+.sidebar__scroll {
+  box-sizing: border-box;
+  height: 100%;
   overflow: auto;
   padding: 20px 20px 40px;
-  border-inline-end: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
-  font-size: 14px;
+}
+/* drawn lines where the layout would have had ruled ones */
+.sidebar > .sidebar__edge,
+.theme > .theme__edge {
+  opacity: 0.45;
+}
+.sidebar > .sidebar__edge.sk-sep {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  height: 100%;
+}
+/* a group is told apart by a bigger name, indented entries and one line across above it */
+.sidebar p,
+.theme .playground__controls > span {
+  font-size: 16px;
+  font-weight: 700;
+}
+.sidebar__body > div + div,
+.theme .playground__controls > span:not(:first-child) {
+  position: relative;
+  padding-top: 20px;
+}
+.sidebar__body > div + div {
+  margin-top: 20px;
+}
+.sidebar__body > div {
+  align-self: stretch;
+}
+.sidebar__body > div + div::before,
+.theme .playground__controls > span:not(:first-child)::before,
+.sidebar__body a[aria-current]::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) center / 100% 8px no-repeat;
+}
+.sidebar__body > div + div::before,
+.theme .playground__controls > span:not(:first-child)::before {
+  top: 0;
+  opacity: 0.45;
+}
+.sidebar__body a {
+  position: relative;
+  display: inline-block;
+}
+.sidebar__body a[aria-current]::after {
+  top: auto;
+  bottom: -5px;
+}
+/* a grey highlighter over the lower half of the words under the pointer */
+.sidebar__body a::before {
+  content: '';
+  position: absolute;
+  inset: 45% -4px -2px;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sidebar__body a:hover::before {
+    opacity: 0.12;
+  }
 }
 .sidebar__body {
   display: flex;
@@ -289,13 +355,12 @@ main {
   gap: 2px;
 }
 .sidebar p {
-  margin: 28px 0 6px;
-  font-size: 13px;
-  opacity: 0.65;
+  margin: 0 0 6px;
+  opacity: 1;
 }
 .sidebar__body div > span {
   display: block;
-  padding: 6px 0;
+  padding: 6px 0 6px 10px;
   line-height: 1.5;
 }
 .sidebar__body > div:first-of-type p {
@@ -1160,12 +1225,19 @@ a.scroll-hint {
 html[lang='zh-Hant'] body {
   letter-spacing: 0.02em;
 }
-.callout {
+.callouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin: 26px 0 14px;
+}
+.sk-note.callout {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  margin-bottom: 14px;
-  padding: 16px 20px;
+  width: auto;
+  min-height: 0;
+  padding: 34px 22px 24px;
 }
 .callout__icon {
   flex: none;
@@ -1316,9 +1388,6 @@ html[lang='zh-Hant'] body {
   color: inherit;
   text-decoration: none;
 }
-.sk-sheet .sidebar__body a[aria-current] {
-  text-decoration: underline;
-}
 .sk-sheet .sidebar__body > span {
   padding: 6px 0;
 }
@@ -1407,8 +1476,14 @@ strong code {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  grid-area: 1 / 1;
   padding: 24px 20px;
-  border-right: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+}
+.theme > .theme__edge.sk-sep {
+  grid-area: 1 / 1;
+  justify-self: end;
+  height: auto;
+  margin-right: -4px;
 }
 .theme__side h1,
 .theme__side p {
@@ -1450,6 +1525,7 @@ strong code {
   opacity: 0.6;
 }
 .theme__main {
+  grid-area: 1 / 2;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -1469,8 +1545,12 @@ strong code {
   .theme {
     grid-template-columns: minmax(0, 1fr);
   }
-  .theme__side {
-    border-right: 0;
+  .theme > .theme__edge.sk-sep {
+    display: none;
+  }
+  .theme__side,
+  .theme__main {
+    grid-area: auto;
   }
 }
 .theme__samples {
