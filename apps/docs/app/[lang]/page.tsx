@@ -6,6 +6,7 @@ import { ButtonLink } from '../../components/button-link';
 import { HomeIcons } from '../../components/home-icons';
 import { HomeTry } from '../../components/home-try';
 import { IconTrail } from '../../components/icon-trail';
+import { Mascot } from '../../components/mascot';
 import { ScrollHint } from '../../components/scroll-hint';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
@@ -37,7 +38,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
               </ButtonLink>
             </div>
           </div>
-          <div className="hero__mascot" aria-hidden="true" />
+          <Mascot />
           <ScrollHint href="#play" />
         </div>
       </IconTrail>
