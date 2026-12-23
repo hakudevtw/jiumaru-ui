@@ -6,7 +6,7 @@ export default function Example() {
     <ButtonGroup aria-label="メッセージ">
       <Button>返信</Button>
       <Button>転送</Button>
-      <Button variant="ghost">アーカイブ</Button>
+      <Button>アーカイブ</Button>
     </ButtonGroup>
   );
 }
