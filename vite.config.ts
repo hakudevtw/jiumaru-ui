@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite-plus';
 
 const ignorePatterns = [
-  'playground/**',
   'packages/*/assets/**',
   'packages/icons/src/{index,thin,thick}.ts',
   '**/next-env.d.ts',
