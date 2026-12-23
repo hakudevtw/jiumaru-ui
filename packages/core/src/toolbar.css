@@ -16,3 +16,6 @@
 .sk-toolbar .sk-spark {
   display: none;
 }
+.sk-toolbar > .sk-toggle-group {
+  gap: 6px;
+}
