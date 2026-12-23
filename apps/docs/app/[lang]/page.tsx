@@ -48,10 +48,8 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </section>
         <Separator />
         <section className="home__end">
-          <div>
-            <h2>{t.principles}</h2>
-            <p className="home__principles">{t.principlesText}</p>
-          </div>
+          <h2>{t.principles}</h2>
+          <p className="home__principles">{t.principlesText}</p>
           <ButtonLink variant="primary" size="lg" href={`/${lang}/getting-started`}>
             {t.start}
             <PlayIcon />
