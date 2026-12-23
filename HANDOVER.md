@@ -193,7 +193,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 | `mobile-menu`      | 手機版漢堡選單：左側 Sheet，裡面是搜尋和清單                                  | `apps/docs/components/site-menu.tsx`                              |
 | `theme-panel`      | 「主題」頁：左邊控制、右邊預覽和三個設定步驟，版面和外觀未設計                | `apps/docs/components/theme-panel.tsx`、`globals.css` 的 `.theme` |
 
-另外 banner 還沒有。OG image 已放（`apps/docs/app/[lang]/opengraph-image.png`），公開時要在 `layout.tsx` 設 `metadataBase` 成正式網址，預覽圖才會出現。首頁 hero、favicon、左上角已放上吉祥物（`apps/docs/public/mascot.svg`、`mascot-head.svg`）。
+GitHub 橫幅在 `.github/banner.png`（深淺色都用白底這張）。OG image 已放（`apps/docs/app/[lang]/opengraph-image.png`），公開時要在 `layout.tsx` 設 `metadataBase` 成正式網址，預覽圖才會出現。首頁 hero、favicon、左上角已放上吉祥物（`apps/docs/public/mascot.svg`、`mascot-head.svg`）。
 
 ### 網站用圖
 

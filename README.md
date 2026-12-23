@@ -1,3 +1,5 @@
+![TEGAKI-UI, hand-drawn React components](.github/banner.png)
+
 # tegaki-ui
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
