@@ -53,6 +53,27 @@
   /* sideways is the drawer's, up and down scrolls */
   touch-action: pan-y;
 }
+.sk-drawer__handle {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 102px;
+  height: 10px;
+  translate: -50%;
+  background: var(--sk-fill);
+  mask: var(--sk-drawer-handle) 0 0 / 100% 100% no-repeat;
+}
+.sk-drawer:not([data-swipe-direction='down']) > .sk-drawer__handle {
+  display: none;
+}
+/* long content scrolls out of sight at the handle, not under it */
+.sk-card.sk-dialog.sk-drawer[data-swipe-direction='down']:has(> .sk-drawer__handle) {
+  padding-top: 26px;
+}
+.sk-drawer[data-swipe-direction='down'] > .sk-drawer__handle ~ .sk-drawer__body {
+  max-height: calc(85dvh - 36px);
+  padding-top: 12px;
+}
 .sk-drawer > .sk-close ~ .sk-drawer__body > .sk-card__title {
   padding-inline-end: 36px;
 }
@@ -73,5 +94,10 @@
   .sk-card.sk-dialog.sk-drawer[data-ending-style] {
     opacity: 0;
     transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
+  }
+}
+@media (forced-colors: active) {
+  .sk-drawer__handle {
+    background: CanvasText;
   }
 }
