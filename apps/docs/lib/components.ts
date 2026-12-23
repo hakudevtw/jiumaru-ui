@@ -338,7 +338,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '滑過時的小卡，觸控裝置沒有滑過',
       en: 'Preview on hover. Touch screens have no hover',
       ja: 'ホバーで表示　タッチ端末にはホバーがない',
-      ko: '마우스를 올리면 미리보기. 터치 화면에는 호버가 없습니다',
+      ko: '마우스를 올리면 뜨는 미리보기. 터치 기기에는 호버가 없습니다',
     },
   },
   {
@@ -349,7 +349,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '提示泡泡，觸控裝置沒有滑過',
       en: 'A hint on hover. Touch screens have no hover',
       ja: 'ホバーで出るヒント　タッチ端末にはホバーがない',
-      ko: '마우스를 올리면 도움말. 터치 화면에는 호버가 없습니다',
+      ko: '마우스를 올리면 뜨는 도움말. 터치 기기에는 호버가 없습니다',
     },
   },
   {
@@ -415,7 +415,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '一格一個字的驗證碼欄位',
       en: 'A code typed one character per box',
       ja: '1 マス 1 文字の認証コード入力',
-      ko: '한 칸에 한 글자씩 입력하는 코드',
+      ko: '한 칸에 한 글자씩 입력하는 인증 코드',
     },
   },
   {
@@ -426,7 +426,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '打字時給建議，也能自己輸入',
       en: 'Suggestions while typing; any text is allowed',
       ja: '入力中に候補を表示　自由入力もできる',
-      ko: '입력하면 추천이 뜨고, 다른 글자도 입력할 수 있습니다',
+      ko: '입력하면 추천이 뜨고, 직접 입력할 수도 있습니다',
     },
   },
   {
@@ -514,7 +514,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '沒有資料時的畫面',
       en: 'What shows when there is nothing',
       ja: 'データがないときの表示',
-      ko: '내용이 없을 때 보여 줍니다',
+      ko: '데이터가 없을 때의 화면',
     },
   },
   {
@@ -536,7 +536,7 @@ export const COMPONENTS: Component[] = [
       'zh-Hant': '像桌面軟體的選單列',
       en: 'A desktop-style row of menus',
       ja: 'デスクトップ風のメニューバー',
-      ko: '데스크톱 프로그램 같은 메뉴 줄',
+      ko: '데스크톱 프로그램 같은 메뉴 막대',
     },
   },
   {

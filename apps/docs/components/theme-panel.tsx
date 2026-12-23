@@ -45,13 +45,13 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
     'zh-Hant': '深色色塊上的字',
     en: 'Text on solid blocks',
     ja: '塗りの上の文字',
-    ko: '채운 면 위의 글자',
+    ko: '진한 배경 위의 글자',
   },
   '--sk-fill': {
     'zh-Hant': '淺色底（按住、頭像）',
     en: 'Soft fill (pressed, avatar)',
     ja: '薄い塗り（押下、アバター）',
-    ko: '연한 채움(누름, 아바타)',
+    ko: '연한 배경(눌린 상태, 아바타)',
   },
   '--sk-highlight': {
     'zh-Hant': '螢光筆（選中的分頁）',
@@ -186,7 +186,7 @@ const TEXT = {
   'zh-Hant': ['顏色', '字距', '粗糙度', '控制項高度', '重設', '預覽'],
   en: ['Colours', 'Letter spacing', 'Roughness', 'Control height', 'Reset', 'Preview'],
   ja: ['色', '字間', 'ラフさ', 'コントロールの高さ', 'リセット', 'プレビュー'],
-  ko: ['색상', '자간', '거친 정도', '컨트롤 높이', '초기화', '미리보기'],
+  ko: ['색상', '자간', '거칠기', '컨트롤 높이', '초기화', '미리보기'],
 };
 
 const first = (v: number | readonly number[]) => (typeof v === 'number' ? v : v[0]);

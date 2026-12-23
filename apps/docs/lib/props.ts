@@ -398,7 +398,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'zh-Hant': '方向鍵是否繞回開頭',
     en: 'Whether arrow keys wrap around',
     ja: '矢印キーで端から戻るか',
-    ko: '방향키가 처음으로 돌아갈지 여부',
+    ko: '방향키 이동이 끝에서 처음으로 순환할지 여부',
   },
   title: { 'zh-Hant': '標題', en: 'Heading', ja: '見出し', ko: '제목' },
   type: { 'zh-Hant': '訊息種類', en: 'Kind of message', ja: 'メッセージの種類', ko: '메시지 종류' },
@@ -412,7 +412,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '線條粗糙度，越大筆觸越多',
     'Roughness: higher adds pen strokes',
     '線の粗さ　大きいほど線が重なる',
-    '선의 거친 정도. 클수록 획이 늘어남',
+    '선의 거칠기. 클수록 획이 늘어남',
   ),
   variant: d('樣式', 'Look', '見た目', '스타일'),
   size: d('大小', 'Size', 'サイズ', '크기'),
@@ -442,12 +442,17 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'どのエラーで表示するか',
     '어떤 유효성 오류에 표시할지',
   ),
-  value: d('目前的值（受控）', 'Current value (controlled)', '現在の値（制御）', '현재 값(제어)'),
+  value: d(
+    '目前的值（受控）',
+    'Current value (controlled)',
+    '現在の値（制御）',
+    '현재 값(제어 방식)',
+  ),
   defaultValue: d(
     '初始值（非受控）',
     'Initial value (uncontrolled)',
     '初期値（非制御）',
-    '초깃값(비제어)',
+    '초깃값(비제어 방식)',
   ),
   onValueChange: d(
     '值改變時呼叫',
@@ -479,7 +484,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '是否勾選（受控）',
     'Whether it is on (controlled)',
     'オンかどうか（制御）',
-    '켜짐 여부(제어)',
+    '켜짐 여부(제어 방식)',
   ),
   defaultChecked: d(
     '初始是否勾選',
@@ -502,7 +507,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '是否按下（受控）',
     'Whether it is pressed (controlled)',
     '押されているか（制御）',
-    '눌림 여부(제어)',
+    '눌림 여부(제어 방식)',
   ),
   defaultPressed: d(
     '初始是否按下',
@@ -532,7 +537,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '是否打開（受控）',
     'Whether it is open (controlled)',
     '開いているか（制御）',
-    '열림 여부(제어)',
+    '열림 여부(제어 방식)',
   ),
   onOpenChange: d(
     '開關時呼叫',
@@ -556,7 +561,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'zh-Hant': '貼在哪一邊（down 是下面），往同一邊拖就關閉',
     en: 'The edge it sits on (down is the bottom); drag that way to close',
     ja: 'どの端に付くか（down は下）　その向きにドラッグすると閉じる',
-    ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힙니다',
+    ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힘',
   },
   showHandle: d(
     '是否顯示可以拖的橫桿，只有從下面出來時才有',

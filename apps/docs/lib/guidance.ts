@@ -43,7 +43,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '密碼或長序號用 Input',
       en: 'Use Input for passwords and long keys',
       ja: 'パスワードや長いキーは Input',
-      ko: '비밀번호나 긴 키는 Input을 사용합니다',
+      ko: '비밀번호나 긴 일련번호는 Input을 사용합니다',
     },
   },
   autocomplete: {
@@ -51,7 +51,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '有常見答案、但不限於清單的欄位',
       en: 'There are common answers but others are fine',
       ja: 'よくある答えはあるが、それ以外も可',
-      ko: '자주 쓰는 답이 있지만 다른 값도 되는 항목',
+      ko: '자주 쓰는 답이 있지만 다른 값도 입력할 수 있는 항목',
     },
     avoid: {
       'zh-Hant': '必須從清單選時用 Combobox',
@@ -65,7 +65,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '幾個同一層級的相關動作',
       en: 'A few related actions of equal weight',
       ja: '同じ重みの関連操作が数個あるとき',
-      ko: '비중이 같은 관련 작업 몇 가지',
+      ko: '중요도가 같은 관련 작업 몇 가지',
     },
     avoid: {
       'zh-Hant': '要表示開關狀態時用 Toggle Group',
@@ -79,13 +79,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '輸入內容需要前後文，例如網址開頭或幣別',
       en: 'The value needs context, such as a currency',
       ja: '通貨など、入力値に補足が必要なとき',
-      ko: '통화처럼 값에 맥락이 필요할 때',
+      ko: '통화 단위처럼 입력값에 부가 정보가 필요할 때',
     },
     avoid: {
       'zh-Hant': '說明文字較長時用 Field 的說明',
       en: 'Use a Field description for longer help',
       ja: '長い説明は Field の説明文に',
-      ko: '긴 도움말은 Field의 설명을 사용합니다',
+      ko: '긴 설명에는 Field의 설명을 사용합니다',
     },
   },
   alert: {
@@ -93,13 +93,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '使用者需要一直看得到的注意事項或結果',
       en: 'Something people need to keep seeing',
       ja: 'ずっと見えている必要がある注意や結果',
-      ko: '계속 보고 있어야 하는 내용',
+      ko: '계속 보여야 하는 주의 사항이나 결과',
     },
     avoid: {
       'zh-Hant': '短暫的回饋用 Toast',
       en: 'Use Toast for passing feedback',
       ja: '一時的な通知は Toast',
-      ko: '잠깐 알려 주는 반응은 Toast를 사용합니다',
+      ko: '잠깐 보여 주는 피드백에는 Toast를 사용합니다',
     },
   },
   collapsible: {
@@ -107,7 +107,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '次要細節，想看的人再打開',
       en: 'Details only some people want',
       ja: '必要な人だけが見る詳細',
-      ko: '일부 사람만 필요한 자세한 내용',
+      ko: '일부 사람에게만 필요한 자세한 내용',
     },
     avoid: {
       'zh-Hant': '好幾段並列時用 Accordion',
@@ -141,7 +141,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '按鈕用 loading 屬性；整塊內容用 Skeleton',
       en: 'Use Button’s loading, or Skeleton for content',
       ja: 'ボタンは loading、内容全体は Skeleton',
-      ko: '버튼의 loading을, 내용에는 Skeleton을 사용합니다',
+      ko: '버튼에는 loading을, 전체 콘텐츠에는 Skeleton을 사용합니다',
     },
   },
   kbd: {
@@ -155,7 +155,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '一般標籤用 Badge',
       en: 'Use Badge for labels',
       ja: 'ラベルには Badge',
-      ko: '분류 표시는 Badge를 사용합니다',
+      ko: '일반 태그에는 Badge를 사용합니다',
     },
   },
   empty: {
@@ -205,13 +205,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '畫面上常用的一組工具',
       en: 'Frequent tools for what is on screen',
       ja: '画面の内容をよく操作するツール',
-      ko: '화면의 대상에 자주 쓰는 도구',
+      ko: '화면에서 자주 쓰는 도구 모음',
     },
     avoid: {
       'zh-Hant': '只有一組開關時用 Toggle Group，只有一組動作時用 Button Group',
       en: 'Use Toggle Group for one set of toggles, Button Group for one set of actions',
       ja: 'オン／オフが 1 組だけなら Toggle Group、操作が 1 組だけなら Button Group',
-      ko: '토글 한 묶음에는 Toggle Group, 동작 한 묶음에는 Button Group을 사용합니다',
+      ko: '토글 한 묶음에는 Toggle Group, 작업 한 묶음에는 Button Group을 사용합니다',
     },
   },
   'scroll-area': {
@@ -233,7 +233,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '送出、確認、打開某個東西等動作',
       en: 'Actions such as submit, confirm or open',
       ja: '送信、確定、何かを開くなどの操作',
-      ko: '제출, 확인, 열기 같은 동작',
+      ko: '제출, 확인, 열기 같은 작업',
     },
     avoid: {
       'zh-Hant': '要換頁時用連結，不要用按鈕',
@@ -289,7 +289,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '從固定清單選一個，選項大約五個以上',
       en: 'Pick one from a fixed list of about five or more',
       ja: '5 個程度以上の決まった項目から 1 つ選ぶ',
-      ko: '다섯 개 안팎 이상의 정해진 목록에서 하나를 고를 때',
+      ko: '대략 다섯 개 이상의 정해진 목록에서 하나를 고를 때',
     },
     avoid: {
       'zh-Hant': '只有兩三個選項用 Radio；選項很多要搜尋用 Combobox',
@@ -309,7 +309,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '不能輸入清單以外的值；選項很少用 Select',
       en: 'It does not accept free text. For short lists use Select',
       ja: '一覧にない値は入力できません　少ないなら Select',
-      ko: '자유 입력은 받지 않습니다. 짧은 목록은 Select를 사용합니다',
+      ko: '자유 입력은 받지 않습니다. 짧은 목록에는 Select를 사용합니다',
     },
   },
   checkbox: {
@@ -317,7 +317,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '可以同時選多個，或同意某件事',
       en: 'Several choices at once, or agreeing to something',
       ja: '複数選択や同意の確認',
-      ko: '여러 개를 고르거나 약관에 동의할 때',
+      ko: '여러 개를 고르거나 어떤 항목에 동의할 때',
     },
     avoid: {
       'zh-Hant': '立刻生效的設定用 Switch',
@@ -345,7 +345,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '開或關一個設定，切了立刻生效',
       en: 'Turn a setting on or off, effective at once',
       ja: '設定のオン・オフ　すぐに反映',
-      ko: '설정을 켜고 끄며 바로 적용할 때',
+      ko: '설정을 켜거나 끄면 바로 적용될 때',
     },
     avoid: {
       'zh-Hant': '要按送出才生效的用 Checkbox',
@@ -373,13 +373,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '工具列上按下會停住的選項，例如粗體、對齊',
       en: 'Toolbar options that stay pressed, like bold or alignment',
       ja: '太字や配置など、押したままになる操作',
-      ko: '굵게, 정렬처럼 눌린 상태가 유지되는 도구 옵션',
+      ko: '굵게, 정렬처럼 눌린 상태가 유지되는 도구 모음 옵션',
     },
     avoid: {
       'zh-Hant': '表單裡的是非題用 Checkbox 或 Switch',
       en: 'Yes/no questions in forms: Checkbox or Switch',
       ja: 'フォームの可否は Checkbox か Switch',
-      ko: '양식의 예/아니오 질문은 Checkbox나 Switch를 사용합니다',
+      ko: '양식의 예/아니요 질문은 Checkbox나 Switch를 사용합니다',
     },
   },
   card: {
@@ -415,13 +415,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '裝飾，讓某個東西像貼上去的',
       en: 'Decoration that makes something look stuck on',
       ja: '貼り付けたように見せる飾り',
-      ko: '무언가 붙어 있는 듯한 장식',
+      ko: '무언가를 붙여 놓은 듯 보이게 하는 장식',
     },
     avoid: {
       'zh-Hant': '它沒有功能；不要用它標示狀態；一頁太多會亂',
       en: 'It does nothing: do not use it for status, and not everywhere',
       ja: '機能はありません　状態表示には使わず、多用しない',
-      ko: '아무 기능도 없으니 상태 표시에 쓰거나 곳곳에 붙이지 않습니다',
+      ko: '기능이 없으니 상태 표시에 쓰거나 너무 많이 붙이지 않습니다',
     },
   },
   badge: {
@@ -443,7 +443,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '代表一個人；照片用 `src` 傳入；沒有照片時顯示名字的第一個字',
       en: 'Stands for a person. Pass a photo as src; without one it shows their initial',
       ja: '人を表すとき　写真は `src` で渡し、ないときは名前の頭文字を表示',
-      ko: '사람을 나타냅니다. src에 사진을 넣고, 없으면 이름 첫 글자가 보입니다',
+      ko: '사람을 나타냅니다. `src`에 사진을 넣고, 없으면 이름 첫 글자가 보입니다',
     },
     avoid: {
       'zh-Hant': '風景、商品等其他圖片，直接用 `img`',
@@ -561,7 +561,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '想一直往下看的內容用「載入更多」',
       en: 'For endless reading, offer “load more”',
       ja: '続けて読む内容は「もっと見る」',
-      ko: '끝없이 읽는 목록에는 ‘더 보기’를 제공합니다',
+      ko: '계속 이어서 읽는 목록에는 ‘더 보기’를 제공합니다',
     },
   },
   dialog: {
@@ -575,7 +575,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '刪除等無法復原的確認用 Alert Dialog',
       en: 'Irreversible confirmations: Alert Dialog',
       ja: '取り消せない確認は Alert Dialog',
-      ko: '되돌릴 수 없는 확인은 Alert Dialog를 사용합니다',
+      ko: '되돌릴 수 없는 작업을 확인할 때는 Alert Dialog를 사용합니다',
     },
   },
   'alert-dialog': {
@@ -687,7 +687,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '這裡的動作要在別處也找得到',
       en: 'Every action should also be reachable elsewhere',
       ja: '同じ操作は他の場所にも置く',
-      ko: '모든 기능은 다른 곳에서도 쓸 수 있어야 합니다',
+      ko: '여기 있는 기능은 다른 곳에서도 쓸 수 있어야 합니다',
     },
   },
   toast: {

@@ -988,6 +988,13 @@ a.scroll-hint {
     translate: -50% 0;
   }
 }
+.machine-note {
+  margin: 0;
+  padding: 24px 16px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.65;
+}
 .home__status {
   margin: 80px 0 0;
   font-size: 13px;
