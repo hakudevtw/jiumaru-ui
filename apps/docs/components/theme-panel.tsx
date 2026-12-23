@@ -24,6 +24,7 @@ import {
 import { useState, type CSSProperties } from 'react';
 import { say } from '../lib/demo-words';
 import { allFontsSheet } from '../lib/fonts';
+import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -218,8 +219,10 @@ export function ThemePanel({
   const tracking = spacing !== null && {
     '--sk-letter-spacing': spacing ? `${spacing}em` : 'normal',
   };
+  // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
+  const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
   const vars = {
-    ...colors,
+    ...tokens,
     '--sk-control-height': `${height}px`,
     ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
     ...tracking,
@@ -237,7 +240,7 @@ export function ThemePanel({
       .map(([k, v]) => `  ${k}: ${v};`)
       .join('\n')}\n}`;
   const css = [
-    block(':root', { ...colors, '--sk-control-height': `${height}px` }),
+    block(':root', { ...tokens, '--sk-control-height': `${height}px` }),
     // these outweigh the per-language defaults in tokens.css
     ...langs
       .filter((l) => faceOf(l) !== DEFAULTS[l].font)

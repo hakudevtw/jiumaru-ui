@@ -80,7 +80,7 @@ export const ShowsAndExpires: Story = {
     const toast = title.closest<HTMLElement>('.sk-toast')!;
     await expect(toast).toHaveAttribute('data-type', 'success');
     await expect(getComputedStyle(toast, '::after').maskImage).toContain('url(');
-    await expect(getComputedStyle(toast).getPropertyValue('--sk-ink')).toBe('#55a17b');
+    await expect(getComputedStyle(toast).getPropertyValue('--sk-ink')).toBe('oklch(64.92% 0.0958 160.3)');
     await userEvent.unhover(toast);
     await waitFor(
       () => expect(screen.queryByText('便利貼放好了。', { selector: 'p' })).toBeNull(),

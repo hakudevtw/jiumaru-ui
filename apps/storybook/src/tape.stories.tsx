@@ -48,8 +48,8 @@ export const OnDark: Story = {
   ),
   play: async ({ canvasElement }) => {
     const [white, dotted, black] = canvasElement.querySelectorAll('.sk-tape');
-    await expect(getComputedStyle(white!, '::after').backgroundColor).toBe('rgb(17, 17, 17)');
-    await expect(getComputedStyle(dotted!, '::after').backgroundColor).toBe('rgb(255, 255, 255)');
-    await expect(getComputedStyle(black!, '::after').backgroundColor).toBe('rgb(255, 255, 255)');
+    await expect(getComputedStyle(white!, '::after').backgroundColor).toBe('oklch(0.1776 0 0)');
+    await expect(getComputedStyle(dotted!, '::after').backgroundColor).toBe('oklch(1 0 0)');
+    await expect(getComputedStyle(black!, '::after').backgroundColor).toBe('oklch(1 0 0)');
   },
 };

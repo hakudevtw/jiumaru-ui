@@ -1221,25 +1221,25 @@ html[lang='zh-Hant'] body {
   letter-spacing: 0;
 }
 :root {
-  --sh-keyword: #a3275c;
-  --sh-string: #1a6b37;
-  --sh-class: #1d4ed8;
-  --sh-entity: #1d4ed8;
-  --sh-property: #7a4bb5;
-  --sh-jsxliterals: #6b4e16;
-  --sh-comment: #707070;
-  --sh-sign: #5f6368;
+  --sh-keyword: oklch(48.6% 0.1649 359.66);
+  --sh-string: oklch(46.69% 0.1125 150.85);
+  --sh-class: oklch(48.82% 0.2172 264.38);
+  --sh-entity: oklch(48.82% 0.2172 264.38);
+  --sh-property: oklch(51.78% 0.1628 301.38);
+  --sh-jsxliterals: oklch(44.43% 0.0806 79.85);
+  --sh-comment: oklch(54.52% 0 0);
+  --sh-sign: oklch(49.79% 0.0094 253.91);
   --sh-identifier: var(--sk-ink);
 }
 .dark {
-  --sh-keyword: #ff8fb6;
-  --sh-string: #8bd49c;
-  --sh-class: #8ab4ff;
-  --sh-entity: #8ab4ff;
-  --sh-property: #c9a8f5;
-  --sh-jsxliterals: #e3c78a;
-  --sh-comment: #9a9a9a;
-  --sh-sign: #b0b4b8;
+  --sh-keyword: oklch(78.05% 0.1411 358.65);
+  --sh-string: oklch(80.7% 0.1077 150.77);
+  --sh-class: oklch(76.93% 0.1175 261.56);
+  --sh-entity: oklch(76.93% 0.1175 261.56);
+  --sh-property: oklch(78.81% 0.1123 303.58);
+  --sh-jsxliterals: oklch(83.94% 0.0846 85.96);
+  --sh-comment: oklch(68.62% 0 0);
+  --sh-sign: oklch(76.79% 0.0073 247.92);
 }
 /* in the icon dialog the frame is narrow, so long markup wraps and the panel scrolls */
 .code-panel .source pre {

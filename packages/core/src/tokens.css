@@ -5,26 +5,26 @@
 /* in a layer, so your own :root overrides win whatever order the files load in */
 @layer jiumaru-tokens {
   :root {
-    --sk-bg: #fff;
-    --sk-ink: #111;
-    --sk-on-ink: #fff;
-    --sk-fill: #e0e0e0;
-    --sk-focus: #6892ee;
-    --sk-bad: #c62a29;
-    --sk-on-bad: #fff;
+    --sk-bg: oklch(100% 0 0);
+    --sk-ink: oklch(17.76% 0 0);
+    --sk-on-ink: oklch(100% 0 0);
+    --sk-fill: oklch(90.67% 0 0);
+    --sk-focus: oklch(67.1% 0.1446 264.32);
+    --sk-bad: oklch(54.02% 0.1922 26.81);
+    --sk-on-bad: oklch(100% 0 0);
     /* small red text, which needs more contrast than the lines on dark */
-    --sk-bad-text: #c62a29;
-    --sk-highlight: #ffd23f;
+    --sk-bad-text: oklch(54.02% 0.1922 26.81);
+    --sk-highlight: oklch(87.89% 0.1617 90.94);
     --sk-highlight-opacity: 0.65;
     --sk-hover-opacity: 0.14;
-    --sk-success: #55a17b;
-    --sk-warning: #c1870a;
-    --sk-info: #5897d5;
-    --sk-overlay: rgb(0 0 0 / 0.42);
-    --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.12), 0 1px 4px rgb(0 0 0 / 0.08);
+    --sk-success: oklch(64.92% 0.0958 160.3);
+    --sk-warning: oklch(66.44% 0.1366 77.78);
+    --sk-info: oklch(66.05% 0.1136 249.56);
+    --sk-overlay: oklch(0% 0 0 / 0.42);
+    --sk-shadow: 0 6px 20px oklch(0% 0 0 / 0.12), 0 1px 4px oklch(0% 0 0 / 0.08);
     /* the black tape turns inside out on dark, or it disappears */
-    --sk-tape-black: #111;
-    --sk-tape-black-dots: #fff;
+    --sk-tape-black: oklch(17.76% 0 0);
+    --sk-tape-black-dots: oklch(100% 0 0);
     --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
     /* titles only; unset, they take --sk-font. Faces that draw small are scaled up. */
     --sk-font-heading: 'ChenYuluoyan', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
@@ -41,20 +41,20 @@
     --sk-field-gap: 24px;
   }
   .dark {
-    --sk-bg: #121212;
-    --sk-ink: #ededed;
-    --sk-on-ink: #121212;
-    --sk-fill: #2d2d2d;
-    --sk-focus: #6892ee;
-    --sk-bad-text: #e05a59;
-    --sk-highlight: #e0a800;
+    --sk-bg: oklch(18.22% 0 0);
+    --sk-ink: oklch(94.61% 0 0);
+    --sk-on-ink: oklch(18.22% 0 0);
+    --sk-fill: oklch(29.72% 0 0);
+    --sk-focus: oklch(67.1% 0.1446 264.32);
+    --sk-bad-text: oklch(64.05% 0.1682 23.5);
+    --sk-highlight: oklch(76.31% 0.1565 84.43);
     --sk-highlight-opacity: 0.5;
-    --sk-success: #5ba881;
-    --sk-warning: #f7c965;
-    --sk-info: #83b2e0;
-    --sk-shadow: 0 6px 20px rgb(0 0 0 / 0.5), 0 1px 4px rgb(0 0 0 / 0.4);
-    --sk-tape-black: #fff;
-    --sk-tape-black-dots: #111;
+    --sk-success: oklch(67.09% 0.0971 160.13);
+    --sk-warning: oklch(85.69% 0.1289 84.71);
+    --sk-info: oklch(74.73% 0.0836 248.47);
+    --sk-shadow: 0 6px 20px oklch(0% 0 0 / 0.5), 0 1px 4px oklch(0% 0 0 / 0.4);
+    --sk-tape-black: oklch(100% 0 0);
+    --sk-tape-black-dots: oklch(17.76% 0 0);
     color-scheme: dark;
   }
   /* As weak as :root, so they beat its default on <html> too; any unlayered override of yours wins */

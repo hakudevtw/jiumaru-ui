@@ -116,7 +116,7 @@ export const Validation: Story = {
     // the message is read out with the field
     await expect(email).toHaveAccessibleDescription(/請填電子郵件。/);
     // and every kind of control takes the red frame
-    const red = 'rgb(198, 42, 41)';
+    const red = 'oklch(0.5402 0.1922 26.81)';
     const frame = (el: Element, pseudo: string) => getComputedStyle(el, pseudo).backgroundColor;
     await expect(frame(email.parentElement!, '::before')).toBe(red);
     await expect(frame(canvas.getByRole('combobox'), '::before')).toBe(red);
