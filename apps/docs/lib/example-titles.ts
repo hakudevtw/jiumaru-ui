@@ -222,4 +222,18 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     variants: { title: { 'zh-Hant': '樣式', en: 'Variants', ja: 'バリエーション', ko: '스타일' } },
     vertical: { title: { 'zh-Hant': '直向', en: 'Vertical', ja: '縦向き', ko: '세로' } },
+    footer: {
+      title: {
+        'zh-Hant': '固定頁首和頁尾',
+        en: 'Header and footer',
+        ja: 'ヘッダーとフッター',
+        ko: '머리글과 바닥글',
+      },
+      note: {
+        'zh-Hant': '`SheetHeader` 和 `SheetFooter` 固定在上下，只有中間捲動',
+        en: '`SheetHeader` and `SheetFooter` stay put; only the middle scrolls',
+        ja: '`SheetHeader` と `SheetFooter` は固定され、中央だけがスクロールします',
+        ko: '`SheetHeader`와 `SheetFooter`는 고정되고 가운데만 스크롤됩니다',
+      },
+    },
   };

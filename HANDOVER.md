@@ -147,6 +147,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 要再看的：
 
 - Card、Sticky Note、Dialog、Alert Dialog、Sheet、Drawer、Popover、Toast：標題換了字型和大小
+- Sheet：新增固定的頁首和頁尾（Sheet 頁面最後一個範例，手機選單也在用）
 
 在文件站照左邊選單一頁一頁看，深色和手機寬度也看一下。下面這些是沒有問過妳、先決定的做法，請特別看：
 

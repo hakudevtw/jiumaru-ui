@@ -89,6 +89,16 @@ export function SheetContent({
   );
 }
 
+/** Stays at the top of a sheet while the rest scrolls under it. */
+export function SheetHeader({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={cx('sk-sheet__header', className)} />;
+}
+
+/** Stays at the bottom of a sheet, however much or little is above it. */
+export function SheetFooter({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={cx('sk-sheet__footer', className)} />;
+}
+
 export function DialogTitle({ className, ...props }: Styled<ComponentProps<typeof Base.Title>>) {
   return <Base.Title {...props} className={cx('sk-card__title', className)} />;
 }

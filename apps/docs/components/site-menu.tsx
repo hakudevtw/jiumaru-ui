@@ -1,6 +1,13 @@
 'use client';
 import { ExternalLinkIcon, MenuIcon } from '@tegaki-ui/icons';
-import { Button, DialogTitle, Sheet, SheetContent, SheetTrigger } from '@tegaki-ui/react';
+import {
+  Button,
+  DialogTitle,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTrigger,
+} from '@tegaki-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -23,10 +30,10 @@ export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] 
           <MenuIcon />
         </SheetTrigger>
         <SheetContent side="left" closeLabel={t.close} data-placeholder="mobile-menu">
-          <div className="site-menu__head">
+          <SheetHeader>
             <DialogTitle>{t.menu}</DialogTitle>
             <SiteSearch lang={lang} onPick={() => setOpen(false)} />
-          </div>
+          </SheetHeader>
           <nav className="sidebar__body" onClick={() => setOpen(false)}>
             {sections.map(([section, label]) => (
               <span key={section}>
