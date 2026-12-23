@@ -8,7 +8,7 @@
 
 ## 目前做到哪
 
-- **做好了**：50 個元件、109 個 icon（各有細、一般、粗）、有中英日韓四語的文件網站、一個調主題的頁面、自動檢查。
+- **做好了**：50 個元件、141 個 icon（各有細、一般、粗）、有中英日韓四語的文件網站、一個調主題的頁面、自動檢查。
 - **等妳**：看過覺得哪裡不對、網站的視覺設計、吉祥物和名字、幾張新圖。
 - **還沒做**：公開和發佈（要等我們先決定授權），以及幾個比較複雜的元件。
 
@@ -123,13 +123,13 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 - [x] 逐一確認現有的 icon：[icon-檢查清單.md](icon-檢查清單.md)。裡面有一部分是 Claude 照妳的風格生的；想要有特色就稍微古怪一點。看完把問題和想法列成待辦，再往下做。
 - [ ] 粗細：細、一般、粗三種要不要都留？要調整線的粗細，還是限制某些大小只能用某一種？
 - [x] GitHub 連結用的圖示：用開源的 Simple Icons（CC0），只用來連到 GitHub，不算在 icon 庫裡。
-- [ ] 建議之後補的常用 icon（挑想畫的）：
+- [x] 補常用 icon：12/23 補了 32 個（下面這些，加上 lightbulb、book-open、cake），造型有想法的之後可以自己重畫：
   - 編輯工具列：bold、italic、underline、align-left、align-center、align-right、list-ordered、palette
   - 開發和裝置：code、terminal、monitor、smartphone
-  - 狀態的另一半：bell-off、mic-off、unlock、user-minus、thumbs-down
-  - 檔案和資料：file-plus、folder-open、sort、chart-bar、chart-line
+  - 狀態的另一半：bell-off、mic-off、lock-open、user-minus、thumbs-down
+  - 檔案和資料：file-plus、folder-open、arrow-down-wide-narrow（排序）、chart-column（長條圖）、chart-line
   - 生活和購物：wallet、package、truck、coffee、map
-  - 媒體：stop、repeat
+  - 媒體：square（停止）、repeat
 - [ ] Icon 頁要不要有「考慮中」區塊讓大家投票？公開後可以一個 icon 開一個 GitHub issue、用 👍 當票數，不用自己做後台。票數只當參考，畫不畫由妳決定。
 
 ## 第 4 步：看元件
@@ -141,7 +141,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
 
 看過的 50 個：Button、Field / Form、Input、Textarea、Select、Combobox、Checkbox、Radio、Switch、Slider、Toggle、Card、Sticky Note、Tape、Badge、Avatar、Separator、Skeleton、Progress、Table、Tabs、Accordion、Breadcrumb、Pagination、Dialog、Alert Dialog、Sheet、Drawer、Popover、Hover Card、Tooltip、Dropdown Menu、Context Menu、Toast、Checkbox Group、Number Field、OTP Field、Autocomplete、Button Group、Input Group、Alert、Collapsible、Meter、Spinner、Kbd、Empty、Navigation Menu、Menubar、Toolbar、Scroll Area
 
-看過的 icon：109 個（細、一般、粗）。
+看過的 icon：141 個（細、一般、粗）。
 
 要再看的：
 
