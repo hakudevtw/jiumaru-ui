@@ -342,6 +342,7 @@ main {
   padding: 0 24px;
 }
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 48px;
@@ -399,22 +400,29 @@ main {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
-.home__play > div {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  align-items: flex-start;
-}
-.home__play > div > a:last-child {
-  margin-top: auto;
-}
 .home__try {
   display: grid;
   gap: 32px;
   width: 100%;
 }
 .home__try > .row {
+  gap: 16px 24px;
   margin: 0;
+}
+.home__try > .sk-radio-group {
+  flex-direction: row;
+}
+.home__try .sk-btn svg {
+  font-size: 20px;
+}
+.home__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  align-items: center;
+}
+.home__pair:last-child {
+  align-items: start;
 }
 .home__choice {
   display: flex;
@@ -423,13 +431,12 @@ main {
 }
 .home__icons {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: 28px;
+  gap: 36px;
   justify-content: space-around;
   width: 100%;
   overflow: hidden;
-  font-size: 56px;
+  font-size: 64px;
   line-height: 0;
   mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
@@ -481,6 +488,9 @@ main {
   }
   .hero__mascot {
     width: min(74%, 300px);
+  }
+  .home__try {
+    gap: 28px;
   }
 }
 .home .sk-btn {

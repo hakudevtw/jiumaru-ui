@@ -39,15 +39,9 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </div>
       </IconTrail>
       <div className="home__body">
-        <section className="home__play">
-          <div>
-            <HomeTry lang={lang} />
-            <Link href={`/${lang}/components`}>{t.allComponents}</Link>
-          </div>
-          <div>
-            <HomeIcons />
-            <Link href={`/${lang}/icons`}>{t.allIcons}</Link>
-          </div>
+        <section id="play" className="home__play">
+          <HomeTry lang={lang} />
+          <HomeIcons />
         </section>
         <section>
           <div className="home__bar">
