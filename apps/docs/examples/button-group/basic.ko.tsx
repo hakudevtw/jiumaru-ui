@@ -1,5 +1,5 @@
 'use client';
-import { Button, ButtonGroup } from '@tegaki-ui/react';
+import { Button, ButtonGroup } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -1,4 +1,18 @@
-# 交接給妳：tegaki-ui
+# 交接給妳：jiumaru-ui
+
+## 改名了（先做這個，做完刪掉這一段）
+
+`tegaki-ui` 改名為 **JIUMARU UI**，repo 是 `hakudevtw/jiumaru-ui`，套件是 `@jiumaru-ui/*`。以下給已經 clone 過舊版的電腦，請 Claude 照做：
+
+1. 關掉正在跑的文件站和 Storybook。
+2. 自己還沒 commit 的修改先 commit。
+3. `git remote set-url origin https://github.com/hakudevtw/jiumaru-ui.git`（GitHub 會轉址，但本機的 origin 不會自己改）。
+4. `git pull --rebase`。如果自己的修改裡還有 `tegaki`，一起改成 `jiumaru`。
+5. 把資料夾改名：在上一層執行 `mv tegaki-ui jiumaru-ui`。
+6. 在新資料夾執行 `rm -rf apps/docs/.next && pnpm install && pnpm build`。
+7. Claude Code 的記憶跟著資料夾路徑走：把 `~/.claude/projects/` 裡結尾是 `tegaki-ui` 的資料夾中的 `memory/`，複製到結尾是 `jiumaru-ui` 的同名位置。然後在新資料夾開新的對話。
+
+README 橫幅和 OG image 上的名字只換了字（Shantell Sans），圖沒動，妳想重排可以直接換掉。
 
 ## 這是什麼
 
@@ -45,7 +59,7 @@
 先把 repo 拉下來。沒用過 `gh` 或終端機的話，直接請 Claude 帶妳做。
 
 ```bash
-gh repo clone hakudevtw/tegaki-ui
+gh repo clone hakudevtw/jiumaru-ui
 ```
 
 需要：Node 22.18 以上（或 24.11 以上）、Google Chrome、pnpm 12。
@@ -102,7 +116,7 @@ Storybook 另外開 `pnpm storybook`（<http://localhost:6006>）。
   - 建議先畫：角色正面、幾種表情和動作、縮到 16×16 還認得出來的頭像版。
   - LINE 貼圖的角色算「其他作品」，放在插畫／合作頁，和吉祥物分開。
   - 角色的權利歸妳；這個專案和周邊可以怎麼用，公開前先講好（見「授權和公開」）。
-- [x] 名字定了：UI 庫叫 **JIUMARU UI**，妳畫的吉祥物叫 **jiumaru**（未來另一隻角色的名字是 maomaru）。套件名、repo 和網站上的字還是 `tegaki-ui`，改名另外做。
+- [x] 名字定了：UI 庫叫 **JIUMARU UI**，妳畫的吉祥物叫 **jiumaru**（未來另一隻角色的名字是 maomaru）。套件名、repo 和網站都改好了，本機要做的事看最上面「改名了」。
 
 ### 接案和周邊
 

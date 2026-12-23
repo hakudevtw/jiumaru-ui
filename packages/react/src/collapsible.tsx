@@ -1,9 +1,9 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/arrow.css';
-import '@tegaki-ui/core/separator.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/collapsible.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/arrow.css';
+import '@jiumaru-ui/core/separator.css';
+import '@jiumaru-ui/core/focus.css';
+import '@jiumaru-ui/core/collapsible.css';
 import { Collapsible as Base } from '@base-ui/react/collapsible';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';

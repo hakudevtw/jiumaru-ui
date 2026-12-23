@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/tooltip.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/tooltip.css';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import type { ComponentProps } from 'react';
 

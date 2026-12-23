@@ -9,7 +9,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

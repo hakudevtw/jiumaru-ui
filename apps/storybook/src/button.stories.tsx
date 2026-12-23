@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
-import { Button } from '@tegaki-ui/react';
+import { Button } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Button',

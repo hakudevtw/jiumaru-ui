@@ -1,5 +1,5 @@
 'use client';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@tegaki-ui/react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

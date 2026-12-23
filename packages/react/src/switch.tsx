@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/switch.css';
-import '@tegaki-ui/core/choice.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/switch.css';
+import '@jiumaru-ui/core/choice.css';
+import '@jiumaru-ui/core/focus.css';
 import { Switch as Base } from '@base-ui/react/switch';
 import type { ComponentProps } from 'react';
 

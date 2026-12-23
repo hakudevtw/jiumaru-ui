@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Badge } from '@tegaki-ui/react';
+import { Badge } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Badge',

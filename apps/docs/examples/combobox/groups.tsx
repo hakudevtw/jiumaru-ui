@@ -7,7 +7,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const food = [
   { label: 'Fruit', items: ['Apple', 'Mango', 'Pineapple'] },

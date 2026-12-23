@@ -1,5 +1,5 @@
 'use client';
-import { Input, Label } from '@tegaki-ui/react';
+import { Input, Label } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

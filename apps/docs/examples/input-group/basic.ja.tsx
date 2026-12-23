@@ -1,5 +1,5 @@
 'use client';
-import { Input, InputAddon, InputGroup } from '@tegaki-ui/react';
+import { Input, InputAddon, InputGroup } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -1,6 +1,6 @@
 ---
 name: animation-audit
-description: 檢查 tegaki-ui 的動畫與互動手感。用在：審查元件動畫、新增或修改動畫之後、有人覺得某個動作卡、慢、跳、太多或太少。
+description: 檢查 jiumaru-ui 的動畫與互動手感。用在：審查元件動畫、新增或修改動畫之後、有人覺得某個動作卡、慢、跳、太多或太少。
 ---
 
 # Animation audit

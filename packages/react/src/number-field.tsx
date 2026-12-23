@@ -1,11 +1,11 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/input.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/number-field.css';
-import '@tegaki-ui/core/spark.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/input.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/focus.css';
+import '@jiumaru-ui/core/number-field.css';
+import '@jiumaru-ui/core/spark.css';
 import { NumberField as Base } from '@base-ui/react/number-field';
-import { MinusIcon, PlusIcon } from '@tegaki-ui/icons';
+import { MinusIcon, PlusIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
 import { Spark } from './spark';
 

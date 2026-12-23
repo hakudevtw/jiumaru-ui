@@ -1,5 +1,5 @@
 'use client';
-import { Field, FieldContent, FieldDescription, FieldLabel, Switch } from '@tegaki-ui/react';
+import { Field, FieldContent, FieldDescription, FieldLabel, Switch } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

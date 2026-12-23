@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@tegaki-ui/react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 
 type Args = {
   rough: 1 | 2 | 3;

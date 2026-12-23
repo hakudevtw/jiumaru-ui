@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/checkbox.css';
-import '@tegaki-ui/core/choice.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/checkbox.css';
+import '@jiumaru-ui/core/choice.css';
+import '@jiumaru-ui/core/focus.css';
 import { Checkbox as Base } from '@base-ui/react/checkbox';
 import type { ComponentProps } from 'react';
 

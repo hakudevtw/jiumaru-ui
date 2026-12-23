@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from '@tegaki-ui/icons';
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -12,7 +12,7 @@ const RUN = `pnpm install
 pnpm build
 pnpm docs:dev`;
 
-const usage = (save: string) => `import { Button } from '@tegaki-ui/react';
+const usage = (save: string) => `import { Button } from '@jiumaru-ui/react';
 
 export default function App() {
   return <Button variant="primary">${save}</Button>;

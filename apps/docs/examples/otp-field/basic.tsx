@@ -1,5 +1,5 @@
 'use client';
-import { Field, FieldLabel, OTPField } from '@tegaki-ui/react';
+import { Field, FieldLabel, OTPField } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

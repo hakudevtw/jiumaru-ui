@@ -1,5 +1,5 @@
 'use client';
-import { Avatar, HoverCard, HoverCardContent, HoverCardTrigger } from '@tegaki-ui/react';
+import { Avatar, HoverCard, HoverCardContent, HoverCardTrigger } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

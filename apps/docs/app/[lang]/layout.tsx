@@ -5,7 +5,7 @@ import { isLang, LANGS } from '../../lib/i18n';
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 export const dynamicParams = false;
-export const metadata = { title: { default: 'TEGAKI-UI', template: '%s · TEGAKI-UI' } };
+export const metadata = { title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' } };
 
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params;

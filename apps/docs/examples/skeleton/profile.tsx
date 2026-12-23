@@ -1,5 +1,5 @@
 'use client';
-import { Skeleton } from '@tegaki-ui/react';
+import { Skeleton } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

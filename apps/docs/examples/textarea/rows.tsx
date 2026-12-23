@@ -1,5 +1,5 @@
 'use client';
-import { Textarea } from '@tegaki-ui/react';
+import { Textarea } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

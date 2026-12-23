@@ -1,5 +1,5 @@
 'use client';
-import { Checkbox } from '@tegaki-ui/react';
+import { Checkbox } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

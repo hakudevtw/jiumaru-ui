@@ -9,7 +9,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
   type PopoverContentProps,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = PopoverContentProps & { modal: boolean; openOnHover: boolean; delay: number };
 

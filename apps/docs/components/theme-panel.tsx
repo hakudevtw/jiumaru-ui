@@ -20,7 +20,7 @@ import {
   Textarea,
   Toggle,
   ToggleGroup,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { useState, type CSSProperties } from 'react';
 import { say } from '../lib/demo-words';
 import { InlineCode } from './inline-code';
@@ -171,7 +171,7 @@ const STEPS = {
     '시스템 글꼴은 불러올 필요가 없어 이 단계를 건너뜁니다',
   ],
 };
-const usage = (save: string) => `import { Button } from '@tegaki-ui/react';
+const usage = (save: string) => `import { Button } from '@jiumaru-ui/react';
 
 <Button variant="primary">${save}</Button>`;
 const HEIGHT = 41;

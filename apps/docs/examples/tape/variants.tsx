@@ -1,5 +1,5 @@
 'use client';
-import { Card, CardTitle, Tape } from '@tegaki-ui/react';
+import { Card, CardTitle, Tape } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

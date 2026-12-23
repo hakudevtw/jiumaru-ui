@@ -1,5 +1,5 @@
 'use client';
-import { Progress } from '@tegaki-ui/react';
+import { Progress } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

@@ -30,7 +30,7 @@ import {
   TagIcon,
   ThumbsUpIcon,
   ZapIcon,
-} from '@tegaki-ui/icons';
+} from '@jiumaru-ui/icons';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 // pictures only: arrows and crosses would read as controls

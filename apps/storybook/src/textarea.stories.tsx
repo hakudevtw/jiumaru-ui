@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Label, Textarea } from '@tegaki-ui/react';
+import { Label, Textarea } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Textarea',

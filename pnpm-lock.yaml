@@ -218,13 +218,13 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tegaki-ui/core':
+      '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tegaki-ui/icons':
+      '@jiumaru-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@tegaki-ui/react':
+      '@jiumaru-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
       next:
@@ -255,13 +255,13 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@tegaki-ui/core':
+      '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tegaki-ui/icons':
+      '@jiumaru-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@tegaki-ui/react':
+      '@jiumaru-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
       react:
@@ -331,10 +331,10 @@ importers:
       '@base-ui/react':
         specifier: ^1.10.0
         version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tegaki-ui/core':
+      '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tegaki-ui/icons':
+      '@jiumaru-ui/icons':
         specifier: workspace:*
         version: link:../icons
     devDependencies:

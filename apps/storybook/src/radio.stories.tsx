@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Radio, RadioGroup } from '@tegaki-ui/react';
+import { Radio, RadioGroup } from '@jiumaru-ui/react';
 
 type Args = { rough: 1 | 2 | 3; disabled: boolean; readOnly: boolean };
 

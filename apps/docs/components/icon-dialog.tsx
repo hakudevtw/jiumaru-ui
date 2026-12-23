@@ -8,7 +8,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import type { FunctionComponent, ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Strings } from '../lib/i18n';

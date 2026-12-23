@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Progress } from '@tegaki-ui/react';
+import { Progress } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Progress',

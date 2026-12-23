@@ -1,5 +1,5 @@
 'use client';
-import { Badge } from '@tegaki-ui/react';
+import { Badge } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

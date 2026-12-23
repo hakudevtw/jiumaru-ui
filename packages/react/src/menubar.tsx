@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/selected.css';
-import '@tegaki-ui/core/menubar.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/menubar.css';
+import '@jiumaru-ui/core/focus.css';
 import { Menubar as Base } from '@base-ui/react/menubar';
 import { Menu } from '@base-ui/react/menu';
 import type { ComponentProps } from 'react';

@@ -1,5 +1,5 @@
 'use client';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@tegaki-ui/react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

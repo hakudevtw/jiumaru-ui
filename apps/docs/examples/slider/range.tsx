@@ -1,5 +1,5 @@
 'use client';
-import { Slider } from '@tegaki-ui/react';
+import { Slider } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

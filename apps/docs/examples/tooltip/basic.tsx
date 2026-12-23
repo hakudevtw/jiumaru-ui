@@ -1,6 +1,6 @@
 'use client';
-import { SaveIcon } from '@tegaki-ui/icons';
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@tegaki-ui/react';
+import { SaveIcon } from '@jiumaru-ui/icons';
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

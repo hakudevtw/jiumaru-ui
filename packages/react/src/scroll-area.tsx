@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/scroll-area.css';
-import '@tegaki-ui/core/focus.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/scroll-area.css';
+import '@jiumaru-ui/core/focus.css';
 import { ScrollArea as Base } from '@base-ui/react/scroll-area';
 import type { ComponentProps, ReactNode } from 'react';
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

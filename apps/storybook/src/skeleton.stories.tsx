@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Skeleton } from '@tegaki-ui/react';
+import { Skeleton } from '@jiumaru-ui/react';
 
 type Args = { lines: number; avatar: boolean; height: number };
 

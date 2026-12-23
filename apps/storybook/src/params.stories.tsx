@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, waitFor } from 'storybook/test';
-import * as ui from '@tegaki-ui/react';
+import * as ui from '@jiumaru-ui/react';
 
 const meta = { title: 'Params', tags: ['!dev', '!autodocs'] } satisfies Meta;
 export default meta;

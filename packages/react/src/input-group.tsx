@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/input-group.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/input-group.css';
 import type { ComponentProps } from 'react';
 
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

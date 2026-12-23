@@ -3,7 +3,7 @@
  * No font is bundled or downloaded: --sk-font only names faces, load the ones you want.
  */
 /* in a layer, so your own :root overrides win whatever order the files load in */
-@layer tegaki-tokens {
+@layer jiumaru-tokens {
   :root {
     --sk-bg: #fff;
     --sk-ink: #111;

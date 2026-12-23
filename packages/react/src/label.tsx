@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/input.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/input.css';
 import type { ComponentProps } from 'react';
 
 export function Label({ className, ...props }: ComponentProps<'label'>) {

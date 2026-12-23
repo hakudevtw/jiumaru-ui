@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/badge.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/badge.css';
 import type { ComponentProps } from 'react';
 
 export type BadgeProps = ComponentProps<'span'> & {

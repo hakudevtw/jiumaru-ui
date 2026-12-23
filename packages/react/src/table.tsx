@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/card.css';
-import '@tegaki-ui/core/selected.css';
-import '@tegaki-ui/core/table.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/table.css';
 import type { ComponentProps } from 'react';
 import { Scroller } from './scroll-area';
 

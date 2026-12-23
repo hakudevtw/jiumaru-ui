@@ -1,5 +1,5 @@
 'use client';
-import * as icons from '@tegaki-ui/icons';
+import * as icons from '@jiumaru-ui/icons';
 import {
   Combobox,
   ComboboxCollection,
@@ -8,7 +8,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 import { useRouter } from 'next/navigation';
 import { useState, type FunctionComponent } from 'react';
 import { COMPONENTS } from '../lib/components';

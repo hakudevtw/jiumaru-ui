@@ -7,7 +7,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Card',

@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/field.css';
-import '@tegaki-ui/core/checkbox.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/field.css';
+import '@jiumaru-ui/core/checkbox.css';
 import { CheckboxGroup as Base } from '@base-ui/react/checkbox-group';
 import type { ComponentProps } from 'react';
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');

@@ -1,6 +1,6 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/kbd.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/kbd.css';
 import type { ComponentProps } from 'react';
 
 export type KbdProps = ComponentProps<'kbd'> & { rough?: 1 | 2 | 3 };

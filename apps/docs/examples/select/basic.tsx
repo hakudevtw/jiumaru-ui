@@ -1,5 +1,5 @@
 'use client';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@tegaki-ui/react';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@jiumaru-ui/react';
 
 const fruits = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
 

@@ -41,7 +41,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
   const t = STRINGS[lang];
   const [main, ...rest] = EXAMPLES[slug];
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
-  const imports = `import { ${importedNames(sources).join(', ')} } from '@tegaki-ui/react';`;
+  const imports = `import { ${importedNames(sources).join(', ')} } from '@jiumaru-ui/react';`;
   const toc = [
     ['when', t.whenUse],
     ['install', t.install],

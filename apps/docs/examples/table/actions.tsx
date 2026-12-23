@@ -1,5 +1,5 @@
 'use client';
-import { EllipsisIcon } from '@tegaki-ui/icons';
+import { EllipsisIcon } from '@jiumaru-ui/icons';
 import {
   Badge,
   Button,
@@ -13,7 +13,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 const orders = [
   { id: 'A1', item: 'Postcards', paid: true },

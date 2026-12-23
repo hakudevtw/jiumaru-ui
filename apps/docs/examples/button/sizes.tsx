@@ -1,5 +1,5 @@
 'use client';
-import { Button } from '@tegaki-ui/react';
+import { Button } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

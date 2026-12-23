@@ -1,5 +1,5 @@
 'use client';
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@tegaki-ui/react';
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@jiumaru-ui/react';
 
 const row = { display: 'flex', justifyContent: 'space-between', gap: 16, padding: '4px 0' };
 

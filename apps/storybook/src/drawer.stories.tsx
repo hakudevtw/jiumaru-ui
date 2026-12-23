@@ -9,7 +9,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = {
   rough: 1 | 2 | 3;

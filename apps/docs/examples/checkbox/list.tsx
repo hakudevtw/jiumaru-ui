@@ -1,5 +1,5 @@
 'use client';
-import { Checkbox } from '@tegaki-ui/react';
+import { Checkbox } from '@jiumaru-ui/react';
 import { useState } from 'react';
 
 const toppings = ['Cheese', 'Basil', 'Olives'];

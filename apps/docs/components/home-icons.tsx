@@ -26,8 +26,8 @@ import {
   SunIcon,
   TagIcon,
   ZapIcon,
-} from '@tegaki-ui/icons';
-import { Card, Tape } from '@tegaki-ui/react';
+} from '@jiumaru-ui/icons';
+import { Card, Tape } from '@jiumaru-ui/react';
 
 const ROWS = [
   [

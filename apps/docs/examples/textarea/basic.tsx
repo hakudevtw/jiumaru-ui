@@ -1,5 +1,5 @@
 'use client';
-import { Label, Textarea } from '@tegaki-ui/react';
+import { Label, Textarea } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

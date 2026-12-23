@@ -5,7 +5,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
   type HoverCardContentProps,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = HoverCardContentProps & { delay: number; closeDelay: number };
 

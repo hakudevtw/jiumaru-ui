@@ -1,8 +1,8 @@
 'use client';
-import * as regular from '@tegaki-ui/icons';
-import * as thick from '@tegaki-ui/icons/thick';
-import * as thin from '@tegaki-ui/icons/thin';
-import { Button, Input } from '@tegaki-ui/react';
+import * as regular from '@jiumaru-ui/icons';
+import * as thick from '@jiumaru-ui/icons/thick';
+import * as thin from '@jiumaru-ui/icons/thin';
+import { Button, Input } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -101,7 +101,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           selected && {
             name: slug(selected),
             component: selected,
-            path: weight === 'regular' ? '@tegaki-ui/icons' : `@tegaki-ui/icons/${weight}`,
+            path: weight === 'regular' ? '@jiumaru-ui/icons' : `@jiumaru-ui/icons/${weight}`,
             Icon: icons[selected],
           }
         }

@@ -1,7 +1,7 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
-import '@tegaki-ui/core/focus.css';
-import '@tegaki-ui/core/spark.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/focus.css';
+import '@jiumaru-ui/core/spark.css';
 import { Button as BaseButton } from '@base-ui/react/button';
 import type { ComponentProps } from 'react';
 import { Spark } from './spark';

@@ -8,7 +8,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@tegaki-ui/react';
+} from '@jiumaru-ui/react';
 
 type Args = { separator: string; collapsed: boolean };
 

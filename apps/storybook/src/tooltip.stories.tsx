@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@tegaki-ui/react';
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Tooltip',

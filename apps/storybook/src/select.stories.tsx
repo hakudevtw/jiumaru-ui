@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
-import { Label, Select, SelectContent, SelectItem, SelectTrigger } from '@tegaki-ui/react';
+import { Label, Select, SelectContent, SelectItem, SelectTrigger } from '@jiumaru-ui/react';
 
 type Args = {
   rough: 1 | 2 | 3;

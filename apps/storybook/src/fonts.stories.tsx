@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Button, Card, CardDescription, CardTitle, Input, Label } from '@tegaki-ui/react';
+import { Button, Card, CardDescription, CardTitle, Input, Label } from '@jiumaru-ui/react';
 
 const meta = { title: 'Fonts' } satisfies Meta;
 export default meta;

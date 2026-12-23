@@ -1,5 +1,5 @@
-import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/sticky-note.css';
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/sticky-note.css';
 import type { ComponentProps } from 'react';
 
 export type StickyNoteProps = ComponentProps<'div'> & { rough?: 1 | 2 | 3 };

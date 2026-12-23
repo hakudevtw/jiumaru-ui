@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Separator } from '@tegaki-ui/react';
+import { Separator } from '@jiumaru-ui/react';
 
 const meta = {
   title: 'Separator',

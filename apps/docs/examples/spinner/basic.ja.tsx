@@ -1,5 +1,5 @@
 'use client';
-import { Spinner } from '@tegaki-ui/react';
+import { Spinner } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (

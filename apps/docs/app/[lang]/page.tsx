@@ -1,5 +1,5 @@
-import { PlayIcon } from '@tegaki-ui/icons';
-import { Separator } from '@tegaki-ui/react';
+import { PlayIcon } from '@jiumaru-ui/icons';
+import { Separator } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../components/button-link';
@@ -15,7 +15,7 @@ import { pageMetadata } from '../../lib/seo';
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return pageMetadata(lang, '', 'TEGAKI-UI', STRINGS[lang].seoHome);
+  return pageMetadata(lang, '', 'JIUMARU UI', STRINGS[lang].seoHome);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]'>) {
@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           <div className="hero__stage">
             <Mascot />
             <div className="hero__words">
-              <h1>TEGAKI-UI</h1>
+              <h1>JIUMARU UI</h1>
               <p className="lead">{t.tagline}</p>
               <div className="home__actions">
                 <ButtonLink variant="primary" href={`/${lang}/getting-started`}>

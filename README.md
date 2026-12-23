@@ -1,6 +1,6 @@
-![TEGAKI-UI, hand-drawn React components](.github/banner.png)
+![JIUMARU UI, hand-drawn React components](.github/banner.png)
 
-# tegaki-ui
+# jiumaru-ui
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
 All rights reserved, no commercial use: see [LICENSE](LICENSE).
