@@ -1,3 +1,5 @@
+/* Framework-free. Needs selected.css. DOM: div.sk-menubar > button.sk-menubar__trigger */
+
 .sk-menubar {
   display: inline-flex;
   gap: 2px;
@@ -12,10 +14,12 @@
   letter-spacing: var(--sk-letter-spacing);
   cursor: pointer;
 }
-.sk-menubar__trigger:hover,
-.sk-menubar__trigger[data-popup-open] {
-  background: var(--sk-fill);
-}
 .sk-menubar__trigger:focus-visible {
   outline: 2px solid var(--sk-focus);
+}
+@media (forced-colors: active) {
+  .sk-menubar__trigger:hover,
+  .sk-menubar__trigger[data-popup-open] {
+    outline: 2px solid Highlight;
+  }
 }
