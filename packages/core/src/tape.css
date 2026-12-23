@@ -18,11 +18,11 @@
 }
 .sk-tape::before {
   /* the white of the tape stays white in every theme */
-  background: var(--paper-colour, #fff);
+  background: var(--paper-colour, oklch(100% 0 0));
   mask-image: var(--paper);
 }
 .sk-tape::after {
-  background: var(--ink-colour, #111);
+  background: var(--ink-colour, oklch(17.76% 0 0));
   mask-image: var(--ink);
 }
 .sk-tape--1 {
