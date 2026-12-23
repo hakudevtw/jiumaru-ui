@@ -309,6 +309,7 @@ emit(
   [frameRule('.sk-dialog', 'dialog-1')],
 );
 emit('toast', frameVars('toast-1'), [frameRule('.sk-toast', 'toast-1')]);
+emit('collapsible', frameVars('collapsible-1'), [frameRule('.sk-collapsible', 'collapsible-1')]);
 
 emit(
   'checkbox',
@@ -406,7 +407,6 @@ for (const name of [
   'button-group',
   'input-group',
   'alert',
-  'collapsible',
   'meter',
   'spinner',
   'empty',

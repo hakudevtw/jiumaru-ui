@@ -182,7 +182,12 @@ export {
 export { ButtonGroup } from './button-group';
 export { InputGroup, InputAddon } from './input-group';
 export { Alert, AlertTitle, AlertDescription, type AlertProps } from './alert';
-export { Collapsible, CollapsibleTrigger, CollapsiblePanel } from './collapsible';
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsiblePanel,
+  type CollapsibleProps,
+} from './collapsible';
 export { Meter, type MeterProps } from './meter';
 export { Spinner, type SpinnerProps } from './spinner';
 export { Kbd, type KbdProps } from './kbd';

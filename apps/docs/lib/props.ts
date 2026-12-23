@@ -118,6 +118,7 @@ export const PROPS: Record<string, Prop[]> = {
     pCollapsible('open', 'boolean'),
     pCollapsible('defaultOpen', 'boolean', 'false'),
     pCollapsible('onOpenChange', '(open) => void'),
+    pCollapsible('rough', '1 | 2 | 3'),
   ],
   meter: [
     pMeter('value', 'number'),

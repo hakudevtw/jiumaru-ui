@@ -7,7 +7,7 @@ export default meta;
 
 export const Default: StoryObj<typeof meta> = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Order details' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Order #4189' }));
     await expect(await canvas.findByText('2 stickers, 1 postcard')).toBeInTheDocument();
   },
 };

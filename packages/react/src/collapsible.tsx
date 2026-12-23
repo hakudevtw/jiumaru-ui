@@ -1,19 +1,50 @@
 import '@tegaki-ui/core/tokens.css';
-import '@tegaki-ui/core/button.css';
+import '@tegaki-ui/core/card.css';
+import '@tegaki-ui/core/arrow.css';
+import '@tegaki-ui/core/separator.css';
 import '@tegaki-ui/core/focus.css';
 import '@tegaki-ui/core/collapsible.css';
 import { Collapsible as Base } from '@base-ui/react/collapsible';
 import type { ComponentProps } from 'react';
+import { Arrow } from './arrow';
+
 const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
-export const Collapsible = Base.Root;
-/** Pass `render={<Button />}` to draw it as a button. */
-export const CollapsibleTrigger = Base.Trigger;
+export type CollapsibleProps = Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 };
+
+/** One framed block that grows when opened. For several in a row use `Accordion`. */
+export function Collapsible({ rough, className, ...props }: CollapsibleProps) {
+  return (
+    <Base.Root
+      {...props}
+      data-rough={rough}
+      className={cx('sk-card', 'sk-collapsible', className)}
+    />
+  );
+}
+
+export function CollapsibleTrigger({
+  className,
+  children,
+  ...props
+}: Styled<ComponentProps<typeof Base.Trigger>>) {
+  return (
+    <Base.Trigger {...props} className={cx('sk-collapsible__trigger', 'sk-framed', className)}>
+      {children}
+      <Arrow />
+    </Base.Trigger>
+  );
+}
 
 export function CollapsiblePanel({
   className,
+  children,
   ...props
 }: Styled<ComponentProps<typeof Base.Panel>>) {
-  return <Base.Panel {...props} className={cx('sk-collapsible__panel', className)} />;
+  return (
+    <Base.Panel {...props} className={cx('sk-collapsible__panel', className)}>
+      <div className="sk-collapsible__body">{children}</div>
+    </Base.Panel>
+  );
 }
