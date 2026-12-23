@@ -5,8 +5,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { ChevronRightIcon, EllipsisIcon } from '@jiumaru-ui/icons';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 export function Breadcrumb({ className, ...props }: ComponentProps<'nav'>) {
   return <nav aria-label="breadcrumb" {...props} className={cx('sk-breadcrumb', className)} />;

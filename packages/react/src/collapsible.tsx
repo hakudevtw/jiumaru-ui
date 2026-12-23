@@ -7,8 +7,7 @@ import '@jiumaru-ui/core/collapsible.css';
 import { Collapsible as Base } from '@base-ui/react/collapsible';
 import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type CollapsibleProps = Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 };

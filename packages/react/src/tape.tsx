@@ -1,6 +1,7 @@
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/tape.css';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type TapeProps = ComponentProps<'span'> & {
   variant?: 1 | 2 | 3;
@@ -13,9 +14,7 @@ export function Tape({ variant = 1, position = 'top-left', className, ...props }
     <span
       {...props}
       aria-hidden="true"
-      className={['sk-tape', `sk-tape--${variant}`, `sk-tape--${position}`, className]
-        .filter(Boolean)
-        .join(' ')}
+      className={cx('sk-tape', `sk-tape--${variant}`, `sk-tape--${position}`, className)}
     />
   );
 }

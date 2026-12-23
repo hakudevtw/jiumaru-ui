@@ -10,12 +10,11 @@ import { Drawer as Base } from '@base-ui/react/drawer';
 import type { ComponentProps } from 'react';
 import { CloseArt } from './close';
 import { Scroller } from './scroll-area';
+import { cx } from './cx';
 
 export const Drawer = Base.Root;
 export const DrawerTrigger = Base.Trigger;
 export const DrawerClose = Base.Close;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DrawerContentProps = Styled<ComponentProps<typeof Base.Popup>> & {
@@ -74,10 +73,10 @@ export function DrawerDescription({
 
 /** Stays at the top of a drawer while the rest scrolls under it. */
 export function DrawerHeader({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={['sk-drawer__header', className].filter(Boolean).join(' ')} />;
+  return <div {...props} className={cx('sk-drawer__header', className)} />;
 }
 
 /** Stays at the bottom of a drawer while the rest scrolls above it. */
 export function DrawerFooter({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={['sk-drawer__footer', className].filter(Boolean).join(' ')} />;
+  return <div {...props} className={cx('sk-drawer__footer', className)} />;
 }

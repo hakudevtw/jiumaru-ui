@@ -2,6 +2,7 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/tooltip.css';
 import { Tooltip as Base } from '@base-ui/react/tooltip';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export const TooltipProvider = Base.Provider;
 export const Tooltip = Base.Root;
@@ -56,11 +57,7 @@ export function TooltipContent({
         {...{ collisionPadding, arrowPadding, sticky, anchor, positionMethod }}
         className="sk-tooltip-positioner"
       >
-        <Base.Popup
-          {...props}
-          data-rough={rough}
-          className={['sk-tooltip', className].filter(Boolean).join(' ')}
-        >
+        <Base.Popup {...props} data-rough={rough} className={cx('sk-tooltip', className)}>
           {children}
           <Base.Arrow className="sk-tooltip__arrow" />
         </Base.Popup>

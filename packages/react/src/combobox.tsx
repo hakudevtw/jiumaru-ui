@@ -12,12 +12,11 @@ import type { ComponentProps } from 'react';
 import { Arrow } from './arrow';
 import { splitPositioner, type PositionerProps } from './positioner';
 import { Scroller } from './scroll-area';
+import { cx } from './cx';
 
 export const Combobox = Base.Root;
 export const ComboboxGroup = Base.Group;
 export const ComboboxCollection = Base.Collection;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type ComboboxInputProps = Styled<ComponentProps<typeof Base.Input>> & {

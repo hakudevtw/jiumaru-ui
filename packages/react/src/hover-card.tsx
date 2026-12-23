@@ -4,6 +4,7 @@ import '@jiumaru-ui/core/popover.css';
 import { PreviewCard as Base } from '@base-ui/react/preview-card';
 import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
+import { cx } from './cx';
 
 export const HoverCard = Base.Root;
 
@@ -26,7 +27,7 @@ export function HoverCardContent({ sideOffset = 8, ...all }: HoverCardContentPro
         <Base.Popup
           {...props}
           data-rough={rough}
-          className={['sk-card', 'sk-popover', className].filter(Boolean).join(' ')}
+          className={cx('sk-card', 'sk-popover', className)}
         />
       </Base.Positioner>
     </Base.Portal>

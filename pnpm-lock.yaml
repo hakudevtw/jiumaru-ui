@@ -215,9 +215,6 @@ importers:
 
   apps/docs:
     dependencies:
-      '@base-ui/react':
-        specifier: ^1.10.0
-        version: 1.10.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -255,9 +252,6 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@jiumaru-ui/core':
-        specifier: workspace:*
-        version: link:../../packages/core
       '@jiumaru-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons

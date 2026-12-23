@@ -1,8 +1,7 @@
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/input-group.css';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 /** An `Input` with something beside it: an icon, a unit or a button. */
 export function InputGroup({ className, ...props }: ComponentProps<'div'>) {

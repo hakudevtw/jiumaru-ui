@@ -3,6 +3,7 @@ import '@jiumaru-ui/core/slider.css';
 import '@jiumaru-ui/core/focus.css';
 import { Slider as Base } from '@base-ui/react/slider';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type SliderProps<Value extends number | readonly number[] = number> = Omit<
   ComponentProps<typeof Base.Root<Value>>,
@@ -29,7 +30,7 @@ export function Slider<Value extends number | readonly number[] = number>({
       {...(props as ComponentProps<typeof Base.Root>)}
       aria-label={count > 1 ? label : undefined}
       data-rough={rough}
-      className={['sk-slider', className].filter(Boolean).join(' ')}
+      className={cx('sk-slider', className)}
     >
       <Base.Control className="sk-slider__control">
         <Base.Track className="sk-slider__track">

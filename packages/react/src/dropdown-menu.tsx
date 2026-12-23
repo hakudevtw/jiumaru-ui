@@ -9,13 +9,12 @@ import type { ComponentProps } from 'react';
 import { splitPositioner, type PositionerProps } from './positioner';
 import { Scroller } from './scroll-area';
 import { Separator, type SeparatorProps } from './separator';
+import { cx } from './cx';
 
 export const DropdownMenu = Base.Root;
 export const DropdownMenuTrigger = Base.Trigger;
 export const DropdownMenuGroup = Base.Group;
 export const DropdownMenuSub = Base.SubmenuRoot;
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
 type Styled<T> = Omit<T, 'className'> & { className?: string };
 
 export type DropdownMenuContentProps = Styled<ComponentProps<typeof Base.Popup>> &

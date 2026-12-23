@@ -8,7 +8,6 @@
     "start": "next start -p 3457"
   },
   "dependencies": {
-    "@base-ui/react": "^1.10.0",
     "@jiumaru-ui/core": "workspace:*",
     "@jiumaru-ui/icons": "workspace:*",
     "@jiumaru-ui/react": "workspace:*",

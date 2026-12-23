@@ -5,6 +5,7 @@ import '@jiumaru-ui/core/spark.css';
 import { Button as BaseButton } from '@base-ui/react/button';
 import type { ComponentProps } from 'react';
 import { Spark } from './spark';
+import { cx } from './cx';
 
 export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, 'className'> & {
   variant?: 'primary' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'link';
@@ -33,14 +34,12 @@ export function Button({
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       data-rough={rough}
-      className={[
+      className={cx(
         'sk-btn',
         `sk-btn--${variant}`,
         size !== 'default' && `sk-btn--${size}`,
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
     >
       <span className="sk-btn__ring" aria-hidden="true" />
       {loading ? (

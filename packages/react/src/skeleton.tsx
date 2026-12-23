@@ -2,6 +2,7 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/skeleton.css';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type SkeletonProps = ComponentProps<'div'> & { shape?: 'line' | 'circle' };
 
@@ -11,9 +12,7 @@ export function Skeleton({ shape = 'line', className, ...props }: SkeletonProps)
     <div
       aria-hidden="true"
       {...props}
-      className={['sk-skeleton', shape === 'circle' && 'sk-skeleton--circle', className]
-        .filter(Boolean)
-        .join(' ')}
+      className={cx('sk-skeleton', shape === 'circle' && 'sk-skeleton--circle', className)}
     />
   );
 }

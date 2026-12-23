@@ -3,6 +3,7 @@ import '@jiumaru-ui/core/progress.css';
 import '@jiumaru-ui/core/meter.css';
 import { Meter as Base } from '@base-ui/react/meter';
 import type { ComponentProps, ReactNode } from 'react';
+import { cx } from './cx';
 
 export type MeterProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'children'> & {
   rough?: 1 | 2 | 3;
@@ -16,11 +17,7 @@ export type MeterProps = Omit<ComponentProps<typeof Base.Root>, 'className' | 'c
 /** A measured amount, such as storage used. For a task under way use `Progress`. */
 export function Meter({ rough, label, showValue, className, ...props }: MeterProps) {
   return (
-    <Base.Root
-      {...props}
-      data-rough={rough}
-      className={['sk-meter', className].filter(Boolean).join(' ')}
-    >
+    <Base.Root {...props} data-rough={rough} className={cx('sk-meter', className)}>
       {(label || showValue) && (
         <div className="sk-meter__text">
           {label && <Base.Label>{label}</Base.Label>}

@@ -5,8 +5,7 @@ import '@jiumaru-ui/core/focus.css';
 import { Toggle as Base } from '@base-ui/react/toggle';
 import { ToggleGroup as BaseGroup } from '@base-ui/react/toggle-group';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 export type ToggleProps = Omit<ComponentProps<typeof Base>, 'className' | 'children'> & {
   size?: 'sm' | 'default' | 'lg';

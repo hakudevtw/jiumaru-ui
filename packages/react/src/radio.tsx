@@ -5,8 +5,7 @@ import '@jiumaru-ui/core/focus.css';
 import { Radio as Base } from '@base-ui/react/radio';
 import { RadioGroup as BaseGroup } from '@base-ui/react/radio-group';
 import type { ComponentProps } from 'react';
-
-const cx = (...names: (string | undefined)[]) => names.filter(Boolean).join(' ');
+import { cx } from './cx';
 
 export type RadioGroupProps = Omit<ComponentProps<typeof BaseGroup>, 'className'> & {
   rough?: 1 | 2 | 3;

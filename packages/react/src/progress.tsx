@@ -2,6 +2,7 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/progress.css';
 import { Progress as Base } from '@base-ui/react/progress';
 import type { CSSProperties, ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type ProgressProps = Omit<
   ComponentProps<typeof Base.Root>,
@@ -31,7 +32,7 @@ export function Progress({
       min={min}
       max={max}
       data-rough={rough}
-      className={['sk-progress', className].filter(Boolean).join(' ')}
+      className={cx('sk-progress', className)}
       style={{ '--v': ratio, ...style } as CSSProperties}
     >
       <Base.Track className="sk-progress__track">

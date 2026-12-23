@@ -3,6 +3,7 @@ import '@jiumaru-ui/core/input.css';
 import '@jiumaru-ui/core/focus.css';
 import { Field } from '@base-ui/react/field';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 
 export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
   rough?: 1 | 2 | 3;
@@ -12,7 +13,7 @@ export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
 
 export function Textarea({ rough, className, ...props }: TextareaProps) {
   return (
-    <span className={['sk-textarea', className].filter(Boolean).join(' ')} data-rough={rough}>
+    <span className={cx('sk-textarea', className)} data-rough={rough}>
       {/* Field.Control wires it to a surrounding Field, as Input already does */}
       <Field.Control
         {...(props as ComponentProps<typeof Field.Control>)}
