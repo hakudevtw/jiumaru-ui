@@ -69,15 +69,21 @@
 .sk-data-table__sort.sk-framed::after {
   inset: -3px -8px;
 }
+/* the words and the mark are one button; this lets a finger land a little beside them */
+.sk-data-table__sort::before {
+  content: '';
+  position: absolute;
+  inset: -6px -8px -8px;
+}
 .sk-data-table__sort > svg {
   --drop: 1.5px;
   font-size: 20px;
-  opacity: 0.6;
-  /* a hard shadow to the lower right, so the mark stands off the paper like a key */
-  filter: drop-shadow(1.5px var(--drop) 0 color-mix(in oklab, var(--sk-ink) 30%, transparent));
+  opacity: 0.45;
 }
+/* a hard shadow to the lower right: this column is in order, or can be pressed */
 .sk-data-table__sort[data-sort] > svg {
   opacity: 1;
+  filter: drop-shadow(1.5px var(--drop) 0 color-mix(in oklab, var(--sk-ink) 30%, transparent));
 }
 /* the lines beside the arrow run short to long going up, long to short going down; the flip
    turns the shadow over too, so it is dropped the other way */
@@ -85,21 +91,10 @@
   --drop: -1.5px;
   scale: 1 -1;
 }
-.sk-data-table__sort::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  right: -4px;
-  bottom: 3px;
-  left: -4px;
-  height: 13px;
-  background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
-  opacity: 0;
-}
 @media (hover: hover) {
-  .sk-data-table__sort:hover::before {
-    opacity: var(--sk-hover-opacity);
+  .sk-data-table__sort:hover > svg {
+    opacity: 1;
+    filter: drop-shadow(1.5px var(--drop) 0 color-mix(in oklab, var(--sk-ink) 30%, transparent));
   }
   .sk-table tbody .sk-data-table__empty:hover > :first-child::before {
     opacity: 0;
