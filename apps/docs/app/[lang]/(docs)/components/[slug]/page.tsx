@@ -1,6 +1,9 @@
+import { ArrowLeftIcon, ArrowRightIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { ButtonLink } from '../../../../../components/button-link';
 import { Callout } from '../../../../../components/callout';
 import { CodeBlock } from '../../../../../components/code-block';
 import { CopyPage } from '../../../../../components/copy-page';
@@ -61,12 +64,29 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
     ) : (
       <span />
     );
+  const step = (other: (typeof COMPONENTS)[number] | undefined, label: string, icon: ReactNode) =>
+    other && (
+      <ButtonLink
+        href={`/${lang}/components/${other.slug}`}
+        variant="outline"
+        size="sm"
+        label={`${label}: ${other.name}`}
+      >
+        {icon}
+      </ButtonLink>
+    );
   return (
     <div className="doc">
       <article>
-        <h1>{component.name}</h1>
+        <div className="doc-head">
+          <h1>{component.name}</h1>
+          <div className="doc-head__actions">
+            <CopyPage text={await componentMarkdown(slug)} label={t.copyPage} done={t.copied} />
+            {step(COMPONENTS[index - 1], t.prev, <ArrowLeftIcon />)}
+            {step(COMPONENTS[index + 1], t.next, <ArrowRightIcon />)}
+          </div>
+        </div>
         <p className="lead">{component.text[lang]}</p>
-        <CopyPage text={await componentMarkdown(slug)} label={t.copyPage} done={t.copied} />
         {PLAYGROUNDS.includes(slug) ? (
           <Playground slug={slug} lang={lang} copy={t.copy} copied={t.copied} />
         ) : (
