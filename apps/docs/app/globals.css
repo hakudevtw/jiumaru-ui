@@ -1686,6 +1686,10 @@ strong code {
 .theme__side p {
   font-size: 13px;
 }
+/* the Chinese one breaks where its text does */
+.theme__head + p {
+  white-space: pre-line;
+}
 .theme__side .row {
   margin: 0;
   gap: 16px;
