@@ -6,13 +6,17 @@ import { STRINGS, type Lang } from '../lib/i18n';
 import wand from '../lib/wand.json';
 
 /** All in ms from the press. By GO the paper hides the home page, so the next one can go under it. */
-const GO = 1500;
+const GO = 500;
 /** The first stars have landed; as `--fly-at` and the flight in globals.css. */
-const OPEN = 3000;
-/** How long a hole takes to clear the whole screen. */
-const GROW = 1700;
+const OPEN = 2400;
 /** The words go first, so they are not read through the page. */
-const CLEAR = 350;
+const CLEAR = 300;
+/** From one star's landing until its grains are off the whole screen: spreading, and how ragged. */
+const SPREAD = 1100;
+const RAGGED = 550;
+/** A grain of the paper, in px; bigger on a very big screen, to keep it quick. */
+const GRAIN = 2;
+const MOST = 320_000;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
 const FADE = 300;
 /** Set once it has played, so it plays once per visit (per tab). */
@@ -43,54 +47,60 @@ const SPRAY = Array.from({ length: 26 }, (_, i) => ({
   turn: ((i * 13) % 9) * 40 - 160,
 }));
 
-/** A soft round hole, to be drawn at any size. */
-function softHole() {
-  const hole = document.createElement('canvas');
-  hole.width = hole.height = 256;
-  const pen = hole.getContext('2d')!;
-  const fade = pen.createRadialGradient(128, 128, 0, 128, 128, 128);
-  fade.addColorStop(0, '#000');
-  fade.addColorStop(0.35, 'rgb(0 0 0 / 0.75)');
-  fade.addColorStop(1, 'rgb(0 0 0 / 0)');
-  pen.fillStyle = fade;
-  pen.fillRect(0, 0, 256, 256);
-  return hole;
+type Paper = { lift: Float32Array; grains: ImageData; pen: CanvasRenderingContext2D };
+
+/** Lays the paper, and works out when each grain of it will lift: soonest near where a star lands. */
+function layPaper(sheet: HTMLCanvasElement, from: DOMRect): Paper {
+  const grain = Math.max(GRAIN, Math.sqrt((innerWidth * innerHeight) / MOST));
+  const wide = (sheet.width = Math.ceil(innerWidth / grain));
+  const high = (sheet.height = Math.ceil(innerHeight / grain));
+  const pen = sheet.getContext('2d')!;
+  pen.fillStyle = getComputedStyle(sheet).color;
+  pen.fillRect(0, 0, wide, high);
+
+  const reach = Math.hypot(wide, high);
+  // how long the edge takes to come this far: slow at first, then running
+  const reached = Float32Array.from(
+    { length: Math.ceil(reach * 1.5) },
+    (_, far) => SPREAD * Math.min(1, (far / reach) ** 0.5),
+  );
+  const stars = SPRAY.map(({ side, down }, i) => ({
+    x: (from.left + from.width / 2 + side) / grain,
+    y: (from.top + from.width / 2 + down) / grain,
+    at: Math.max(CLEAR, i * BEAT - 100),
+  }));
+  const lift = new Float32Array(wide * high);
+  for (let y = 0, i = 0; y < high; y++) {
+    for (let x = 0; x < wide; x++, i++) {
+      let first = Infinity;
+      for (const star of stars) {
+        const far = Math.sqrt((x - star.x) ** 2 + (y - star.y) ** 2);
+        first = Math.min(first, star.at + (reached[far | 0] ?? SPREAD));
+      }
+      lift[i] = first + Math.random() * RAGGED;
+    }
+  }
+  return { lift, grains: pen.getImageData(0, 0, wide, high), pen };
 }
 
-/** Wears the paper away where each star landed, until the page under it is all there. */
-function wearAway(paper: HTMLCanvasElement, from: DOMRect, end: () => void) {
-  const pen = paper.getContext('2d')!;
-  const hole = softHole();
-  const shrink = paper.width / innerWidth;
-  const x = from.left + from.width / 2;
-  const y = from.top + from.width / 2;
-  const reach = Math.hypot(innerWidth, innerHeight);
+/** Lifts the paper off grain by grain, until the page under it is all there. */
+function liftPaper({ lift, grains, pen }: Paper, end: () => void) {
   const start = performance.now();
   let frame = requestAnimationFrame(function draw(now) {
     const past = now - start;
-    pen.globalCompositeOperation = 'source-over';
-    pen.globalAlpha = 1;
-    pen.fillRect(0, 0, paper.width, paper.height);
-    pen.globalCompositeOperation = 'destination-out';
-    SPRAY.forEach(({ side, down }, i) => {
-      // when this star lands; those that are down already wait for the words to go
-      const grown = Math.min(1, (past - Math.max(CLEAR, i * BEAT - 200)) / GROW);
-      if (grown <= 0) return;
-      // each opens gently; only the later part of it runs over the screen
-      const r = (40 * Math.min(1, grown * 4) + reach * grown ** 2.6) * shrink;
-      pen.globalAlpha = Math.min(1, grown * 5);
-      pen.drawImage(hole, (x + side) * shrink - r, (y + down) * shrink - r, r * 2, r * 2);
-    });
-    if (past < CLEAR + GROW) frame = requestAnimationFrame(draw);
+    // a grain takes 80ms to go, so it does not flicker
+    for (let i = 0; i < lift.length; i++) grains.data[i * 4 + 3] = (lift[i] - past) * 3.2;
+    pen.putImageData(grains, 0, 0);
+    if (past < CLEAR + SPREAD + RAGGED) frame = requestAnimationFrame(draw);
     else end();
   });
   return () => cancelAnimationFrame(frame);
 }
 
 /**
- * The first big button pressed on the home page starts a little magic: a small wand comes up in the
- * middle of the screen, paper fades in behind it, and it sprays stars while the words say what is
- * coming. Where the stars land, the paper turns into the next page.
+ * The first big button pressed on the home page starts a little magic: a small wand in the middle
+ * of the screen sprays stars over the words that say what is coming. Where the stars land, the
+ * paper comes off grain by grain, and the next page is under it.
  * It sits in the layout because it has to outlive the home page. A press or Esc skips it.
  */
 export function Magic({ lang }: { lang: Lang }) {
@@ -101,16 +111,17 @@ export function Magic({ lang }: { lang: Lang }) {
   // 'open': the stars have landed, the next page may show
   const [stage, setStage] = useState<'play' | 'open' | 'skipped'>('play');
   const box = useRef<HTMLDivElement>(null);
-  const paper = useRef<HTMLCanvasElement>(null);
+  const sheet = useRef<HTMLCanvasElement>(null);
+  const paper = useRef<Paper>(null);
   const star = useRef<HTMLDivElement>(null);
-  const [first, second] = STRINGS[lang].magic;
+  const words = STRINGS[lang].magic;
 
   // fetch the letters before they are needed
   useEffect(() => {
     if (!home || !box.current) return;
     const { fontFamily, fontWeight } = getComputedStyle(box.current);
-    void document.fonts.load(`${fontWeight} 40px ${fontFamily}`, first + second).catch(() => {});
-  }, [home, first, second]);
+    void document.fonts.load(`${fontWeight} 40px ${fontFamily}`, words).catch(() => {});
+  }, [home, words]);
 
   useEffect(() => {
     if (!home) return;
@@ -147,13 +158,7 @@ export function Magic({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     if (!href) return;
-    // soft shapes only, so a quarter of the pixels will do
-    const sheet = paper.current!;
-    sheet.width = innerWidth / 2;
-    sheet.height = innerHeight / 2;
-    const pen = sheet.getContext('2d')!;
-    pen.fillStyle = getComputedStyle(sheet).color;
-    pen.fillRect(0, 0, sheet.width, sheet.height);
+    paper.current = layPaper(sheet.current!, star.current!.getBoundingClientRect());
   }, [href]);
 
   useEffect(() => {
@@ -181,24 +186,10 @@ export function Magic({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!leaving) return;
     const end = () => setHref(null);
-    if (stage === 'open')
-      return wearAway(paper.current!, star.current!.getBoundingClientRect(), end);
+    if (stage === 'open') return liftPaper(paper.current!, end);
     const timer = setTimeout(end, FADE);
     return () => clearTimeout(timer);
   }, [leaving, stage]);
-
-  let letter = 0;
-  const spell = (text: string) =>
-    // whole words stay together where there are words
-    text.split(/( )/).map((word, i) => (
-      <span key={i} className="magic__word">
-        {word.split('').map((char, j) => (
-          <span key={j} style={{ '--i': letter++ } as CSSProperties}>
-            {char}
-          </span>
-        ))}
-      </span>
-    ));
 
   return (
     <div
@@ -208,9 +199,9 @@ export function Magic({ lang }: { lang: Lang }) {
       onClick={(event) => event.detail < 2 && skip()}
     >
       <p className="magic__status" role="status">
-        {href && `${first}${lang === 'zh-Hant' || lang === 'ja' ? '' : ' '}${second}`}
+        {href && words}
       </p>
-      {href && <canvas ref={paper} className="magic__paper" aria-hidden="true" />}
+      {href && <canvas ref={sheet} className="magic__paper" aria-hidden="true" />}
       {href && (
         <div className="magic__stage" aria-hidden="true">
           <div ref={star} className="magic__wand">
@@ -243,8 +234,12 @@ export function Magic({ lang }: { lang: Lang }) {
             </svg>
           </div>
           <p className="magic__words">
-            <span>{spell(first)}</span>
-            <span>{spell(second)}</span>
+            {words}
+            <span className="magic__dots">
+              <i>.</i>
+              <i>.</i>
+              <i>.</i>
+            </span>
           </p>
         </div>
       )}
