@@ -43,6 +43,10 @@ const zh = {
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪 icon（React、SVG）',
   seoStart: '安裝與開始使用',
+  seoComponent: '{name}：手繪風格的 React 元件，{text}',
+  seoFramework: '在 {name} 安裝手繪風格 React 元件',
+  seoFrameworkText: '在 {name} 專案安裝 JIUMARU UI：套件、設定和第一個手繪風格的按鈕',
+  seoIconsText: '手繪風格的 React icon，三種粗細，可以搜尋和複製',
   seoStartText: '在 Vite、Next.js 等專案安裝 JIUMARU UI，加入第一個手繪風格的 React 元件',
   seoComponentsText: '按鈕、表單、對話框、月曆、輪播等手繪風格 React 元件，附範例、參數和安裝方式',
   tagline: '一筆一筆畫出來的 UI',
@@ -126,6 +130,11 @@ const en: Strings = {
   seoComponents: 'Hand-drawn React components',
   seoIcons: 'Hand-drawn icons for React and SVG',
   seoStart: 'Installation and getting started',
+  seoComponent: '{name}, a hand-drawn React component: {text}',
+  seoFramework: 'Hand-drawn React components in {name}',
+  seoFrameworkText:
+    'Install JIUMARU UI in a {name} project: packages, config and a first hand-drawn Button',
+  seoIconsText: 'Hand-drawn React icons in three weights, searchable and ready to copy',
   seoStartText:
     'Install JIUMARU UI in Vite, Next.js and other projects and add your first hand-drawn React component',
   seoComponentsText:
@@ -209,6 +218,11 @@ const ja: Strings = {
   seoComponents: '手描き風の React コンポーネント',
   seoIcons: '手描きアイコン（React・SVG）',
   seoStart: 'インストールと使い方',
+  seoComponent: '手描き風の React コンポーネント {name}：{text}',
+  seoFramework: '{name} に手描き風 React コンポーネントを入れる',
+  seoFrameworkText:
+    '{name} のプロジェクトに JIUMARU UI を入れる：パッケージ、設定、最初の手描き風ボタン',
+  seoIconsText: '手描き風の React アイコン。太さは 3 種類、検索してコピーできる',
   seoStartText:
     'Vite や Next.js に JIUMARU UI を入れて、最初の手描き風 React コンポーネントを追加する',
   seoComponentsText:
@@ -298,6 +312,10 @@ const ko: Strings = {
   seoComponents: '손그림 스타일 React 컴포넌트',
   seoIcons: '손그림 아이콘(React, SVG)',
   seoStart: '설치와 시작하기',
+  seoComponent: '손그림 스타일 React 컴포넌트 {name}: {text}',
+  seoFramework: '{name}에 손그림 React 컴포넌트 설치하기',
+  seoFrameworkText: '{name} 프로젝트에 JIUMARU UI 설치하기: 패키지, 설정, 첫 손그림 버튼',
+  seoIconsText: '손그림 스타일 React 아이콘. 세 가지 굵기, 검색해서 복사할 수 있습니다',
   seoStartText:
     'Vite, Next.js 등의 프로젝트에 JIUMARU UI를 설치하고 첫 손그림 스타일 React 컴포넌트를 추가하세요',
   seoComponentsText:

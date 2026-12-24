@@ -12,6 +12,10 @@ export const pageMetadata = (
   description,
   alternates: {
     canonical: `/${lang}${path}`,
-    languages: Object.fromEntries(LANGS.map((l) => [l, `/${l}${path}`])),
+    languages: {
+      ...Object.fromEntries(LANGS.map((l) => [l, `/${l}${path}`])),
+      // where a reader of none of these goes, as public/index.html does
+      'x-default': `/en${path}`,
+    },
   },
 });

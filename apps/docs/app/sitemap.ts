@@ -21,7 +21,8 @@ export const dynamic = 'force-static';
 /** Every page in every language, each naming its other languages. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.flatMap((path) => {
-    const languages = Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}${path}`]));
-    return LANGS.map((lang) => ({ url: languages[lang], alternates: { languages } }));
+    const urls = Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}${path}`]));
+    const languages = { ...urls, 'x-default': urls.en };
+    return LANGS.map((lang) => ({ url: urls[lang], alternates: { languages } }));
   });
 }
