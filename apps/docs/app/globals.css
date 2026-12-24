@@ -1844,16 +1844,6 @@ strong code {
     grid-area: auto;
   }
 }
-.theme__samples {
-  column-span: all;
-  margin-bottom: 20px;
-}
-.theme__samples p {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-family: var(--sk-font);
-  letter-spacing: var(--sk-letter-spacing);
-}
 /* stays at the foot of the settings however far they scroll */
 .theme__bar {
   position: sticky;
@@ -2000,25 +1990,14 @@ strong code {
 }
 .theme__langs {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.theme__lang {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 41px;
+  flex-wrap: wrap;
+  gap: 10px 24px;
   font-size: 14px;
 }
-.theme__lang label {
+.theme__langs label {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 96px;
-}
-.theme__lang > :not(label) {
-  flex: 1;
-  min-width: 0;
 }
 /* marks a link that opens another site */
 .external {
