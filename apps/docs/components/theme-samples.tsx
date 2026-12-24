@@ -32,12 +32,14 @@ import {
   TabsTrigger,
   Textarea,
 } from '@jiumaru-ui/react';
+import { useState } from 'react';
 import { say } from '../lib/demo-words';
 import type { Lang } from '../lib/i18n';
 
 /** Cards a real app might have, so a change of colour or face shows on most components. */
 export function ThemeSamples({ lang }: { lang: Lang }) {
   const t = say(lang);
+  const [page, setPage] = useState('Goods');
   return (
     <>
       <Card>
@@ -46,8 +48,11 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
             <NavigationMenuItem key={name}>
               <NavigationMenuLink
                 href="#samples"
-                active={name === 'Goods'}
-                onClick={(event) => event.preventDefault()}
+                active={name === page}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setPage(name);
+                }}
               >
                 {t(name)}
               </NavigationMenuLink>
