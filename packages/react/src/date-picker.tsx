@@ -23,6 +23,11 @@ export type DatePickerProps = Omit<
   locale?: string;
   /** Days that cannot be picked: a date, a range such as `{ before: new Date() }`, or a function. */
   disabledDays?: DayPickerProps['disabled'];
+  /** `label` shows the month and year as text, to turn with the arrows only. Default `dropdown`. */
+  captionLayout?: DayPickerProps['captionLayout'];
+  /** The first and last month that can be shown. */
+  startMonth?: Date;
+  endMonth?: Date;
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Names of the calendar's two arrow buttons, for screen readers. */
@@ -39,6 +44,9 @@ export function DatePicker({
   placeholder = 'Pick a date',
   locale = 'en-US',
   disabledDays,
+  captionLayout,
+  startMonth,
+  endMonth,
   rough,
   previousLabel,
   nextLabel,
@@ -66,8 +74,9 @@ export function DatePicker({
         </span>
         <CalendarIcon aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={10} rough={rough} className="sk-date__popup">
+      <PopoverContent align="start" sideOffset={10} rough={rough}>
         <Calendar
+          {...{ captionLayout, startMonth, endMonth, rough }}
           mode="single"
           autoFocus
           locale={locale}

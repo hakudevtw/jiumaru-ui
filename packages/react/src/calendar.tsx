@@ -2,11 +2,26 @@
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/calendar.css';
 import '@jiumaru-ui/core/focus.css';
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
-import { useSyncExternalStore, type ComponentProps } from 'react';
-import { DayPicker, type DayPickerProps, type DayProps } from 'react-day-picker';
+import { Select as Base } from '@base-ui/react/select';
+import { ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
+import {
+  Children,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type ComponentProps,
+  type HTMLAttributes,
+} from 'react';
+import {
+  DayPicker,
+  useDayPicker,
+  type DayPickerProps,
+  type DayProps,
+  type DropdownProps,
+} from 'react-day-picker';
+import { Arrow as Triangle } from './arrow';
 import { Button } from './button';
 import { cx } from './cx';
+import { SelectContent, SelectItem } from './select';
 
 export type { DateRange } from 'react-day-picker';
 
@@ -19,17 +34,53 @@ export type CalendarProps = Without<DayPickerProps, 'locale' | 'classNames' | 'c
   /** Names of the two arrow buttons, for screen readers. */
   previousLabel?: string;
   nextLabel?: string;
+  /** Which frame is drawn: 1 plain, 2 hung on rings, 3 a pad with a turned corner. Default 3. */
+  rough?: 1 | 2 | 3;
 };
 
 const Arrow = (props: ComponentProps<'button'>) => (
   <Button {...props} type="button" variant="ghost" size="sm" />
 );
-const icons = {
-  left: ChevronLeftIcon,
-  right: ChevronRightIcon,
-  up: ChevronDownIcon,
-  down: ChevronDownIcon,
-};
+/** The month or the year, opening the same list as a `Select`. */
+function Pick({ options = [], value, onChange, disabled, 'aria-label': label }: DropdownProps) {
+  const root = useDayPicker().dayPickerProps as { 'data-rough'?: 1 | 2 | 3 };
+  return (
+    <Base.Root
+      items={options}
+      value={value as number}
+      disabled={disabled}
+      // the calendar listens for a <select>, and only reads its value
+      onValueChange={(next) =>
+        onChange?.({ target: { value: String(next) } } as ChangeEvent<HTMLSelectElement>)
+      }
+    >
+      <Base.Trigger aria-label={label} className="sk-calendar__pick sk-framed">
+        <Base.Value />
+        <Triangle />
+      </Base.Trigger>
+      <SelectContent sideOffset={6} rough={root['data-rough']}>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Base.Root>
+  );
+}
+/** Month then year, or the other way round where that is how it is written. */
+function Picks({ children, ...props }: HTMLAttributes<HTMLDivElement>) {
+  const { lang } = useDayPicker().dayPickerProps;
+  const [month, year, ...rest] = Children.toArray(children);
+  const parts = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'long' }).formatToParts();
+  const at = (type: string) => parts.findIndex((part) => part.type === type);
+  return (
+    <div {...props}>
+      {at('year') < at('month') ? [year, month] : [month, year]}
+      {rest}
+    </div>
+  );
+}
 /** Saturdays and Sundays have a color of their own. */
 const weekend = (date: Date) => ({ 0: 'sunday', 6: 'saturday' })[date.getDay()];
 // made once: a component made while rendering would lose the focus on it each time
@@ -54,10 +105,12 @@ const components = {
   ),
   PreviousMonthButton: Arrow,
   NextMonthButton: Arrow,
-  Chevron: ({ orientation = 'down' }: { orientation?: keyof typeof icons }) => {
-    const Icon = icons[orientation];
+  Chevron: ({ orientation }: { orientation?: string }) => {
+    const Icon = orientation === 'left' ? ChevronLeftIcon : ChevronRightIcon;
     return <Icon aria-hidden="true" />;
   },
+  Dropdown: Pick,
+  DropdownNav: Picks,
 };
 
 const never = () => () => {};
@@ -74,6 +127,10 @@ export function Calendar({
   locale = 'en-US',
   previousLabel = 'Previous month',
   nextLabel = 'Next month',
+  captionLayout = 'dropdown',
+  startMonth,
+  endMonth,
+  rough,
   className,
   formatters,
   labels,
@@ -93,13 +150,21 @@ export function Calendar({
   );
   const defaultMonth =
     props.defaultMonth ?? firstPicked('selected' in props ? props.selected : undefined);
+  const today = props.today ?? (inBrowser ? new Date() : new Date(2000, 0, 1));
+  // the years to choose from, unless told: enough for a birthday and for a plan
+  const years = [today, defaultMonth ?? today].map((date) => date.getFullYear());
+  const listed = captionLayout !== 'label';
   return (
     <DayPicker
       key={String(inBrowser)}
       showOutsideDays
       {...(props as DayPickerProps)}
       defaultMonth={defaultMonth}
-      today={props.today ?? (inBrowser ? undefined : new Date(2000, 0, 1))}
+      today={today}
+      captionLayout={captionLayout}
+      startMonth={startMonth ?? (listed ? new Date(Math.min(...years) - 100, 0) : undefined)}
+      endMonth={endMonth ?? (listed ? new Date(Math.max(...years) + 10, 11) : undefined)}
+      data-rough={rough}
       lang={locale}
       className={cx(
         'sk-calendar',
@@ -135,7 +200,6 @@ export function Calendar({
         button_next: 'sk-calendar__arrow',
         month_caption: 'sk-calendar__caption',
         dropdowns: 'sk-calendar__dropdowns',
-        dropdown_root: 'sk-calendar__dropdown',
         month_grid: 'sk-calendar__grid',
         day: 'sk-calendar__day',
         day_button: 'sk-calendar__button sk-framed',
