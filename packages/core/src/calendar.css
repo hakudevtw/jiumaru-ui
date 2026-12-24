@@ -1,15 +1,48 @@
 /*
- * Framework-free. Needs button.css (the arrows) and focus.css. DOM:
- *   div.sk-calendar > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
+ * Framework-free. Needs button.css (the arrows), arrow.css and focus.css. DOM:
+ *   div.sk-calendar[data-rough] > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
  *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
  *       > td.sk-calendar__day[data-selected][data-today][data-outside][data-weekend]
  *         > button.sk-calendar__button.sk-framed
  */
 .sk-calendar {
+  /* from the top of the frame to the line under the month */
+  --sk-calendar-line: 51px;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
   width: fit-content;
+  padding: 11px 20px 16px 17px;
   color: var(--sk-ink);
   font: 400 14px/1.4 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
+}
+/* the frame, and the line under the month; which drawing is up to the roughness */
+.sk-calendar::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+}
+/* the paper stops inside the frame, whose top is lower than the rings */
+.sk-calendar::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 6px 5px 3px 3px;
+  border-radius: 6px 6px 0 0;
+  background: var(--sk-bg);
+}
+/* in a popover the calendar's own frame takes the place of the card's */
+.sk-card.sk-popover:has(> .sk-calendar) {
+  width: auto;
+  padding: 0;
+}
+.sk-card.sk-popover:has(> .sk-calendar)::before,
+.sk-card.sk-popover:has(> .sk-calendar)::after {
+  content: none;
 }
 .sk-calendar--waiting {
   visibility: hidden;
@@ -41,38 +74,39 @@
   align-items: center;
   justify-content: center;
   height: 36px;
-  margin-bottom: 8px;
-  padding-inline: 40px;
+  margin-bottom: 14px;
+  padding-inline: 38px;
   font-size: 16px;
 }
 .sk-calendar__dropdowns {
   display: flex;
   gap: 14px;
 }
-/* the browser's own list, invisible over the words it changes */
-.sk-calendar__dropdown {
+/* the month and the year each open a list */
+.sk-calendar__pick {
   position: relative;
   display: inline-flex;
   align-items: center;
-}
-.sk-calendar__dropdown > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.sk-calendar__dropdown select {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
+  gap: 5px;
+  height: 32px;
+  padding: 0;
   border: 0;
-  opacity: 0;
+  background: none;
+  color: inherit;
   font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
   cursor: pointer;
 }
-.sk-calendar__dropdown:has(:focus-visible) {
-  outline: 2px solid var(--sk-focus);
-  outline-offset: 4px;
+.sk-calendar__pick > .sk-arrow {
+  scale: 0.75;
+}
+.sk-calendar__pick.sk-framed::after {
+  inset: -2px -6px;
+}
+.sk-calendar__pick[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .sk-calendar__grid {
   border-collapse: collapse;
@@ -150,6 +184,15 @@
   background: var(--sk-ink);
   mask: var(--sk-calendar-one) 0 0 / 100% 100% no-repeat;
 }
+/* on a narrow screen the days get narrower, but the circle stays round */
+.sk-calendar__day:not([data-range])::before {
+  right: calc(50% - 16px);
+  left: calc(50% - 16px);
+}
+.sk-calendar__day:not([data-range])::after {
+  right: calc(50% - 19px);
+  left: calc(50% - 19px);
+}
 /* A range is one capsule. It closes at its first and last day only: where a week ends in between,
    it is left open, and goes on open in the next. */
 .sk-calendar__day[data-range]::before {
@@ -218,6 +261,9 @@
   margin-top: 12px;
 }
 @media (forced-colors: active) {
+  .sk-calendar::before {
+    background: CanvasText;
+  }
   .sk-calendar__day[data-selected] {
     outline: 2px solid Highlight;
     outline-offset: -3px;

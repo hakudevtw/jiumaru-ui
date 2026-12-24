@@ -44,10 +44,6 @@
 .sk-date[aria-invalid='true']::before {
   background: var(--sk-bad);
 }
-.sk-card.sk-popover.sk-date__popup {
-  width: auto;
-  padding: 18px 20px 20px;
-}
 @media (prefers-reduced-motion: reduce) {
   .sk-date::before {
     transition: none !important;

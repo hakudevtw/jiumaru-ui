@@ -51,6 +51,7 @@ const FALLBACKS = [
   [/^--sk-(in|card|progress|tail|checkbox-|radio-|switch-|close-)[23]/, '--sk-$11'],
   [/^--sk-badge[23](?!-inner)/, '--sk-badge1'],
   [/^--sk-avatar-(line|mask)[23]/, '--sk-avatar-$11'],
+  [/^--sk-calendar[23]/, '--sk-calendar1'],
   [/^--sk-note2/, '--sk-note1'],
   [/^--sk-(dialog|toast|collapsible)-1[23]/, '--sk-$1-11'],
   [/^--sk-(arrow(-up)?)-[23]/, '--sk-$1'],
@@ -401,9 +402,45 @@ emit(
   [],
 );
 emit('select', [], []);
-// the capsule round a range: its first day, four middle ones that follow the column, its last day
+// The capsule round a range: its first day, four middle ones that follow the column, its last day.
 const range = read('calendar-1-range');
 const calendarDay = 38 * range.unitsPerPx;
+// The frame. Its sides are cut into five instead of three, because a notch drawn on them has to stay
+// level with the line under the month: corner, side, notch, side, corner. Each piece is
+// [x, width, y, height, where it goes, its size], in px; 145 x 87 is the size of the drawing.
+const NOTCH = 'var(--sk-calendar-line)';
+const WIDE = 'calc(100% - 38px) ';
+const TALL = `calc(100% - ${NOTCH} - 22px)`;
+const sides = [
+  ['l', 0, 'left'],
+  ['r', 125, 'right'],
+].flatMap(([k, x, side]) => [
+  [`t${k}`, x, 20, 0, 16, `${side} top`, '20px 16px'],
+  [`u${k}`, x, 20, 16, 1, `${side} 15px`, `20px calc(${NOTCH} - 14px)`],
+  [`n${k}`, x, 20, 17, 4, `${side} ${NOTCH}`, '20px 4px'],
+  [`m${k}`, x, 20, 21, 46, `${side} calc(${NOTCH} + 3px)`, `20px ${TALL}`],
+  [`b${k}`, x, 20, 67, 20, `${side} bottom`, '20px 20px'],
+]);
+const frame = [
+  ...sides,
+  ['tc', 20, 105, 0, 16, 'center top', `${WIDE}16px`],
+  ['bc', 20, 105, 67, 20, 'center bottom', `${WIDE}20px`],
+];
+const underMonth = [
+  ['line-l', 0, 20, 17, 4, `left ${NOTCH}`, '20px 4px'],
+  ['line-c', 20, 105, 17, 4, `center ${NOTCH}`, `${WIDE}4px`],
+  ['line-r', 125, 20, 17, 4, `right ${NOTCH}`, '20px 4px'],
+];
+// each piece was traced on its own, so it carries no other part of the drawing
+const piece = (drawing, cls, [, ...box]) => {
+  const { unitsPerPx, layers } = drawing;
+  const [x, w, y, h] = box.slice(0, 4).map((n) => n * unitsPerPx);
+  const { d } = layers.find((l) => l.cls === cls);
+  return uri(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='${w / unitsPerPx}' height='${h / unitsPerPx}' viewBox='${x} ${y} ${w} ${h}' preserveAspectRatio='none'><path d='${d}'/></svg>`,
+  );
+};
+const layer = (name, [, , , , , where, size]) => `var(${name}) ${where} / ${size} no-repeat`;
 emit(
   'calendar',
   [
@@ -418,8 +455,32 @@ emit(
           ),
         )};`,
     ),
+    ...[1, 2, 3].flatMap((n) =>
+      frame.map(
+        (cell) => `--sk-calendar${n}-${cell[0]}:${piece(read(`calendar-${n}`), cell[0], cell)};`,
+      ),
+    ),
+    ...underMonth.map(
+      (cell) =>
+        `--sk-calendar-${cell[0]}:${piece(read('calendar-1-line'), cell[0].replace('line-', 'n'), cell)};`,
+    ),
   ],
-  [],
+  [
+    `.sk-calendar::before{mask:${[
+      ...frame.map((cell) => layer(`--f-${cell[0]}`, cell)),
+      ...underMonth.map((cell) => layer(`--sk-calendar-${cell[0]}`, cell)),
+    ].join(',')}}`,
+    ...[
+      [3, '.sk-calendar'],
+      ...[1, 2, 3].map((n) => [
+        n,
+        `[data-rough='${n}'] .sk-calendar,.sk-calendar[data-rough='${n}']`,
+      ]),
+    ].map(
+      ([n, selector]) =>
+        `${selector}{${frame.map(([k]) => `--f-${k}:var(--sk-calendar${n}-${k})`).join(';')}}`,
+    ),
+  ],
 );
 // shared by the menu's checkbox and radio items and by select
 emit('dropdown-menu', art({ 'menu-tick': ['checkbox-1-checked-rough-1'] }), []);
