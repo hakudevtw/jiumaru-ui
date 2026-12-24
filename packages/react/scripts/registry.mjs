@@ -37,7 +37,7 @@ function collect(entry) {
     let code = read(`src/${file}`);
     usesIcons ||= code.includes("'@jiumaru-ui/icons'");
     for (const [, dependency] of code.matchAll(
-      /from '(@base-ui\/react|react-day-picker|react-resizable-panels)[^']*'/g,
+      /from '(@base-ui\/react|react-day-picker|react-resizable-panels|embla-carousel[\w-]*)[^']*'/g,
     ))
       dependencies.add(dependency);
     const css = [...code.matchAll(/'@jiumaru-ui\/core\/([\w-]+\.css)'/g)].map((m) => m[1]);

@@ -44,7 +44,6 @@ const dataTable = of<P<'DataTable'>>('DataTable');
 const carousel = of<P<'Carousel'>>('Carousel');
 const carouselDots = of<P<'CarouselDots'>>('CarouselDots');
 const carouselContent = of<P<'CarouselContent'>>('CarouselContent');
-const carouselItem = of<P<'CarouselItem'>>('CarouselItem');
 const carouselPrevious = of<P<'CarouselPrevious'>>('CarouselPrevious');
 const carouselNext = of<P<'CarouselNext'>>('CarouselNext');
 const carouselState = of<ReturnType<typeof ui.useCarousel>>('useCarousel()');
@@ -441,26 +440,37 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     carousel('onIndexChange', '(index) => void'),
+    carousel(
+      'opts',
+      'CarouselOptions',
+      undefined,
+      d(
+        'Embla 的設定，例如 `{ loop: true }` 繞回第一張；張數不夠時會自動不繞',
+        'Embla options, such as `{ loop: true }`; too few slides and it does not loop',
+        'Embla の設定。例：`{ loop: true }`。枚数が足りないとループしない',
+        'Embla 옵션. 예: `{ loop: true }`. 장수가 부족하면 반복하지 않는다',
+      ),
+    ),
+    carousel(
+      'plugins',
+      'CarouselPlugins',
+      undefined,
+      d(
+        'Embla 的外掛，例如自動播放 `embla-carousel-autoplay`',
+        'Embla plugins, such as `embla-carousel-autoplay`',
+        'Embla のプラグイン。例：`embla-carousel-autoplay`',
+        'Embla 플러그인. 예: `embla-carousel-autoplay`',
+      ),
+    ),
     carouselContent(
       'style',
       'CSSProperties',
       undefined,
       d(
-        '兩張之間的距離用 `--sk-carousel-gap` 改，預設 16px',
-        'Set `--sk-carousel-gap` for the space between slides, 16px by default',
-        'スライドの間隔は `--sk-carousel-gap` で変える（初期値 16px）',
-        '슬라이드 간격은 `--sk-carousel-gap`으로 바꾼다(기본 16px)',
-      ),
-    ),
-    carouselItem(
-      'style',
-      'CSSProperties',
-      undefined,
-      d(
-        '用 `flexBasis` 決定一張多寬，例如 `50%` 一次看兩張',
-        '`flexBasis` sets how wide a slide is: `50%` shows two',
-        '`flexBasis` で1枚の幅を決める。`50%` なら2枚表示',
-        '`flexBasis`로 한 장의 너비를 정한다. `50%`면 두 장',
+        '`--sk-carousel-size` 決定一張多寬（`50%` 一次兩張，手機仍是一張），`--sk-carousel-gap` 是間距，預設 16px',
+        '`--sk-carousel-size` is how wide a slide is (`50%` shows two, a phone one); `--sk-carousel-gap` the space, 16px',
+        '`--sk-carousel-size` は1枚の幅（`50%` で2枚、スマホは1枚）、`--sk-carousel-gap` は間隔（16px）',
+        '`--sk-carousel-size`는 한 장의 너비(`50%`면 두 장, 모바일은 한 장), `--sk-carousel-gap`은 간격(16px)',
       ),
     ),
     carouselPrevious(
@@ -468,10 +478,10 @@ export const PROPS: Record<string, Prop[]> = {
       'string',
       "'Previous slide'",
       d(
-        '往前按鈕的名稱。到第一張時按鈕停用，不會繞回最後一張',
-        'Names the button. It is disabled on the first slide: there is no loop',
-        '前へボタンの名前。最初の1枚では無効になる（ループしない）',
-        '이전 버튼의 이름. 첫 장에서는 비활성화된다(반복 없음)',
+        '往前按鈕的名稱。到第一張時停用，開 `loop` 就不會',
+        'Names the button. Disabled on the first slide unless it loops',
+        '前へボタンの名前。ループしない場合は最初の1枚で無効',
+        '이전 버튼의 이름. 반복이 아니면 첫 장에서 비활성화',
       ),
     ),
     carouselNext(

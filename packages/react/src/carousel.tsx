@@ -3,23 +3,24 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/carousel.css';
 import '@jiumaru-ui/core/focus.css';
 import { ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ComponentProps,
-  type RefObject,
-} from 'react';
+import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
+import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Button, type ButtonProps } from './button';
 import { cx } from './cx';
 
+type Api = NonNullable<UseEmblaCarouselType[1]>;
+/** What Embla takes: https://www.embla-carousel.com/ */
+export type CarouselOptions = NonNullable<Parameters<typeof useEmblaCarousel>[0]>;
+export type CarouselPlugins = NonNullable<Parameters<typeof useEmblaCarousel>[1]>;
+
 type State = { index: number; stops: number; start: boolean; end: boolean };
 type Context = State & {
-  view: RefObject<HTMLDivElement | null>;
+  /** Embla itself, once it is there. */
+  api: Api | undefined;
+  view: UseEmblaCarouselType[0];
   go: (index: number) => void;
-  step: (by: number) => void;
+  step: (by: -1 | 1) => void;
 };
 const CarouselContext = createContext<Context | null>(null);
 
@@ -30,91 +31,62 @@ export function useCarousel() {
   return context;
 }
 
-const slides = (view: HTMLElement) => [...view.children] as HTMLElement[];
-/** How far each slide is from the first, whichever way the text runs. */
-const offsets = (view: HTMLElement) => {
-  const items = slides(view);
-  return items.map((item) => item.offsetLeft - items[0].offsetLeft);
-};
+// asked at each press, so a change of the setting counts at once
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export type CarouselProps = ComponentProps<'section'> & {
   onIndexChange?: (index: number) => void;
+  /** Embla options, such as `{ loop: true }`. */
+  opts?: CarouselOptions;
+  /** Embla plugins, such as autoplay. */
+  plugins?: CarouselPlugins;
 };
 
-/** A row that is swiped or scrolled, one slide at a time. Name it with `aria-label`. */
-export function Carousel({ onIndexChange, className, ...props }: CarouselProps) {
-  const view = useRef<HTMLDivElement>(null);
+/** A row that is swiped, dragged or scrolled, one slide at a time. Name it with `aria-label`. */
+export function Carousel({
+  onIndexChange,
+  opts,
+  plugins = [],
+  className,
+  ...props
+}: CarouselProps) {
+  const [view, api] = useEmblaCarousel({ align: 'start', ...opts }, [
+    // two fingers on a trackpad
+    WheelGesturesPlugin(),
+    ...plugins,
+  ]);
   const [state, setState] = useState<State>({ index: 0, stops: 0, start: true, end: true });
-  // where a press is still taking it, so quick presses add up
-  const target = useRef<number | null>(null);
   const notify = useRef(onIndexChange);
   useEffect(() => {
     notify.current = onIndexChange;
   });
 
   useEffect(() => {
-    const el = view.current;
-    if (!el) return;
-    let index = 0;
-    let settled: ReturnType<typeof setTimeout>;
-    const scrolled = () => {
-      measure();
-      clearTimeout(settled);
-      settled = setTimeout(() => {
-        target.current = null;
-      }, 150);
-    };
+    if (!api) return;
+    let index = api.selectedScrollSnap();
     const measure = () => {
-      const at = el.scrollLeft;
-      const room = Math.abs(el.scrollWidth - el.clientWidth);
-      const all = offsets(el);
-      // slides that fit beside the last one have no place of their own to stop at
-      const stops = room > 1 ? all.filter((x) => Math.abs(x) < room - 1).length + 1 : 1;
-      const end = Math.abs(at) >= room - 1;
-      const nearest = all.reduce(
-        (best, x, i) => (Math.abs(x - at) < Math.abs(all[best] - at) ? i : best),
-        0,
-      );
-      const next = end ? stops - 1 : Math.min(nearest, stops - 1);
+      const next = api.selectedScrollSnap();
       if (next !== index) notify.current?.(next);
       index = next;
-      setState((old) =>
-        old.index === next &&
-        old.stops === stops &&
-        old.end === end &&
-        old.start === Math.abs(at) <= 1
-          ? old
-          : { index: next, stops, start: Math.abs(at) <= 1, end },
-      );
+      setState({
+        index: next,
+        stops: api.scrollSnapList().length,
+        start: !api.canScrollPrev(),
+        end: !api.canScrollNext(),
+      });
     };
     measure();
-    el.addEventListener('scroll', scrolled, { passive: true });
-    const resized = new ResizeObserver(measure);
-    resized.observe(el);
-    const changed = new MutationObserver(measure);
-    changed.observe(el, { childList: true });
+    api.on('select', measure).on('reInit', measure);
     return () => {
-      el.removeEventListener('scroll', scrolled);
-      clearTimeout(settled);
-      resized.disconnect();
-      changed.disconnect();
+      api.off('select', measure).off('reInit', measure);
     };
-  }, []);
+  }, [api]);
 
-  const go = (index: number) => {
-    const el = view.current;
-    if (!el) return;
-    const to = Math.max(0, Math.min(index, state.stops - 1));
-    const left = offsets(el)[to];
-    // nothing will scroll, so nothing would clear it
-    target.current = to === state.index ? null : to;
-    // smooth or not is up to the CSS, which knows about reduced motion
-    el.scrollTo({ left });
-  };
-  const step = (by: number) => go((target.current ?? state.index) + by);
+  const go = (to: number) => api?.scrollTo(to, still());
+  const step = (by: -1 | 1) => (by < 0 ? api?.scrollPrev(still()) : api?.scrollNext(still()));
 
   return (
-    <CarouselContext value={{ ...state, view, go, step }}>
+    <CarouselContext value={{ ...state, api, view, go, step }}>
       <section
         aria-roledescription="carousel"
         {...props}
@@ -124,21 +96,40 @@ export function Carousel({ onIndexChange, className, ...props }: CarouselProps) 
   );
 }
 
-export function CarouselContent({ className, ...props }: ComponentProps<'div'>) {
-  const { view } = useCarousel();
+export function CarouselContent({
+  className,
+  children,
+  onKeyDown,
+  ...props
+}: ComponentProps<'div'>) {
+  const { view, step } = useCarousel();
   return (
     <div
       role="group"
+      // so the arrow keys move it
+      tabIndex={0}
       {...props}
       ref={view}
-      // so the arrow keys scroll it
-      tabIndex={0}
       className={cx('sk-carousel__view', className)}
-    />
+      onKeyDown={(event) => {
+        onKeyDown?.(event);
+        // keys pressed in something on a slide are its own
+        if (event.defaultPrevented || event.target !== event.currentTarget) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+        step((event.key === 'ArrowRight') !== rtl ? 1 : -1);
+      }}
+    >
+      <div className="sk-carousel__container">{children}</div>
+    </div>
   );
 }
 
-/** One slide. Set `style={{ flexBasis: '50%' }}` to show two at once. */
+/**
+ * One slide. `--sk-carousel-size: 50%` on the content shows two at once, and one on a phone;
+ * `flexBasis` here holds at every width.
+ */
 export function CarouselItem({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div

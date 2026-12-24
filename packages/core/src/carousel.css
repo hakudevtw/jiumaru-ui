@@ -1,9 +1,10 @@
 /*
- * Swiping and scrolling work without JavaScript; the buttons and dots need it (the React package
- * has it). Needs button.css and focus.css. DOM:
+ * The look of a carousel. Moving it needs JavaScript (the React package uses Embla). Needs
+ * button.css and focus.css. DOM:
  *   section.sk-carousel > button.sk-carousel__previous
- *     + div.sk-carousel__view[tabindex=0] > div.sk-carousel__item
+ *     + div.sk-carousel__view[tabindex=0] > div.sk-carousel__container > div.sk-carousel__item
  *     + button.sk-carousel__next + div.sk-carousel__dots > button.sk-carousel__dot[aria-current]
+ * Set on the view: --sk-carousel-gap, and --sk-carousel-size for how wide a slide is.
  */
 .sk-carousel {
   display: grid;
@@ -18,23 +19,23 @@
 }
 .sk-carousel__view {
   grid-area: view;
-  position: relative;
-  display: flex;
-  gap: var(--sk-carousel-gap, 16px);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  overflow: hidden;
 }
 .sk-carousel__view:focus-visible {
   outline: 2px solid var(--sk-focus);
   outline-offset: 2px;
 }
+/* the space is inside each slide, so it is still there where a loop joins the ends */
+.sk-carousel__container {
+  display: flex;
+  margin-inline-start: calc(-1 * var(--sk-carousel-gap, 16px));
+  touch-action: pan-y pinch-zoom;
+}
 .sk-carousel__item {
   box-sizing: border-box;
-  flex: 0 0 100%;
+  flex: 0 0 var(--sk-carousel-size, 100%);
   min-width: 0;
-  scroll-snap-align: start;
+  padding-inline-start: var(--sk-carousel-gap, 16px);
 }
 .sk-btn.sk-carousel__previous,
 .sk-btn.sk-carousel__next {
@@ -48,6 +49,9 @@
 }
 /* on a phone the width goes to the slides: swipe, or press a dot. Without dots the buttons stay */
 @media (max-width: 600px) {
+  .sk-carousel__item {
+    flex-basis: 100%;
+  }
   .sk-carousel:has(> .sk-carousel__dots) {
     column-gap: 0;
   }
@@ -85,11 +89,6 @@
 }
 .sk-carousel__dot.sk-framed::after {
   inset: -4px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sk-carousel__view {
-    scroll-behavior: smooth;
-  }
 }
 @media (forced-colors: active) {
   .sk-carousel__dot::before {
