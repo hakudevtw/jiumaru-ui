@@ -286,8 +286,10 @@ emit(
   [],
 );
 
-// the highlighter stroke, shared by tabs, skeleton, table rows and menu items
-emit('selected', [`--sk-selected:${uri(toSvg(read('selected-1')))};`], []);
+// a filled block with fixed caps, so its corners keep their shape at any width
+const block = vars({ block: [read('sidebar-1')] }, 20);
+// the highlighter stroke, for the page you are on and the skeleton; the block, for all the rest
+emit('selected', [`--sk-selected:${uri(toSvg(read('selected-1')))};`, ...block], []);
 
 // Focus frame: a sweep layer that clips the union of the line and its faint halo. Corners
 // are fixed 16px; edges stretch one way. Where each cell of the 3x3 grid sits:
@@ -511,10 +513,9 @@ emit(
   [],
 );
 
-// the page you are on; fixed caps, so its corners keep their shape at any width
-const block = vars({ 'sidebar-on': [read('sidebar-1')] }, 20);
 emit('sidebar', block, []);
-emit('command', block, []);
+// the checkbox's outline, wider: something to take hold of
+emit('resizable', vars({ grip: [read('checkbox-1')] }, 17), []);
 
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
 // the drawer's handle again, with fixed ends because a thumb can be any length
@@ -549,7 +550,7 @@ for (const name of [
   'toolbar',
   'date-picker',
   'data-table',
-  'resizable',
+  'command',
 ]) {
   const source = readFileSync(new URL(`src/${name}.css`, root));
   writeFileSync(new URL(`dist/${name}.css`, root), source);

@@ -58,12 +58,15 @@
   inset: 3px 0 6px;
   pointer-events: none;
   background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  mask:
+    var(--sk-block-l) left / 13px 100% no-repeat,
+    var(--sk-block-m) center / calc(100% - 24px) 100% no-repeat,
+    var(--sk-block-r) right / 13px 100% no-repeat;
   opacity: 0;
 }
 @media (hover: hover) {
   .sk-table tbody tr:hover > :first-child::before {
-    opacity: 0.08;
+    opacity: 0.05;
   }
 }
 .sk-table__caption {

@@ -22,7 +22,7 @@
   text-decoration: none;
   cursor: pointer;
 }
-/* the page you are on; in the row it is marked like a selected tab, in the panel only bold */
+/* the page you are on; in the row it is highlighted, in the panel only bold */
 .sk-nav__link[data-active] {
   font-weight: 700;
 }
