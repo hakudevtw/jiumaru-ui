@@ -3,11 +3,6 @@
   font-display: swap;
   src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
 }
-@font-face {
-  font-family: 'HuiFont';
-  font-display: swap;
-  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
-}
 /* the title face is for h1, h2 and the name in the header only, in every language; read it here, before the body turns it off */
 :root {
   --docs-title: var(--sk-font-heading, var(--sk-font));
@@ -56,6 +51,10 @@ h2,
 }
 :is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-']) {
   font-size-adjust: 0.42;
+}
+/* Yusei Magic has one weight, already heavy; a faked bold would smear it */
+:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-']) {
+  font-weight: 400;
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
 html[lang='en'] :is(h1, h2, h3, .steps strong):not([class*='sk-']),

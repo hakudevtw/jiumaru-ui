@@ -11,31 +11,26 @@ import { InlineCode } from './inline-code';
 const FONTS = [
   ['中文', 'LXGW WenKai Mono TC + ChenYuluoyan'],
   ['English', 'Shantell Sans'],
-  ['日本語', 'Klee One + HuiFont'],
+  ['日本語', 'Klee One + Yusei Magic'],
   ['한국어', 'Gowun Dodum + Gamja Flower'],
 ];
 
 const FONT_LINKS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Yusei+Magic&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
 />`;
 
 const FONT_LINKS_JSX = `<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
+  href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC:wght@400;700&family=Shantell+Sans:wght@400;700&family=Klee+One:wght@400;600&family=Yusei+Magic&family=Gowun+Dodum&family=Gamja+Flower&display=swap"
 />`;
 
 const FONT_FACES = `@font-face {
   font-family: 'ChenYuluoyan';
   font-display: swap;
   src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
-}
-@font-face {
-  font-family: 'HuiFont';
-  font-display: swap;
-  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
 }`;
 
 // a selector stronger than the :where() in tokens.css
