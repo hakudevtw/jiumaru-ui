@@ -32,6 +32,13 @@ export const Default: Story = {
     await userEvent.click(field);
     await screen.findByRole('grid');
     await expect(field.getBoundingClientRect().top).toBe(top);
+    const calendar = document.querySelector('.sk-calendar')!;
+    await waitFor(() =>
+      expect(calendar.getBoundingClientRect().width).toBeCloseTo(
+        field.getBoundingClientRect().width,
+        0,
+      ),
+    );
     // the calendar opens with the keyboard already on a day
     await waitFor(() => expect(document.activeElement?.closest('td')).not.toBeNull());
     const [fifteenth] = screen.getAllByRole('button', { name: /月15日/ });
