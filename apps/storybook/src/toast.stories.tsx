@@ -80,9 +80,11 @@ export const ShowsAndExpires: Story = {
     const toast = title.closest<HTMLElement>('.sk-toast')!;
     await expect(toast).toHaveAttribute('data-type', 'success');
     await expect(getComputedStyle(toast, '::after').maskImage).toContain('url(');
-    await expect(getComputedStyle(toast).getPropertyValue('--sk-ink')).toBe(
-      'oklch(64.92% 0.0958 160.3)',
+    // the frame takes the type's color, the words stay black
+    await expect(getComputedStyle(toast, '::after').backgroundColor).toBe(
+      'oklch(0.6492 0.0958 160.3)',
     );
+    await expect(getComputedStyle(title).color).toBe('oklch(0.1776 0 0)');
     await userEvent.unhover(toast);
     await waitFor(
       () => expect(screen.queryByText('便利貼放好了。', { selector: 'p' })).toBeNull(),
