@@ -19,7 +19,6 @@ Hand-drawn React components built on Base UI. Not released. Free for noncommerci
 - A hovered Button draws three strokes 13px past its right edge and 10px above it, outside its box. Leave at least 16px between a Button and what sits to its right (ButtonGroup already does), and do not clip it with overflow: hidden.
 `;
   const pages = [
-    ['Getting started', 'getting-started'],
     ['Installation', 'installation'],
     ['Performance', 'performance'],
     ['Components', 'components'],

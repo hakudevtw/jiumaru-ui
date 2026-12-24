@@ -20,5 +20,5 @@ export async function componentMarkdown(slug: string) {
   const table = props.length
     ? `\n| Part | Prop | Type | Default | Description |\n| --- | --- | --- | --- | --- |\n${props.join('\n')}\n`
     : '';
-  return `## ${name}\n\n${text.en}\n\nUse when: ${GUIDANCE[slug].use.en}\nAvoid: ${GUIDANCE[slug].avoid.en}\n\n${code}\n${table}`;
+  return `## ${name}\n\n${text.en}\n\nUse when: ${GUIDANCE[slug].use.en}\nKeep in mind: ${GUIDANCE[slug].avoid.en}\n\n${code}\n${table}`;
 }

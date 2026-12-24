@@ -1,5 +1,6 @@
 import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -14,6 +15,12 @@ const FONTS = [
   ['日本語', 'Klee One + Yusei Magic'],
   ['한국어', 'Gowun Dodum + Gamja Flower'],
 ];
+
+// ChenYuluoyan is the one font that is not on Google Fonts
+const fontPage = (name: string) =>
+  name === 'ChenYuluoyan'
+    ? 'https://github.com/Chenyu-otf/chenyuluoyan_thin'
+    : `https://fonts.google.com/specimen/${name.replaceAll(' ', '+')}`;
 
 const FONT_LINKS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
@@ -61,14 +68,15 @@ export function SetupNotes({ lang, head }: { lang: Lang; head: string }) {
               <tr key={font}>
                 <td>{language}</td>
                 <td>
-                  <a
-                    href={`https://fonts.google.com/specimen/${font.replaceAll(' ', '+')}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {font}
-                    <ExternalLinkIcon className="external" />
-                  </a>
+                  {font.split(' + ').map((name, i) => (
+                    <Fragment key={name}>
+                      {i > 0 && ' + '}
+                      <a href={fontPage(name)} target="_blank" rel="noreferrer">
+                        {name}
+                        <ExternalLinkIcon className="external" />
+                      </a>
+                    </Fragment>
+                  ))}
                 </td>
               </tr>
             ))}

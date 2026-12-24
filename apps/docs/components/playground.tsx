@@ -487,7 +487,9 @@ ${FAQ.map(
             previous: t('Previous page'),
             next: t('Next page'),
             range: (from, to, total) => `${from}–${to} ${t('of')} ${total}`,
-            selected: (count) => `${count} ${t('selected')}`,
+            // Korean writes the counter right against the number
+            selected: (count) =>
+              `${count}${t('selected').startsWith('개') ? '' : ' '}${t('selected')}`,
           }}
         />
       </div>

@@ -107,7 +107,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '可勾選的項目',
         en: 'Checkbox items',
         ja: 'チェック項目',
-        ko: '체크 항목',
+        ko: '체크박스 항목',
       },
     },
     close: {
@@ -153,7 +153,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
       },
       note: {
         'zh-Hant': '沒選就按送出，看訊息出現',
-        en: 'Submit without choosing to see the message',
+        en: 'Submit with nothing selected to see the error',
         ja: '選ばずに送信するとメッセージが出ます',
         ko: '선택하지 않고 제출하면 메시지가 나타납니다',
       },
@@ -168,7 +168,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     horizontal: { title: { 'zh-Hant': '橫向排列', en: 'Horizontal', ja: '横並び', ko: '가로' } },
     invalid: {
-      title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '잘못된 값' },
+      title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '오류 표시' },
       note: {
         'zh-Hant': '要連同錯誤訊息一起顯示時，改用 Field',
         en: 'To show a message with it, use Field',
@@ -211,7 +211,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '`Esc` 和點外面仍然可以關閉',
         en: 'Escape and outside presses still close it',
         ja: '`Esc` と外側のクリックでは閉じられます',
-        ko: '`Esc` 키나 바깥 클릭으로도 닫힙니다',
+        ko: '`Esc` 키나 바깥 클릭으로는 여전히 닫힙니다',
       },
     },
     open: {
@@ -342,8 +342,8 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
       note: {
         'zh-Hant': '在 `CarouselContent` 設 `--sk-carousel-size`，手機上會變回一張',
         en: 'Set `--sk-carousel-size` on `CarouselContent`; a phone still shows one',
-        ja: '`CarouselContent` に `--sk-carousel-size` を設定。スマホでは1枚',
-        ko: '`CarouselContent`에 `--sk-carousel-size`를 설정. 모바일에서는 한 장',
+        ja: '`CarouselContent` に `--sk-carousel-size` を設定　スマホでは1枚',
+        ko: '`CarouselContent`에 `--sk-carousel-size`를 설정합니다. 모바일에서는 한 장씩 보입니다',
       },
     },
     dialog: {

@@ -38,7 +38,7 @@ const zh = {
   principlesText:
     '我們喜歡手畫的東西 線會歪、會抖 偶爾還會斷掉但看起來就是比較親切\n希望你用的時候覺得有點好玩也真的好用<3',
   ai: '給 AI 助手',
-  aiText: '把 /llms.txt 給它，裡面有全部元件的用法和範例',
+  aiText: '把 /llms.txt 給你的 AI 助手，裡面有全部元件的用法和範例',
   seoHome: '手繪風格的 React UI 元件庫與 icon，建立在 Base UI 上',
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪 icon（React、SVG）',
@@ -66,15 +66,15 @@ const zh = {
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數\n在 `:root` 覆寫即可；深色模式加上 `.dark`',
   fonts: '字型',
   fontsText:
-    '套件不含字型檔；四種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好',
+    '套件不含字型檔；用的都是免費字型（大多來自 Google Fonts），會依網頁的 lang 屬性自動切換，照下面兩步做就好',
   fontsLoad: '載入字型：貼到 `<head>`',
   fontsChange: '想換字型才需要：覆寫 CSS 變數',
   fontsLang: '語言',
   fontsName: '字型',
   limits: '手繪做不到的地方',
   limitList: [
-    '便利貼的粗糙度只有兩種圖，3 和 2 一樣',
-    '幽靈、連結按鈕沒有外框，看不出粗糙度差別',
+    '便利貼的外框只有兩種圖，粗糙度 3 看起來跟 2 一樣',
+    'ghost 和 link 樣式的按鈕沒有外框，看不出粗糙度差別',
     '分隔線沒有粗糙度，只有實線、虛線、點線',
     '滑桿只有水平方向',
     '膠帶顏色固定',
@@ -82,7 +82,7 @@ const zh = {
   ],
   iconCount: (n: number) => `${n} 個手繪 icon`,
   iconText: '大小跟著 font-size，顏色跟著 color',
-  search: '搜尋（英文名稱）',
+  search: '用英文名稱搜尋',
   searchLabel: '搜尋 icon',
   noIcon: '沒有符合的 icon',
   weights: { thin: '細', regular: '一般', thick: '粗' },
@@ -96,8 +96,8 @@ const en: Strings = {
   themeOpen: 'Open the theme editor',
   installNote: 'Import the component; the CSS it needs comes with it',
   language: 'Language',
-  goodFor: 'Use it for',
-  badFor: 'Use something else when',
+  goodFor: 'Good fit',
+  badFor: 'Keep in mind',
   noResult: 'Nothing matches',
   siteSearch: 'Search',
   pages: 'Pages',
@@ -150,7 +150,7 @@ const en: Strings = {
     'Colours, fonts, letter spacing and sizes are CSS variables: override them on `:root`. Add `.dark` for dark mode',
   fonts: 'Fonts',
   fontsText:
-    'The package has no font files. All four are free on Google Fonts and the lang attribute picks between them; two steps set them up',
+    'The package has no font files. The fonts for all four languages are free, most of them on Google Fonts, and the lang attribute picks between them. Set them up in two steps',
   fontsLoad: 'Load the fonts: paste into `<head>`',
   fontsChange: 'Only to use other fonts: override the variables',
   fontsLang: 'Language',
@@ -212,7 +212,7 @@ const ja: Strings = {
   seoStartText:
     'Vite や Next.js に JIUMARU UI を入れて、最初の手描き風 React コンポーネントを追加する',
   seoComponentsText:
-    'ボタン、フォーム、ダイアログ、カレンダー、カルーセルなどの手描き風 React コンポーネント。サンプルと props 付き',
+    'ボタン、フォーム、ダイアログ、カレンダー、カルーセルなどの手描き風 React コンポーネント　サンプルと props 付き',
   tagline: '一筆ずつ手で描いた UI',
   mascotIntros: [
     'やあ じゅまるだよ！\n目が小さいから サングラス！',
@@ -220,7 +220,8 @@ const ja: Strings = {
     'じゅまるだよ まんまるでしょ\nお仕事は かわいく立つこと',
   ],
   magic: 'これから始まるのは世界でいちばんかわいい UI ライブラリ',
-  status: 'まだ公開していません　個人と非営利ならクレジット表記で無料です　商用利用はできません',
+  status:
+    'まだ公開していません　個人と非営利目的なら、クレジットを表記すれば無料で使えます　商用利用はできません',
   components: 'コンポーネント',
   icons: 'アイコン',
   groups: {
@@ -238,16 +239,16 @@ const ja: Strings = {
     '色、フォント、字間、サイズは CSS 変数です　`:root` で上書きできます　ダークモードは `.dark` を付けます',
   fonts: 'フォント',
   fontsText:
-    'パッケージにフォントは含まれません　4 つとも Google Fonts の無料フォントで、lang 属性により自動で切り替わります　次の 2 手順で設定できます',
+    'パッケージにフォントは含まれません　4 言語とも無料フォント（多くは Google Fonts）で、lang 属性により自動で切り替わります　次の 2 手順で設定できます',
   fontsLoad: '読み込む：`<head>` に貼る',
   fontsChange: '別のフォントを使う場合のみ：CSS 変数を上書き',
   fontsLang: '言語',
   fontsName: 'フォント',
   limits: '手描きではできないこと',
   limitList: [
-    '付箋の枠の絵は 2 種類なので、粗さ 3 は 2 と同じです',
-    'ゴーストとリンクのボタンは枠がないため、粗さは変わりません',
-    '区切り線に粗さはなく、実線、破線、点線だけです',
+    '付箋の枠の絵は 2 種類なので、ラフさ 3 は 2 と同じです',
+    'ゴーストとリンクのボタンは枠がないため、ラフさを変えても見た目は同じです',
+    '区切り線にラフさはなく、実線、破線、点線だけです',
     'スライダーは横方向のみです',
     'テープの色は固定です',
     'サイズを大きく変えると線が伸びて歪みます',
@@ -292,7 +293,7 @@ const ko: Strings = {
   principlesText:
     '우리는 손으로 그린 것을 좋아해요 선이 삐뚤고, 떨리고, 가끔 끊기기도 하지만 그래서 더 정겨워 보여요\n쓰면서 조금은 재미있고, 정말 쓰기 편했으면 좋겠어요 <3',
   ai: 'AI 도우미용',
-  aiText: '/llms.txt를 전달하면 모든 컴포넌트의 사용법과 예제를 알 수 있습니다',
+  aiText: 'AI 도우미에게 모든 컴포넌트의 사용법과 예제가 담긴 /llms.txt를 전달하세요',
   seoHome: 'Base UI로 만든 손그림 스타일의 React UI 컴포넌트와 아이콘',
   seoComponents: '손그림 스타일 React 컴포넌트',
   seoIcons: '손그림 아이콘(React, SVG)',
@@ -309,7 +310,7 @@ const ko: Strings = {
   ],
   magic: '이제 곧 만나게 될 건 세상에서 제일 귀여운 UI 라이브러리',
   status:
-    '아직 공개하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
+    '아직 출시하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
   components: '컴포넌트',
   icons: '아이콘',
   groups: { forms: '입력', display: '표시', navigation: '내비게이션', overlays: '오버레이' },
@@ -322,7 +323,7 @@ const ko: Strings = {
     '색상, 글꼴, 자간, 크기는 모두 CSS 변수입니다. `:root`에서 덮어쓰세요. 다크 모드는 `.dark`를 추가합니다',
   fonts: '글꼴',
   fontsText:
-    '패키지에는 글꼴 파일이 없습니다. 모두 Google Fonts의 무료 글꼴이며 lang 속성에 따라 자동으로 바뀝니다. 아래 두 단계로 설정합니다',
+    '패키지에는 글꼴 파일이 없습니다. 네 언어 모두 무료 글꼴(대부분 Google Fonts)을 쓰며 lang 속성에 따라 자동으로 바뀝니다. 아래 두 단계로 설정하세요',
   fontsLoad: '글꼴 불러오기: `<head>`에 붙여 넣기',
   fontsChange: '다른 글꼴을 쓸 때만: CSS 변수 덮어쓰기',
   fontsLang: '언어',
