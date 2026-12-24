@@ -9,8 +9,8 @@ import drawing from '../lib/magic.json';
 const GO = 500;
 /** The stars are falling; the wand goes, and a heart opens in the paper: two beats, then the whole screen. */
 const OPEN = 3000;
-const BEATS = 600;
-const RUN = 800;
+const BEATS = 480;
+const RUN = 640;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
 const FADE = 300;
 /** Her star with the highlighter's yellow in it. */
