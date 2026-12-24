@@ -38,6 +38,22 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '현재 값 표시',
       },
     },
+    prices: {
+      title: {
+        'zh-Hant': '日期下面放價格',
+        en: 'Prices under the days',
+        ja: '日付の下に料金',
+        ko: '날짜 아래 가격',
+      },
+    },
+    drawer: {
+      title: {
+        'zh-Hant': '手機：在抽屜裡往下滑',
+        en: 'On a phone: scroll in a drawer',
+        ja: 'スマホ：ドロワーでスクロール',
+        ko: '모바일: 드로어에서 스크롤',
+      },
+    },
     unavailable: {
       title: {
         'zh-Hant': '部分日期不能選',
