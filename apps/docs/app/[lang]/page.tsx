@@ -15,7 +15,7 @@ import { pageMetadata } from '../../lib/seo';
 export async function generateMetadata({ params }: PageProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return pageMetadata(lang, '', 'JIUMARU UI', STRINGS[lang].seoHome);
+  return pageMetadata(lang, '', STRINGS[lang].seoHomeTitle, STRINGS[lang].seoHome);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]'>) {
