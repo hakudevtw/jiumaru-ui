@@ -12,10 +12,16 @@ export function SiteCommand({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault();
-        setOpen((now) => !now);
-      }
+      // the one combination shown, so the rest of the system's shortcuts are left alone
+      const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+      const held = mac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+      if (!held || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'k') return;
+      // someone typing may mean something else by it, and so may whoever handled it already
+      const at = event.target as HTMLElement;
+      const typing = at.isContentEditable || at.matches('input, textarea, select');
+      if (event.defaultPrevented || (typing && !at.closest('.sk-command-dialog'))) return;
+      event.preventDefault();
+      setOpen((now) => !now);
     };
     addEventListener('keydown', press);
     return () => removeEventListener('keydown', press);
