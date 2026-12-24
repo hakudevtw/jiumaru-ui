@@ -50,7 +50,7 @@ const zh = {
     '啾！我叫啾丸\n這裡的線都歪歪的 跟我一樣',
     '我是啾丸 身體圓圓的\n工作是站在這裡可愛',
   ],
-  status: '還沒有發布；圖是手繪原作，未經同意不可使用，也不可商用',
+  status: '還沒有發布；個人和非營利可以免費使用，要署名，不可商用',
   components: '元件',
   icons: 'Icon',
   groups: { forms: '表單', display: '顯示', navigation: '導覽', overlays: '彈出' },
@@ -128,8 +128,7 @@ const en: Strings = {
     'Chirp! I’m jiumaru\nThe lines here wobble like me',
     'I’m jiumaru and I’m round\nMy job is looking cute',
   ],
-  status:
-    'Not released yet. The drawings are original art: no use without permission, no commercial use',
+  status: 'Not released yet. Free for personal and nonprofit use with credit, no commercial use',
   components: 'Components',
   icons: 'Icons',
   groups: { forms: 'Forms', display: 'Display', navigation: 'Navigation', overlays: 'Overlays' },
@@ -207,7 +206,7 @@ const ja: Strings = {
     'ちゅん！じゅまるだよ\n線がゆらゆら 体もゆらゆら',
     'じゅまるだよ まんまるでしょ\nお仕事は かわいく立つこと',
   ],
-  status: 'まだ公開していません　絵は手描きのオリジナルです　無断使用と商用利用はできません',
+  status: 'まだ公開していません　個人と非営利ならクレジット表記で無料です　商用利用はできません',
   components: 'コンポーネント',
   icons: 'アイコン',
   groups: {
@@ -291,7 +290,7 @@ const ko: Strings = {
     '난 쮸마루, 몸이 동글동글해\n내 일은 여기서 귀엽게 서 있기야',
   ],
   status:
-    '아직 공개하지 않았습니다. 그림은 직접 그린 원작이며, 허락 없이 사용하거나 상업적으로 이용할 수 없습니다',
+    '아직 공개하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
   components: '컴포넌트',
   icons: '아이콘',
   groups: { forms: '입력', display: '표시', navigation: '내비게이션', overlays: '오버레이' },
