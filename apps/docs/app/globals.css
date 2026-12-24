@@ -1335,9 +1335,11 @@ a.scroll-hint {
 }
 .site-search .site-search__key {
   position: absolute;
-  top: 50%;
-  right: 4px;
-  transform: translateY(-50%);
+  /* clear of the line under the box */
+  top: calc(50% - 4px);
+  right: 2px;
+  transform: translateY(-50%) scale(0.85);
+  transform-origin: right center;
   pointer-events: none;
 }
 /* no keyboard to press it with */
