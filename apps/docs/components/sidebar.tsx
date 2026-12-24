@@ -1,5 +1,4 @@
 'use client';
-import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/sidebar.css';
 import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
