@@ -1649,7 +1649,8 @@ strong code {
 }
 .theme {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  /* the settings widen for a long title */
+  grid-template-columns: minmax(340px, max-content) minmax(0, 1fr);
   min-height: calc(100vh - 60px);
   background: var(--sk-bg);
   color: var(--sk-ink);
@@ -1689,14 +1690,26 @@ strong code {
   margin: 0;
   gap: 16px;
 }
-.theme__side .theme__actions {
+.theme__head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
-/* red words and hover strokes, no frame */
-.theme__actions > .sk-btn {
-  --sk-ink: var(--sk-bad-text);
-  /* keeps the strokes off the scrollbar */
-  margin-inline-end: 10px;
+.theme__head > h1 {
+  white-space: nowrap;
+}
+/* only the title sets the width; the rest wraps to it */
+.theme__head ~ * {
+  contain: inline-size;
+}
+/* reset keeps its own width, the code button takes the rest */
+.theme__buttons {
+  display: flex;
+  gap: 16px;
+}
+.theme__buttons > .sk-btn--primary {
+  flex: 1;
 }
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
@@ -1890,6 +1903,12 @@ strong code {
     opacity: 0;
   }
 }
+/* no room to widen here: the longest title, the Japanese one, still fits beside the switch */
+@media (max-width: 343px) {
+  .theme__head > h1 {
+    font-size: 28px;
+  }
+}
 @media (max-width: 760px) {
   .theme__side > .sk-scroll > .sk-scroll__viewport {
     /* over the inline style: the page scrolls here, not the panel */
@@ -1897,7 +1916,9 @@ strong code {
   }
   /* room for the bar, so the end of the page can scroll clear of it */
   .theme {
-    padding-bottom: 112px;
+    /* a switched-on knob is a full-width layer moved right, past the edge of the screen */
+    overflow-x: clip;
+    padding-bottom: 132px;
   }
   .theme .theme__dock {
     position: fixed;
