@@ -7,6 +7,7 @@ import {
   Avatar,
   Badge,
   Button,
+  Calendar,
   Card,
   CardTitle,
   Checkbox,
@@ -31,15 +32,28 @@ import {
   TabsList,
   TabsTrigger,
   Textarea,
+  type DateRange,
 } from '@jiumaru-ui/react';
 import { useState } from 'react';
 import { say } from '../lib/demo-words';
 import type { Lang } from '../lib/i18n';
 
+const LOCALES = { 'zh-Hant': 'zh-TW', en: 'en-US', ja: 'ja-JP', ko: 'ko-KR' };
+const MONTH_NAV = {
+  'zh-Hant': ['上個月', '下個月'],
+  en: ['Previous month', 'Next month'],
+  ja: ['前の月', '次の月'],
+  ko: ['이전 달', '다음 달'],
+};
+
 /** Cards a real app might have, so a change of colour or face shows on most components. */
 export function ThemeSamples({ lang }: { lang: Lang }) {
   const t = say(lang);
   const [page, setPage] = useState('Goods');
+  const [stay, setStay] = useState<DateRange | undefined>({
+    from: new Date(2027, 0, 13),
+    to: new Date(2027, 0, 16),
+  });
   return (
     <>
       <Card>
@@ -83,6 +97,19 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
         <Slider defaultValue={40} aria-label={t('Volume')} />
         <Textarea aria-label={t('Note')} placeholder={t('Leave a note')} />
       </Card>
+      {/* brings its own frame; a range and the weekend show the fill, red and blue */}
+      <div className="theme__month">
+        <Calendar
+          mode="range"
+          captionLayout="label"
+          selected={stay}
+          onSelect={setStay}
+          defaultMonth={new Date(2027, 0)}
+          locale={LOCALES[lang]}
+          previousLabel={MONTH_NAV[lang][0]}
+          nextLabel={MONTH_NAV[lang][1]}
+        />
+      </div>
       <Card>
         <CardTitle>{t('Profile')}</CardTitle>
         <div className="row">

@@ -1888,6 +1888,13 @@ strong code {
   margin-bottom: 20px;
   break-inside: avoid;
 }
+/* a column would otherwise cut the month in two */
+.theme__month {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  break-inside: avoid;
+}
 .theme__preview .sk-card .row {
   margin: 0;
 }
