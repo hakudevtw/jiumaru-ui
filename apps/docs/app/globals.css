@@ -1889,6 +1889,16 @@ strong code {
     padding-bottom: 92px;
     translate: -5px;
   }
+  /* out of sight until the pointer is over the settings or they scroll; the fade below hints at more */
+  .theme__side > .sk-scroll > .sk-scroll__bar:not([data-hovering], [data-scrolling]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .theme__side > .sk-scroll > .sk-scroll__bar {
+      transition: opacity 0.2s ease-out;
+    }
+  }
   /* the last row fades out while there is more below */
   .theme__bar::before {
     content: '';
