@@ -8,6 +8,8 @@ type Component = {
   name: string;
   group: Group;
   text: Record<Lang, string>;
+  /** The release that added it, such as '0.2'. Left out for what the first release had. */
+  since?: string;
 };
 
 export const COMPONENTS: Component[] = [
@@ -562,3 +564,10 @@ export const COMPONENTS: Component[] = [
     },
   },
 ];
+
+// the newest release that added components, so a patch release keeps the marks
+const LATEST = COMPONENTS.flatMap((c) => c.since ?? [])
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .at(-1);
+/** Marked "New" in the sidebar. */
+export const isNew = (c: Component) => c.since !== undefined && c.since === LATEST;
