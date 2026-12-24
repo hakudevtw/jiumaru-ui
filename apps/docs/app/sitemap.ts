@@ -16,6 +16,8 @@ const PATHS = [
   '/changelog',
 ];
 
+export const dynamic = 'force-static';
+
 /** Every page in every language, each naming its other languages. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.flatMap((path) => {
