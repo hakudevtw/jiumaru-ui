@@ -1,0 +1,10 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "apps/docs/out",
+      "url": ["http://localhost/zh-Hant.html", "http://localhost/zh-Hant/components/button.html"],
+      "numberOfRuns": 3
+    },
+    "upload": { "target": "filesystem", "outputDir": "lighthouse-report" }
+  }
+}

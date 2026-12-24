@@ -1,0 +1,36 @@
+# Report only: it never fails on a score, which wobbles by a few points on a shared runner. It
+# serves the built files itself, so Cloudflare and its login are not part of what is measured.
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        'apps/docs/**',
+        'packages/**',
+        '.github/workflows/lighthouse.yml',
+        '.github/lighthouserc.json',
+      ]
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter "@jiumaru-ui/docs..." build
+      - run: npx -y @lhci/cli@0.18.0 autorun --config=.github/lighthouserc.json
+      - name: Show the numbers
+        run: node .github/lighthouse-summary.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: lighthouse
+          path: lighthouse-report
+          retention-days: 14

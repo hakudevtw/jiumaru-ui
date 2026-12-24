@@ -11,6 +11,8 @@ packages/icons/src/thin.ts
 packages/icons/src/thick.ts
 dist-standalone
 dist-registry
+.lighthouseci
+lighthouse-report
 apps/docs/public/r
 # copied in by each package's prepack
 packages/*/LICENSE
