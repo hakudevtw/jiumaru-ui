@@ -505,6 +505,12 @@ emit(
   [],
 );
 
+emit(
+  'carousel',
+  art({ 'carousel-dot': ['carousel-1'], 'carousel-dot-on': ['carousel-1-current'] }),
+  [],
+);
+
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
 // the drawer's handle again, with fixed ends because a thumb can be any length
 emit('scroll-area', vars({ scroll: [read('drawer-handle-1')] }, 8), []);
@@ -538,7 +544,6 @@ for (const name of [
   'toolbar',
   'date-picker',
   'data-table',
-  'carousel',
   'command',
   'sidebar',
   'resizable',
