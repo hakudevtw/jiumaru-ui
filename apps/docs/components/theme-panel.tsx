@@ -1,5 +1,5 @@
 'use client';
-import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
+import { CheckIcon, CopyIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
   Button,
@@ -15,6 +15,7 @@ import {
   Toggle,
   ToggleGroup,
   Separator,
+  Switch,
 } from '@jiumaru-ui/react';
 import { useState, type CSSProperties } from 'react';
 import { allFontsSheet } from '../lib/fonts';
@@ -203,7 +204,6 @@ export function ThemePanel({
   lang,
   title,
   text,
-  light,
   dark,
   copy,
   copied,
@@ -211,13 +211,15 @@ export function ThemePanel({
   lang: Lang;
   title: string;
   text: string;
-  light: string;
   dark: string;
   copy: string;
   copied: string;
 }) {
-  const [colors, setColors] = useState(LIGHT);
   const [isDark, setDark] = useState(false);
+  // each mode keeps its own changes, so the switch loses nothing
+  const [palettes, setPalettes] = useState({ light: LIGHT, dark: DARK });
+  const mode = isDark ? 'dark' : 'light';
+  const colors = palettes[mode];
   // the colour whose value was just copied
   const [copiedVar, setCopiedVar] = useState('');
   // narrow screens: which group of settings is unfolded
@@ -239,9 +241,8 @@ export function ThemePanel({
     ...tokens,
     ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
   } as CSSProperties;
-  const reset = (nextDark: boolean) => {
-    setDark(nextDark);
-    setColors(nextDark ? DARK : LIGHT);
+  const reset = () => {
+    setPalettes({ light: LIGHT, dark: DARK });
     setFonts({});
     setRough(3);
   };
@@ -273,6 +274,8 @@ export function ThemePanel({
     .filter(Boolean)
     .join('\n');
 
+  const Mode = isDark ? MoonIcon : SunIcon;
+
   return (
     // the variables apply to this whole page, controls and focus rings included
     <div
@@ -288,10 +291,12 @@ export function ThemePanel({
         <p>
           <InlineCode text={text} />
         </p>
-        <div className="row">
-          <Button onClick={() => reset(false)}>{light}</Button>
-          <Button onClick={() => reset(true)}>{dark}</Button>
-          <Button variant="ghost" onClick={() => reset(isDark)}>
+        <div className="row theme__actions">
+          <label className="site-header__mode">
+            <Mode aria-hidden="true" />
+            <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
+          </label>
+          <Button variant="ghost" onClick={reset}>
             {resetT}
           </Button>
         </div>
@@ -342,7 +347,9 @@ export function ThemePanel({
                       type="color"
                       id={k}
                       value={v}
-                      onChange={(e) => setColors({ ...colors, [k]: e.target.value })}
+                      onChange={(e) =>
+                        setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
+                      }
                     />
                   </span>
                   <label htmlFor={k}>

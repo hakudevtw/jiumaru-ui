@@ -1658,6 +1658,9 @@ strong code {
   margin: 0;
   gap: 16px;
 }
+.theme__side .theme__actions {
+  justify-content: space-between;
+}
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
   grid-template-columns: 1fr;

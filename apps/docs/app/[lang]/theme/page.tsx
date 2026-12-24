@@ -21,7 +21,6 @@ export default async function Page({ params }: PageProps<'/[lang]/theme'>) {
         lang={lang}
         title={t.theme}
         text={t.themeText}
-        light={t.light}
         dark={t.dark}
         copy={t.copy}
         copied={t.copied}
