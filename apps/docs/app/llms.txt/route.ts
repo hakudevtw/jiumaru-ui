@@ -1,5 +1,6 @@
 import { COMPONENTS } from '../../lib/components';
 import { componentMarkdown } from '../../lib/markdown';
+import { SITE_URL } from '../../lib/site';
 
 export const dynamic = 'force-static';
 
@@ -17,7 +18,15 @@ Hand-drawn React components built on Base UI. Not released. Free for noncommerci
 - Most components take rough={1|2|3}. Props otherwise follow Base UI.
 - A hovered Button draws three strokes 13px past its right edge and 10px above it, outside its box. Leave at least 16px between a Button and what sits to its right (ButtonGroup already does), and do not clip it with overflow: hidden.
 `;
-  return new Response(`${intro}\n${sections.join('\n')}`, {
+  const pages = [
+    ['Getting started', 'getting-started'],
+    ['Installation', 'installation'],
+    ['Performance', 'performance'],
+    ['Components', 'components'],
+    ...COMPONENTS.map(({ slug, name }) => [name, `components/${slug}`]),
+  ];
+  const links = pages.map(([title, path]) => `- [${title}](${SITE_URL}/en/${path})`).join('\n');
+  return new Response(`${intro}\n## Pages\n\n${links}\n\n${sections.join('\n')}`, {
     headers: { 'content-type': 'text/plain; charset=utf-8' },
   });
 }
