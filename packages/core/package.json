@@ -60,7 +60,8 @@
     "./menubar.css": "./dist/menubar.css",
     "./toolbar.css": "./dist/toolbar.css",
     "./scroll-area.css": "./dist/scroll-area.css",
-    "./kbd.css": "./dist/kbd.css"
+    "./kbd.css": "./dist/kbd.css",
+    "./rough-1/*": "./dist/rough-1/*"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"
