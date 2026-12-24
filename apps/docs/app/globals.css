@@ -362,35 +362,19 @@ main {
   top: 0;
   background: var(--drawn-line);
 }
-.sidebar__body a {
+/* the Sidebar component's drawn block behind the whole row, all of which is the link: light under
+   the pointer, darker on the page you are on */
+.sidebar__body span:has(> a) {
   position: relative;
   isolation: isolate;
+}
+/* its block, and its focus frame, are measured from the row */
+.sidebar .sidebar__body a,
+.sk-sheet .sidebar__body a {
+  position: static;
   display: inline-block;
 }
-/* a grey highlighter over the lower half of the words under the pointer */
 .sidebar__body a::before {
-  content: '';
-  position: absolute;
-  inset: 45% -4px -2px;
-  z-index: -1;
-  background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
-  opacity: 0;
-}
-@media (hover: hover) {
-  .sidebar__body a:hover::before {
-    opacity: 0.12;
-  }
-}
-/* the page you are on has the Sidebar component's drawn block behind its whole row instead */
-.sidebar__body a[aria-current]::before {
-  content: none;
-}
-.sidebar__body span:has(> a[aria-current]) {
-  position: relative;
-  isolation: isolate;
-}
-.sidebar__body span:has(> a[aria-current])::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -400,6 +384,14 @@ main {
     var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
     var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
     var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sidebar__body a:hover::before {
+    opacity: 0.05;
+  }
+}
+.sidebar__body a[aria-current]::before {
   opacity: 0.12;
 }
 .sidebar__body {
@@ -1601,7 +1593,7 @@ a.sk-btn {
 .sk-sheet .sidebar__body > span {
   padding: 6px 0;
 }
-.sk-sheet .sidebar__body > span:has(> a[aria-current])::before {
+.sk-sheet .sidebar__body > span > a::before {
   inset-inline: -8px;
 }
 /* the note under the props table is not one of its rows */
