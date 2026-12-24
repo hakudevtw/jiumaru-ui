@@ -43,6 +43,8 @@ const zh = {
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪 icon（React、SVG）',
   seoStart: '安裝與開始使用',
+  seoStartText: '在 Vite、Next.js 等專案安裝 JIUMARU UI，加入第一個手繪風格的 React 元件',
+  seoComponentsText: '按鈕、表單、對話框、月曆、輪播等手繪風格 React 元件，附範例、參數和安裝方式',
   tagline: '一筆一筆畫出來的 UI',
   /** One of these at random each time the pointer comes back. */
   mascotIntros: [
@@ -124,6 +126,10 @@ const en: Strings = {
   seoComponents: 'Hand-drawn React components',
   seoIcons: 'Hand-drawn icons for React and SVG',
   seoStart: 'Installation and getting started',
+  seoStartText:
+    'Install JIUMARU UI in Vite, Next.js and other projects and add your first hand-drawn React component',
+  seoComponentsText:
+    'Hand-drawn React buttons, forms, dialogs, calendars, carousels and more, with examples and props',
   tagline: 'UI, drawn by hand',
   mascotIntros: [
     'Hi I’m jiumaru!\nThe shades hide my tiny eyes',
@@ -203,6 +209,10 @@ const ja: Strings = {
   seoComponents: '手描き風の React コンポーネント',
   seoIcons: '手描きアイコン（React・SVG）',
   seoStart: 'インストールと使い方',
+  seoStartText:
+    'Vite や Next.js に JIUMARU UI を入れて、最初の手描き風 React コンポーネントを追加する',
+  seoComponentsText:
+    'ボタン、フォーム、ダイアログ、カレンダー、カルーセルなどの手描き風 React コンポーネント。サンプルと props 付き',
   tagline: '一筆ずつ手で描いた UI',
   mascotIntros: [
     'やあ じゅまるだよ！\n目が小さいから サングラス！',
@@ -287,6 +297,10 @@ const ko: Strings = {
   seoComponents: '손그림 스타일 React 컴포넌트',
   seoIcons: '손그림 아이콘(React, SVG)',
   seoStart: '설치와 시작하기',
+  seoStartText:
+    'Vite, Next.js 등의 프로젝트에 JIUMARU UI를 설치하고 첫 손그림 스타일 React 컴포넌트를 추가하세요',
+  seoComponentsText:
+    '버튼, 폼, 다이얼로그, 달력, 캐러셀 등 손그림 스타일 React 컴포넌트. 예제와 props 포함',
   tagline: '한 획 한 획 손으로 그린 UI',
   mascotIntros: [
     '안녕, 난 쮸마루야!\n선글라스는 멋이 아니라 눈이 작아서야',

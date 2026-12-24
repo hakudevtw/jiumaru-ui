@@ -21,7 +21,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = STRINGS[lang];
-  return pageMetadata(lang, '/installation', t.seoStart, t.seoHome);
+  return pageMetadata(lang, '/installation', t.seoStart, t.seoStartText);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/installation'>) {

@@ -12,7 +12,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = STRINGS[lang];
-  return pageMetadata(lang, '/components', t.seoComponents, t.seoHome);
+  return pageMetadata(lang, '/components', t.seoComponents, t.seoComponentsText);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/components'>) {
