@@ -3,9 +3,8 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/data-table.css';
 import '@jiumaru-ui/core/focus.css';
 import {
-  ArrowDownIcon,
+  ArrowDownWideNarrowIcon,
   ArrowUpDownIcon,
-  ArrowUpIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   SearchIcon,
@@ -163,7 +162,7 @@ export function DataTable<Row>({
             )}
             {columns.map(({ key, header, sortable, align }) => {
               const active = sort?.key === key ? sort : null;
-              const Icon = !active ? ArrowUpDownIcon : active.down ? ArrowDownIcon : ArrowUpIcon;
+              const Icon = active ? ArrowDownWideNarrowIcon : ArrowUpDownIcon;
               return (
                 <TableHead
                   key={key}
@@ -171,15 +170,17 @@ export function DataTable<Row>({
                   aria-sort={active ? (active.down ? 'descending' : 'ascending') : undefined}
                 >
                   {sortable ? (
-                    <button
-                      type="button"
-                      className="sk-data-table__sort sk-framed"
-                      data-active={active ? '' : undefined}
+                    <Button
+                      size="sm"
+                      variant={active ? 'secondary' : 'outline'}
+                      rough={rough}
+                      className="sk-data-table__sort"
+                      data-sort={active ? (active.down ? 'down' : 'up') : undefined}
                       onClick={() => turn(key)}
                     >
                       {header}
                       <Icon aria-hidden="true" />
-                    </button>
+                    </Button>
                   ) : (
                     header
                   )}

@@ -36,47 +36,25 @@
 .sk-data-table th:has(button, .sk-checkbox) {
   opacity: 1;
 }
-.sk-data-table__sort {
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 28px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
+/* room for the marks that pop out of a heading's corner, which would scroll the table or be cut */
+.sk-data-table .sk-table-scroll {
+  margin: -8px -8px 0;
+  padding: 8px 8px 0;
 }
-.sk-data-table__sort.sk-framed::after {
-  inset: -3px -8px;
+.sk-btn--sm.sk-data-table__sort {
+  gap: 5px;
+  padding: 0 10px 3px 12px;
+  font-size: 15px;
+  vertical-align: middle;
 }
 .sk-data-table__sort > svg {
-  font-size: 16px;
-  opacity: 0.4;
+  font-size: 18px;
 }
-.sk-data-table__sort[data-active] > svg {
-  opacity: 1;
-}
-.sk-data-table__sort::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  right: -4px;
-  bottom: 3px;
-  left: -4px;
-  height: 13px;
-  background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
-  opacity: 0;
+/* the lines beside the arrow run short to long going up, long to short going down */
+.sk-data-table__sort[data-sort='up'] > svg {
+  scale: 1 -1;
 }
 @media (hover: hover) {
-  .sk-data-table__sort:hover::before {
-    opacity: var(--sk-hover-opacity);
-  }
   .sk-table tbody .sk-data-table__empty:hover > :first-child::before {
     opacity: 0;
   }
