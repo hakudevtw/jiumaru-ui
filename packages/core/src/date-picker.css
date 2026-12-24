@@ -15,6 +15,14 @@
   text-align: start;
   cursor: pointer;
 }
+/* the calendar is as wide as the field, as far as the days can go closer or further apart */
+.sk-date-popover > .sk-calendar {
+  width: clamp(260px, var(--anchor-width), 420px);
+  max-width: var(--available-width);
+}
+.sk-date-popover :is(.sk-calendar__month, .sk-calendar__grid) {
+  width: 100%;
+}
 /* open, the popover puts an element for the focus between the label and the field */
 :not(.sk-field) > .sk-label + [data-base-ui-focus-guard] + .sk-date {
   margin-top: 6px;
