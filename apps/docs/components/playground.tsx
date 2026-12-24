@@ -1,5 +1,14 @@
 'use client';
-import { CopyIcon, PencilIcon, SaveIcon, Trash2Icon } from '@jiumaru-ui/icons';
+import {
+  CalendarIcon,
+  CopyIcon,
+  InboxIcon,
+  PencilIcon,
+  SaveIcon,
+  SettingsIcon,
+  Trash2Icon,
+  UserIcon,
+} from '@jiumaru-ui/icons';
 import * as ui from '@jiumaru-ui/react';
 import { useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
@@ -40,6 +49,13 @@ const PLANS = [
   ['free', 'Free'],
   ['plus', 'Plus'],
   ['team', 'Team'],
+];
+const PRODUCTS: [id: string, name: string, stock: number, price: number][] = [
+  ['a1', 'Postcards', 48, 2],
+  ['a2', 'Stickers', 120, 1],
+  ['a3', 'Used books', 17, 6],
+  ['a4', 'Tote bag', 9, 12],
+  ['a5', 'Enamel pin', 34, 5],
 ];
 const FRUITS = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
 const CITIES = ['Kaohsiung', 'Taichung', 'Tainan', 'Taipei'];
@@ -394,6 +410,123 @@ ${FAQ.map(
     )}
   </AutocompleteContent>
 </Autocomplete>`,
+  },
+  'date-picker': {
+    controls: [rough, flag('disabled')],
+    render: (v, t) =>
+      narrow(
+        <>
+          <ui.Label htmlFor="market-day">{t('Market day')}</ui.Label>
+          <ui.DatePicker
+            {...v}
+            id="market-day"
+            placeholder={t('Pick a date')}
+            locale={t('en-US')}
+            previousLabel={t('Previous month')}
+            nextLabel={t('Next month')}
+          />
+        </>,
+      ),
+    code: (p, t) => `<Label htmlFor="market-day">${t('Market day')}</Label>
+<DatePicker
+  id="market-day"
+  placeholder="${t('Pick a date')}"
+  locale="${t('en-US')}"
+  previousLabel="${t('Previous month')}"
+  nextLabel="${t('Next month')}"${p && `\n ${p}`}
+/>`,
+  },
+  'data-table': {
+    controls: [rough, flag('searchable', true), flag('selectable', true)],
+    render: (v, t) => (
+      <div style={{ width: 'min(520px, 100%)' }}>
+        <ui.DataTable
+          {...v}
+          columns={[
+            { key: 'name', header: t('Product'), sortable: true },
+            { key: 'stock', header: t('In stock'), sortable: true, align: 'end' },
+            {
+              key: 'price',
+              header: t('Price'),
+              sortable: true,
+              align: 'end',
+              cell: (row) => `$${row.price}`,
+            },
+          ]}
+          data={PRODUCTS.map(([id, name, stock, price]) => ({ id, name: t(name), stock, price }))}
+          rowKey={(row) => row.id}
+          pageSize={3}
+          labels={{
+            search: t('Search'),
+            empty: t('No results'),
+            selectAll: t('Select all rows'),
+            selectRow: t('Select row'),
+            previous: t('Previous page'),
+            next: t('Next page'),
+            range: (from, to, total) => `${from}–${to} ${t('of')} ${total}`,
+            selected: (count) => `${count} ${t('selected')}`,
+          }}
+        />
+      </div>
+    ),
+    code: (p, t) => `const columns = [
+  { key: 'name', header: '${t('Product')}', sortable: true },
+  { key: 'stock', header: '${t('In stock')}', sortable: true, align: 'end' as const },
+  { key: 'price', header: '${t('Price')}', sortable: true, align: 'end' as const },
+];
+const data = [
+${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}', stock: ${stock}, price: ${price} },`).join('\n')}
+];
+
+<DataTable columns={columns} data={data} rowKey={(row) => row.id} pageSize={3}${p} />`,
+  },
+  command: {
+    controls: [rough],
+    render: (v, t) => (
+      <ui.Card {...v} style={{ width: 'min(420px, 100%)', padding: '24px 20px 20px' }}>
+        <ui.Command
+          {...v}
+          placeholder={t('Search for a command')}
+          emptyText={t('No results')}
+          groups={[
+            {
+              label: t('Go to'),
+              items: [
+                { value: 'calendar', label: t('Calendar'), icon: <CalendarIcon /> },
+                { value: 'inbox', label: t('Inbox'), icon: <InboxIcon /> },
+              ],
+            },
+            {
+              label: t('Account'),
+              items: [
+                { value: 'profile', label: t('Profile'), icon: <UserIcon />, shortcut: '⌘P' },
+                { value: 'settings', label: t('Settings'), icon: <SettingsIcon />, shortcut: '⌘,' },
+              ],
+            },
+          ]}
+        />
+      </ui.Card>
+    ),
+    code: (p, t) => `const groups = [
+  {
+    label: '${t('Go to')}',
+    items: [
+      { value: 'calendar', label: '${t('Calendar')}', icon: <CalendarIcon /> },
+      { value: 'inbox', label: '${t('Inbox')}', icon: <InboxIcon /> },
+    ],
+  },
+  {
+    label: '${t('Account')}',
+    items: [
+      { value: 'profile', label: '${t('Profile')}', icon: <UserIcon />, shortcut: '⌘P' },
+      { value: 'settings', label: '${t('Settings')}', icon: <SettingsIcon />, shortcut: '⌘,' },
+    ],
+  },
+];
+
+<Card${p} style={{ maxWidth: 420, padding: '24px 20px 20px' }}>
+  <Command${p} placeholder="${t('Search for a command')}" emptyText="${t('No results')}" groups={groups} />
+</Card>`,
   },
   combobox: {
     controls: [rough, flag('showTrigger', true), flag('disabled')],

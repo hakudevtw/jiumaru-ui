@@ -561,4 +561,81 @@ export const COMPONENTS: Component[] = [
       ko: '손으로 그린 스크롤바가 있는 스크롤 영역',
     },
   },
+  {
+    slug: 'calendar',
+    name: 'Calendar',
+    group: 'forms',
+    text: {
+      'zh-Hant': '月曆，可以選一天、好幾天或一段日期',
+      en: 'Pick a day, several days, or a range',
+      ja: '1日、複数日、期間を選べるカレンダー',
+      ko: '하루, 여러 날, 기간을 고르는 달력',
+    },
+  },
+  {
+    slug: 'date-picker',
+    name: 'Date Picker',
+    group: 'forms',
+    text: {
+      'zh-Hant': '點開月曆選日期的欄位',
+      en: 'A field that opens a calendar',
+      ja: 'カレンダーを開いて日付を選ぶ欄',
+      ko: '달력을 열어 날짜를 고르는 입력란',
+    },
+  },
+  {
+    slug: 'data-table',
+    name: 'Data Table',
+    group: 'display',
+    text: {
+      'zh-Hant': '可以排序、搜尋、勾選、分頁的表格',
+      en: 'A table that sorts, searches, selects and turns pages',
+      ja: '並べ替え、検索、選択、ページ送りができる表',
+      ko: '정렬, 검색, 선택, 페이지 이동이 되는 표',
+    },
+  },
+  {
+    slug: 'carousel',
+    name: 'Carousel',
+    group: 'display',
+    text: {
+      'zh-Hant': '左右滑動，一次看一張',
+      en: 'Swiped sideways, one at a time',
+      ja: '左右にスワイプして1枚ずつ見る',
+      ko: '옆으로 넘기며 한 장씩 봅니다',
+    },
+  },
+  {
+    slug: 'command',
+    name: 'Command',
+    group: 'overlays',
+    text: {
+      'zh-Hant': '打字找指令，也可以放進視窗',
+      en: 'Type to find a command, on the page or in a window',
+      ja: '入力してコマンドを探す　ウィンドウにも入れられる',
+      ko: '입력해서 명령을 찾습니다. 창에 넣을 수도 있습니다',
+    },
+  },
+  {
+    slug: 'sidebar',
+    name: 'Sidebar',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '可以收成圖示的側邊選單，手機上從旁邊滑出',
+      en: 'A side menu that shrinks to icons, and slides in on phones',
+      ja: 'アイコンだけに縮められるサイドメニュー　スマホでは横から出る',
+      ko: '아이콘만 남게 접히는 사이드 메뉴. 휴대폰에서는 옆에서 나옵니다',
+    },
+  },
+  {
+    slug: 'resizable',
+    name: 'Resizable',
+    group: 'display',
+    text: {
+      'zh-Hant': '拖中間的線，調整兩邊的大小',
+      en: 'Drag the line to resize both sides',
+      ja: '間の線をドラッグして両側の大きさを変える',
+      ko: '가운데 선을 끌어 양쪽 크기를 조절합니다',
+    },
+  },
 ];
