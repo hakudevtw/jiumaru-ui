@@ -1,6 +1,7 @@
 import '../globals.css';
 import '../title-font.css';
 import { notFound } from 'next/navigation';
+import { Magic } from '../../components/magic';
 import { SiteHeader } from '../../components/site-header';
 import { fontSheet } from '../../lib/fonts';
 import { isLang, LANGS } from '../../lib/i18n';
@@ -26,6 +27,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <SiteHeader lang={lang} />
         {children}
+        <Magic lang={lang} />
         {/* nobody who reads Korean natively has seen it yet */}
         {lang === 'ko' && (
           <p className="machine-note">
