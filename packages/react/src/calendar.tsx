@@ -1,27 +1,33 @@
 'use client';
 import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/dropdown-menu.css';
 import '@jiumaru-ui/core/calendar.css';
 import '@jiumaru-ui/core/focus.css';
-import { Select as Base } from '@base-ui/react/select';
-import { ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
 import {
   Children,
+  isValidElement,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
   useSyncExternalStore,
   type ChangeEvent,
   type ComponentProps,
   type HTMLAttributes,
+  type ReactElement,
+  type ReactNode,
 } from 'react';
 import {
   DayPicker,
-  useDayPicker,
   type DayPickerProps,
   type DayProps,
   type DropdownProps,
 } from 'react-day-picker';
-import { Arrow as Triangle } from './arrow';
 import { Button } from './button';
 import { cx } from './cx';
-import { SelectContent, SelectItem } from './select';
+import { Scroller } from './scroll-area';
 
 export type { DateRange } from 'react-day-picker';
 
@@ -41,43 +47,139 @@ export type CalendarProps = Without<DayPickerProps, 'locale' | 'classNames' | 'c
 const Arrow = (props: ComponentProps<'button'>) => (
   <Button {...props} type="button" variant="ghost" size="sm" />
 );
-/** The month or the year, opening the same list as a `Select`. */
-function Pick({ options = [], value, onChange, disabled, 'aria-label': label }: DropdownProps) {
-  const root = useDayPicker().dayPickerProps as { 'data-rough'?: 1 | 2 | 3 };
+const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity };
+
+/** One of the two lists. Tab reaches it once; the arrow keys move inside. */
+function Choices({
+  options = [],
+  value,
+  label,
+  autoFocus,
+  onPick,
+}: Pick<DropdownProps, 'options' | 'value'> & {
+  label?: string;
+  autoFocus?: boolean;
+  onPick: (value: number) => void;
+}) {
+  const current = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const item = current.current;
+    const view = item?.closest('.sk-calendar__choices');
+    if (!item || !view) return;
+    const row = item.offsetHeight;
+    view.scrollTop = item.offsetTop - Math.floor(view.clientHeight / row / 2) * row;
+    if (autoFocus) item.focus({ preventScroll: true });
+    // where it opens; picking something must not move the list under the pointer
+  }, [autoFocus]);
   return (
-    <Base.Root
-      items={options}
-      value={value as number}
-      disabled={disabled}
-      // the calendar listens for a <select>, and only reads its value
-      onValueChange={(next) =>
-        onChange?.({ target: { value: String(next) } } as ChangeEvent<HTMLSelectElement>)
-      }
+    <Scroller
+      className="sk-calendar__choices"
+      role="listbox"
+      aria-label={label}
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        const step = steps[event.key];
+        if (!step) return;
+        event.preventDefault();
+        const items = [
+          ...event.currentTarget.querySelectorAll<HTMLElement>(
+            '[role=option]:not([data-disabled])',
+          ),
+        ];
+        const at = items.indexOf(document.activeElement as HTMLElement) + step;
+        items[Math.min(items.length - 1, Math.max(0, at))]?.focus();
+      }}
     >
-      <Base.Trigger aria-label={label} className="sk-calendar__pick sk-framed">
-        <Base.Value />
-        <Triangle />
-      </Base.Trigger>
-      <SelectContent sideOffset={6} rough={root['data-rough']}>
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value} disabled={option.disabled}>
+      {options.map((option) => {
+        const selected = option.value === value;
+        const pick = () => !option.disabled && onPick(option.value);
+        return (
+          <div
+            key={option.value}
+            ref={selected ? current : undefined}
+            role="option"
+            tabIndex={selected ? 0 : -1}
+            aria-selected={selected}
+            aria-disabled={option.disabled || undefined}
+            data-disabled={option.disabled ? '' : undefined}
+            className="sk-menu__item sk-framed"
+            onClick={pick}
+            onKeyDown={(event) => {
+              if (event.key !== 'Enter' && event.key !== ' ') return;
+              event.preventDefault();
+              pick();
+            }}
+          >
             {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Base.Root>
+            {selected && <span className="sk-menu__tick" />}
+          </div>
+        );
+      })}
+    </Scroller>
   );
 }
-/** Month then year, or the other way round where that is how it is written. */
-function Picks({ children, ...props }: HTMLAttributes<HTMLDivElement>) {
-  const { lang } = useDayPicker().dayPickerProps;
-  const [month, year, ...rest] = Children.toArray(children);
-  const parts = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'long' }).formatToParts();
-  const at = (type: string) => parts.findIndex((part) => part.type === type);
+
+/** The month and year on a button, which turns the days below into a list of each. */
+function Picks({ children, className }: HTMLAttributes<HTMLDivElement>) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  // the calendar hands over a control each for the month and the year, and the two in words
+  const parts = Children.toArray(children).filter(isValidElement) as ReactElement<
+    DropdownProps & { children?: ReactNode }
+  >[];
+  const words = parts.at(-1)!;
+  // years first: the month is picked last, and closes the lists
+  const lists = parts.filter((part) => part.props.options).reverse();
+  const close = () => {
+    setOpen(false);
+    button.current?.focus();
+  };
   return (
-    <div {...props}>
-      {at('year') < at('month') ? [year, month] : [month, year]}
-      {rest}
+    <div className={className}>
+      <Button
+        ref={button}
+        type="button"
+        size="sm"
+        className="sk-calendar__pick"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        disabled={lists.every((list) => list.props.disabled)}
+        onClick={() => setOpen(!open)}
+      >
+        {words.props.children}
+        <ChevronDownIcon aria-hidden="true" />
+      </Button>
+      {words}
+      {open && (
+        <div
+          id={id}
+          className="sk-calendar__lists"
+          onKeyDown={(event) => {
+            if (event.key !== 'Escape') return;
+            // only the lists: a popover round the calendar stays
+            event.stopPropagation();
+            close();
+          }}
+        >
+          {lists.map(({ key, props }, i) => (
+            <Choices
+              key={key}
+              options={props.options}
+              value={props.value}
+              label={props['aria-label']}
+              autoFocus={i === 0}
+              onPick={(value) => {
+                // the calendar listens for a <select>, and only reads its value
+                props.onChange?.({
+                  target: { value: String(value) },
+                } as ChangeEvent<HTMLSelectElement>);
+                if (i === lists.length - 1) close();
+              }}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -109,7 +211,6 @@ const components = {
     const Icon = orientation === 'left' ? ChevronLeftIcon : ChevronRightIcon;
     return <Icon aria-hidden="true" />;
   },
-  Dropdown: Pick,
   DropdownNav: Picks,
 };
 

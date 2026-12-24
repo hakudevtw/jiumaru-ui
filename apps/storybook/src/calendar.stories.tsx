@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, screen, userEvent } from 'storybook/test';
+import { expect, userEvent, within } from 'storybook/test';
 import { Calendar, type DateRange } from '@jiumaru-ui/react';
 
 const labels = { locale: 'zh-TW', previousLabel: '上個月', nextLabel: '下個月' };
@@ -76,15 +76,18 @@ export const Dates: Story = {
 
 export const YearAndMonth: Story = {
   play: async ({ canvas }) => {
-    // written year first in Chinese, and reached in that order
-    const [year, month] = canvas.getAllByRole('combobox');
-    await expect(year).toHaveTextContent('2027年');
-    await expect(month).toHaveTextContent('1月');
-    await userEvent.click(year);
-    await userEvent.click(await screen.findByRole('option', { name: '1998年' }));
-    await expect(canvas.getByRole('grid')).toHaveAccessibleName('1998年1月');
-    await userEvent.click(month);
-    await userEvent.click(await screen.findByRole('option', { name: '6月' }));
+    const button = canvas.getByRole('button', { name: '2027年1月' });
+    await userEvent.click(button);
+    // the lists take the place of the days, with the years first
+    await expect(canvas.queryByRole('grid')).toBeNull();
+    const [years, months] = canvas.getAllByRole('listbox');
+    await expect(within(years).getByRole('option', { selected: true })).toHaveFocus();
+    await userEvent.click(within(years).getByRole('option', { name: '1998年' }));
+    await userEvent.click(within(months).getByRole('option', { name: '6月' }));
     await expect(canvas.getByRole('grid')).toHaveAccessibleName('1998年6月');
+    await expect(button).toHaveFocus();
+    // by keyboard, and Escape only closes the lists
+    await userEvent.keyboard('{Enter}{ArrowDown}{Enter}{Escape}');
+    await expect(canvas.getByRole('grid')).toHaveAccessibleName('1999年6月');
   },
 };

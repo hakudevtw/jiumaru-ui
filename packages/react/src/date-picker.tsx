@@ -76,7 +76,7 @@ export function DatePicker({
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={10} rough={rough}>
         <Calendar
-          {...{ captionLayout, startMonth, endMonth, rough }}
+          {...{ captionLayout, startMonth, endMonth }}
           mode="single"
           autoFocus
           locale={locale}
