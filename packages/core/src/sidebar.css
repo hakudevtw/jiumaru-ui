@@ -137,7 +137,7 @@
 .sk-sidebar__item.sk-framed::after {
   inset: 0;
 }
-/* the highlighter over the row: grey under the pointer, yellow on the page you are on */
+/* the highlighter over the row under the pointer; a drawn block behind the page you are on */
 .sk-sidebar__item::before {
   content: '';
   position: absolute;
@@ -153,8 +153,12 @@
   }
 }
 .sk-sidebar__item[aria-current]::before {
-  background: var(--sk-highlight);
-  opacity: var(--sk-highlight-opacity);
+  inset: 0;
+  mask:
+    var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
+    var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
+    var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
+  opacity: 0.12;
 }
 .sk-sidebar[data-state='icons'] :is(.sk-sidebar__text, .sk-sidebar__label) {
   opacity: 0;

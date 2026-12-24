@@ -511,6 +511,9 @@ emit(
   [],
 );
 
+// the page you are on; fixed caps, so its corners keep their shape at any width
+emit('sidebar', vars({ 'sidebar-on': [read('sidebar-1')] }, 20), []);
+
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
 // the drawer's handle again, with fixed ends because a thumb can be any length
 emit('scroll-area', vars({ scroll: [read('drawer-handle-1')] }, 8), []);
@@ -545,7 +548,6 @@ for (const name of [
   'date-picker',
   'data-table',
   'command',
-  'sidebar',
   'resizable',
 ]) {
   const source = readFileSync(new URL(`src/${name}.css`, root));
