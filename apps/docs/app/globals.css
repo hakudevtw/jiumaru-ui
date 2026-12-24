@@ -42,19 +42,18 @@ body {
 }
 h1,
 h2,
-.site-header__brand,
-.magic {
+.site-header__brand {
   font-family: var(--docs-title);
 }
 /* the Chinese and Korean title faces draw small */
-:is(h1, h2, .site-header__brand, .magic):lang(zh):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(zh):not([class*='sk-']) {
   font-size-adjust: 0.59;
 }
-:is(h1, h2, .site-header__brand, .magic):lang(ko):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-']) {
   font-size-adjust: 0.42;
 }
 /* Yusei Magic has one weight, already heavy; a faked bold would smear it */
-:is(h1, h2, .site-header__brand, .magic):lang(ja):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-']) {
   font-weight: 400;
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
@@ -2040,13 +2039,14 @@ strong code {
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
-  --words-at: 0.6s;
+  /* the paper is nearly there; the times go with those in magic.tsx */
+  --words-at: 1.2s;
+  --fly-at: 1.1s;
   --magic-yellow: var(--sk-highlight-opacity);
   position: fixed;
   inset: 0;
   z-index: 60;
   overflow: hidden;
-  background: var(--sk-bg);
   visibility: hidden;
   pointer-events: none;
 }
@@ -2057,13 +2057,24 @@ strong code {
 .magic--on {
   visibility: visible;
   pointer-events: auto;
-  animation: magic-in 0.25s ease-out;
 }
 /* the page is there already, and can be used */
-.magic--leaving {
-  opacity: 0;
+.magic--open,
+.magic--skipped {
   pointer-events: none;
-  transition: opacity 0.35s ease-out;
+}
+.magic--skipped {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+/* the wand first, then the paper behind it */
+.magic__paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--sk-bg);
+  animation: magic-in 0.9s 0.45s ease-in-out backwards;
 }
 @keyframes magic-in {
   from {
@@ -2100,16 +2111,20 @@ strong code {
   rotate: 14deg;
   transform-origin: 50% 90%;
   animation:
-    magic-pop 0.35s 0.1s backwards,
-    magic-wave 0.8s 0.4s ease-in-out;
+    magic-pop 0.5s backwards,
+    magic-wave 1.7s 0.8s ease-in-out;
 }
-.magic__paper {
+.magic__inside {
   fill: var(--sk-bg);
 }
-.magic__glow,
-.magic__yellow {
-  fill: var(--sk-highlight);
-  opacity: var(--magic-yellow);
+.magic__stick {
+  transition: opacity 0.9s 0.2s ease-in-out;
+}
+.magic__words {
+  transition: opacity 0.5s ease-out;
+}
+.magic--open :is(.magic__stick, .magic__words) {
+  opacity: 0;
 }
 @keyframes magic-pop {
   from {
@@ -2133,18 +2148,18 @@ strong code {
 }
 /* thrown from the star and falling: the outside goes sideways, the inside up and down */
 .magic__spark {
-  --at: calc(0.6s + var(--i) * 0.045s);
+  --at: calc(var(--fly-at) + var(--i) * 0.075s);
   position: absolute;
   top: 13px;
   left: 60%;
   line-height: 0;
-  animation: magic-side 0.9s var(--at) cubic-bezier(0.2, 0.6, 0.5, 1) both;
+  animation: magic-side 1.7s var(--at) cubic-bezier(0.2, 0.6, 0.5, 1) both;
 }
 .magic__spark > span {
   display: block;
   position: relative;
   translate: -50% -50%;
-  animation: magic-spray 0.9s var(--at) both;
+  animation: magic-spray 1.7s var(--at) both;
 }
 .magic__spark svg {
   width: 1em;
@@ -2153,6 +2168,8 @@ strong code {
 .magic__yellow {
   position: absolute;
   inset: 0;
+  fill: var(--sk-highlight);
+  opacity: var(--magic-yellow);
 }
 @keyframes magic-side {
   to {
@@ -2168,11 +2185,11 @@ strong code {
   15% {
     opacity: 1;
   }
-  45% {
+  40% {
     transform: translateY(var(--up)) rotate(calc(var(--turn) / 2));
     animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
   }
-  65% {
+  80% {
     opacity: 1;
   }
   to {
@@ -2182,8 +2199,8 @@ strong code {
 }
 .magic__words {
   margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.6;
   text-align: center;
   text-wrap: balance;
 }
@@ -2196,14 +2213,14 @@ strong code {
 }
 .magic__word > span {
   display: inline-block;
-  animation: magic-letter 0.3s calc(var(--words-at) + var(--i) * var(--beat, 0.04s)) backwards;
+  animation: magic-letter 0.4s calc(var(--words-at) + var(--i) * var(--beat, 0.06s)) backwards;
 }
 /* more letters in the same time */
 .magic:is(:lang(ja), :lang(ko)) {
-  --beat: 0.028s;
+  --beat: 0.042s;
 }
 .magic:not(:lang(zh), :lang(ja), :lang(ko)) {
-  --beat: 0.018s;
+  --beat: 0.028s;
 }
 @keyframes magic-letter {
   from {
