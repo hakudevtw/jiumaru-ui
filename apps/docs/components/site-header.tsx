@@ -18,6 +18,7 @@ import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
+import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
@@ -62,6 +63,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       </NavigationMenu>
       <div className="site-header__tools">
         <SiteSearch lang={lang} />
+        <SiteCommand lang={lang} />
         <Separator orientation="vertical" />
         <a
           className="site-header__github"

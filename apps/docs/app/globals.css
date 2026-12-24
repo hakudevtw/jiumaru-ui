@@ -1333,6 +1333,17 @@ a.scroll-hint {
   left: 34px;
   width: calc(100% - 38px);
 }
+.site-search .site-search__key {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* no keyboard to press it with */
+.sk-sheet .site-search .site-search__key {
+  display: none;
+}
 .site-search__icon {
   position: absolute;
   top: 5px;
