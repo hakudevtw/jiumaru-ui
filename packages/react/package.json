@@ -20,7 +20,9 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@jiumaru-ui/core": "workspace:*",
-    "@jiumaru-ui/icons": "workspace:*"
+    "@jiumaru-ui/icons": "workspace:*",
+    "react-day-picker": "^10.0.3",
+    "react-resizable-panels": "^4.28.0"
   },
   "devDependencies": {
     "@types/react": "catalog:",
