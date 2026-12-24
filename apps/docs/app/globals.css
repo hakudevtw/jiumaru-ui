@@ -1742,6 +1742,23 @@ strong code {
   flex: 1;
   min-width: 0;
 }
+/* drawn lines, not boxes, share one edge with the rows around them */
+.theme .theme__group + .theme__group > span:first-child::before {
+  inset-inline: -2px -2.5px;
+}
+.theme__color > .swatch {
+  margin-inline-start: -1px;
+}
+.theme__color > .sk-btn {
+  padding-inline: 33px 2px;
+}
+/* the button keeps its width to press on; the focus frame and the spark go with the icon */
+.theme__color > .sk-btn > .sk-btn__ring {
+  inset: -1px -4px 1px 13px;
+}
+.theme__color > .sk-btn > .sk-spark {
+  translate: -6px;
+}
 /* the colour, inside the checkbox's drawn square; the native picker opens from on top of it */
 .swatch {
   position: relative;
