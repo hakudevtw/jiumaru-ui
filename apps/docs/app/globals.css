@@ -2039,8 +2039,10 @@ strong code {
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
-  /* goes with the times in magic.tsx */
-  --fly-at: 0.6s;
+  /* it holds its breath from 0.4s, then: all of this goes with the times in magic.tsx */
+  --blow-at: 1.35s;
+  /* less far on a narrow screen */
+  --reach: clamp(0.5px, 0.1vw, 1.25px);
   --magic-yellow: var(--sk-highlight-opacity);
   position: fixed;
   inset: 0;
@@ -2072,8 +2074,9 @@ strong code {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--sk-bg);
-  image-rendering: pixelated;
+  /* read by the script, for the paper and the line of the heart */
+  background: var(--sk-bg);
+  color: var(--sk-ink);
 }
 @keyframes magic-in {
   from {
@@ -2095,7 +2098,8 @@ strong code {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  /* room for the wand to be knocked down */
+  gap: 32px;
   padding: 16px;
 }
 .magic__wand {
@@ -2111,16 +2115,17 @@ strong code {
   transform-origin: 50% 90%;
   animation:
     magic-pop 0.4s 0.1s backwards,
-    magic-wave 1.7s 0.4s ease-in-out;
+    magic-tremble 0.95s 0.4s linear,
+    magic-blow 1.75s 0.4s;
 }
 .magic__inside {
   fill: var(--sk-bg);
 }
 .magic__stick {
-  transition: opacity 0.7s 0.1s ease-in-out;
+  transition: opacity 0.25s ease-out;
 }
 .magic__words {
-  transition: opacity 0.35s ease-out;
+  transition: opacity 0.25s ease-out;
 }
 .magic--open :is(.magic__stick, .magic__words) {
   opacity: 0;
@@ -2137,28 +2142,89 @@ strong code {
     animation-timing-function: ease-in-out;
   }
 }
-@keyframes magic-wave {
+@keyframes magic-tremble {
   30% {
-    transform: rotate(-36deg);
+    translate: 0.5px 0;
   }
-  65% {
-    transform: rotate(14deg);
+  40% {
+    translate: -0.5px 0;
+  }
+  50% {
+    translate: 1px 0;
+  }
+  60% {
+    translate: -1px 0;
+  }
+  70% {
+    translate: 1.5px 0;
+  }
+  80% {
+    translate: -2px 0;
+  }
+  90% {
+    translate: 2.5px 0;
   }
 }
-/* thrown from the star and falling: the outside goes sideways, the inside up and down */
-.magic__spark {
-  --at: calc(var(--fly-at) + var(--i) * 0.075s);
+/* crouches lower and lower, is knocked down by the blow, and swings back */
+@keyframes magic-blow {
+  from {
+    animation-timing-function: ease-in-out;
+  }
+  54% {
+    transform: translateY(7px) rotate(-22deg) scale(1.08, 0.88);
+    animation-timing-function: ease-out;
+  }
+  59% {
+    transform: translateY(26px) rotate(-34deg) scale(1.12, 0.8);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  73% {
+    transform: translateY(-10px) rotate(12deg) scale(0.97, 1.06);
+    animation-timing-function: ease-in-out;
+  }
+  86% {
+    transform: translateY(3px) rotate(-5deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+/* sucked into the star */
+.magic__gather {
   position: absolute;
   top: 13px;
-  left: 60%;
+  left: 50%;
+  font-size: 11px;
   line-height: 0;
-  animation: magic-side 1.7s var(--at) cubic-bezier(0.2, 0.6, 0.5, 1) both;
+  animation: magic-gather 0.45s calc(0.4s + var(--i) * 0.045s) ease-in both;
+}
+@keyframes magic-gather {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--side), var(--up));
+  }
+  40% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+/* blown out and falling: the outside goes sideways, the inside up and down */
+.magic__spark {
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  line-height: 0;
+  animation: magic-side 1.8s var(--blow-at) cubic-bezier(0.05, 0.85, 0.2, 1) both;
 }
 .magic__spark > span {
   display: block;
   position: relative;
   translate: -50% -50%;
-  animation: magic-spray 1.7s var(--at) both;
+  animation: magic-spray 1.8s var(--blow-at) both;
 }
 .magic__spark svg {
   width: 1em;
@@ -2172,28 +2238,29 @@ strong code {
 }
 @keyframes magic-side {
   to {
-    transform: translateX(var(--side));
+    transform: translateX(calc(var(--side) * var(--reach)));
   }
 }
 @keyframes magic-spray {
   from {
     opacity: 0;
     transform: scale(0.2);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+    animation-timing-function: cubic-bezier(0.05, 0.85, 0.3, 1);
   }
-  15% {
+  2% {
     opacity: 1;
   }
-  40% {
-    transform: translateY(var(--up)) rotate(calc(var(--turn) / 2));
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  35% {
+    transform: translateY(calc(var(--up) * var(--reach))) rotate(calc(var(--turn) / 2));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
   }
-  80% {
+  70% {
     opacity: 1;
   }
   to {
     opacity: 0;
-    transform: translateY(var(--down)) rotate(var(--turn)) scale(0.6);
+    transform: translateY(calc(var(--up) * var(--reach) + var(--down))) rotate(var(--turn))
+      scale(0.7);
   }
 }
 .magic__words {
