@@ -6,7 +6,7 @@
 A title with a new letter still works: that letter comes from the whole face on the CDN.
 The licence (OFL, next to the output) reserves the name, so the cut has another one.
 """
-import pathlib, re, sys
+import pathlib, sys
 from html.parser import HTMLParser
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -40,9 +40,6 @@ parser = Titles()
 for page in (docs / '.next/server/app').rglob('*.html'):
     if page.relative_to(docs / '.next/server/app').parts[0].startswith('zh-Hant'):
         parser.feed(page.read_text())
-# said on the way in from the home page, so on no built page
-magic = re.search(r"magic: \[(.*?)\]", (docs / 'lib/i18n.ts').read_text(), re.S)[1]
-parser.chars.update(c for c in magic if c not in "',")
 chars = sorted({ord(c) for c in parser.chars if not c.isspace()} | set(range(0x20, 0x7F)))
 assert len(chars) > 150, 'no titles found: build the docs first'
 
