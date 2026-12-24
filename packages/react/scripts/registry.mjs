@@ -1,11 +1,12 @@
 // A shadcn registry: one JSON per component, holding its source, the files it imports and their
-// CSS (drawings inlined), to be copied into another project. A local trial: nothing is hosted.
+// CSS (drawings inlined), to be copied into another project. The docs build also writes it to
+// its public/r/, so the site serves it.
 // Run after `pnpm build`, then in that project: npx shadcn add /path/to/dist-registry/button.json
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
-const out = new URL('dist-registry/', root);
+const out = new URL(process.argv[2] ?? 'dist-registry/', root);
 const DIR = 'components/jiumaru';
 
 // the few icons the components use, cut from the icons package, which is not published.
@@ -84,4 +85,4 @@ for (const file of sources) {
   writeFileSync(new URL(`${name}.json`, out), JSON.stringify(item));
   count++;
 }
-console.log(`${count} components in dist-registry/`);
+console.log(`${count} components in ${out.pathname}`);
