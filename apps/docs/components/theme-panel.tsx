@@ -203,7 +203,7 @@ const OUTPUT = {
     '닫기',
   ],
 };
-const GROUPS = ['colors', 'fonts', 'rough'];
+const GROUPS = ['rough', 'fonts', 'colors'];
 const RESET = {
   'zh-Hant': ['要重設主題嗎？', '改過的顏色、字型和粗糙度都會回到預設', '取消'],
   en: ['Reset the theme?', 'Your colours, fonts and roughness go back to the defaults', 'Cancel'],
@@ -392,7 +392,7 @@ export function ThemePanel({
                   value={[open]}
                   onValueChange={([next]) => setOpen(next ?? '')}
                 >
-                  {[colorsT, fontsT, roughT].map((name, i) => (
+                  {[roughT, fontsT, colorsT].map((name, i) => (
                     <Toggle key={name} value={GROUPS[i]} size="sm">
                       {name}
                     </Toggle>
@@ -422,35 +422,22 @@ export function ThemePanel({
                   </DialogContent>
                 </Dialog>
               </div>
-              <div className="theme__group" data-open={open === 'colors' || undefined}>
-                <span>{colorsT}</span>
-                <div className="theme__colors">
-                  {Object.entries(colors).map(([k, v]) => (
-                    <div key={k} className="theme__color">
-                      <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
-                        <input
-                          type="color"
-                          id={k}
-                          value={v}
-                          onChange={(e) =>
-                            setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
-                          }
-                        />
-                      </span>
-                      <label htmlFor={k}>
-                        {COLOR_USE[k as keyof typeof LIGHT][lang]}
-                        <code>{k}</code>
-                      </label>
-                      <CopyColor
-                        lang={lang}
-                        name={COLOR_USE[k as keyof typeof LIGHT][lang]}
-                        value={tokens[k]}
-                        copy={copy}
-                        copied={copied}
-                      />
-                    </div>
+              <div className="theme__group" data-open={open === 'rough' || undefined}>
+                <span>{roughT}</span>
+                <ToggleGroup
+                  aria-label={roughT}
+                  className="row"
+                  value={[String(rough)]}
+                  onValueChange={([next]) =>
+                    next !== undefined && setRough(Number(next) as 1 | 2 | 3)
+                  }
+                >
+                  {['1', '2', '3'].map((n) => (
+                    <Toggle key={n} value={n} size="sm">
+                      {n}
+                    </Toggle>
                   ))}
-                </div>
+                </ToggleGroup>
               </div>
               <div className="theme__group" data-open={open === 'fonts' || undefined}>
                 <span>{langsT}</span>
@@ -488,22 +475,35 @@ export function ThemePanel({
                   ))}
                 </div>
               </div>
-              <div className="theme__group" data-open={open === 'rough' || undefined}>
-                <span>{roughT}</span>
-                <ToggleGroup
-                  aria-label={roughT}
-                  className="row"
-                  value={[String(rough)]}
-                  onValueChange={([next]) =>
-                    next !== undefined && setRough(Number(next) as 1 | 2 | 3)
-                  }
-                >
-                  {['1', '2', '3'].map((n) => (
-                    <Toggle key={n} value={n} size="sm">
-                      {n}
-                    </Toggle>
+              <div className="theme__group" data-open={open === 'colors' || undefined}>
+                <span>{colorsT}</span>
+                <div className="theme__colors">
+                  {Object.entries(colors).map(([k, v]) => (
+                    <div key={k} className="theme__color">
+                      <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
+                        <input
+                          type="color"
+                          id={k}
+                          value={v}
+                          onChange={(e) =>
+                            setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
+                          }
+                        />
+                      </span>
+                      <label htmlFor={k}>
+                        {COLOR_USE[k as keyof typeof LIGHT][lang]}
+                        <code>{k}</code>
+                      </label>
+                      <CopyColor
+                        lang={lang}
+                        name={COLOR_USE[k as keyof typeof LIGHT][lang]}
+                        value={tokens[k]}
+                        copy={copy}
+                        copied={copied}
+                      />
+                    </div>
                   ))}
-                </ToggleGroup>
+                </div>
               </div>
             </div>
           </ScrollArea>
