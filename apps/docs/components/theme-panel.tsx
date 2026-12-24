@@ -298,9 +298,9 @@ export function ThemePanel({
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
-  // a changed red colours its text too; untouched, the text keeps tokens.css's lighter one on dark
-  if (colors['--sk-bad'] !== (isDark ? DARK : LIGHT)['--sk-bad'])
-    tokens['--sk-bad-text'] = tokens['--sk-bad'];
+  // a changed red or blue colours its text too; untouched, the text keeps tokens.css's clearer one
+  for (const name of ['--sk-bad', '--sk-info'] as const)
+    if (colors[name] !== (isDark ? DARK : LIGHT)[name]) tokens[`${name}-text`] = tokens[name];
   const vars = {
     ...tokens,
     ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
