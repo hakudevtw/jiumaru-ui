@@ -2,16 +2,36 @@ import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
 
-type Prop = { part: string; name: string; type: string; fallback?: string };
+type Prop = {
+  part: string;
+  name: string;
+  type: string;
+  fallback?: string;
+  /** Where this part means something else by the name than `PROP_TEXT` says. */
+  text?: Record<Lang, string>;
+};
+
+const d = (zh: string, en: string, ja: string, ko: string): Record<Lang, string> => ({
+  'zh-Hant': zh,
+  en,
+  ja,
+  ko,
+});
 
 // Typed against the real components, so `vp check` fails when a listed prop disappears.
 const of =
   <Props>(part: string) =>
-  (name: keyof Props & string, type: string, fallback?: string): Prop => ({
+  (
+    name: keyof Props & string,
+    type: string,
+    fallback?: string,
+    text?: Record<Lang, string>,
+  ): Prop => ({
     part,
     name,
     type,
     fallback,
+    text,
   });
 type P<C extends keyof typeof ui> = ComponentProps<
   Extract<(typeof ui)[C], React.JSXElementConstructor<any>>
@@ -23,6 +43,11 @@ const datePicker = of<P<'DatePicker'>>('DatePicker');
 const dataTable = of<P<'DataTable'>>('DataTable');
 const carousel = of<P<'Carousel'>>('Carousel');
 const carouselDots = of<P<'CarouselDots'>>('CarouselDots');
+const carouselContent = of<P<'CarouselContent'>>('CarouselContent');
+const carouselItem = of<P<'CarouselItem'>>('CarouselItem');
+const carouselPrevious = of<P<'CarouselPrevious'>>('CarouselPrevious');
+const carouselNext = of<P<'CarouselNext'>>('CarouselNext');
+const carouselState = of<ReturnType<typeof ui.useCarousel>>('useCarousel()');
 const command = of<P<'Command'>>('Command');
 const commandDialog = of<P<'CommandDialog'>>('CommandDialog');
 const sidebar = of<P<'Sidebar'>>('Sidebar');
@@ -404,8 +429,95 @@ export const PROPS: Record<string, Prop[]> = {
     dataTable('rough', ROUGH),
   ],
   carousel: [
+    carousel(
+      'aria-label',
+      'string',
+      undefined,
+      d(
+        '這組輪播叫什麼，給螢幕報讀',
+        'Names the carousel, for screen readers',
+        'カルーセルの名前（読み上げ用）',
+        '캐러셀의 이름(화면 낭독용)',
+      ),
+    ),
     carousel('onIndexChange', '(index) => void'),
-    carouselDots('label', 'string', "'Slide'"),
+    carouselContent(
+      'style',
+      'CSSProperties',
+      undefined,
+      d(
+        '兩張之間的距離用 `--sk-carousel-gap` 改，預設 16px',
+        'Set `--sk-carousel-gap` for the space between slides, 16px by default',
+        'スライドの間隔は `--sk-carousel-gap` で変える（初期値 16px）',
+        '슬라이드 간격은 `--sk-carousel-gap`으로 바꾼다(기본 16px)',
+      ),
+    ),
+    carouselItem(
+      'style',
+      'CSSProperties',
+      undefined,
+      d(
+        '用 `flexBasis` 決定一張多寬，例如 `50%` 一次看兩張',
+        '`flexBasis` sets how wide a slide is: `50%` shows two',
+        '`flexBasis` で1枚の幅を決める。`50%` なら2枚表示',
+        '`flexBasis`로 한 장의 너비를 정한다. `50%`면 두 장',
+      ),
+    ),
+    carouselPrevious(
+      'aria-label',
+      'string',
+      "'Previous slide'",
+      d(
+        '往前按鈕的名稱。到第一張時按鈕停用，不會繞回最後一張',
+        'Names the button. It is disabled on the first slide: there is no loop',
+        '前へボタンの名前。最初の1枚では無効になる（ループしない）',
+        '이전 버튼의 이름. 첫 장에서는 비활성화된다(반복 없음)',
+      ),
+    ),
+    carouselNext(
+      'aria-label',
+      'string',
+      "'Next slide'",
+      d(
+        '往後按鈕的名稱。到最後一張時按鈕停用',
+        'Names the button. It is disabled on the last slide',
+        '次へボタンの名前。最後の1枚では無効になる',
+        '다음 버튼의 이름. 마지막 장에서는 비활성화된다',
+      ),
+    ),
+    carouselDots(
+      'label',
+      'string',
+      "'Slide'",
+      d(
+        '每個點點名稱的開頭，後面接第幾張，給螢幕報讀。手機寬度有點點時會收起箭頭',
+        'Starts each dot’s name, before its number. With dots, a phone hides the arrows',
+        '各ドットの名前の先頭（後ろに番号）。ドットがあるとスマホ幅では矢印を隠す',
+        '각 점 이름의 앞부분(뒤에 번호). 점이 있으면 모바일 너비에서 화살표를 숨긴다',
+      ),
+    ),
+    carouselState(
+      'index',
+      'number',
+      undefined,
+      d(
+        '目前在第幾張，從 0 算',
+        'The slide showing, from 0',
+        '表示中の番号（0から）',
+        '지금 보이는 순번(0부터)',
+      ),
+    ),
+    carouselState(
+      'go',
+      '(index) => void',
+      undefined,
+      d(
+        '跳到某一張；自己做縮圖列或自動播放時用',
+        'Moves to a slide, for thumbnails or autoplay of your own',
+        '指定のスライドへ移動。サムネイルや自動再生を自作するときに',
+        '해당 슬라이드로 이동. 섬네일이나 자동 재생을 직접 만들 때',
+      ),
+    ),
   ],
   command: [
     command('groups', '{ label, items }[]'),
@@ -454,13 +566,6 @@ const BASE_PAGES: Record<string, string> = {
 /** Where the rest of the props are documented, for components built on a Base UI part. */
 export const baseUiUrl = (slug: string) =>
   BASE_PAGES[slug] && `https://base-ui.com/react/components/${BASE_PAGES[slug]}`;
-
-const d = (zh: string, en: string, ja: string, ko: string): Record<Lang, string> => ({
-  'zh-Hant': zh,
-  en,
-  ja,
-  ko,
-});
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   defaultOpen: {
