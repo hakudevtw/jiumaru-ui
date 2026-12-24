@@ -26,7 +26,7 @@ import {
   ToastProvider,
   useToast,
 } from '@jiumaru-ui/react';
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { allFontsSheet } from '../lib/fonts';
 import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
@@ -280,7 +280,18 @@ export function ThemePanel({
   copy: string;
   copied: string;
 }) {
-  const [isDark, setDark] = useState(false);
+  // unknown until mounted: till then the page keeps the site's colours, so a dark site never
+  // gets a light flash
+  const [isDark, setDark] = useState<boolean>();
+  // start in the site's mode and follow its switch; the one here then previews the other
+  useEffect(() => {
+    const root = document.documentElement;
+    const follow = () => setDark(root.classList.contains('dark'));
+    follow();
+    const observer = new MutationObserver(follow);
+    observer.observe(root, { attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
   // each mode keeps its own changes, so the switch loses nothing
   const [palettes, setPalettes] = useState({ light: LIGHT, dark: DARK });
   const mode = isDark ? 'dark' : 'light';
@@ -302,7 +313,7 @@ export function ThemePanel({
   for (const name of ['--sk-bad', '--sk-info'] as const)
     if (colors[name] !== (isDark ? DARK : LIGHT)[name]) tokens[`${name}-text`] = tokens[name];
   const vars = {
-    ...tokens,
+    ...(isDark !== undefined && tokens),
     ...(fonts[lang] && { '--sk-font': FONTS[faceOf(lang)] }),
   } as CSSProperties;
   const reset = () => {
@@ -354,7 +365,7 @@ export function ThemePanel({
           <ScrollArea>
             <div className="theme__head">
               <h1>{title}</h1>
-              <ModeSwitch dark={isDark} onChange={setDark} label={dark} />
+              <ModeSwitch dark={isDark ?? false} onChange={setDark} label={dark} />
             </div>
             <p>
               <InlineCode text={text} />
