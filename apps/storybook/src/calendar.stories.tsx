@@ -71,6 +71,17 @@ export const Dates: Story = {
       ).maskImage;
     await expect(line(16)).toBe(line(14));
     await expect(new Set([13, 16, 18].map(line)).size).toBe(3);
+    // a complete range is not stretched: the third press starts over, the fourth ends it
+    const press = (day: number) =>
+      userEvent.click(canvas.getByRole('button', { name: new RegExp(`1月${day}日`) }));
+    await press(20);
+    await expect([13, 18, 20].map((day) => part(day))).toEqual([undefined, undefined, undefined]);
+    await press(22);
+    await expect([13, 20, 21, 22].map(part)).toEqual([undefined, 'start', 'middle', 'end']);
+    // ended before it began, the two change places
+    await press(15);
+    await press(12);
+    await expect([12, 15].map(part)).toEqual(['start', 'end']);
   },
 };
 

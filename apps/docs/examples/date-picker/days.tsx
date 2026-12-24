@@ -18,7 +18,7 @@ export default function Example() {
     <Popover>
       <PopoverTrigger render={<Button />}>
         <CalendarIcon aria-hidden="true" />
-        {range?.from && range.to ? format.formatRange(range.from, range.to) : 'Pick the days'}
+        {range?.from ? format.formatRange(range.from, range.to ?? range.from) : 'Pick the days'}
       </PopoverTrigger>
       <PopoverContent align="start">
         <Calendar mode="range" selected={range} onSelect={setRange} />
