@@ -1,7 +1,8 @@
 /*
  * Framework-free. A grey rounded block behind the words: pale when hovered, reached by keyboard or
  * open, darker on the one that is picked. Yellow, the highlighter, is for one thing on a screen, the
- * page you are on, so only the navigation menu has it. It has no hover of its own.
+ * page you are on, so only the row of the navigation menu has it. What turns yellow when pressed is
+ * hovered with the same highlighter in grey, never with the block; the yellow one has no hover.
  */
 .sk-menu__item,
 .sk-nav__link,
@@ -42,10 +43,20 @@
   opacity: 0.12;
 }
 /* under the lower half of the words */
-.sk-nav__list .sk-nav__link[data-active]::before {
+.sk-nav__list .sk-nav__link::before {
   inset: auto 0 5px;
   height: 13px;
-  background: var(--sk-highlight);
   mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+}
+.sk-nav__list .sk-nav__link[data-popup-open]::before {
+  opacity: var(--sk-hover-opacity);
+}
+@media (hover: hover) {
+  .sk-nav__list .sk-nav__link:hover::before {
+    opacity: var(--sk-hover-opacity);
+  }
+}
+.sk-nav__list .sk-nav__link.sk-nav__link[data-active]::before {
+  background: var(--sk-highlight);
   opacity: var(--sk-highlight-opacity);
 }
