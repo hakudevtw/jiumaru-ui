@@ -28,8 +28,10 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const field = canvas.getByRole('button', { name: '擺攤日期' });
     await expect(field).toHaveAccessibleDescription('選擇日期');
+    const top = field.getBoundingClientRect().top;
     await userEvent.click(field);
     await screen.findByRole('grid');
+    await expect(field.getBoundingClientRect().top).toBe(top);
     // the calendar opens with the keyboard already on a day
     await waitFor(() => expect(document.activeElement?.closest('td')).not.toBeNull());
     const [fifteenth] = screen.getAllByRole('button', { name: /月15日/ });
