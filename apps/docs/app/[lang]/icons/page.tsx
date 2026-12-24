@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/icons'>): 
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = STRINGS[lang];
-  return pageMetadata(lang, '/icons', t.seoIcons, `${t.seoIcons}. ${t.iconText}`);
+  return pageMetadata(lang, '/icons', t.seoIcons, t.seoIconsText);
 }
 
 export default async function Page({ params }: PageProps<'/[lang]/icons'>) {

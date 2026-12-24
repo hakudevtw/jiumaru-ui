@@ -27,8 +27,8 @@ export async function generateMetadata({
   return pageMetadata(
     lang,
     `/installation/${framework}`,
-    `${found.name} · ${t.install}`,
-    t.seoHome,
+    t.seoFramework.replace('{name}', found.name),
+    t.seoFrameworkText.replace('{name}', found.name),
   );
 }
 
