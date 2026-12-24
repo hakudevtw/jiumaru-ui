@@ -1,5 +1,5 @@
 'use client';
-import { GlobeIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
+import { GlobeIcon } from '@jiumaru-ui/icons';
 import {
   Button,
   DropdownMenu,
@@ -10,7 +10,6 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   Separator,
-  Switch,
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -18,6 +17,7 @@ import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { GitHubMark } from './github-mark';
+import { ModeSwitch } from './mode-switch';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
@@ -36,7 +36,6 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     localStorage.setItem('theme', on ? 'dark' : 'light');
     document.documentElement.classList.toggle('dark', on);
   };
-  const Mode = dark ? MoonIcon : SunIcon;
   const sections = [
     ['installation', t.start],
     ['components', t.components],
@@ -95,10 +94,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" />
-        <label className="site-header__mode">
-          <Mode aria-hidden="true" />
-          <Switch checked={dark} onCheckedChange={change} aria-label={t.dark} />
-        </label>
+        <ModeSwitch dark={dark} onChange={change} label={t.dark} />
         <SiteMenu lang={lang} sections={sections} />
       </div>
     </header>
