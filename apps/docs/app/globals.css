@@ -2040,7 +2040,7 @@ strong code {
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
   /* it holds its breath from 0.4s, then: all of this goes with the times in magic.tsx */
-  --blow-at: 1.35s;
+  --blow-at: 1.5s;
   /* less far on a narrow screen */
   --reach: clamp(0.5px, 0.1vw, 1.25px);
   --magic-yellow: var(--sk-highlight-opacity);
@@ -2115,8 +2115,8 @@ strong code {
   transform-origin: 50% 90%;
   animation:
     magic-pop 0.4s 0.1s backwards,
-    magic-tremble 0.95s 0.4s linear,
-    magic-blow 1.75s 0.4s;
+    magic-tremble 1.1s 0.4s linear,
+    magic-blow 2.04s 0.4s;
 }
 .magic__inside {
   fill: var(--sk-bg);
@@ -2194,7 +2194,7 @@ strong code {
   left: 50%;
   font-size: 11px;
   line-height: 0;
-  animation: magic-gather 0.45s calc(0.4s + var(--i) * 0.045s) ease-in both;
+  animation: magic-gather 0.45s calc(0.4s + var(--i) * 0.058s) ease-in both;
 }
 @keyframes magic-gather {
   from {
@@ -2218,15 +2218,16 @@ strong code {
   top: 13px;
   left: 50%;
   line-height: 0;
-  animation: magic-side 1.8s var(--blow-at) cubic-bezier(0.05, 0.85, 0.2, 1) both;
+  animation: magic-side 2.5s var(--blow-at) cubic-bezier(0.08, 0.75, 0.25, 1) both;
 }
 .magic__spark > span {
   display: block;
   position: relative;
   translate: -50% -50%;
-  animation: magic-spray 1.8s var(--blow-at) both;
+  animation: magic-spray 2.5s var(--blow-at) both;
 }
 .magic__spark svg {
+  animation: magic-grow 0.75s var(--blow-at) cubic-bezier(0.3, 0.1, 0.6, 1) backwards;
   width: 1em;
   height: 1em;
 }
@@ -2241,11 +2242,16 @@ strong code {
     transform: translateX(calc(var(--side) * var(--reach)));
   }
 }
+/* specks out of the star, and only grown when they are well away from it */
+@keyframes magic-grow {
+  from {
+    scale: 0.22;
+  }
+}
 @keyframes magic-spray {
   from {
     opacity: 0;
-    transform: scale(0.2);
-    animation-timing-function: cubic-bezier(0.05, 0.85, 0.3, 1);
+    animation-timing-function: cubic-bezier(0.08, 0.75, 0.3, 1);
   }
   2% {
     opacity: 1;
