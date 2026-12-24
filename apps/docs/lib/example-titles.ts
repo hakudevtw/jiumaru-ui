@@ -38,6 +38,20 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '현재 값 표시',
       },
     },
+    arrows: {
+      title: {
+        'zh-Hant': '只用箭頭換月',
+        en: 'Arrows only',
+        ja: '矢印だけで月を送る',
+        ko: '화살표로만 달 넘기기',
+      },
+      note: {
+        'zh-Hant': '只選最近幾天的日期時，上面可以更簡單',
+        en: 'A simpler top, when only the next few weeks matter',
+        ja: '近い日付だけを選ぶなら、上の部分をもっと簡単にできます',
+        ko: '가까운 날짜만 고를 때는 윗부분을 더 단순하게 할 수 있습니다',
+      },
+    },
     label: {
       title: {
         'zh-Hant': '附文字和百分比',
@@ -279,20 +293,6 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         en: 'A range of days',
         ja: '期間を選ぶ',
         ko: '기간 선택',
-      },
-    },
-    dropdown: {
-      title: {
-        'zh-Hant': '用選單換年月',
-        en: 'Choosing the year and month',
-        ja: '年と月をメニューで選ぶ',
-        ko: '연도와 월을 메뉴로 선택',
-      },
-      note: {
-        'zh-Hant': '生日這種要跳很多年的日期比較好選',
-        en: 'Easier for dates years away, such as a birthday',
-        ja: '誕生日など何年も離れた日付が選びやすくなります',
-        ko: '생일처럼 몇 년씩 떨어진 날짜를 고르기 쉽습니다',
       },
     },
     cells: {

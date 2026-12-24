@@ -57,6 +57,10 @@ const PRODUCTS: [id: string, name: string, stock: number, price: number][] = [
   ['a4', 'Tote bag', 9, 12],
   ['a5', 'Enamel pin', 34, 5],
 ];
+function PickDay(props: Partial<ui.CalendarProps>) {
+  const [day, setDay] = useState<Date>();
+  return <ui.Calendar {...props} mode="single" selected={day} onSelect={setDay} />;
+}
 const FRUITS = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
 const CITIES = ['Kaohsiung', 'Taichung', 'Tainan', 'Taipei'];
 const FAQ = ['When does it ship?', 'Can I return it?'];
@@ -410,6 +414,25 @@ ${FAQ.map(
     )}
   </AutocompleteContent>
 </Autocomplete>`,
+  },
+  calendar: {
+    controls: [rough, pick('captionLayout', 'dropdown', 'label')],
+    render: (v, t) => (
+      <PickDay
+        {...v}
+        locale={t('en-US')}
+        previousLabel={t('Previous month')}
+        nextLabel={t('Next month')}
+      />
+    ),
+    code: (p, t) => `<Calendar
+  mode="single"
+  selected={day}
+  onSelect={setDay}
+  locale="${t('en-US')}"
+  previousLabel="${t('Previous month')}"
+  nextLabel="${t('Next month')}"${p && `\n  ${p}`}
+/>`,
   },
   'date-picker': {
     controls: [rough, flag('disabled')],
