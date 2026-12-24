@@ -215,6 +215,13 @@ const components = {
 };
 
 const never = () => () => {};
+/** Too narrow for two months side by side. */
+const NARROW = '(max-width: 660px)';
+const watchWidth = (changed: () => void) => {
+  const query = matchMedia(NARROW);
+  query.addEventListener('change', changed);
+  return () => query.removeEventListener('change', changed);
+};
 /** The first day of whatever is picked, to open on its month. */
 const firstPicked = (selected: unknown): Date | undefined =>
   selected instanceof Date
@@ -231,6 +238,7 @@ export function Calendar({
   captionLayout = 'dropdown',
   startMonth,
   endMonth,
+  numberOfMonths = 1,
   rough,
   className,
   formatters,
@@ -249,6 +257,13 @@ export function Calendar({
     () => true,
     () => false,
   );
+  const narrow = useSyncExternalStore(
+    watchWidth,
+    () => matchMedia(NARROW).matches,
+    () => false,
+  );
+  // on a phone one month at a time, rather than one under the other
+  const months = narrow ? 1 : numberOfMonths;
   const defaultMonth =
     props.defaultMonth ?? firstPicked('selected' in props ? props.selected : undefined);
   const today = props.today ?? (inBrowser ? new Date() : new Date(2000, 0, 1));
@@ -258,10 +273,12 @@ export function Calendar({
   return (
     <DayPicker
       key={String(inBrowser)}
-      showOutsideDays
+      // beside each other, the days of one month would show up again in the next
+      showOutsideDays={months === 1}
       // a range that is complete is not stretched: the next press starts a new one
       {...(props.mode === 'range' && { resetOnSelect: true })}
       {...(props as DayPickerProps)}
+      numberOfMonths={months}
       defaultMonth={defaultMonth}
       today={today}
       captionLayout={captionLayout}

@@ -18,12 +18,20 @@ function Single() {
     />
   );
 }
-function Range() {
+function Range({ numberOfMonths }: { numberOfMonths?: number }) {
   const [range, setRange] = useState<DateRange | undefined>({
     from: new Date(2027, 0, 13),
     to: new Date(2027, 0, 18),
   });
-  return <Calendar {...labels} mode="range" selected={range} onSelect={setRange} />;
+  return (
+    <Calendar
+      {...labels}
+      numberOfMonths={numberOfMonths}
+      mode="range"
+      selected={range}
+      onSelect={setRange}
+    />
+  );
 }
 
 const meta = { title: 'Calendar', render: () => <Single /> } satisfies Meta;
@@ -100,5 +108,16 @@ export const YearAndMonth: Story = {
     // by keyboard, and Escape only closes the lists
     await userEvent.keyboard('{Enter}{ArrowDown}{Enter}{Escape}');
     await expect(canvas.getByRole('grid')).toHaveAccessibleName('1999年6月');
+  },
+};
+
+export const TwoMonths: Story = {
+  render: () => <Range numberOfMonths={2} />,
+  play: async ({ canvas, canvasElement }) => {
+    const wide = innerWidth > 660;
+    await expect(canvas.getAllByRole('grid')).toHaveLength(wide ? 2 : 1);
+    // side by side, no day is shown twice
+    const outside = [...canvasElement.querySelectorAll('td[data-outside] button')];
+    await expect(outside.length > 0).toBe(!wide);
   },
 };
