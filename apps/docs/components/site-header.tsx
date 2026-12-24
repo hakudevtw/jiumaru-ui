@@ -28,9 +28,11 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const [dark, setDark] = useState(false);
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
-    const stored = localStorage.getItem('theme') === 'dark';
-    setDark(stored);
-    document.documentElement.classList.toggle('dark', stored);
+    // nothing stored until the switch is used: the system's setting until then
+    const stored = localStorage.getItem('theme');
+    const on = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    setDark(on);
+    document.documentElement.classList.toggle('dark', on);
   }, [lang]);
   const change = (on: boolean) => {
     setDark(on);
@@ -87,6 +89,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               <DropdownMenuLinkItem
                 key={other}
                 closeOnClick
+                // public/index.html reads it: a choice made here beats the browser's language
+                onClick={() => localStorage.setItem('lang', other)}
                 className="sk-menu__choice"
                 aria-current={other === lang ? 'true' : undefined}
                 render={<Link href={path.replace(`/${lang}`, `/${other}`)} hrefLang={other} />}

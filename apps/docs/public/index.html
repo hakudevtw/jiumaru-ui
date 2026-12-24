@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>JIUMARU UI</title>
+<script>
+  // the language chosen in the header, else the first of the browser's that we have, else English
+  var have = { zh: 'zh-Hant', en: 'en', ja: 'ja', ko: 'ko' };
+  var lang;
+  try {
+    lang = localStorage.getItem('lang');
+  } catch (e) {}
+  if (!Object.values(have).includes(lang))
+    lang =
+      navigator.languages
+        .map(function (l) {
+          return have[l.split('-')[0]];
+        })
+        .find(Boolean) || 'en';
+  location.replace('/' + lang + location.search + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/en" /></noscript>

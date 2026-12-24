@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
-// The build is plain files in out/, served by Cloudflare; public/_redirects holds the same redirects.
-// `next dev` can't read that file, so it keeps its own.
+// The build is plain files in out/, served by Cloudflare; public/_redirects holds the redirects and
+// public/index.html picks a language for `/`. `next dev` uses neither there, so it keeps its own.
 const config: NextConfig =
   process.env.NODE_ENV === 'production'
     ? { output: 'export' }
