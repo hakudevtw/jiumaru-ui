@@ -382,10 +382,25 @@ main {
     opacity: 0.12;
   }
 }
-/* the page you are on is marked in yellow instead, and stays yellow under the pointer */
+/* the page you are on has the Sidebar component's drawn block behind its whole row instead */
 .sidebar__body a[aria-current]::before {
-  background: var(--sk-highlight);
-  opacity: var(--sk-highlight-opacity);
+  content: none;
+}
+.sidebar__body span:has(> a[aria-current]) {
+  position: relative;
+  isolation: isolate;
+}
+.sidebar__body span:has(> a[aria-current])::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sk-ink);
+  mask:
+    var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
+    var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
+    var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
+  opacity: 0.12;
 }
 .sidebar__body {
   display: flex;
@@ -1585,6 +1600,9 @@ a.sk-btn {
 }
 .sk-sheet .sidebar__body > span {
   padding: 6px 0;
+}
+.sk-sheet .sidebar__body > span:has(> a[aria-current])::before {
+  inset-inline: -8px;
 }
 /* the note under the props table is not one of its rows */
 .doc .props + p {
