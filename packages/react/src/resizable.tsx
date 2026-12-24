@@ -13,7 +13,7 @@ export function ResizablePanelGroup({ className, ...props }: ComponentProps<type
   return (
     <Group
       // as wide as the box to hold, which is a little wider than the gap it stands in
-      resizeTargetMinimumSize={{ coarse: 29, fine: 29 }}
+      resizeTargetMinimumSize={{ coarse: 41, fine: 41 }}
       {...props}
       className={cx('sk-resizable', className)}
     />

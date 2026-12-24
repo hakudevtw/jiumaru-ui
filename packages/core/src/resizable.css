@@ -17,10 +17,10 @@
   z-index: 1;
 }
 .sk-resizable__handle[aria-orientation='vertical'] {
-  width: 24px;
+  width: 32px;
 }
 .sk-resizable__handle[aria-orientation='horizontal'] {
-  height: 24px;
+  height: 32px;
 }
 .sk-resizable__line,
 .sk-resizable__grip {
@@ -47,8 +47,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 36px;
+  width: 50px;
+  height: 32px;
   font-size: 14px;
 }
 [aria-orientation='horizontal'] > .sk-resizable__grip {
@@ -56,7 +56,7 @@
 }
 .sk-resizable__grip > svg {
   flex: none;
-  margin-inline: -2.5px;
+  margin-inline: -1px;
 }
 .sk-resizable__grip::before,
 .sk-resizable__grip::after {
@@ -66,7 +66,7 @@
 }
 /* paper inside, so the line does not run through */
 .sk-resizable__grip::before {
-  inset: 5px;
+  inset: 4px 5px;
   border-radius: 7px;
   background: var(--sk-bg);
 }
@@ -84,10 +84,10 @@
 }
 /* round the grip rather than the whole line, whose ends are cut off by the box */
 .sk-resizable__handle.sk-framed::after {
-  inset: calc(50% - 20px) calc(50% - 21px);
+  inset: calc(50% - 17px) calc(50% - 26px);
 }
 .sk-resizable__handle[aria-orientation='horizontal'].sk-framed::after {
-  inset: calc(50% - 21px) calc(50% - 20px);
+  inset: calc(50% - 26px) calc(50% - 17px);
 }
 @media (forced-colors: active) {
   .sk-resizable__line,
