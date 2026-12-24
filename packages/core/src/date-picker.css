@@ -15,6 +15,10 @@
   text-align: start;
   cursor: pointer;
 }
+/* open, the popover puts an element for the focus between the label and the field */
+:not(.sk-field) > .sk-label + [data-base-ui-focus-guard] + .sk-date {
+  margin-top: 6px;
+}
 .sk-date__value {
   overflow: hidden;
   text-overflow: ellipsis;
