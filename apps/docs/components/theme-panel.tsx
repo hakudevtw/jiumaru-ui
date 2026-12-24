@@ -15,6 +15,7 @@ import {
   DialogContent,
   DialogTitle,
   DialogTrigger,
+  ScrollArea,
   Select,
   SelectContent,
   SelectItem,
@@ -305,156 +306,162 @@ export function ThemePanel({
       <link rel="stylesheet" href={allFontsSheet} precedence="default" />
       <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
       <aside className="theme__side">
-        <h1>{title}</h1>
-        <p>
-          <InlineCode text={text} />
-        </p>
-        <div className="row theme__actions">
-          <label className="site-header__mode">
-            <Mode aria-hidden="true" />
-            <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
-          </label>
-          <AlertDialog>
-            <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
-              {resetT}
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
-              <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
-              <AlertDialogFooter>
-                <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
-                <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
-                  {resetT}
-                </AlertDialogClose>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        </div>
-        <div className="playground__controls theme__dock">
-          <div className="theme__bar">
-            {/* narrow screens only */}
-            <ToggleGroup
-              aria-label={title}
-              className="theme__tabs"
-              value={[open]}
-              onValueChange={([next]) => setOpen(next ?? '')}
-            >
-              {[colorsT, fontsT, roughT].map((name, i) => (
-                <Toggle key={name} value={GROUPS[i]} size="sm">
-                  {name}
-                </Toggle>
-              ))}
-            </ToggleGroup>
-            <Dialog>
-              <DialogTrigger render={<Button variant="primary" size="sm" />}>{getT}</DialogTrigger>
-              <DialogContent className="theme__code" closeLabel={closeT}>
-                <DialogTitle>{outputT}</DialogTitle>
-                <div className="theme__code-body">
-                  {link && (
-                    <>
-                      <p>
-                        <InlineCode text={linkT} />
-                      </p>
-                      <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-                    </>
-                  )}
-                  <p>{cssT}</p>
-                  <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-                  <p>
-                    <Link href={`/${lang}/installation`}>{installT} →</Link>
-                  </p>
-                </div>
-              </DialogContent>
-            </Dialog>
+        <ScrollArea>
+          <h1>{title}</h1>
+          <p>
+            <InlineCode text={text} />
+          </p>
+          <div className="row theme__actions">
+            <label className="site-header__mode">
+              <Mode aria-hidden="true" />
+              <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
+            </label>
+            <AlertDialog>
+              <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+                {resetT}
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
+                <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
+                <AlertDialogFooter>
+                  <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
+                  <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
+                    {resetT}
+                  </AlertDialogClose>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
-          <div className="theme__group" data-open={open === 'colors' || undefined}>
-            <span>{colorsT}</span>
-            <div className="theme__colors">
-              {Object.entries(colors).map(([k, v]) => (
-                <div key={k} className="theme__color">
-                  <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
-                    <input
-                      type="color"
-                      id={k}
-                      value={v}
-                      onChange={(e) =>
-                        setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
-                      }
-                    />
-                  </span>
-                  <label htmlFor={k}>
-                    {COLOR_USE[k as keyof typeof LIGHT][lang]}
-                    <code>{k}</code>
-                  </label>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`${copiedVar === k ? copied : copy} ${tokens[k]}`}
-                    title={tokens[k]}
-                    onClick={async () => {
-                      await navigator.clipboard.writeText(tokens[k]);
-                      setCopiedVar(k);
-                      setTimeout(() => setCopiedVar(''), 1500);
-                    }}
-                  >
-                    {copiedVar === k ? <CheckIcon /> : <CopyIcon />}
-                  </Button>
-                </div>
-              ))}
+          <div className="playground__controls theme__dock">
+            <div className="theme__bar">
+              {/* narrow screens only */}
+              <ToggleGroup
+                aria-label={title}
+                className="theme__tabs"
+                value={[open]}
+                onValueChange={([next]) => setOpen(next ?? '')}
+              >
+                {[colorsT, fontsT, roughT].map((name, i) => (
+                  <Toggle key={name} value={GROUPS[i]} size="sm">
+                    {name}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
+              <Dialog>
+                <DialogTrigger render={<Button variant="primary" size="sm" />}>
+                  {getT}
+                </DialogTrigger>
+                <DialogContent className="theme__code" closeLabel={closeT}>
+                  <DialogTitle>{outputT}</DialogTitle>
+                  <div className="theme__code-body">
+                    {link && (
+                      <>
+                        <p>
+                          <InlineCode text={linkT} />
+                        </p>
+                        <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+                      </>
+                    )}
+                    <p>{cssT}</p>
+                    <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                    <p>
+                      <Link href={`/${lang}/installation`}>{installT} →</Link>
+                    </p>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </div>
-          </div>
-          <div className="theme__group" data-open={open === 'fonts' || undefined}>
-            <span>{langsT}</span>
-            <div className="theme__langs">
-              {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
-                <div key={l} className="theme__lang">
-                  <label>
-                    <Checkbox
-                      checked={langs.includes(l)}
-                      // at least one language stays on
-                      disabled={langs.length === 1 && langs[0] === l}
-                      onCheckedChange={(on) =>
-                        setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
-                      }
-                    />
-                    {DEFAULTS[l].name}
-                  </label>
-                  {langs.includes(l) && (
-                    <Select
-                      value={faceOf(l)}
-                      onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
+            <div className="theme__group" data-open={open === 'colors' || undefined}>
+              <span>{colorsT}</span>
+              <div className="theme__colors">
+                {Object.entries(colors).map(([k, v]) => (
+                  <div key={k} className="theme__color">
+                    <span className="swatch" style={{ '--swatch': v } as CSSProperties}>
+                      <input
+                        type="color"
+                        id={k}
+                        value={v}
+                        onChange={(e) =>
+                          setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
+                        }
+                      />
+                    </span>
+                    <label htmlFor={k}>
+                      {COLOR_USE[k as keyof typeof LIGHT][lang]}
+                      <code>{k}</code>
+                    </label>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-label={`${copiedVar === k ? copied : copy} ${tokens[k]}`}
+                      title={tokens[k]}
+                      onClick={async () => {
+                        await navigator.clipboard.writeText(tokens[k]);
+                        setCopiedVar(k);
+                        setTimeout(() => setCopiedVar(''), 1500);
+                      }}
                     >
-                      <SelectTrigger aria-label={DEFAULTS[l].name} />
-                      {/* the list opens outside this page's box, so it needs the variables too */}
-                      <SelectContent className={isDark ? 'dark' : ''} style={vars}>
-                        {CHOICES[l].map((face) => (
-                          <SelectItem key={face} value={face}>
-                            {face}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  )}
-                </div>
-              ))}
+                      {copiedVar === k ? <CheckIcon /> : <CopyIcon />}
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="theme__group" data-open={open === 'fonts' || undefined}>
+              <span>{langsT}</span>
+              <div className="theme__langs">
+                {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
+                  <div key={l} className="theme__lang">
+                    <label>
+                      <Checkbox
+                        checked={langs.includes(l)}
+                        // at least one language stays on
+                        disabled={langs.length === 1 && langs[0] === l}
+                        onCheckedChange={(on) =>
+                          setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
+                        }
+                      />
+                      {DEFAULTS[l].name}
+                    </label>
+                    {langs.includes(l) && (
+                      <Select
+                        value={faceOf(l)}
+                        onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
+                      >
+                        <SelectTrigger aria-label={DEFAULTS[l].name} />
+                        {/* the list opens outside this page's box, so it needs the variables too */}
+                        <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                          {CHOICES[l].map((face) => (
+                            <SelectItem key={face} value={face}>
+                              {face}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="theme__group" data-open={open === 'rough' || undefined}>
+              <span>{roughT}</span>
+              <ToggleGroup
+                aria-label={roughT}
+                className="row"
+                value={[String(rough)]}
+                onValueChange={([next]) =>
+                  next !== undefined && setRough(Number(next) as 1 | 2 | 3)
+                }
+              >
+                {['1', '2', '3'].map((n) => (
+                  <Toggle key={n} value={n} size="sm">
+                    {n}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
             </div>
           </div>
-          <div className="theme__group" data-open={open === 'rough' || undefined}>
-            <span>{roughT}</span>
-            <ToggleGroup
-              aria-label={roughT}
-              className="row"
-              value={[String(rough)]}
-              onValueChange={([next]) => next !== undefined && setRough(Number(next) as 1 | 2 | 3)}
-            >
-              {['1', '2', '3'].map((n) => (
-                <Toggle key={n} value={n} size="sm">
-                  {n}
-                </Toggle>
-              ))}
-            </ToggleGroup>
-          </div>
-        </div>
+        </ScrollArea>
       </aside>
       <div className="theme__main">
         <div className="theme__preview" role="group" aria-label={previewT}>
