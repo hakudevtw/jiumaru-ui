@@ -11,7 +11,7 @@ import {
   Kbd,
 } from '@jiumaru-ui/react';
 import { useRouter } from 'next/navigation';
-import { useState, type FunctionComponent } from 'react';
+import { useEffect, useState, type FunctionComponent } from 'react';
 import { COMPONENTS } from '../lib/components';
 import { CHANGELOG } from '../lib/changelog';
 import { FRAMEWORKS, GUIDE } from '../lib/guide';
@@ -32,6 +32,15 @@ const ICONS: Entry[] = Object.entries(icons).map(([key, Icon]) => {
   const name = iconSlug(key);
   return { name, path: `/icons?icon=${name}`, words: name.replaceAll('-', ' '), Icon };
 });
+
+/** `⌘K` on a Mac, `Ctrl K` elsewhere; known only in the browser. */
+function useShortcutLabel() {
+  const [label, setLabel] = useState('⌘K');
+  useEffect(() => {
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setLabel('Ctrl K');
+  }, []);
+  return label;
+}
 
 /** The pages and components there are to go to. */
 export function siteGroups(lang: Lang): Group[] {
@@ -73,6 +82,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
   const t = STRINGS[lang];
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const key = useShortcutLabel();
 
   const groups: Group[] = [
     ...siteGroups(lang),
@@ -100,7 +110,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
       >
         <ComboboxInput aria-label={t.siteSearch} placeholder={t.siteSearch} showTrigger={false} />
         <icons.SearchIcon className="site-search__icon" />
-        <Kbd className="site-search__key">/</Kbd>
+        <Kbd className="site-search__key">{key}</Kbd>
         <ComboboxContent emptyText={t.noResult}>
           {(group: Group) => (
             <ComboboxGroup key={group.label} items={group.items}>
