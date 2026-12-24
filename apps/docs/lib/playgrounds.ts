@@ -19,6 +19,7 @@ export const PLAYGROUNDS = [
   'alert-dialog',
   'alert',
   'autocomplete',
+  'calendar',
   'combobox',
   'collapsible',
   'command',
