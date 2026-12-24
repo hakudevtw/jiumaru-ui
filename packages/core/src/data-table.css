@@ -22,8 +22,18 @@
 .sk-data-table :is(th, td) {
   white-space: nowrap;
 }
-.sk-data-table [data-align='end'] {
+.sk-data-table :is(th, td):not(.sk-data-table__check) {
+  text-align: center;
+}
+.sk-data-table__cell {
+  display: inline-block;
+  text-align: start;
+}
+.sk-data-table [data-align='end'] > .sk-data-table__cell {
   text-align: end;
+}
+.sk-data-table__cell > span {
+  display: inline-block;
 }
 .sk-data-table td[data-align='end'] {
   font-variant-numeric: tabular-nums;
