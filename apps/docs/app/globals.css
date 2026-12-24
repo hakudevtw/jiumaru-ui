@@ -1633,6 +1633,8 @@ strong code {
   color: var(--sk-ink);
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
+  /* a very light grey: sets the fixed bar off from the settings */
+  --theme-bar: color-mix(in oklab, var(--sk-bg) 95%, var(--sk-ink));
 }
 .theme__side {
   display: flex;
@@ -1784,8 +1786,10 @@ strong code {
   display: flex;
   flex-direction: column;
   order: 1;
-  padding-block: 12px 16px;
-  background: var(--sk-bg);
+  /* out to the panel's edges */
+  margin-inline: -20px;
+  padding: 12px 20px 16px;
+  background: var(--theme-bar);
 }
 .sk-card.sk-dialog.theme__code {
   display: flex;
@@ -1845,10 +1849,11 @@ strong code {
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     border-top: 1px solid color-mix(in srgb, var(--sk-ink) 15%, transparent);
     border-radius: 0;
-    background: var(--sk-bg);
+    background: var(--theme-bar);
   }
   .theme__bar {
     position: static;
+    margin: 0;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
