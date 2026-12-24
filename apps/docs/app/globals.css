@@ -281,6 +281,17 @@ a:not([class*='sk-']):focus-visible::after {
 .sidebar__body a[aria-current] {
   font-weight: 700;
 }
+/* "New" beside a name: a small badge on a pale red, without making its row taller */
+.sidebar__body .sk-badge {
+  height: 21px;
+  margin: -3px 0 -3px 6px;
+  padding: 0 9px 1px 13px;
+  font-size: 11px;
+  vertical-align: 1px;
+}
+.sidebar__body .sk-badge::before {
+  background: color-mix(in oklab, var(--sk-bad) 18%, var(--sk-bg));
+}
 .shell {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
