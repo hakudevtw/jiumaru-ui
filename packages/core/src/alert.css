@@ -15,19 +15,24 @@
   font-size: 14px;
   opacity: 0.75;
 }
+/* only the frame and icon take the colour: coloured text is too faint in light mode */
 .sk-alert--rich[data-type='success'] {
-  --sk-ink: var(--sk-success);
+  --sk-tone: var(--sk-success);
 }
 .sk-alert--rich[data-type='error'] {
-  --sk-ink: var(--sk-bad);
+  --sk-tone: var(--sk-bad);
 }
 .sk-alert--rich[data-type='warning'] {
-  --sk-ink: var(--sk-warning);
+  --sk-tone: var(--sk-warning);
 }
 .sk-alert--rich[data-type='info'] {
-  --sk-ink: var(--sk-info);
+  --sk-tone: var(--sk-info);
 }
-/* red text needs more contrast than red lines on dark */
-.sk-alert--rich[data-type='error'] > div {
-  color: var(--sk-bad-text);
+@media (forced-colors: none) {
+  .sk-card.sk-alert--rich::after {
+    background: var(--sk-tone, var(--sk-ink));
+  }
+}
+.sk-alert--rich .sk-alert__icon {
+  color: var(--sk-tone, inherit);
 }

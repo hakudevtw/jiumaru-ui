@@ -29,6 +29,7 @@
     /* titles only; unset, they take --sk-font. Faces that draw small are scaled up. */
     --sk-font-heading: 'ChenYuluoyan', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
     --sk-heading-scale: 1.3;
+    --sk-heading-weight: bold;
     --sk-letter-spacing: 0.05em;
     /* Sizes. The drawings stretch to fit, so large changes distort the line a little. */
     --sk-control-height-sm: 39.6px;
@@ -63,6 +64,7 @@
     --sk-font: 'LXGW WenKai Mono TC', 'Kaiti TC', 'BiauKai', serif;
     --sk-font-heading: 'ChenYuluoyan', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
     --sk-heading-scale: 1.3;
+    --sk-heading-weight: bold;
     --sk-letter-spacing: 0.05em;
   }
   /* Chinese inside an English page falls through to the second face */
@@ -71,6 +73,7 @@
     --sk-font: 'Shantell Sans', 'LXGW WenKai Mono TC', cursive;
     --sk-font-heading: initial;
     --sk-heading-scale: 1;
+    --sk-heading-weight: bold;
     --sk-letter-spacing: normal;
   }
   :root:where([lang|='ja']),
@@ -78,6 +81,8 @@
     --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
     --sk-font-heading: 'Yusei Magic', 'Klee One', serif;
     --sk-heading-scale: 1;
+    /* Yusei Magic has one weight, already heavy: a faked bold would smear it */
+    --sk-heading-weight: 400;
     --sk-letter-spacing: 0.02em;
   }
   :root:where([lang|='ko']),
@@ -85,6 +90,7 @@
     --sk-font: 'Gowun Dodum', sans-serif;
     --sk-font-heading: 'Gamja Flower', 'Gowun Dodum', cursive;
     --sk-heading-scale: 1.15;
+    --sk-heading-weight: bold;
     --sk-letter-spacing: normal;
   }
 }

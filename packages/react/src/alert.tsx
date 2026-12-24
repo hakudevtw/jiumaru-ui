@@ -16,7 +16,7 @@ export type AlertProps = ComponentProps<'div'> & {
   type?: keyof typeof ICONS;
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
-  /** Colours the frame and text by `type`. */
+  /** Colours the frame and icon by `type`. */
   rich?: boolean;
 };
 

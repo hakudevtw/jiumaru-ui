@@ -8,7 +8,7 @@ export async function GET() {
   const sections = await Promise.all(COMPONENTS.map(({ slug }) => componentMarkdown(slug)));
   const intro = `# jiumaru-ui
 
-Hand-drawn React components built on Base UI. Not released: all rights reserved, no commercial use.
+Hand-drawn React components built on Base UI. Not released. Free for noncommercial use with credit; no commercial use.
 
 - Import components from @jiumaru-ui/react and icons from @jiumaru-ui/icons (also /thin and /thick).
 - CSS comes with each component; there are no stylesheets to import. Only the components you use are bundled.
