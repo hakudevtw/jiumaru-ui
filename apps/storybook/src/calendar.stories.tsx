@@ -45,7 +45,7 @@ export const Default: Story = {
     await userEvent.click(day);
     const cell = day.closest('td')!;
     await expect(cell).toHaveAttribute('aria-selected', 'true');
-    await expect(getComputedStyle(cell, '::before').maskImage).toContain('url(');
+    await expect(getComputedStyle(cell, '::after').maskImage).toContain('url(');
     // the focus moves by day, and into the next month
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('button', { name: /1月13日/ })).toHaveFocus();
@@ -63,5 +63,13 @@ export const Dates: Story = {
     const part = (day: number) =>
       canvas.getByRole('button', { name: new RegExp(`1月${day}日`) }).closest('td')!.dataset.range;
     await expect([13, 14, 18, 19].map(part)).toEqual(['start', 'middle', 'end', undefined]);
+    // the 16th ends a week in the middle of the range: the capsule stays open there
+    const line = (day: number) =>
+      getComputedStyle(
+        canvas.getByRole('button', { name: new RegExp(`1月${day}日`) }).closest('td')!,
+        '::after',
+      ).maskImage;
+    await expect(line(16)).toBe(line(14));
+    await expect(new Set([13, 16, 18].map(line)).size).toBe(3);
   },
 };

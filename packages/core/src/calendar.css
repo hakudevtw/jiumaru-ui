@@ -1,5 +1,5 @@
 /*
- * Framework-free. Needs selected.css and avatar.css (for the circle round today) and focus.css. DOM:
+ * Framework-free. Needs button.css (the arrows) and focus.css. DOM:
  *   div.sk-calendar > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
  *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
  *       > td.sk-calendar__day[data-selected][data-today][data-outside][data-weekend]
@@ -94,7 +94,7 @@
   padding: 0;
   text-align: center;
 }
-/* Saturday is blue and Sunday red, but black on the highlighter, where neither is easy to read */
+/* Saturday is blue and Sunday red, but black once picked, as neither is dark enough on the grey */
 .sk-calendar :is(.sk-calendar__day:not([data-selected]), span)[data-weekend='saturday'] {
   color: var(--sk-info-text);
 }
@@ -122,56 +122,84 @@
 .sk-calendar__button.sk-framed:focus-visible {
   z-index: 1;
 }
-/* the highlighter: grey under the pointer, yellow on what is picked */
+/* a picked day is circled on grey; under the pointer there is only a paler grey */
 .sk-calendar__day::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 5px 2px;
+  inset: 3px;
+  border-radius: 16px;
   pointer-events: none;
-  background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
-  opacity: 0;
+}
+.sk-calendar__day::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
 }
 @media (hover: hover) {
   .sk-calendar__day:not([data-disabled], [data-selected]):has(button:hover)::before {
-    opacity: 0.08;
+    background: color-mix(in oklab, var(--sk-ink) 8%, transparent);
   }
 }
 .sk-calendar__day[data-selected]::before {
-  background: var(--sk-highlight);
-  opacity: var(--sk-highlight-opacity);
+  background: var(--sk-fill);
 }
-/* a range is one stroke per week: each day shows its own part of the same drawing */
+.sk-calendar__day[data-selected]::after {
+  background: var(--sk-ink);
+  mask: var(--sk-calendar-one) 0 0 / 100% 100% no-repeat;
+}
+/* A range is one capsule. It closes at its first and last day only: where a week ends in between,
+   it is left open, and goes on open in the next. */
 .sk-calendar__day[data-range]::before {
-  right: 0;
-  left: 0;
-  mask: linear-gradient(#000 0 0);
+  inset: 3px 0;
+  border-radius: 0;
 }
-.sk-calendar__day[data-range='start']::before,
-.sk-calendar__day[data-range]:first-child::before {
+.sk-calendar__day[data-range='start']::before {
   left: 3px;
-  mask: var(--sk-selected) left / 300% 100% no-repeat;
+  border-radius: 16px 0 0 16px;
 }
-.sk-calendar__day[data-range='end']::before,
-.sk-calendar__day[data-range]:last-child::before {
+.sk-calendar__day[data-range='end']::before {
   right: 3px;
-  mask: var(--sk-selected) right / 300% 100% no-repeat;
+  border-radius: 0 16px 16px 0;
 }
-.sk-calendar__day[data-range='start']:last-child::before,
-.sk-calendar__day[data-range='end']:first-child::before {
-  right: 3px;
-  left: 3px;
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+.sk-calendar__day[data-range='start']::after {
+  mask-image: var(--sk-calendar-l);
 }
-/* today is circled */
-.sk-calendar__day[data-today]::after {
+.sk-calendar__day[data-range='end']::after {
+  mask-image: var(--sk-calendar-r);
+}
+/* each column shows its own part of a line four days long */
+.sk-calendar__day[data-range='middle']::after {
+  mask-image: var(--sk-calendar-m);
+  mask-size: 400% 100%;
+}
+.sk-calendar__day[data-range='middle']:nth-child(4n + 2)::after {
+  mask-position-x: calc(100% / 3);
+}
+.sk-calendar__day[data-range='middle']:nth-child(4n + 3)::after {
+  mask-position-x: calc(200% / 3);
+}
+.sk-calendar__day[data-range='middle']:nth-child(4n)::after {
+  mask-position-x: 100%;
+}
+/* today is underlined, in the color of the number */
+.sk-calendar__day[data-today] > button {
+  font-weight: 700;
+  /* the bold of these faces is barely bolder at this size */
+  -webkit-text-stroke: 0.4px;
+}
+.sk-calendar__day[data-today] > button::before {
   content: '';
   position: absolute;
-  inset: 1px;
+  bottom: 3px;
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 8px;
   pointer-events: none;
-  background: var(--sk-ink);
-  mask: var(--sk-avatar-line1) center / 100% 100% no-repeat;
+  background: currentColor;
+  mask: var(--sk-calendar-today) 0 0 / 100% 100% no-repeat;
 }
 .sk-calendar__day[data-outside] {
   opacity: 0.4;
@@ -194,7 +222,10 @@
     outline: 2px solid Highlight;
     outline-offset: -3px;
   }
-  .sk-calendar__day[data-today]::after {
+  .sk-calendar__day[data-selected]::after {
+    content: none;
+  }
+  .sk-calendar__day[data-today] > button::before {
     background: CanvasText;
   }
 }

@@ -401,6 +401,26 @@ emit(
   [],
 );
 emit('select', [], []);
+// the capsule round a range: its first day, four middle ones that follow the column, its last day
+const range = read('calendar-1-range');
+const calendarDay = 38 * range.unitsPerPx;
+emit(
+  'calendar',
+  [
+    ...art({ 'calendar-one': ['calendar-1-one'], 'calendar-today': ['calendar-1-today'] }),
+    ...Object.entries({ l: [0, 1], m: [1, 4], r: [5, 1] }).map(
+      ([k, box]) =>
+        `--sk-calendar-${k}:${uri(
+          toSvg(
+            range,
+            undefined,
+            box.map((n) => n * calendarDay),
+          ),
+        )};`,
+    ),
+  ],
+  [],
+);
 // shared by the menu's checkbox and radio items and by select
 emit('dropdown-menu', art({ 'menu-tick': ['checkbox-1-checked-rough-1'] }), []);
 
@@ -455,7 +475,6 @@ for (const name of [
   'navigation-menu',
   'menubar',
   'toolbar',
-  'calendar',
   'date-picker',
   'data-table',
   'carousel',
