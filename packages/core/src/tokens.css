@@ -76,8 +76,8 @@
   :root:where([lang|='ja']),
   :where([lang|='ja']) {
     --sk-font: 'Klee One', 'LXGW WenKai Mono TC', serif;
-    --sk-font-heading: 'HuiFont', 'Klee One', serif;
-    --sk-heading-scale: 1.05;
+    --sk-font-heading: 'Yusei Magic', 'Klee One', serif;
+    --sk-heading-scale: 1;
     --sk-letter-spacing: 0.02em;
   }
   :root:where([lang|='ko']),

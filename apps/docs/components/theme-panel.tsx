@@ -117,13 +117,7 @@ const HEADING: Partial<Record<Lang, { google?: string; face?: string }>> = {
   src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
 }`,
   },
-  ja: {
-    face: `@font-face {
-  font-family: 'HuiFont';
-  font-display: swap;
-  src: url('https://cdn.jsdelivr.net/npm/@fontpkg/hui-font@2.9.0/HuiFont.ttf');
-}`,
-  },
+  ja: { google: 'Yusei+Magic' },
   ko: { google: 'Gamja+Flower' },
 };
 // the face tokens.css gives each language

@@ -171,7 +171,7 @@ const zh = {
     '用 `font-display: swap`，字型到之前先用系統字顯示',
     'Google Fonts 會把中日韓字型切成很多小塊，瀏覽器只下載頁面用到的部分',
     '自己放字型檔時，授權允許才做子集',
-    '文件站的兩款標題字是整個檔案載入：辰宇落雁體約 5.4 MB，ふい字約 2.2 MB（壓縮後的下載量）',
+    '文件站的中文標題字辰宇落雁體整個檔案約 5.4 MB（壓縮後的下載量），所以切成只含標題用到的字',
   ],
 };
 
@@ -250,7 +250,7 @@ const en: typeof zh = {
     'Use `font-display: swap` so text shows before the font arrives',
     'Google Fonts cuts CJK fonts into small slices and the browser downloads only what the page needs',
     'When hosting a font file yourself, subset it only if its license allows',
-    'The two heading fonts on this site load as whole files: ChenYuluoyan about 5.4 MB and HuiFont about 2.2 MB (compressed download)',
+    'The whole file of this site’s Chinese heading font, ChenYuluoyan, is about 5.4 MB (compressed download), so it is cut down to the characters the headings use',
   ],
 };
 
@@ -328,7 +328,7 @@ const ja: typeof zh = {
     '`font-display: swap` で、届くまではシステムフォントを表示する',
     'Google Fonts は日中韓のフォントを細かく分割していて、必要な部分だけがダウンロードされる',
     'フォントファイルを自分で置く場合、サブセット化はライセンスが許すときだけ',
-    'このサイトの見出しフォント二つはファイル全体を読み込みます：辰宇落雁体は約 5.4 MB、ふい字は約 2.2 MB（圧縮後）',
+    'このサイトの中国語の見出しフォント、辰宇落雁体は全体で約 5.4 MB（圧縮後）あるため、見出しに使う文字だけに絞っています',
   ],
 };
 
@@ -407,7 +407,7 @@ const ko: typeof zh = {
     '`font-display: swap`으로 글꼴이 오기 전에는 시스템 글꼴 표시',
     'Google Fonts는 한중일 글꼴을 작게 나눠 두어 페이지에 필요한 부분만 내려받음',
     '글꼴 파일을 직접 제공할 때는 라이선스가 허용할 때만 서브셋 만들기',
-    '이 사이트의 제목 글꼴 두 가지는 파일 전체를 불러옵니다: ChenYuluoyan 약 5.4 MB, HuiFont 약 2.2 MB (압축 전송량)',
+    '이 사이트의 중국어 제목 글꼴 ChenYuluoyan은 전체 파일이 약 5.4 MB(압축 전송량)라서 제목에 쓰는 글자만 남겼습니다',
   ],
 };
 

@@ -4,7 +4,7 @@ import type { Lang } from './i18n';
 const FAMILIES: Record<Lang, string[]> = {
   'zh-Hant': ['LXGW+WenKai+Mono+TC:wght@400;700', 'LXGW+WenKai+TC:wght@400;700'],
   en: [],
-  ja: ['Klee+One:wght@400;600'],
+  ja: ['Klee+One:wght@400;600', 'Yusei+Magic'],
   ko: ['Gowun+Dodum', 'Gamja+Flower'],
 };
 
