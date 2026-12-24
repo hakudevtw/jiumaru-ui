@@ -42,18 +42,19 @@ body {
 }
 h1,
 h2,
-.site-header__brand {
+.site-header__brand,
+.magic {
   font-family: var(--docs-title);
 }
 /* the Chinese and Korean title faces draw small */
-:is(h1, h2, .site-header__brand):lang(zh):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand, .magic):lang(zh):not([class*='sk-']) {
   font-size-adjust: 0.59;
 }
-:is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand, .magic):lang(ko):not([class*='sk-']) {
   font-size-adjust: 0.42;
 }
 /* Yusei Magic has one weight, already heavy; a faked bold would smear it */
-:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand, .magic):lang(ja):not([class*='sk-']) {
   font-weight: 400;
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
@@ -2035,4 +2036,290 @@ strong code {
   display: flex;
   gap: 16px;
   margin-block: 8px;
+}
+
+/* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
+.magic {
+  --wand-at: 0.55s;
+  --words-at: 0.95s;
+  --magic-yellow: var(--sk-highlight-opacity);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* no words on this yellow, so on dark it may shine more than the highlighter */
+.dark .magic {
+  --magic-yellow: 0.85;
+}
+.magic--on {
+  visibility: visible;
+  pointer-events: auto;
+}
+/* the page is there already, and can be used */
+.magic--leaving {
+  pointer-events: none;
+}
+.magic__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* the site's own background, spreading from the button that was pressed */
+.magic__paper {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-bg);
+  animation: magic-spread 0.6s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+.magic--leaving .magic__paper {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+@keyframes magic-spread {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(var(--reach) at var(--x) var(--y));
+  }
+}
+.magic__star,
+.magic__burst,
+.magic__chime {
+  position: absolute;
+  line-height: 0;
+}
+.magic__star {
+  translate: -50% -50%;
+  rotate: var(--turn);
+  transition:
+    translate 0.55s cubic-bezier(0.5, 0, 0.8, 0.4),
+    rotate 0.55s ease-in,
+    opacity 0.3s 0.2s ease-in;
+}
+.magic--leaving .magic__star {
+  translate: calc(-50% + var(--off-x)) calc(-50% + var(--off-y));
+  rotate: calc(var(--turn) + 120deg);
+  opacity: 0;
+}
+/* slow on purpose: nothing here may flash */
+.magic__star > span {
+  display: block;
+  animation:
+    magic-pop 0.45s var(--wait) backwards,
+    magic-twinkle 1.5s calc(var(--wait) + 0.45s) ease-in-out infinite;
+}
+@keyframes magic-pop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
+    animation-timing-function: ease-out;
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25) rotate(10deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes magic-twinkle {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+}
+.magic__yellow {
+  position: absolute;
+  inset: 0;
+  width: 1em;
+  height: 1em;
+  fill: var(--sk-highlight);
+  opacity: var(--magic-yellow);
+}
+.magic__burst {
+  top: var(--y);
+  left: var(--x);
+  font-size: 24px;
+  animation: magic-burst 0.75s cubic-bezier(0.1, 0.7, 0.3, 1) both;
+}
+@keyframes magic-burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--to-x)), calc(-50% + var(--to-y))) rotate(140deg);
+  }
+}
+.magic__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  transition:
+    opacity 0.25s ease-out,
+    scale 0.25s ease-out;
+}
+.magic--leaving .magic__stage {
+  opacity: 0;
+  scale: 1.06;
+}
+.magic__mascot {
+  position: relative;
+  width: min(300px, 56vw, 36dvh);
+  animation: magic-hop 0.5s 0.3s backwards;
+}
+@keyframes magic-hop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.8);
+    animation-timing-function: ease-out;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.03);
+    animation-timing-function: ease-in-out;
+  }
+}
+/* all of it, feet too, also where the home page shows it down to the belly */
+.magic .hero__mascot::before {
+  inset: 0;
+  mask: url('/mascot-body.svg') center / contain no-repeat;
+  clip-path: none;
+}
+/* it talks while the words are coming */
+.magic .mascot__mouth {
+  animation: magic-mouth 0.3s var(--words-at) 3 both;
+}
+.magic .mascot__upper {
+  animation: magic-upper 0.3s var(--words-at) 3;
+}
+.magic .mascot__lower {
+  animation: magic-lower 0.3s var(--words-at) 3;
+}
+.magic .mascot__brows {
+  animation: magic-brows 0.9s var(--words-at) ease-out;
+}
+@keyframes magic-mouth {
+  from,
+  to {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+@keyframes magic-upper {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes magic-lower {
+  50% {
+    transform: translateY(22px);
+  }
+}
+@keyframes magic-brows {
+  15%,
+  85% {
+    transform: translateY(-30px);
+  }
+}
+/* as wide as makes its line as heavy as the mascot's */
+.magic__wand {
+  position: absolute;
+  top: 24%;
+  left: 82%;
+  width: 34%;
+  rotate: 22deg;
+  transform-origin: 50% 95%;
+  animation: magic-wave 0.75s var(--wand-at) ease-in-out;
+}
+.magic__wand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.magic__wand-paper {
+  fill: var(--sk-bg);
+}
+.magic__wand-star {
+  fill: var(--sk-highlight);
+  opacity: var(--magic-yellow);
+}
+@keyframes magic-wave {
+  30% {
+    transform: rotate(-38deg);
+  }
+  65% {
+    transform: rotate(16deg);
+  }
+}
+.magic__chime {
+  font-size: 22px;
+}
+.magic__chime > span {
+  display: block;
+  animation: magic-chime 0.7s calc(var(--wand-at) + 0.35s + var(--i) * 0.09s) both;
+}
+@keyframes magic-chime {
+  from {
+    opacity: 0;
+    transform: scale(0);
+    animation-timing-function: ease-out;
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  to {
+    opacity: 0;
+    transform: translate(14px, -18px) scale(0.7);
+  }
+}
+.magic__words {
+  margin: 0;
+  font-size: clamp(24px, 4.4vw, 46px);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+.magic__words > span {
+  display: block;
+}
+.magic__word {
+  display: inline-block;
+  white-space: pre;
+}
+.magic__word > span {
+  display: inline-block;
+  animation: magic-letter 0.3s calc(var(--words-at) + var(--i) * var(--beat, 0.04s)) backwards;
+}
+/* more letters in the same time */
+.magic:not(:lang(zh), :lang(ja), :lang(ko)) {
+  --beat: 0.018s;
+}
+@keyframes magic-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) scale(0.6);
+    animation-timing-function: ease-out;
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-0.12em) scale(1.08);
+  }
 }
