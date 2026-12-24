@@ -1,7 +1,6 @@
 'use client';
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/separator.css';
-import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/sidebar.css';
 import '@jiumaru-ui/core/focus.css';
 import { mergeProps } from '@base-ui/react/merge-props';
