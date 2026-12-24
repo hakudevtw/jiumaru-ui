@@ -33,6 +33,14 @@ type Story = StoryObj;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('grid')).toHaveAccessibleName('2027年1月');
+    // the 2nd is a Saturday and the 3rd a Sunday; the names above them match
+    const color = (el: Element) => getComputedStyle(el).color;
+    const [sat, sun, mon] = [2, 3, 4].map((d) =>
+      color(canvas.getByRole('button', { name: new RegExp(`1月${d}日`) })),
+    );
+    await expect(new Set([sat, sun, mon]).size).toBe(3);
+    await expect(color(canvas.getByText('六'))).toBe(sat);
+    await expect(color(canvas.getByText('日'))).toBe(sun);
     const day = canvas.getByRole('button', { name: /2027年1月12日/ });
     await userEvent.click(day);
     const cell = day.closest('td')!;

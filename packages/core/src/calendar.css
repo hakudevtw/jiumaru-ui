@@ -2,7 +2,8 @@
  * Framework-free. Needs selected.css and avatar.css (for the circle round today) and focus.css. DOM:
  *   div.sk-calendar > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
  *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
- *       > td.sk-calendar__day[data-selected][data-today][data-outside] > button.sk-calendar__button.sk-framed
+ *       > td.sk-calendar__day[data-selected][data-today][data-outside][data-weekend]
+ *         > button.sk-calendar__button.sk-framed
  */
 .sk-calendar {
   width: fit-content;
@@ -92,6 +93,16 @@
   height: 38px;
   padding: 0;
   text-align: center;
+}
+/* Saturday is blue and Sunday red, but black on the highlighter, where neither is easy to read */
+.sk-calendar :is(.sk-calendar__day:not([data-selected]), span)[data-weekend='saturday'] {
+  color: var(--sk-info-text);
+}
+.sk-calendar :is(.sk-calendar__day:not([data-selected]), span)[data-weekend='sunday'] {
+  color: var(--sk-bad-text);
+}
+.sk-calendar__weekday:has([data-weekend]) {
+  opacity: 1;
 }
 .sk-calendar__button {
   position: relative;
