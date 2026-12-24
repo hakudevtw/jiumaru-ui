@@ -1607,7 +1607,8 @@ strong code {
 .playground__controls {
   display: grid;
   grid-template-columns: max-content 1fr;
-  align-items: center;
+  /* a name stays beside the first row when its choices wrap */
+  align-items: start;
   gap: 14px 20px;
   padding: 16px 20px;
   border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
@@ -1618,6 +1619,8 @@ strong code {
 }
 .playground__control > code {
   justify-self: start;
+  /* centred on a 40px button */
+  margin-top: 8px;
   padding: 2px 8px;
   border-radius: 5px;
   background: color-mix(in srgb, var(--sk-ink) 7%, transparent);
@@ -1631,6 +1634,10 @@ strong code {
 .playground__control > :not(code) {
   justify-self: start;
   flex-wrap: wrap;
+}
+/* a switch is shorter than a button: same row centre */
+.playground__control > [role='switch'] {
+  margin-top: 7px;
 }
 @media (max-width: 520px) {
   /* names above their controls, so the buttons get the whole width */

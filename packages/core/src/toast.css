@@ -116,17 +116,26 @@
   width: 24px;
   height: 24px;
 }
+/* only the frame and icon take the colour: coloured text is too faint in light mode */
 .sk-toast--rich[data-type='success'] {
-  --sk-ink: var(--sk-success);
+  --sk-tone: var(--sk-success);
 }
 .sk-toast--rich[data-type='error'] {
-  --sk-ink: var(--sk-bad);
+  --sk-tone: var(--sk-bad);
 }
 .sk-toast--rich[data-type='warning'] {
-  --sk-ink: var(--sk-warning);
+  --sk-tone: var(--sk-warning);
 }
 .sk-toast--rich[data-type='info'] {
-  --sk-ink: var(--sk-info);
+  --sk-tone: var(--sk-info);
+}
+@media (forced-colors: none) {
+  .sk-card.sk-toast--rich::after {
+    background: var(--sk-tone, var(--sk-ink));
+  }
+}
+.sk-toast--rich .sk-toast__icon {
+  color: var(--sk-tone, inherit);
 }
 .sk-toast-viewport > .sk-card.sk-toast[data-starting-style],
 .sk-toast-viewport > .sk-card.sk-toast[data-ending-style] {
