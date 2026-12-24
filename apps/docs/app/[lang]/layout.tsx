@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import '../globals.css';
 import '../title-font.css';
 import { notFound } from 'next/navigation';
@@ -9,10 +10,18 @@ import { SITE_URL } from '../../lib/site';
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
 export const dynamicParams = false;
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' },
-};
+const LOCALES = { 'zh-Hant': 'zh_TW', en: 'en_US', ja: 'ja_JP', ko: 'ko_KR' };
+
+export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' },
+    // here, beside opengraph-image.png: a page that sets openGraph itself loses the image
+    openGraph: { type: 'website', siteName: 'JIUMARU UI', locale: LOCALES[lang] },
+  };
+}
 
 // the same choice as site-header.tsx, made before the first paint so a dark page never flashes white
 const THEME = `try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){}`;

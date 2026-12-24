@@ -2,6 +2,14 @@
   "name": "@jiumaru-ui/core",
   "version": "0.1.0",
   "description": "Framework-free CSS for JIUMARU UI, a hand-drawn UI library",
+  "keywords": [
+    "css",
+    "design-system",
+    "doodle",
+    "hand-drawn",
+    "sketch",
+    "ui"
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",

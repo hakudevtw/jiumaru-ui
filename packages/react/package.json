@@ -2,6 +2,17 @@
   "name": "@jiumaru-ui/react",
   "version": "0.1.0",
   "description": "Hand-drawn React components on Base UI",
+  "keywords": [
+    "base-ui",
+    "component-library",
+    "doodle",
+    "hand-drawn",
+    "react",
+    "react-components",
+    "sketch",
+    "ui",
+    "ui-kit"
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "files": [
     "dist",
