@@ -205,20 +205,20 @@ const OUTPUT = {
 };
 const GROUPS = ['rough', 'fonts', 'colors'];
 const RESET = {
-  'zh-Hant': ['要重設主題嗎？', '改過的顏色、字型和粗糙度都會回到預設', '取消'],
-  en: ['Reset the theme?', 'Your colours, fonts and roughness go back to the defaults', 'Cancel'],
-  ja: [
-    'テーマをリセットしますか？',
-    '変更した色、フォント、ラフさがすべて初期設定に戻ります',
-    'キャンセル',
+  'zh-Hant': ['要全部重設嗎？', '粗糙度、語言、字型和顏色都會回到預設', '取消'],
+  en: [
+    'Reset everything?',
+    'Roughness, languages, fonts and colours go back to the defaults',
+    'Cancel',
   ],
-  ko: ['테마를 초기화할까요?', '바꾼 색상, 글꼴, 거칠기가 모두 기본값으로 돌아갑니다', '취소'],
+  ja: ['すべてリセットしますか？', 'ラフさ、言語、フォント、色が初期設定に戻ります', 'キャンセル'],
+  ko: ['모두 초기화할까요?', '거칠기, 언어, 글꼴, 색상이 기본값으로 돌아갑니다', '취소'],
 };
 const TEXT = {
-  'zh-Hant': ['顏色', '粗糙度', '重設', '預覽'],
-  en: ['Colours', 'Roughness', 'Reset', 'Preview'],
-  ja: ['色', 'ラフさ', 'リセット', 'プレビュー'],
-  ko: ['색상', '거칠기', '초기화', '미리보기'],
+  'zh-Hant': ['顏色', '粗糙度', '全部重設', '預覽'],
+  en: ['Colours', 'Roughness', 'Reset all', 'Preview'],
+  ja: ['色', 'ラフさ', 'すべてリセット', 'プレビュー'],
+  ko: ['색상', '거칠기', '모두 초기화', '미리보기'],
 };
 
 const COPY_FAILED = {
