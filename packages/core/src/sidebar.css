@@ -2,7 +2,8 @@
  * Needs separator.css and focus.css. Opening and closing is `data-state` on the aside:
  * open, icons or none. DOM:
  *   div.sk-sidebar-layout > aside.sk-sidebar[data-state] > div.sk-sidebar__inner
- *     > div.sk-sidebar__header + div.sk-sidebar__list > div.sk-sidebar__group
+ *     > div.sk-sidebar__header > div.sk-sidebar__title + button.sk-sidebar__trigger
+ *     + div.sk-sidebar__list > div.sk-sidebar__group
  *       > div.sk-sidebar__label + ul.sk-sidebar__menu > li > a.sk-sidebar__item.sk-framed[aria-current]
  *   + div.sk-sidebar-inset
  */
@@ -71,6 +72,35 @@
 .sk-sidebar__footer {
   flex: none;
   white-space: nowrap;
+}
+.sk-sidebar__header:has(> .sk-sidebar__trigger) {
+  display: flex;
+  align-items: center;
+}
+.sk-sidebar__header > .sk-sidebar__title {
+  min-width: 0;
+}
+/* at the far end of the header; shrunk to icons, it stands alone above them */
+.sk-btn.sk-sidebar__trigger {
+  height: 36px;
+  padding: 0 7px;
+}
+.sk-btn.sk-sidebar__trigger svg {
+  width: 20px;
+  height: 20px;
+}
+.sk-sidebar__header > .sk-sidebar__trigger {
+  flex: none;
+  margin-inline-start: auto;
+}
+.sk-sidebar[data-state='icons'] .sk-sidebar__title:has(+ .sk-sidebar__trigger),
+.sk-sidebar-sheet .sk-sidebar__trigger {
+  display: none;
+}
+@media (min-width: 761px) {
+  .sk-sidebar:not([data-state='none']) ~ .sk-sidebar-inset .sk-sidebar__trigger--spare {
+    display: none;
+  }
 }
 .sk-sidebar__group + .sk-sidebar__group {
   margin-top: 16px;

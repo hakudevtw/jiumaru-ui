@@ -17,7 +17,12 @@ export default function Example() {
       <Sidebar
         label="주 메뉴"
         closeLabel="닫기"
-        header={<SidebarTitle icon={<HouseIcon />}>주말 장터</SidebarTitle>}
+        header={
+          <>
+            <SidebarTitle icon={<HouseIcon />}>주말 장터</SidebarTitle>
+            <SidebarTrigger aria-label="사이드바 열기/닫기" />
+          </>
+        }
         footer={
           <SidebarGroup>
             <SidebarItem href="#sidebar" icon={<SettingsIcon />}>
@@ -39,7 +44,7 @@ export default function Example() {
         </SidebarGroup>
       </Sidebar>
       <SidebarInset>
-        <SidebarTrigger aria-label="사이드바 열기/닫기" />
+        <SidebarTrigger spare aria-label="사이드바 열기/닫기" />
       </SidebarInset>
     </SidebarProvider>
   );

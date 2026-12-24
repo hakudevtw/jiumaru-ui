@@ -17,7 +17,12 @@ export default function Example() {
       <Sidebar
         label="メインメニュー"
         closeLabel="閉じる"
-        header={<SidebarTitle icon={<HouseIcon />}>週末マーケット</SidebarTitle>}
+        header={
+          <>
+            <SidebarTitle icon={<HouseIcon />}>週末マーケット</SidebarTitle>
+            <SidebarTrigger aria-label="サイドバーの開閉" />
+          </>
+        }
         footer={
           <SidebarGroup>
             <SidebarItem href="#sidebar" icon={<SettingsIcon />}>
@@ -39,7 +44,7 @@ export default function Example() {
         </SidebarGroup>
       </Sidebar>
       <SidebarInset>
-        <SidebarTrigger aria-label="サイドバーの開閉" />
+        <SidebarTrigger spare aria-label="サイドバーの開閉" />
       </SidebarInset>
     </SidebarProvider>
   );

@@ -5,6 +5,7 @@ import {
   SidebarInset,
   SidebarItem,
   SidebarProvider,
+  SidebarTitle,
   SidebarTrigger,
 } from '@jiumaru-ui/react';
 import type { CSSProperties } from 'react';
@@ -15,7 +16,16 @@ export default function Example() {
       defaultOpen={false}
       style={{ width: '100%', '--sk-sidebar-height': '240px' } as CSSProperties}
     >
-      <Sidebar collapsed="none" label="Chapters">
+      <Sidebar
+        collapsed="none"
+        label="Chapters"
+        header={
+          <>
+            <SidebarTitle>Drawing</SidebarTitle>
+            <SidebarTrigger />
+          </>
+        }
+      >
         <SidebarGroup label="Chapters">
           <SidebarItem href="#hidden" isActive>
             Paper
@@ -25,7 +35,7 @@ export default function Example() {
         </SidebarGroup>
       </Sidebar>
       <SidebarInset>
-        <SidebarTrigger />
+        <SidebarTrigger spare />
       </SidebarInset>
     </SidebarProvider>
   );

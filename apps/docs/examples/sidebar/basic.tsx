@@ -17,7 +17,12 @@ export default function Example() {
       <Sidebar
         label="Main menu"
         closeLabel="Close"
-        header={<SidebarTitle icon={<HouseIcon />}>Weekend market</SidebarTitle>}
+        header={
+          <>
+            <SidebarTitle icon={<HouseIcon />}>Weekend market</SidebarTitle>
+            <SidebarTrigger aria-label="Toggle sidebar" />
+          </>
+        }
         footer={
           <SidebarGroup>
             <SidebarItem href="#sidebar" icon={<SettingsIcon />}>
@@ -39,7 +44,7 @@ export default function Example() {
         </SidebarGroup>
       </Sidebar>
       <SidebarInset>
-        <SidebarTrigger aria-label="Toggle sidebar" />
+        <SidebarTrigger spare aria-label="Toggle sidebar" />
       </SidebarInset>
     </SidebarProvider>
   );

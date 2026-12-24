@@ -9,7 +9,9 @@ import { PanelLeftIcon } from '@jiumaru-ui/icons';
 import {
   createContext,
   useContext,
+  useEffect,
   useId,
+  useRef,
   useState,
   useSyncExternalStore,
   type ComponentProps,
@@ -162,18 +164,49 @@ export function SidebarTitle({
   );
 }
 
-export function SidebarTrigger({ onClick, children, ...props }: ButtonProps) {
+export type SidebarTriggerProps = ButtonProps & {
+  /**
+   * For a second button, on the page beside a sidebar that has one in its header. It shows only
+   * while that one is out of reach: on a phone, and when the sidebar has gone away.
+   */
+  spare?: boolean;
+};
+
+/** Opens and closes the sidebar. Put it in the header, after the title. */
+export function SidebarTrigger({
+  spare,
+  onClick,
+  className,
+  children,
+  ...props
+}: SidebarTriggerProps) {
   const { id, open, mobile, mobileOpen, toggle } = useSidebar();
+  const button = useRef<HTMLButtonElement>(null);
+  const pressed = useRef(false);
+  // the one just pressed can be gone now, so the focus goes on to the other
+  useEffect(() => {
+    if (!pressed.current) return;
+    pressed.current = false;
+    const reachable = (el: Element) => !el.closest('[inert]') && el.getClientRects().length > 0;
+    if (!button.current || reachable(button.current)) return;
+    const all = button.current
+      .closest('.sk-sidebar-layout')
+      ?.querySelectorAll<HTMLElement>('.sk-sidebar__trigger');
+    [...(all ?? [])].find(reachable)?.focus();
+  }, [open]);
   return (
     <Button
+      ref={button}
       variant="ghost"
       size="sm"
+      className={cx('sk-sidebar__trigger', spare && 'sk-sidebar__trigger--spare', className)}
       aria-label="Toggle sidebar"
       aria-expanded={mobile ? mobileOpen : open}
       aria-controls={mobile && !mobileOpen ? undefined : id}
       {...props}
       onClick={(event) => {
         onClick?.(event);
+        pressed.current = !mobile;
         toggle();
       }}
     >

@@ -254,5 +254,6 @@ export {
   type SidebarItemProps,
   type SidebarProps,
   type SidebarProviderProps,
+  type SidebarTriggerProps,
 } from './sidebar';
 export { ResizableHandle, ResizablePanel, ResizablePanelGroup } from './resizable';
