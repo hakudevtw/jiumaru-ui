@@ -704,4 +704,102 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '답이 필요하면 Dialog를 사용합니다',
     },
   },
+  calendar: {
+    use: {
+      'zh-Hant': '日期要直接攤開來選',
+      en: 'The days should be in view to pick from',
+      ja: '日付を並べて見せて選んでもらうとき',
+      ko: '날짜를 펼쳐 놓고 고르게 할 때',
+    },
+    avoid: {
+      'zh-Hant': '表單裡空間不多時用 Date Picker',
+      en: 'In a form with little room, use Date Picker',
+      ja: 'フォームで場所がないときは Date Picker',
+      ko: '폼에 자리가 부족하면 Date Picker를 사용합니다',
+    },
+  },
+  'date-picker': {
+    use: {
+      'zh-Hant': '在表單裡選一個日期',
+      en: 'One date in a form',
+      ja: 'フォームで日付を1つ選ぶとき',
+      ko: '폼에서 날짜 하나를 고를 때',
+    },
+    avoid: {
+      'zh-Hant': '生日這種很久以前的日期用 Input 打字比較快',
+      en: 'For a date long ago, such as a birthday, typing in an Input is faster',
+      ja: '誕生日のような昔の日付は Input の方が早いです',
+      ko: '생일처럼 오래된 날짜는 Input에 입력하는 편이 빠릅니다',
+    },
+  },
+  'data-table': {
+    use: {
+      'zh-Hant': '資料很多列，要自己找和整理',
+      en: 'Many rows to look through and sort',
+      ja: '行が多く、探したり並べ替えたりするとき',
+      ko: '행이 많아 찾고 정리해야 할 때',
+    },
+    avoid: {
+      'zh-Hant': '只是列出幾筆資料用 Table',
+      en: 'For a few rows to read, use Table',
+      ja: '数行を見せるだけなら Table',
+      ko: '몇 행만 보여 준다면 Table을 사용합니다',
+    },
+  },
+  carousel: {
+    use: {
+      'zh-Hant': '一組同類的圖片或卡片，不必全部看完',
+      en: 'A set of pictures or cards nobody has to see all of',
+      ja: '同じ種類の画像やカードで、全部見なくてもよいとき',
+      ko: '모두 볼 필요는 없는 같은 종류의 이미지나 카드',
+    },
+    avoid: {
+      'zh-Hant': '重要的內容不要藏在後面幾張',
+      en: 'Keep anything important off the later slides',
+      ja: '大事な内容を後ろのスライドに置かない',
+      ko: '중요한 내용은 뒤쪽 슬라이드에 두지 않습니다',
+    },
+  },
+  command: {
+    use: {
+      'zh-Hant': '功能和頁面很多，讓熟悉的人打字直接到',
+      en: 'Many pages and actions, for people who know what they want',
+      ja: '機能やページが多く、慣れた人が入力で直接移動するとき',
+      ko: '기능과 페이지가 많아 익숙한 사용자가 바로 찾아갈 때',
+    },
+    avoid: {
+      'zh-Hant': '不要是唯一的入口，選單裡也要找得到',
+      en: 'Never the only way in: keep the same things in a menu',
+      ja: '唯一の入口にせず、メニューにも置く',
+      ko: '유일한 입구로 쓰지 말고 메뉴에도 넣습니다',
+    },
+  },
+  sidebar: {
+    use: {
+      'zh-Hant': '頁面很多的後台或工具',
+      en: 'An app or back office with many pages',
+      ja: 'ページの多い管理画面やツール',
+      ko: '페이지가 많은 관리 화면이나 도구',
+    },
+    avoid: {
+      'zh-Hant': '頁面不多的網站用 Navigation Menu',
+      en: 'For a site with few pages, use Navigation Menu',
+      ja: 'ページが少ないサイトは Navigation Menu',
+      ko: '페이지가 적은 사이트에는 Navigation Menu를 사용합니다',
+    },
+  },
+  resizable: {
+    use: {
+      'zh-Hant': '兩塊內容並排，想看哪邊多一點由使用者決定',
+      en: 'Two things side by side, and the reader decides which gets more room',
+      ja: '並べた2つのどちらを広く見るか、使う人が決めるとき',
+      ko: '나란히 놓인 두 내용 중 어느 쪽을 넓게 볼지 사용자가 정할 때',
+    },
+    avoid: {
+      'zh-Hant': '手機上不好拖，改成上下排列',
+      en: 'Hard to drag on a phone: stack the parts instead',
+      ja: 'スマホではドラッグしにくいので縦に並べる',
+      ko: '휴대폰에서는 끌기 어려우니 위아래로 배치합니다',
+    },
+  },
 };

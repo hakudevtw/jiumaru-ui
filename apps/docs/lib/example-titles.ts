@@ -273,4 +273,70 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '`TableFooter`에 합계를 넣습니다',
       },
     },
+    days: {
+      title: {
+        'zh-Hant': '選一段日期',
+        en: 'A range of days',
+        ja: '期間を選ぶ',
+        ko: '기간 선택',
+      },
+    },
+    dropdown: {
+      title: {
+        'zh-Hant': '用選單換年月',
+        en: 'Choosing the year and month',
+        ja: '年と月をメニューで選ぶ',
+        ko: '연도와 월을 메뉴로 선택',
+      },
+      note: {
+        'zh-Hant': '生日這種要跳很多年的日期比較好選',
+        en: 'Easier for dates years away, such as a birthday',
+        ja: '誕生日など何年も離れた日付が選びやすくなります',
+        ko: '생일처럼 몇 년씩 떨어진 날짜를 고르기 쉽습니다',
+      },
+    },
+    cells: {
+      title: {
+        'zh-Hant': '自己決定格子內容',
+        en: 'Your own cells',
+        ja: 'セルの中身を決める',
+        ko: '셀 내용 바꾸기',
+      },
+      note: {
+        'zh-Hant': '`cell` 決定顯示什麼，排序和搜尋仍然看原本的值',
+        en: '`cell` changes what is shown; sorting and searching still use the value',
+        ja: '`cell` は表示だけを変え、並べ替えと検索は元の値を使います',
+        ko: '`cell`은 표시만 바꾸고, 정렬과 검색은 원래 값을 사용합니다',
+      },
+    },
+    several: {
+      title: {
+        'zh-Hant': '一次看好幾張',
+        en: 'Several at once',
+        ja: '一度に数枚見せる',
+        ko: '한 번에 여러 장',
+      },
+      note: {
+        'zh-Hant': '在 `CarouselItem` 設 `flexBasis`',
+        en: 'Set `flexBasis` on `CarouselItem`',
+        ja: '`CarouselItem` に `flexBasis` を指定します',
+        ko: '`CarouselItem`에 `flexBasis`를 지정합니다',
+      },
+    },
+    dialog: {
+      title: {
+        'zh-Hant': '放進視窗，用快捷鍵打開',
+        en: 'In a window, with a shortcut',
+        ja: 'ウィンドウに入れてショートカットで開く',
+        ko: '창에 넣고 단축키로 열기',
+      },
+    },
+    hidden: {
+      title: {
+        'zh-Hant': '整個收起來',
+        en: 'Closing all the way',
+        ja: '完全に閉じる',
+        ko: '완전히 접기',
+      },
+    },
   };

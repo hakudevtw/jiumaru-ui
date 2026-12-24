@@ -18,6 +18,19 @@ type P<C extends keyof typeof ui> = ComponentProps<
 >;
 
 const button = of<P<'Button'>>('Button');
+const calendar = of<P<'Calendar'>>('Calendar');
+const datePicker = of<P<'DatePicker'>>('DatePicker');
+const dataTable = of<P<'DataTable'>>('DataTable');
+const carousel = of<P<'Carousel'>>('Carousel');
+const carouselDots = of<P<'CarouselDots'>>('CarouselDots');
+const command = of<P<'Command'>>('Command');
+const commandDialog = of<P<'CommandDialog'>>('CommandDialog');
+const sidebar = of<P<'Sidebar'>>('Sidebar');
+const sidebarProvider = of<P<'SidebarProvider'>>('SidebarProvider');
+const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
+const panelGroup = of<P<'ResizablePanelGroup'>>('ResizablePanelGroup');
+const panel = of<P<'ResizablePanel'>>('ResizablePanel');
+const handle = of<P<'ResizableHandle'>>('ResizableHandle');
 const badge = of<P<'Badge'>>('Badge');
 const input = of<P<'Input'>>('Input');
 const textarea = of<P<'Textarea'>>('Textarea');
@@ -351,6 +364,72 @@ export const PROPS: Record<string, Prop[]> = {
     toaster('closeLabel', 'string', "'Close'"),
     toaster('rough', ROUGH),
   ],
+  calendar: [
+    calendar('mode', "'single' | 'multiple' | 'range'"),
+    calendar('locale', 'string', "'en-US'"),
+    calendar('numberOfMonths', 'number', '1'),
+    calendar('captionLayout', "'label' | 'dropdown'", "'label'"),
+    calendar('previousLabel', 'string', "'Previous month'"),
+    calendar('nextLabel', 'string', "'Next month'"),
+  ],
+  'date-picker': [
+    datePicker('value', 'Date | null'),
+    datePicker('defaultValue', 'Date | null'),
+    datePicker('onValueChange', '(date) => void'),
+    datePicker('placeholder', 'string', "'Pick a date'"),
+    datePicker('locale', 'string', "'en-US'"),
+    datePicker('disabledDays', 'Date | { before } | { after } | …'),
+    datePicker('previousLabel', 'string', "'Previous month'"),
+    datePicker('nextLabel', 'string', "'Next month'"),
+    datePicker('rough', ROUGH),
+  ],
+  'data-table': [
+    dataTable('columns', 'DataTableColumn[]'),
+    dataTable('data', 'Row[]'),
+    dataTable('rowKey', '(row) => string'),
+    dataTable('searchable', 'boolean', 'false'),
+    dataTable('selectable', 'boolean', 'false'),
+    dataTable('selected', 'string[]'),
+    dataTable('onSelectedChange', '(selected) => void'),
+    dataTable('pageSize', 'number'),
+    dataTable('labels', 'Partial<DataTableLabels>'),
+    dataTable('rough', ROUGH),
+  ],
+  carousel: [
+    carousel('onIndexChange', '(index) => void'),
+    carouselDots('label', 'string', "'Slide'"),
+  ],
+  command: [
+    command('groups', '{ label, items }[]'),
+    command('onSelect', '(item) => void'),
+    command('placeholder', 'string', "'Search for a command'"),
+    command('emptyText', 'string', "'No results'"),
+    command('rough', ROUGH),
+    commandDialog('open', 'boolean'),
+    commandDialog('onOpenChange', '(open) => void'),
+    commandDialog('label', 'string', "'Commands'"),
+  ],
+  sidebar: [
+    sidebarProvider('open', 'boolean'),
+    sidebarProvider('defaultOpen', 'boolean', 'true'),
+    sidebarProvider('onOpenChange', '(open) => void'),
+    sidebar('collapsed', "'icons' | 'none'", "'icons'"),
+    sidebar('header', 'ReactNode'),
+    sidebar('footer', 'ReactNode'),
+    sidebar('label', 'string', "'Sidebar'"),
+    sidebar('closeLabel', 'string', "'Close'"),
+    sidebarItem('icon', 'ReactNode'),
+    sidebarItem('isActive', 'boolean', 'false'),
+  ],
+  resizable: [
+    panelGroup('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+    panel('defaultSize', 'string | number'),
+    panel('minSize', 'string | number'),
+    panel('maxSize', 'string | number'),
+    panel('collapsible', 'boolean', 'false'),
+    handle('withHandle', 'boolean', 'true'),
+    handle('disabled', 'boolean', 'false'),
+  ],
 };
 
 const BASE_PAGES: Record<string, string> = {
@@ -383,16 +462,16 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   },
   description: { 'zh-Hant': '補充說明', en: 'Further detail', ja: '補足', ko: '추가 설명' },
   icon: {
-    'zh-Hant': '上方的圖示',
-    en: 'Icon on top',
-    ja: '上に表示するアイコン',
-    ko: '위쪽 아이콘',
+    'zh-Hant': '圖示',
+    en: 'The icon',
+    ja: 'アイコン',
+    ko: '아이콘',
   },
   label: {
-    'zh-Hant': '名稱，Meter 會顯示在上方，Spinner 只給螢幕報讀',
-    en: 'Its name: above a Meter, for screen readers only on a Spinner',
-    ja: '名前（Meter は上に表示、Spinner は読み上げ用）',
-    ko: '이름(Meter는 위에 표시, Spinner는 스크린 리더용)',
+    'zh-Hant': '名稱，Meter 會顯示在上方，其他只給螢幕報讀',
+    en: 'Its name: above a Meter, for screen readers only elsewhere',
+    ja: '名前（Meter は上に表示、ほかは読み上げ用）',
+    ko: '이름(Meter는 위에 표시, 나머지는 스크린 리더용)',
   },
   length: { 'zh-Hant': '幾格', en: 'Number of boxes', ja: 'マスの数', ko: '칸 수' },
   loopFocus: {
@@ -592,5 +671,132 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'Add a × to each notice',
     '通知に × を付ける',
     '알림마다 × 버튼 추가',
+  ),
+  mode: d(
+    '選一天、好幾天或一段日期',
+    'One day, several days, or a range',
+    '1日、複数日、期間のどれを選ぶか',
+    '하루, 여러 날, 기간 중 무엇을 고를지',
+  ),
+  locale: d('日期用哪種語言顯示', 'Language of the dates', '日付の言語', '날짜 표시 언어'),
+  numberOfMonths: d(
+    '一次顯示幾個月',
+    'Months shown at once',
+    '一度に表示する月数',
+    '한 번에 보여 줄 달 수',
+  ),
+  captionLayout: d(
+    '年月顯示成文字或選單',
+    'Year and month as text or as menus',
+    '年月を文字で出すかメニューにするか',
+    '연월을 글자로 보일지 메뉴로 보일지',
+  ),
+  previousLabel: d(
+    '往前按鈕的名稱，給螢幕報讀',
+    'Name of the back button, for screen readers',
+    '戻るボタンの名前（読み上げ用）',
+    '이전 버튼의 이름(스크린 리더용)',
+  ),
+  nextLabel: d(
+    '往後按鈕的名稱，給螢幕報讀',
+    'Name of the forward button, for screen readers',
+    '進むボタンの名前（読み上げ用）',
+    '다음 버튼의 이름(스크린 리더용)',
+  ),
+  disabledDays: d('不能選的日期', 'Days that cannot be picked', '選べない日', '고를 수 없는 날짜'),
+  columns: d(
+    '每一欄的標題、內容和能不能排序',
+    'Heading, contents and sorting of each column',
+    '各列の見出し、中身、並べ替えの可否',
+    '각 열의 제목, 내용, 정렬 여부',
+  ),
+  data: d('全部資料', 'All the rows', 'すべての行', '전체 데이터'),
+  rowKey: d(
+    '每一列不會重複的代號',
+    'An id of its own for each row',
+    '各行の重ならない ID',
+    '행마다 겹치지 않는 ID',
+  ),
+  searchable: d(
+    '上方加搜尋框',
+    'Add a search box on top',
+    '上に検索欄を付ける',
+    '위에 검색창 추가',
+  ),
+  selectable: d(
+    '每一列加勾選框',
+    'Add a checkbox to each row',
+    '各行にチェックボックスを付ける',
+    '행마다 체크박스 추가',
+  ),
+  selected: d(
+    '勾選了哪些列（受控）',
+    'The ticked rows (controlled)',
+    '選択中の行（制御）',
+    '선택된 행(제어 방식)',
+  ),
+  onSelectedChange: d(
+    '勾選改變時呼叫',
+    'Called when the ticked rows change',
+    '選択が変わったときに呼ばれる',
+    '선택이 바뀔 때 호출',
+  ),
+  pageSize: d(
+    '一頁幾列，不設就全部顯示',
+    'Rows on a page; without it, all of them',
+    '1ページの行数　なければ全部表示',
+    '한 페이지의 행 수. 없으면 모두 표시',
+  ),
+  labels: d(
+    '表格裡的字，用來翻譯',
+    'The words of the table, to translate',
+    '表の中の文言（翻訳用）',
+    '표 안의 문구(번역용)',
+  ),
+  onIndexChange: d(
+    '換到另一張時呼叫',
+    'Called when another slide comes up',
+    '別のスライドに移ったときに呼ばれる',
+    '다른 슬라이드로 바뀔 때 호출',
+  ),
+  groups: d('分組的指令', 'The commands, in groups', 'グループ分けしたコマンド', '묶음별 명령'),
+  onSelect: d(
+    '選了指令時呼叫',
+    'Called when a command is chosen',
+    'コマンドを選んだときに呼ばれる',
+    '명령을 고를 때 호출',
+  ),
+  collapsed: d(
+    '收起來時留下圖示，或整個不見',
+    'Closed, keep the icons or nothing',
+    '閉じたときアイコンを残すか、すべて隠すか',
+    '접었을 때 아이콘을 남길지 모두 숨길지',
+  ),
+  header: d(
+    '捲動時留在上面的內容',
+    'Stays above the list while it scrolls',
+    'スクロールしても上に残る部分',
+    '스크롤해도 위에 남는 내용',
+  ),
+  footer: d('留在下面的內容', 'Stays below the list', '下に残る部分', '아래에 남는 내용'),
+  defaultSize: d(
+    '一開始的大小，例如 "30%"',
+    'Size at first, such as "30%"',
+    '最初の大きさ（例 "30%"）',
+    '처음 크기(예: "30%")',
+  ),
+  minSize: d('最小多小', 'Smallest size', '最小の大きさ', '최소 크기'),
+  maxSize: d('最大多大', 'Largest size', '最大の大きさ', '최대 크기'),
+  collapsible: d(
+    '拖到最小時整個收起來',
+    'Closes when dragged past its smallest size',
+    '最小より縮めると閉じる',
+    '최소보다 줄이면 접힘',
+  ),
+  withHandle: d(
+    '中間是否有把手',
+    'Show the bar to hold',
+    '中央につまみを出すか',
+    '가운데 손잡이 표시 여부',
   ),
 };
