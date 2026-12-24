@@ -216,3 +216,43 @@ export {
 export { Menubar, MenubarTrigger } from './menubar';
 export { Toolbar, ToolbarButton, ToolbarSeparator } from './toolbar';
 export { ScrollArea } from './scroll-area';
+export { Calendar, type CalendarProps, type DateRange } from './calendar';
+export { DatePicker, type DatePickerProps } from './date-picker';
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableLabels,
+  type DataTableProps,
+} from './data-table';
+export {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  useCarousel,
+  type CarouselProps,
+} from './carousel';
+export {
+  Command,
+  CommandDialog,
+  type CommandDialogProps,
+  type CommandGroup,
+  type CommandItem,
+  type CommandProps,
+} from './command';
+export {
+  Sidebar,
+  SidebarGroup,
+  SidebarInset,
+  SidebarItem,
+  SidebarProvider,
+  SidebarTitle,
+  SidebarTrigger,
+  useSidebar,
+  type SidebarItemProps,
+  type SidebarProps,
+  type SidebarProviderProps,
+} from './sidebar';
+export { ResizableHandle, ResizablePanel, ResizablePanelGroup } from './resizable';
