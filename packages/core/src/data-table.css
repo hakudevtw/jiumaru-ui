@@ -95,7 +95,7 @@
 .sk-data-table__sort:active > svg {
   opacity: 1;
   filter: none;
-  translate: 2px 2px;
+  translate: 2px 3px;
 }
 @media (hover: hover) {
   .sk-data-table__sort:hover > svg {
