@@ -170,17 +170,15 @@ export function DataTable<Row>({
                   aria-sort={active ? (active.down ? 'descending' : 'ascending') : undefined}
                 >
                   {sortable ? (
-                    <Button
-                      size="sm"
-                      variant={active ? 'secondary' : 'outline'}
-                      rough={rough}
-                      className="sk-data-table__sort"
+                    <button
+                      type="button"
+                      className="sk-data-table__sort sk-framed"
                       data-sort={active ? (active.down ? 'down' : 'up') : undefined}
                       onClick={() => turn(key)}
                     >
                       {header}
                       <Icon aria-hidden="true" />
-                    </Button>
+                    </button>
                   ) : (
                     header
                   )}
