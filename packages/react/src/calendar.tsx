@@ -32,11 +32,14 @@ const icons = {
   up: ChevronDownIcon,
   down: ChevronDownIcon,
 };
+/** Saturdays and Sundays have a color of their own. */
+const weekend = (date: Date) => ({ 0: 'sunday', 6: 'saturday' })[date.getDay()];
 // made once: a component made while rendering would lose the focus on it each time
 const components = {
-  Day: ({ day: _day, modifiers: m, ...props }: DayProps) => (
+  Day: ({ day, modifiers: m, ...props }: DayProps) => (
     <td
       {...props}
+      data-weekend={weekend(day.date)}
       // a range of one day is an ordinary picked day
       data-range={
         m.range_start && m.range_end
@@ -82,6 +85,7 @@ export function Calendar({
     new Intl.DateTimeFormat(locale, options).format(date);
   const month = format({ year: 'numeric', month: 'long' });
   const day = format({ dateStyle: 'full' });
+  const weekday = formatters?.formatWeekdayName ?? format({ weekday: 'narrow' });
   const field = new Intl.DisplayNames(locale, { type: 'dateTimeField' });
   // the server's today, or a build's, is not the reader's: that part waits for the browser
   const inBrowser = useSyncExternalStore(
@@ -106,10 +110,12 @@ export function Calendar({
       )}
       formatters={{
         formatCaption: month,
-        formatWeekdayName: format({ weekday: 'narrow' }),
         formatMonthDropdown: format({ month: 'long' }),
         formatYearDropdown: format({ year: 'numeric' }),
         ...formatters,
+        // shown as it is, so an element does as well as the string it is typed as
+        formatWeekdayName: (date, ...rest) =>
+          (<span data-weekend={weekend(date)}>{weekday(date, ...rest)}</span>) as unknown as string,
       }}
       labels={{
         labelPrevious: () => previousLabel,
