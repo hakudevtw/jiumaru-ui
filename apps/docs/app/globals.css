@@ -2042,7 +2042,7 @@ strong code {
   /* it holds its breath from 0.4s, then: all of this goes with the times in magic.tsx */
   --blow-at: 1.5s;
   /* less far on a narrow screen */
-  --reach: clamp(0.5px, 0.1vw, 1.25px);
+  --reach: clamp(0.42px, 0.0625vw, 0.8px);
   --magic-yellow: var(--sk-highlight-opacity);
   position: fixed;
   inset: 0;
