@@ -23,7 +23,7 @@ export default function Example() {
           : 'Pick the days'}
       </PopoverTrigger>
       <PopoverContent align="start">
-        <Calendar mode="range" selected={range} onSelect={setRange} />
+        <Calendar mode="range" numberOfMonths={2} selected={range} onSelect={setRange} />
       </PopoverContent>
     </Popover>
   );
