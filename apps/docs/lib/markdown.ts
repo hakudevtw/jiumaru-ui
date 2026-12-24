@@ -12,7 +12,9 @@ export async function componentMarkdown(slug: string) {
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
   const code = sources.map((source) => `\`\`\`tsx\n${source}\`\`\``).join('\n\n');
   const props = (PROPS[slug] ?? []).map((p) => {
-    const cells = [p.part, p.name, p.type, p.fallback ?? '', PROP_TEXT[p.name].en].map(cell);
+    const cells = [p.part, p.name, p.type, p.fallback ?? '', (p.text ?? PROP_TEXT[p.name]).en].map(
+      cell,
+    );
     return `| ${cells.join(' | ')} |`;
   });
   const table = props.length

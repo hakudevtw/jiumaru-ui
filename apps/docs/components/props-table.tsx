@@ -2,6 +2,7 @@ import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Fragment } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { baseUiUrl, PROPS, PROP_TEXT } from '../lib/props';
+import { InlineCode } from './inline-code';
 
 /** A union of plain values gets one chip each; anything else, such as a function, stays whole. */
 const values = (type: string) => {
@@ -24,7 +25,7 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
             </tr>
           </thead>
           <tbody>
-            {PROPS[slug].map(({ part, name, type, fallback }) => (
+            {PROPS[slug].map(({ part, name, type, fallback, text }) => (
               <tr key={`${part}.${name}`}>
                 <td>{part}</td>
                 <td>
@@ -39,7 +40,9 @@ export function PropsTable({ slug, lang }: { slug: string; lang: Lang }) {
                   ))}
                 </td>
                 <td data-label={t.apiDefault}>{fallback && <code>{fallback}</code>}</td>
-                <td>{PROP_TEXT[name][lang]}</td>
+                <td>
+                  <InlineCode text={(text ?? PROP_TEXT[name])[lang]} />
+                </td>
               </tr>
             ))}
           </tbody>
