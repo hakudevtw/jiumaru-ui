@@ -48,14 +48,6 @@
   mask: var(--sk-sep2) left center / auto 8px;
   mask-repeat: round no-repeat;
 }
-/* the drawn block of the sidebar, not the highlighter */
-.sk-command .sk-menu__item::before {
-  inset: 0;
-  mask:
-    var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
-    var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
-    var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
-}
 .sk-command .sk-menu__item > svg {
   flex: none;
   font-size: 18px;

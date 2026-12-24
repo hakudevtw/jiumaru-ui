@@ -175,9 +175,9 @@
   inset: 0;
   background: var(--sk-ink);
   mask:
-    var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
-    var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
-    var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
+    var(--sk-block-l) left / 13px 100% no-repeat,
+    var(--sk-block-m) center / calc(100% - 24px) 100% no-repeat,
+    var(--sk-block-r) right / 13px 100% no-repeat;
   opacity: 0;
 }
 @media (hover: hover) {

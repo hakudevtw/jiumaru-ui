@@ -9,7 +9,7 @@
 .sk-tabs__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 6px;
   margin-bottom: 12px;
 }
 .sk-tabs[data-orientation='vertical'] {
@@ -20,12 +20,12 @@
 .sk-tabs[data-orientation='vertical'] > .sk-tabs__list {
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 4px;
   margin-bottom: 0;
 }
 .sk-tabs__tab {
   min-height: 40px;
-  padding: 6px 4px;
+  padding: 6px 14px;
   border: 0;
   background: none;
   color: inherit;
@@ -35,9 +35,7 @@
   cursor: pointer;
 }
 .sk-tabs__tab::before {
-  right: -6px;
-  bottom: 7px;
-  left: -4px;
+  inset-block: 2px;
   transition: opacity 0.15s;
 }
 .sk-tabs__tab[data-active] {
