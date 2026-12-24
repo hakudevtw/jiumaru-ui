@@ -11,7 +11,7 @@ import { InlineCode } from '../../../../../components/inline-code';
 import { Example } from '../../../../../components/example';
 import { COMPONENTS } from '../../../../../lib/components';
 import { TITLES } from '../../../../../lib/example-titles';
-import { EXAMPLES } from '../../../../../lib/examples';
+import { EXAMPLES, TRANSLATED } from '../../../../../lib/examples';
 import { GUIDANCE } from '../../../../../lib/guidance';
 import { PLAYGROUNDS } from '../../../../../lib/playgrounds';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
@@ -118,7 +118,12 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
                 <InlineCode text={TITLES[key].note[lang]} />
               </p>
             )}
-            <Example slug={slug} name={key} t={t} />
+            <Example
+              slug={slug}
+              name={key}
+              t={t}
+              lang={TRANSLATED.includes(slug) ? lang : undefined}
+            />
           </section>
         ))}
 
