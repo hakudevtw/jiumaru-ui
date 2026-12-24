@@ -1,5 +1,5 @@
 /*
- * Needs separator.css, selected.css and focus.css. Opening and closing is `data-state` on the aside:
+ * Needs separator.css and focus.css. Opening and closing is `data-state` on the aside:
  * open, icons or none. DOM:
  *   div.sk-sidebar-layout > aside.sk-sidebar[data-state] > div.sk-sidebar__inner
  *     > div.sk-sidebar__header + div.sk-sidebar__list > div.sk-sidebar__group
@@ -137,27 +137,25 @@
 .sk-sidebar__item.sk-framed::after {
   inset: 0;
 }
-/* the highlighter over the row under the pointer; a drawn block behind the page you are on */
+/* a drawn block behind the row: light under the pointer, darker on the page you are on */
 .sk-sidebar__item::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 3px 0 4px;
-  background: var(--sk-ink);
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
-  opacity: 0;
-}
-@media (hover: hover) {
-  .sk-sidebar__item:hover::before {
-    opacity: 0.08;
-  }
-}
-.sk-sidebar__item[aria-current]::before {
   inset: 0;
+  background: var(--sk-ink);
   mask:
     var(--sk-sidebar-on-l) left / 13px 100% no-repeat,
     var(--sk-sidebar-on-m) center / calc(100% - 24px) 100% no-repeat,
     var(--sk-sidebar-on-r) right / 13px 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sk-sidebar__item:hover::before {
+    opacity: 0.05;
+  }
+}
+.sk-sidebar__item[aria-current]::before {
   opacity: 0.12;
 }
 .sk-sidebar[data-state='icons'] :is(.sk-sidebar__text, .sk-sidebar__label) {
