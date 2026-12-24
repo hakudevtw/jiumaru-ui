@@ -13,6 +13,9 @@ const BEATS = 480;
 const RUN = 640;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
 const FADE = 300;
+/** Once per opening of the site: a reload starts it over. */
+let played = false;
+
 /** Her star with the highlighter's yellow in it. */
 function YellowStar() {
   return (
@@ -148,8 +151,10 @@ export function Magic({ lang }: { lang: Lang }) {
         event.target.closest<HTMLAnchorElement>('.home a.sk-btn[href^="/"]');
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
+      if (played) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       event.preventDefault();
+      played = true;
       const to = link.getAttribute('href')!;
       router.prefetch(to);
       setStage('play');

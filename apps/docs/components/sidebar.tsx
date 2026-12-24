@@ -3,6 +3,7 @@ import '@jiumaru-ui/core/sidebar.css';
 import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CHANGELOG } from '../lib/changelog';
 import { COMPONENTS, GROUPS, isNew } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -13,6 +14,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
   const guides = [
     ['installation', t.start],
     ['performance', GUIDE[lang].performance],
+    ['changelog', CHANGELOG[lang].title],
   ];
   const components = GROUPS.map((group) => (
     <div key={group}>

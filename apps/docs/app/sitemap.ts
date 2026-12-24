@@ -13,6 +13,7 @@ const PATHS = [
   '/icons',
   '/theme',
   '/performance',
+  '/changelog',
 ];
 
 /** Every page in every language, each naming its other languages. */
