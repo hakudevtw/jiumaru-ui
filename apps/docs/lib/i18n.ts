@@ -58,7 +58,6 @@ const zh = {
   copied: '已複製',
   copyPage: '複製整頁給 AI',
   theme: '主題編輯器',
-  light: '淺色',
   dark: '深色',
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 `:root` 覆寫即可；深色模式加上 `.dark`',
   fonts: '字型',
@@ -138,7 +137,6 @@ const en: Strings = {
   copied: 'Copied',
   copyPage: 'Copy page for AI',
   theme: 'Theme editor',
-  light: 'Light',
   dark: 'Dark',
   themeText:
     'Colours, fonts, letter spacing and sizes are CSS variables: override them on `:root`. Add `.dark` for dark mode',
@@ -222,7 +220,6 @@ const ja: Strings = {
   copied: 'コピーしました',
   copyPage: 'AI 用にページをコピー',
   theme: 'テーマエディター',
-  light: 'ライト',
   dark: 'ダーク',
   themeText:
     '色、フォント、字間、サイズは CSS 変数です　`:root` で上書きできます　ダークモードは `.dark` を付けます',
@@ -302,7 +299,6 @@ const ko: Strings = {
   copied: '복사했습니다',
   copyPage: 'AI용으로 페이지 복사',
   theme: '테마 편집기',
-  light: '라이트',
   dark: '다크',
   themeText:
     '색상, 글꼴, 자간, 크기는 모두 CSS 변수입니다. `:root`에서 덮어쓰세요. 다크 모드는 `.dark`를 추가합니다',
