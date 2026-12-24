@@ -1633,12 +1633,21 @@ strong code {
   color: var(--sk-ink);
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
+  /* a very light grey: sets the fixed bar off from the settings */
+  --theme-bar: color-mix(in oklab, var(--sk-bg) 95%, var(--sk-ink));
 }
 .theme__side {
+  grid-area: 1 / 1;
+}
+.theme__side > .sk-scroll > .sk-scroll__viewport {
+  height: auto;
+  /* past the end, the page scrolls on */
+  overscroll-behavior: auto;
+}
+.theme__side > .sk-scroll > .sk-scroll__viewport > .sk-scroll__content {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  grid-area: 1 / 1;
   padding: 24px 20px;
 }
 .theme > .theme__edge.sk-sep {
@@ -1657,6 +1666,9 @@ strong code {
 .theme__side .row {
   margin: 0;
   gap: 16px;
+}
+.theme__side .theme__actions {
+  justify-content: space-between;
 }
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
@@ -1781,8 +1793,10 @@ strong code {
   display: flex;
   flex-direction: column;
   order: 1;
-  padding-block: 12px 16px;
-  background: var(--sk-bg);
+  /* out to the panel's edges */
+  margin-inline: -20px;
+  padding: 12px 20px 16px;
+  background: var(--theme-bar);
 }
 .sk-card.sk-dialog.theme__code {
   display: flex;
@@ -1821,14 +1835,38 @@ strong code {
     position: sticky;
     top: 60px;
     align-self: start;
-    box-sizing: border-box;
+  }
+  .theme__side > .sk-scroll > .sk-scroll__viewport {
     max-height: calc(100vh - 60px);
-    overflow-y: auto;
+  }
+  .theme__side > .sk-scroll > .sk-scroll__viewport > .sk-scroll__content {
     /* the button's bar brings its own space below */
     padding-bottom: 0;
   }
+  /* beside the settings, ending above the button's bar and clear of the panel's edge */
+  .theme__side > .sk-scroll > .sk-scroll__bar {
+    padding-bottom: 92px;
+    translate: -5px;
+  }
+  /* the last row fades out while there is more below */
+  .theme__bar::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: 64px;
+    background: linear-gradient(transparent, var(--sk-bg));
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  .sk-scroll__viewport:not([data-overflow-y-end]) .theme__bar::before {
+    opacity: 0;
+  }
 }
 @media (max-width: 760px) {
+  .theme__side > .sk-scroll > .sk-scroll__viewport {
+    /* over the inline style: the page scrolls here, not the panel */
+    overflow: visible !important;
+  }
   /* room for the bar, so the end of the page can scroll clear of it */
   .theme {
     padding-bottom: 112px;
@@ -1842,10 +1880,11 @@ strong code {
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     border-top: 1px solid color-mix(in srgb, var(--sk-ink) 15%, transparent);
     border-radius: 0;
-    background: var(--sk-bg);
+    background: var(--theme-bar);
   }
   .theme__bar {
     position: static;
+    margin: 0;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
