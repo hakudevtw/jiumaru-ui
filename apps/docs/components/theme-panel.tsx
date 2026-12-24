@@ -312,6 +312,7 @@ export function ThemePanel({
   } as CSSProperties;
   const reset = () => {
     setPalettes({ light: LIGHT, dark: DARK });
+    setLangs([lang]);
     setFonts({});
     setRough(3);
   };
