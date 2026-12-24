@@ -1,5 +1,5 @@
 'use client';
-import { CheckIcon, CopyIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
+import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
   AlertDialog,
@@ -23,7 +23,6 @@ import {
   Toggle,
   ToggleGroup,
   Separator,
-  Switch,
   Toaster,
   ToastProvider,
   useToast,
@@ -32,6 +31,7 @@ import { useState, type CSSProperties } from 'react';
 import { allFontsSheet } from '../lib/fonts';
 import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
+import { ModeSwitch } from './mode-switch';
 import { ThemeSamples } from './theme-samples';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -343,8 +343,6 @@ export function ThemePanel({
     .filter(Boolean)
     .join('\n');
 
-  const Mode = isDark ? MoonIcon : SunIcon;
-
   return (
     <ToastProvider>
       {/* the variables apply to this whole page, controls and focus rings included */}
@@ -363,10 +361,7 @@ export function ThemePanel({
               <InlineCode text={text} />
             </p>
             <div className="row theme__actions">
-              <label className="site-header__mode">
-                <Mode aria-hidden="true" />
-                <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
-              </label>
+              <ModeSwitch dark={isDark} onChange={setDark} label={dark} />
               <AlertDialog>
                 <AlertDialogTrigger render={<Button variant="ghost" size="sm" />}>
                   {resetT}

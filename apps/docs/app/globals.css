@@ -190,6 +190,8 @@ a:not([class*='sk-']):focus-visible::after {
   }
 }
 .site-header {
+  /* a switched-on knob is a full-width layer moved right, past the edge of the page */
+  overflow-x: clip;
   position: sticky;
   z-index: 40;
   top: 0;
@@ -244,13 +246,37 @@ a:not([class*='sk-']):focus-visible::after {
   width: 32px;
   padding: 0;
 }
-.site-header__mode {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* the switch drawn 1.2 times larger, so the sun and the moon read on its knob */
+.mode-switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
 }
-.site-header__mode > svg {
-  font-size: 22px;
+/* whole pixels: the focus frame shows a seam at a fraction of one */
+.mode-switch > .sk-switch {
+  width: 56px;
+  height: 31px;
+}
+.mode-switch > .sk-switch[data-checked] > .sk-switch__thumb {
+  translate: 25px;
+}
+/* on the middle of the drawn knob, and along with it */
+.mode-switch > svg {
+  position: absolute;
+  top: 14.3px;
+  left: 15.4px;
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: translate 0.15s ease-out;
+}
+.mode-switch[data-dark] > svg {
+  translate: 25px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-switch > svg {
+    transition: none;
+  }
 }
 .sidebar__body a[aria-current] {
   font-weight: 700;
@@ -1139,10 +1165,6 @@ a.scroll-hint {
   }
   .site-header__brand {
     font-size: 16px;
-  }
-  /* the switch says enough on its own */
-  .site-header__mode > svg {
-    display: none;
   }
   /* both buttons stay on one row; a second one would fall below the belly */
   .hero .home__actions {
