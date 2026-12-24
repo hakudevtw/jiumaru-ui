@@ -59,7 +59,7 @@ const zh = {
   copyPage: '複製整頁給 AI',
   theme: '主題編輯器',
   dark: '深色',
-  themeText: '顏色、字型、字距和尺寸都是 CSS 變數，在 `:root` 覆寫即可；深色模式加上 `.dark`',
+  themeText: '顏色、字型、字距和尺寸都是 CSS 變數\n在 `:root` 覆寫即可；深色模式加上 `.dark`',
   fonts: '字型',
   fontsText:
     '套件不含字型檔；四種語言用的都是 Google Fonts 的免費字型，網頁的 lang 屬性會自動切換，照下面兩步做就好',

@@ -190,6 +190,8 @@ a:not([class*='sk-']):focus-visible::after {
   }
 }
 .site-header {
+  /* a switched-on knob is a full-width layer moved right, past the edge of the page */
+  overflow-x: clip;
   position: sticky;
   z-index: 40;
   top: 0;
@@ -244,13 +246,37 @@ a:not([class*='sk-']):focus-visible::after {
   width: 32px;
   padding: 0;
 }
-.site-header__mode {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+/* the switch drawn 1.2 times larger, so the sun and the moon read on its knob */
+.mode-switch {
+  position: relative;
+  display: inline-flex;
+  flex: none;
 }
-.site-header__mode > svg {
-  font-size: 22px;
+/* whole pixels: the focus frame shows a seam at a fraction of one */
+.mode-switch > .sk-switch {
+  width: 56px;
+  height: 31px;
+}
+.mode-switch > .sk-switch[data-checked] > .sk-switch__thumb {
+  translate: 25px;
+}
+/* on the middle of the drawn knob, and along with it */
+.mode-switch > svg {
+  position: absolute;
+  top: 14.3px;
+  left: 15.4px;
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: translate 0.15s ease-out;
+}
+.mode-switch[data-dark] > svg {
+  translate: 25px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mode-switch > svg {
+    transition: none;
+  }
 }
 .sidebar__body a[aria-current] {
   font-weight: 700;
@@ -1140,10 +1166,6 @@ a.scroll-hint {
   .site-header__brand {
     font-size: 16px;
   }
-  /* the switch says enough on its own */
-  .site-header__mode > svg {
-    display: none;
-  }
   /* both buttons stay on one row; a second one would fall below the belly */
   .hero .home__actions {
     gap: 8px;
@@ -1627,7 +1649,8 @@ strong code {
 }
 .theme {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
+  /* the settings widen for a long title */
+  grid-template-columns: minmax(340px, max-content) minmax(0, 1fr);
   min-height: calc(100vh - 60px);
   background: var(--sk-bg);
   color: var(--sk-ink);
@@ -1663,18 +1686,34 @@ strong code {
 .theme__side p {
   font-size: 13px;
 }
+/* the Chinese one breaks where its text does */
+.theme__head + p {
+  white-space: pre-line;
+}
 .theme__side .row {
   margin: 0;
   gap: 16px;
 }
-.theme__side .theme__actions {
+.theme__head {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
-/* red words and hover strokes, no frame */
-.theme__actions > .sk-btn {
-  --sk-ink: var(--sk-bad-text);
-  /* keeps the strokes off the scrollbar */
-  margin-inline-end: 10px;
+.theme__head > h1 {
+  white-space: nowrap;
+}
+/* only the title sets the width; the rest wraps to it */
+.theme__head ~ * {
+  contain: inline-size;
+}
+/* reset keeps its own width, the code button takes the rest */
+.theme__buttons {
+  display: flex;
+  gap: 16px;
+}
+.theme__buttons > .sk-btn--primary {
+  flex: 1;
 }
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
@@ -1702,6 +1741,23 @@ strong code {
 .theme__color label {
   flex: 1;
   min-width: 0;
+}
+/* drawn lines, not boxes, share one edge with the rows around them */
+.theme .theme__group + .theme__group > span:first-child::before {
+  inset-inline: -2px -2.5px;
+}
+.theme__color > .swatch {
+  margin-inline-start: -1px;
+}
+.theme__color > .sk-btn {
+  padding-inline: 33px 2px;
+}
+/* the button keeps its width to press on; the focus frame and the spark go with the icon */
+.theme__color > .sk-btn > .sk-btn__ring {
+  inset: -1px -4px 1px 13px;
+}
+.theme__color > .sk-btn > .sk-spark {
+  translate: -6px;
 }
 /* the colour, inside the checkbox's drawn square; the native picker opens from on top of it */
 .swatch {
@@ -1854,6 +1910,16 @@ strong code {
     padding-bottom: 92px;
     translate: -5px;
   }
+  /* out of sight until the pointer is over the settings or they scroll; the fade below hints at more */
+  .theme__side > .sk-scroll > .sk-scroll__bar:not([data-hovering], [data-scrolling]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .theme__side > .sk-scroll > .sk-scroll__bar {
+      transition: opacity 0.2s ease-out;
+    }
+  }
   /* the last row fades out while there is more below */
   .theme__bar::before {
     content: '';
@@ -1868,6 +1934,12 @@ strong code {
     opacity: 0;
   }
 }
+/* no room to widen here: the longest title, the Japanese one, still fits beside the switch */
+@media (max-width: 343px) {
+  .theme__head > h1 {
+    font-size: 28px;
+  }
+}
 @media (max-width: 760px) {
   .theme__side > .sk-scroll > .sk-scroll__viewport {
     /* over the inline style: the page scrolls here, not the panel */
@@ -1875,7 +1947,9 @@ strong code {
   }
   /* room for the bar, so the end of the page can scroll clear of it */
   .theme {
-    padding-bottom: 112px;
+    /* a switched-on knob is a full-width layer moved right, past the edge of the screen */
+    overflow-x: clip;
+    padding-bottom: 132px;
   }
   .theme .theme__dock {
     position: fixed;
