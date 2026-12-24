@@ -63,10 +63,10 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
     ko: '연한 배경(눌린 상태, 아바타)',
   },
   '--sk-highlight': {
-    'zh-Hant': '螢光筆（選中的分頁）',
-    en: 'Highlighter (current tab)',
-    ja: '蛍光ペン（選択中のタブ）',
-    ko: '형광펜(선택한 탭)',
+    'zh-Hant': '螢光筆（目前這頁）',
+    en: 'Highlighter (current page)',
+    ja: '蛍光ペン（現在のページ）',
+    ko: '형광펜(현재 페이지)',
   },
   '--sk-focus': {
     'zh-Hant': '鍵盤 focus 框',

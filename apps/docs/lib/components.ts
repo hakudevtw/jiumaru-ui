@@ -238,10 +238,10 @@ export const COMPONENTS: Component[] = [
     name: 'Tabs',
     group: 'navigation',
     text: {
-      'zh-Hant': '頁籤，選中的用螢光筆標示',
-      en: 'The active tab is marked with a highlighter',
-      ja: '選択中のタブは蛍光ペンで示す',
-      ko: '현재 탭은 형광펜으로 표시됩니다',
+      'zh-Hant': '頁籤，選中的有灰色圓角底',
+      en: 'The active tab sits on a grey rounded block',
+      ja: '選択中のタブは灰色の角丸で示す',
+      ko: '현재 탭은 회색 둥근 배경으로 표시됩니다',
     },
   },
   {
