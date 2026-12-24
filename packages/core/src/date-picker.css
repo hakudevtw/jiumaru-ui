@@ -1,11 +1,10 @@
-/* Framework-free. Needs input.css, focus.css and calendar.css. DOM: button.sk-input.sk-date > span.sk-date__value + svg */
+/* Framework-free. Needs input.css, focus.css and calendar.css. DOM: button.sk-input.sk-date > svg + span.sk-date__value */
 
 .sk-date {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   padding: 0 4px 6px;
   border: 0;

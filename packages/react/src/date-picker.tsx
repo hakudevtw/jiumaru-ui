@@ -67,12 +67,12 @@ export function DatePicker({
         data-placeholder={value ? undefined : ''}
         className={cx('sk-input', 'sk-date', className)}
       >
+        <CalendarIcon aria-hidden="true" />
         <span id={id} className="sk-date__value">
           {value
             ? new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(value)
             : placeholder}
         </span>
-        <CalendarIcon aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={10} rough={rough} className="sk-date-popover">
         <Calendar
