@@ -3,104 +3,121 @@ import { HeartIcon, SparklesIcon, StarIcon } from '@jiumaru-ui/icons';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
-import wand from '../lib/wand.json';
+import drawing from '../lib/magic.json';
 
 /** All in ms from the press. By GO the paper hides the home page, so the next one can go under it. */
 const GO = 500;
-/** The first stars have landed; as `--fly-at` and the flight in globals.css. */
+/** The stars are falling; the wand goes, and a heart opens in the paper: two beats, then the whole screen. */
 const OPEN = 2400;
-/** The words go first, so they are not read through the page. */
-const CLEAR = 300;
-/** From one star's landing until its grains are off the whole screen: spreading, and how ragged. */
-const SPREAD = 1100;
-const RAGGED = 550;
-/** A grain of the paper, in px; bigger on a very big screen, to keep it quick. */
-const GRAIN = 2;
-const MOST = 320_000;
+const BEATS = 600;
+const RUN = 800;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
 const FADE = 300;
-/** Set once it has played, so it plays once per visit (per tab). */
-const SEEN = 'magic';
-
 /** Her star with the highlighter's yellow in it. */
 function YellowStar() {
   return (
     <>
       <svg className="magic__yellow" viewBox="144 16 480 480">
-        <path transform="translate(0 1152) scale(.1 -.1)" d={wand.star} />
+        <path transform="translate(0 1152) scale(.1 -.1)" d={drawing.star} />
       </svg>
       <StarIcon />
     </>
   );
 }
 
-/** Between two stars, in ms; as in globals.css. */
-const BEAT = 75;
-/** Sprayed out of the wand's star, one after another: how far to the side, up, and down to where it lands (px). */
-const SPRAY = Array.from({ length: 26 }, (_, i) => ({
-  Icon: [YellowStar, SparklesIcon, YellowStar, HeartIcon][i % 4],
-  // jumps from side to side, so neighbours in time are not neighbours on the screen
-  side: (((i * 11) % 26) - 12.5) * 11,
-  up: 34 + ((i * 7) % 10) * 7,
-  down: 50 + ((i * 5) % 7) * 24,
-  size: 10 + ((i * 3) % 4) * 2,
-  turn: ((i * 13) % 9) * 40 - 160,
+/** Drawn into the star of the wand while it holds its breath: from which way (turns) and how far (px). */
+const GATHER = Array.from({ length: 12 }, (_, i) => ({
+  Icon: i % 3 ? YellowStar : SparklesIcon,
+  angle: ((i * 5) % 12) / 12,
+  far: 60 + (i % 4) * 14,
 }));
+/** All blown out of it at once: how far to the side, up, and down again (px). */
+const BLAST = Array.from({ length: 42 }, (_, i) => {
+  // a fan, a little wider than flat; near and far ones mixed, so it is full and not a ring
+  const mixed = (i * 0.618) % 1;
+  const angle = (-0.04 + (1.08 * (i + ((i * 7) % 5) * 0.3)) / 42) * Math.PI;
+  const far = 90 + 260 * mixed ** 0.7;
+  return {
+    Icon: [YellowStar, SparklesIcon, YellowStar, HeartIcon][(i * 3) % 4],
+    side: -Math.cos(angle) * far,
+    up: Math.sin(angle) * far * 0.85,
+    down: 60 + ((i * 5) % 7) * 22,
+    size: 12 + ((i * 5) % 6) * 4,
+    turn: ((i * 13) % 9) * 60 - 240,
+  };
+});
 
-type Paper = { lift: Float32Array; grains: ImageData; pen: CanvasRenderingContext2D };
-
-/** Lays the paper, and works out when each grain of it will lift: soonest near where a star lands. */
-function layPaper(sheet: HTMLCanvasElement, from: DOMRect): Paper {
-  const grain = Math.max(GRAIN, Math.sqrt((innerWidth * innerHeight) / MOST));
-  const wide = (sheet.width = Math.ceil(innerWidth / grain));
-  const high = (sheet.height = Math.ceil(innerHeight / grain));
+/** Fills the screen with the site's own background; what is drawn later is cut out of it. */
+function layPaper(sheet: HTMLCanvasElement) {
+  const ratio = Math.min(devicePixelRatio, 2);
+  sheet.width = innerWidth * ratio;
+  sheet.height = innerHeight * ratio;
   const pen = sheet.getContext('2d')!;
-  pen.fillStyle = getComputedStyle(sheet).color;
-  pen.fillRect(0, 0, wide, high);
-
-  const reach = Math.hypot(wide, high);
-  // how long the edge takes to come this far: slow at first, then running
-  const reached = Float32Array.from(
-    { length: Math.ceil(reach * 1.5) },
-    (_, far) => SPREAD * Math.min(1, (far / reach) ** 0.5),
-  );
-  const stars = SPRAY.map(({ side, down }, i) => ({
-    x: (from.left + from.width / 2 + side) / grain,
-    y: (from.top + from.width / 2 + down) / grain,
-    at: Math.max(CLEAR, i * BEAT - 100),
-  }));
-  const lift = new Float32Array(wide * high);
-  for (let y = 0, i = 0; y < high; y++) {
-    for (let x = 0; x < wide; x++, i++) {
-      let first = Infinity;
-      for (const star of stars) {
-        const far = Math.sqrt((x - star.x) ** 2 + (y - star.y) ** 2);
-        first = Math.min(first, star.at + (reached[far | 0] ?? SPREAD));
-      }
-      lift[i] = first + Math.random() * RAGGED;
-    }
-  }
-  return { lift, grains: pen.getImageData(0, 0, wide, high), pen };
+  pen.fillStyle = getComputedStyle(sheet).backgroundColor;
+  pen.fillRect(0, 0, sheet.width, sheet.height);
+  sheet.style.background = 'none';
+  return pen;
 }
 
-/** Lifts the paper off grain by grain, until the page under it is all there. */
-function liftPaper({ lift, grains, pen }: Paper, end: () => void) {
+/** How big the heart is, as the radius of the circle that fits in it, in px. */
+function heartSize(past: number, whole: number) {
+  const beat = 46;
+  if (past < BEATS) {
+    // comes out with a bounce, then draws in a little before it runs
+    const t = past / BEATS;
+    return (
+      beat *
+      (t < 0.35
+        ? 1.25 * Math.sin((t / 0.35) * (Math.PI / 2))
+        : 1.25 - 0.45 * Math.sin(((t - 0.35) / 0.65) * (Math.PI / 2)))
+    );
+  }
+  const t = Math.min(1, (past - BEATS) / RUN);
+  return beat * 0.8 + (whole - beat * 0.8) * t ** 2.6;
+}
+
+/** Her heart opens in the paper, soft inside its line, until it is bigger than the screen. */
+function openHeart(pen: CanvasRenderingContext2D, end: () => void) {
+  const { width, height } = pen.canvas;
+  const ratio = width / innerWidth;
+  const heart = new Path2D(drawing.heart);
+  const ink = getComputedStyle(pen.canvas).color;
+  const soft = 90;
+  const whole = Math.hypot(innerWidth, innerHeight) / 2 + soft;
   const start = performance.now();
   let frame = requestAnimationFrame(function draw(now) {
-    const past = now - start;
-    // a grain takes 80ms to go, so it does not flicker
-    for (let i = 0; i < lift.length; i++) grains.data[i * 4 + 3] = (lift[i] - past) * 3.2;
-    pen.putImageData(grains, 0, 0);
-    if (past < CLEAR + SPREAD + RAGGED) frame = requestAnimationFrame(draw);
+    const past = Math.max(0, now - start);
+    const size = heartSize(past, whole);
+    const at = (scale: number) =>
+      pen.setTransform(scale * ratio, 0, 0, scale * ratio, width / 2, height / 2);
+    pen.setTransform(1, 0, 0, 1, 0, 0);
+    pen.globalCompositeOperation = 'source-over';
+    pen.fillRect(0, 0, width, height);
+    // smaller and smaller hearts, each wearing off a little more of the paper
+    pen.globalCompositeOperation = 'destination-out';
+    const band = Math.min(soft, size * 0.45);
+    for (let i = 0; i < 12; i++) {
+      at(size - (band * i) / 11);
+      pen.globalAlpha = i === 11 ? 1 : 0.22;
+      pen.fill(heart);
+    }
+    // the line stays as heavy as every other line, however big the heart
+    pen.globalCompositeOperation = 'source-over';
+    pen.globalAlpha = 1;
+    at(size);
+    pen.strokeStyle = ink;
+    pen.lineJoin = 'round';
+    pen.lineWidth = 2.5 / size;
+    pen.stroke(heart);
+    if (past < BEATS + RUN) frame = requestAnimationFrame(draw);
     else end();
   });
   return () => cancelAnimationFrame(frame);
 }
 
 /**
- * The first big button pressed on the home page starts a little magic: a small wand in the middle
- * of the screen sprays stars over the words that say what is coming. Where the stars land, the
- * paper comes off grain by grain, and the next page is under it.
+ * A big button pressed on the home page starts a little magic: over the words that say what is
+ * coming, a small wand holds its breath and blows out stars, and the next page opens in a heart.
  * It sits in the layout because it has to outlive the home page. A press or Esc skips it.
  */
 export function Magic({ lang }: { lang: Lang }) {
@@ -112,8 +129,7 @@ export function Magic({ lang }: { lang: Lang }) {
   const [stage, setStage] = useState<'play' | 'open' | 'skipped'>('play');
   const box = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLCanvasElement>(null);
-  const paper = useRef<Paper>(null);
-  const star = useRef<HTMLDivElement>(null);
+  const paper = useRef<CanvasRenderingContext2D>(null);
   const words = STRINGS[lang].magic;
 
   // fetch the letters before they are needed
@@ -133,13 +149,6 @@ export function Magic({ lang }: { lang: Lang }) {
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      try {
-        if (sessionStorage.getItem(SEEN)) return;
-        sessionStorage.setItem(SEEN, '1');
-      } catch {
-        // without storage it would play every time
-        return;
-      }
       event.preventDefault();
       const to = link.getAttribute('href')!;
       router.prefetch(to);
@@ -158,7 +167,7 @@ export function Magic({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     if (!href) return;
-    paper.current = layPaper(sheet.current!, star.current!.getBoundingClientRect());
+    paper.current = layPaper(sheet.current!);
   }, [href]);
 
   useEffect(() => {
@@ -186,7 +195,7 @@ export function Magic({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!leaving) return;
     const end = () => setHref(null);
-    if (stage === 'open') return liftPaper(paper.current!, end);
+    if (stage === 'open') return openHeart(paper.current!, end);
     const timer = setTimeout(end, FADE);
     return () => clearTimeout(timer);
   }, [leaving, stage]);
@@ -204,17 +213,31 @@ export function Magic({ lang }: { lang: Lang }) {
       {href && <canvas ref={sheet} className="magic__paper" aria-hidden="true" />}
       {href && (
         <div className="magic__stage" aria-hidden="true">
-          <div ref={star} className="magic__wand">
-            {SPRAY.map(({ Icon, side, up, down, size, turn }, i) => (
+          <div className="magic__wand">
+            {GATHER.map(({ Icon, angle, far }, i) => (
+              <span
+                key={i}
+                className="magic__gather"
+                style={
+                  {
+                    '--i': i,
+                    '--side': `${Math.cos(angle * 2 * Math.PI) * far}px`,
+                    '--up': `${Math.sin(angle * 2 * Math.PI) * far}px`,
+                  } as CSSProperties
+                }
+              >
+                <Icon />
+              </span>
+            ))}
+            {BLAST.map(({ Icon, side, up, down, size, turn }, i) => (
               <span
                 key={i}
                 className="magic__spark"
                 style={
                   {
                     fontSize: size,
-                    '--i': i,
-                    '--side': `${side}px`,
-                    '--up': `${-up}px`,
+                    '--side': side,
+                    '--up': -up,
                     '--down': `${down}px`,
                     '--turn': `${turn}deg`,
                   } as CSSProperties
@@ -228,8 +251,8 @@ export function Magic({ lang }: { lang: Lang }) {
             {/* her star icon on a stick made in the stroke of the icons, as she asked */}
             <svg className="magic__stick" viewBox="0 0 768 1152">
               <g transform="translate(0 1152) scale(.1 -.1)">
-                <path className="magic__inside" d={wand.paper + wand.star} />
-                <path fill="currentColor" d={wand.ink} />
+                <path className="magic__inside" d={drawing.paper + drawing.star} />
+                <path fill="currentColor" d={drawing.ink} />
               </g>
             </svg>
           </div>
