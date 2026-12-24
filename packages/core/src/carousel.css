@@ -1,6 +1,6 @@
 /*
  * Swiping and scrolling work without JavaScript; the buttons and dots need it (the React package
- * has it). Needs button.css, radio.css (the dots) and focus.css. DOM:
+ * has it). Needs button.css and focus.css. DOM:
  *   section.sk-carousel > button.sk-carousel__previous
  *     + div.sk-carousel__view[tabindex=0] > div.sk-carousel__item
  *     + button.sk-carousel__next + div.sk-carousel__dots > button.sk-carousel__dot[aria-current]
@@ -54,11 +54,11 @@
   gap: 4px;
   margin-top: 12px;
 }
-/* the radio's circle, smaller; the button round it stays big enough to press */
+/* a small ring, filled in where it is; the button round it stays big enough to press */
 .sk-carousel__dot {
   position: relative;
-  width: 28px;
-  height: 28px;
+  width: 25px;
+  height: 25px;
   padding: 0;
   border: 0;
   background: none;
@@ -67,15 +67,15 @@
 .sk-carousel__dot::before {
   content: '';
   position: absolute;
-  inset: 6px;
+  inset: 4px;
   background: var(--sk-ink);
-  mask: var(--sk-radio-1) 0 0 / 100% 100% no-repeat;
+  mask: var(--sk-carousel-dot) 0 0 / 100% 100% no-repeat;
 }
 .sk-carousel__dot[aria-current]::before {
-  mask-image: var(--sk-radio-1), var(--sk-radio-dot);
+  mask-image: var(--sk-carousel-dot-on);
 }
 .sk-carousel__dot.sk-framed::after {
-  inset: 0;
+  inset: -4px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .sk-carousel__view {

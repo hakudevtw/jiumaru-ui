@@ -1,6 +1,5 @@
 'use client';
 import '@jiumaru-ui/core/tokens.css';
-import '@jiumaru-ui/core/radio.css';
 import '@jiumaru-ui/core/carousel.css';
 import '@jiumaru-ui/core/focus.css';
 import { ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
