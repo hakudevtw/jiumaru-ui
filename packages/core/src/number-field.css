@@ -11,6 +11,10 @@
 .sk-number .sk-input__control {
   text-align: center;
 }
+/* [data-stepped]: − or + was pressed by hand, so no focus frame; an error still shows */
+.sk-number[data-stepped] .sk-input:not(:has(> [aria-invalid='true'], > [data-invalid]))::before {
+  opacity: 0;
+}
 .sk-number__step {
   position: relative;
   display: grid;
