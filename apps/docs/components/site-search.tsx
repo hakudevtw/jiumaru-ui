@@ -12,6 +12,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { useState, type FunctionComponent } from 'react';
 import { COMPONENTS } from '../lib/components';
+import { CHANGELOG } from '../lib/changelog';
 import { FRAMEWORKS, GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { iconSlug } from '../lib/icon-slug';
@@ -48,6 +49,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
           words: `${t.install} install framework`,
         })),
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
+        { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
         { name: t.components, path: '/components', words: 'components' },
         { name: t.icons, path: '/icons', words: 'icons' },
         { name: t.fonts, path: '/installation/next#fonts', words: `${t.fontsText} fonts` },
