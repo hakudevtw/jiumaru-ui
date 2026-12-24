@@ -1,0 +1,90 @@
+/*
+ * Swiping and scrolling work without JavaScript; the buttons and dots need it (the React package
+ * has it). Needs button.css, radio.css (the dots) and focus.css. DOM:
+ *   section.sk-carousel > button.sk-carousel__previous
+ *     + div.sk-carousel__view[tabindex=0] > div.sk-carousel__item
+ *     + button.sk-carousel__next + div.sk-carousel__dots > button.sk-carousel__dot[aria-current]
+ */
+.sk-carousel {
+  display: grid;
+  grid-template:
+    'previous view next' auto
+    '. dots .' auto / auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-carousel__view {
+  grid-area: view;
+  position: relative;
+  display: flex;
+  gap: var(--sk-carousel-gap, 16px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.sk-carousel__view:focus-visible {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: 2px;
+}
+.sk-carousel__item {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.sk-btn.sk-carousel__previous,
+.sk-btn.sk-carousel__next {
+  padding: 0 13px 3px 12px;
+}
+.sk-carousel__previous {
+  grid-area: previous;
+}
+.sk-carousel__next {
+  grid-area: next;
+}
+.sk-carousel__dots {
+  grid-area: dots;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+/* the radio's circle, smaller; the button round it stays big enough to press */
+.sk-carousel__dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sk-carousel__dot::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background: var(--sk-ink);
+  mask: var(--sk-radio-1) 0 0 / 100% 100% no-repeat;
+}
+.sk-carousel__dot[aria-current]::before {
+  mask-image: var(--sk-radio-1), var(--sk-radio-dot);
+}
+.sk-carousel__dot.sk-framed::after {
+  inset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk-carousel__view {
+    scroll-behavior: smooth;
+  }
+}
+@media (forced-colors: active) {
+  .sk-carousel__dot::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

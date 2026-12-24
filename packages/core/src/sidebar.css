@@ -1,0 +1,205 @@
+/*
+ * Needs separator.css, selected.css and focus.css. Opening and closing is `data-state` on the aside:
+ * open, icons or none. DOM:
+ *   div.sk-sidebar-layout > aside.sk-sidebar[data-state] > div.sk-sidebar__inner
+ *     > div.sk-sidebar__header + div.sk-sidebar__list > div.sk-sidebar__group
+ *       > div.sk-sidebar__label + ul.sk-sidebar__menu > li > a.sk-sidebar__item.sk-framed[aria-current]
+ *   + div.sk-sidebar-inset
+ */
+.sk-sidebar-layout {
+  --sk-sidebar-width: 230px;
+  --sk-sidebar-icons: 58px;
+  display: flex;
+  min-height: var(--sk-sidebar-height, 100dvh);
+  color: var(--sk-ink);
+  font: 400 15px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-sidebar {
+  position: sticky;
+  top: 0;
+  flex: none;
+  align-self: flex-start;
+  width: var(--sk-sidebar-width);
+  height: var(--sk-sidebar-height, 100dvh);
+  container-type: size;
+  transition: width 0.2s ease-out;
+}
+.sk-sidebar[data-state='icons'] {
+  width: var(--sk-sidebar-icons);
+}
+.sk-sidebar[data-state='none'] {
+  width: 0;
+}
+/* the drawing is horizontal: lay it out along the height, then turn it */
+.sk-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 100cqh;
+  height: 8px;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) center / 100% 8px no-repeat;
+  transform: translate(50%, -50%) rotate(90deg);
+}
+.sk-sidebar[data-state='none']::after {
+  content: none;
+}
+.sk-sidebar__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 12px;
+  /* clipped while it narrows; the padding keeps focus frames inside */
+  overflow: hidden;
+}
+.sk-sidebar__inner > .sk-scroll {
+  flex: 1;
+  min-height: 0;
+  /* the bar runs in the padding */
+  --sk-scroll-out: 9px;
+}
+.sk-sidebar__list {
+  height: 100%;
+  overflow: hidden auto;
+}
+.sk-sidebar__header,
+.sk-sidebar__footer {
+  flex: none;
+  white-space: nowrap;
+}
+.sk-sidebar__group + .sk-sidebar__group {
+  margin-top: 16px;
+}
+.sk-sidebar__label {
+  overflow: hidden;
+  height: 26px;
+  padding-inline: 8px;
+  font-size: 13px;
+  line-height: 26px;
+  white-space: nowrap;
+  opacity: 0.6;
+  transition: opacity 0.15s ease-out;
+}
+.sk-sidebar__menu {
+  display: grid;
+  /* no wider than the sidebar, or the icons would be scrolled out of it */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-sidebar__item {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 7px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sk-sidebar__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 7px;
+  font-weight: 700;
+}
+.sk-sidebar__title > svg,
+.sk-sidebar__item > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.sk-sidebar__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s ease-out;
+}
+/* inside the scrolling list, which would cut off anything further out */
+.sk-sidebar__item.sk-framed::after {
+  inset: 0;
+}
+/* the highlighter over the row: grey under the pointer, yellow on the page you are on */
+.sk-sidebar__item::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 0 4px;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sk-sidebar__item:hover::before {
+    opacity: 0.08;
+  }
+}
+.sk-sidebar__item[aria-current]::before {
+  background: var(--sk-highlight);
+  opacity: var(--sk-highlight-opacity);
+}
+.sk-sidebar[data-state='icons'] :is(.sk-sidebar__text, .sk-sidebar__label) {
+  opacity: 0;
+}
+.sk-sidebar-inset {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 20px;
+}
+/* in the sheet, where the × is beside the header */
+.sk-sidebar-sheet .sk-sidebar__header {
+  margin: -6px 36px 16px 0;
+}
+.sk-sidebar-sheet .sk-scroll__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.sk-sidebar-sheet .sk-sidebar__footer {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.sk-sidebar-sheet .sk-sidebar__item {
+  height: 44px;
+}
+/* on a phone it is a sheet; this hides the aside until the script has swapped it */
+@media (max-width: 760px) {
+  .sk-sidebar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-sidebar,
+  .sk-sidebar__text,
+  .sk-sidebar__label {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sk-sidebar::after {
+    background: CanvasText;
+  }
+  .sk-sidebar__item[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

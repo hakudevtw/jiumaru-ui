@@ -1,0 +1,104 @@
+/*
+ * Needs table.css, selected.css, focus.css, input-group.css, checkbox.css and button.css, and
+ * JavaScript that sorts and turns the pages (the React package does). DOM:
+ *   div.sk-data-table > div.sk-input-group.sk-data-table__search + div.sk-card.sk-table-frame
+ *     + div.sk-data-table__footer > span + span.sk-data-table__pages
+ */
+.sk-data-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-data-table__search {
+  max-width: 260px;
+  margin-inline-start: 4px;
+}
+.sk-data-table__search svg {
+  font-size: 20px;
+}
+.sk-data-table :is(th, td) {
+  white-space: nowrap;
+}
+.sk-data-table [data-align='end'] {
+  text-align: end;
+}
+.sk-data-table td[data-align='end'] {
+  font-variant-numeric: tabular-nums;
+}
+.sk-data-table .sk-data-table__check {
+  width: 24px;
+  padding-inline-end: 10px;
+}
+/* the header is faded as a whole; what can be pressed is not */
+.sk-data-table th:has(button, .sk-checkbox) {
+  opacity: 1;
+}
+.sk-data-table__sort {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.sk-data-table__sort.sk-framed::after {
+  inset: -3px -8px;
+}
+.sk-data-table__sort > svg {
+  font-size: 16px;
+  opacity: 0.4;
+}
+.sk-data-table__sort[data-active] > svg {
+  opacity: 1;
+}
+.sk-data-table__sort::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -4px;
+  bottom: 3px;
+  left: -4px;
+  height: 13px;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sk-data-table__sort:hover::before {
+    opacity: var(--sk-hover-opacity);
+  }
+  .sk-table tbody .sk-data-table__empty:hover > :first-child::before {
+    opacity: 0;
+  }
+}
+.sk-data-table__empty > td {
+  padding-block: 28px;
+  text-align: center;
+  opacity: 0.65;
+}
+.sk-data-table__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding-inline-start: 4px;
+  font-size: 14px;
+}
+.sk-data-table__pages {
+  display: flex;
+  gap: 16px;
+}
+.sk-data-table__pages .sk-btn {
+  padding: 0 13px 3px 12px;
+}

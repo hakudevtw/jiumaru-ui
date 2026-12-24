@@ -1,0 +1,81 @@
+/*
+ * Needs separator.css, scroll-area.css (the bar to hold) and focus.css, and JavaScript that moves
+ * the line (the React package does). DOM:
+ *   div.sk-resizable > div + div.sk-resizable__handle.sk-framed[role=separator][aria-orientation]
+ *     > span.sk-resizable__line + span.sk-resizable__grip
+ */
+.sk-resizable {
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-resizable__handle {
+  position: relative;
+  flex: none;
+  container-type: size;
+  --sk-grip: 36px;
+}
+.sk-resizable__handle[aria-orientation='vertical'] {
+  width: 16px;
+}
+.sk-resizable__handle[aria-orientation='horizontal'] {
+  height: 16px;
+}
+/* the drawings are horizontal: laid out along the length, then turned if the line stands */
+.sk-resizable__line,
+.sk-resizable__grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 8px;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.sk-resizable__line {
+  width: 100cqw;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) center / 100% 8px no-repeat;
+}
+[aria-orientation='vertical'] > .sk-resizable__line {
+  width: 100cqh;
+}
+[aria-orientation='vertical'] > :is(.sk-resizable__line, .sk-resizable__grip) {
+  rotate: 90deg;
+}
+.sk-resizable__grip {
+  width: var(--sk-grip);
+  height: 10px;
+  /* paper behind it, so the line does not run through */
+  background: var(--sk-bg);
+}
+.sk-resizable__grip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--sk-ink) 45%, var(--sk-bg));
+  mask:
+    var(--sk-scroll-l) left / 8px 100% no-repeat,
+    var(--sk-scroll-m) center / calc(100% - 14px) 100% no-repeat,
+    var(--sk-scroll-r) right / 8px 100% no-repeat;
+}
+.sk-resizable__handle:is([data-separator='hover'], [data-separator='active'])
+  > .sk-resizable__grip::before {
+  background: var(--sk-ink);
+}
+/* round the bar rather than the whole line, whose ends are cut off by the box */
+.sk-resizable__handle.sk-framed::after {
+  inset: calc(50% - var(--sk-grip) / 2 - 8px) -4px;
+}
+.sk-resizable__handle[aria-orientation='horizontal'].sk-framed::after {
+  inset: -4px calc(50% - var(--sk-grip) / 2 - 8px);
+}
+.sk-resizable__handle:focus-visible {
+  z-index: 1;
+}
+@media (forced-colors: active) {
+  .sk-resizable__line,
+  .sk-resizable__grip::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -60,7 +60,14 @@
     "./menubar.css": "./dist/menubar.css",
     "./toolbar.css": "./dist/toolbar.css",
     "./scroll-area.css": "./dist/scroll-area.css",
-    "./kbd.css": "./dist/kbd.css"
+    "./kbd.css": "./dist/kbd.css",
+    "./calendar.css": "./dist/calendar.css",
+    "./date-picker.css": "./dist/date-picker.css",
+    "./data-table.css": "./dist/data-table.css",
+    "./carousel.css": "./dist/carousel.css",
+    "./command.css": "./dist/command.css",
+    "./sidebar.css": "./dist/sidebar.css",
+    "./resizable.css": "./dist/resizable.css"
   },
   "scripts": {
     "build": "node scripts/build-css.mjs"

@@ -1,0 +1,189 @@
+/*
+ * Framework-free. Needs selected.css and avatar.css (for the circle round today) and focus.css. DOM:
+ *   div.sk-calendar > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
+ *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
+ *       > td.sk-calendar__day[data-selected][data-today][data-outside] > button.sk-calendar__button.sk-framed
+ */
+.sk-calendar {
+  width: fit-content;
+  color: var(--sk-ink);
+  font: 400 14px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-calendar--waiting {
+  visibility: hidden;
+}
+.sk-calendar__months {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+.sk-calendar__nav {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.sk-btn.sk-calendar__arrow {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  pointer-events: auto;
+}
+.sk-calendar__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin-bottom: 8px;
+  padding-inline: 40px;
+  font-size: 16px;
+}
+.sk-calendar__dropdowns {
+  display: flex;
+  gap: 14px;
+}
+/* the browser's own list, invisible over the words it changes */
+.sk-calendar__dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.sk-calendar__dropdown > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.sk-calendar__dropdown select {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  opacity: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.sk-calendar__dropdown:has(:focus-visible) {
+  outline: 2px solid var(--sk-focus);
+  outline-offset: 4px;
+}
+.sk-calendar__grid {
+  border-collapse: collapse;
+}
+.sk-calendar__weekday {
+  width: 38px;
+  height: 30px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: center;
+  opacity: 0.65;
+}
+.sk-calendar__day {
+  position: relative;
+  isolation: isolate;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  text-align: center;
+}
+.sk-calendar__button {
+  position: relative;
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+.sk-calendar__button.sk-framed::after {
+  inset: -1px;
+}
+.sk-calendar__button.sk-framed:focus-visible {
+  z-index: 1;
+}
+/* the highlighter: grey under the pointer, yellow on what is picked */
+.sk-calendar__day::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px 2px;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sk-calendar__day:not([data-disabled], [data-selected]):has(button:hover)::before {
+    opacity: 0.08;
+  }
+}
+.sk-calendar__day[data-selected]::before {
+  background: var(--sk-highlight);
+  opacity: var(--sk-highlight-opacity);
+}
+/* a range is one stroke per week: each day shows its own part of the same drawing */
+.sk-calendar__day[data-range]::before {
+  right: 0;
+  left: 0;
+  mask: linear-gradient(#000 0 0);
+}
+.sk-calendar__day[data-range='start']::before,
+.sk-calendar__day[data-range]:first-child::before {
+  left: 3px;
+  mask: var(--sk-selected) left / 300% 100% no-repeat;
+}
+.sk-calendar__day[data-range='end']::before,
+.sk-calendar__day[data-range]:last-child::before {
+  right: 3px;
+  mask: var(--sk-selected) right / 300% 100% no-repeat;
+}
+.sk-calendar__day[data-range='start']:last-child::before,
+.sk-calendar__day[data-range='end']:first-child::before {
+  right: 3px;
+  left: 3px;
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+}
+/* today is circled */
+.sk-calendar__day[data-today]::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--sk-avatar-line1) center / 100% 100% no-repeat;
+}
+.sk-calendar__day[data-outside] {
+  opacity: 0.4;
+}
+.sk-calendar__day[data-disabled] {
+  opacity: 0.35;
+}
+.sk-calendar__day[data-disabled] button {
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.sk-calendar__day[data-hidden] {
+  visibility: hidden;
+}
+.sk-calendar__footer {
+  margin-top: 12px;
+}
+@media (forced-colors: active) {
+  .sk-calendar__day[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .sk-calendar__day[data-today]::after {
+    background: CanvasText;
+  }
+}

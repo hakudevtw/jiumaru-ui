@@ -1,0 +1,75 @@
+/*
+ * Needs input.css, focus.css, separator.css, selected.css, dropdown-menu.css and combobox.css, and
+ * JavaScript that filters and moves the highlight (the React package does). DOM:
+ *   div.sk-command > div.sk-command__search > svg + span.sk-input > input.sk-input__control
+ *     + div.sk-command__list > div.sk-command__group > div.sk-menu__label + div.sk-menu__item[data-highlighted]
+ */
+.sk-command {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  color: var(--sk-ink);
+  font: 400 15px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-command__search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 8px;
+}
+.sk-command__search > svg {
+  flex: none;
+  font-size: 20px;
+}
+.sk-command__search > .sk-input {
+  flex: 1;
+  min-width: 0;
+}
+.sk-command__list {
+  max-height: var(--sk-command-height, 300px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sk-command__group + .sk-command__group {
+  position: relative;
+  margin-top: 6px;
+  padding-top: 12px;
+}
+/* the dashed line, between groups */
+.sk-command__group + .sk-command__group::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep2) left center / auto 8px;
+  mask-repeat: round no-repeat;
+}
+.sk-command .sk-menu__item > svg {
+  flex: none;
+  font-size: 18px;
+}
+.sk-command__shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: 16px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+.sk-command .sk-combobox__empty {
+  padding: 20px 8px;
+  text-align: center;
+}
+/* near the top, so it does not jump as the list gets shorter */
+.sk-card.sk-dialog.sk-command-dialog {
+  margin-top: 12vh;
+  padding: 26px 22px 22px;
+}
+@media (forced-colors: active) {
+  .sk-command__group + .sk-command__group::before {
+    background: CanvasText;
+  }
+}
