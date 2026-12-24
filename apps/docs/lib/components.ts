@@ -108,7 +108,7 @@ export const COMPONENTS: Component[] = [
     text: {
       'zh-Hant': '開關',
       en: 'Turns one setting on or off',
-      ja: '設定のオン・オフ',
+      ja: '設定のオン／オフ',
       ko: '설정 하나를 켜거나 끕니다',
     },
   },
@@ -119,7 +119,7 @@ export const COMPONENTS: Component[] = [
     text: {
       'zh-Hant': '單頭或雙頭滑桿',
       en: 'One thumb, or two for a range',
-      ja: '1 つまみ、または範囲指定の 2 つまみ',
+      ja: 'つまみは 1 つ、範囲指定なら 2 つ',
       ko: '손잡이 하나, 범위를 고를 때는 두 개',
     },
   },
@@ -128,7 +128,7 @@ export const COMPONENTS: Component[] = [
     name: 'Toggle',
     group: 'forms',
     text: {
-      'zh-Hant': '按下去會停住的按鈕',
+      'zh-Hant': '按下去不會彈回來的按鈕',
       en: 'Buttons that stay pressed',
       ja: '押した状態を保つボタン',
       ko: '누른 상태가 유지되는 버튼',
@@ -240,7 +240,7 @@ export const COMPONENTS: Component[] = [
     text: {
       'zh-Hant': '頁籤，選中的有灰色圓角底',
       en: 'The active tab sits on a grey rounded block',
-      ja: '選択中のタブは灰色の角丸で示す',
+      ja: '選択中のタブは灰色の角丸の背景で示す',
       ko: '현재 탭은 회색 둥근 배경으로 표시됩니다',
     },
   },
@@ -337,7 +337,7 @@ export const COMPONENTS: Component[] = [
     name: 'Hover Card',
     group: 'overlays',
     text: {
-      'zh-Hant': '滑過時的小卡，觸控裝置沒有滑過',
+      'zh-Hant': '滑鼠移上去時的小卡，觸控裝置看不到',
       en: 'Preview on hover. Touch screens have no hover',
       ja: 'ホバーで表示　タッチ端末にはホバーがない',
       ko: '마우스를 올리면 뜨는 미리보기. 터치 기기에는 호버가 없습니다',
@@ -348,7 +348,7 @@ export const COMPONENTS: Component[] = [
     name: 'Tooltip',
     group: 'overlays',
     text: {
-      'zh-Hant': '提示泡泡，觸控裝置沒有滑過',
+      'zh-Hant': '滑鼠移上去的提示泡泡，觸控裝置看不到',
       en: 'A hint on hover. Touch screens have no hover',
       ja: 'ホバーで出るヒント　タッチ端末にはホバーがない',
       ko: '마우스를 올리면 뜨는 도움말. 터치 기기에는 호버가 없습니다',
@@ -392,7 +392,7 @@ export const COMPONENTS: Component[] = [
     name: 'Checkbox Group',
     group: 'forms',
     text: {
-      'zh-Hant': '一組可複選的核取方塊',
+      'zh-Hant': '一組可複選的勾選框',
       en: 'Several checkboxes that share one value',
       ja: '複数選択できるチェックボックスのまとまり',
       ko: '하나의 값을 함께 쓰는 여러 체크박스',
@@ -493,7 +493,7 @@ export const COMPONENTS: Component[] = [
     text: {
       'zh-Hant': '轉圈的載入圖示',
       en: 'A loading mark',
-      ja: '読み込み中の印',
+      ja: '読み込み中を示すアイコン',
       ko: '로딩 표시',
     },
   },

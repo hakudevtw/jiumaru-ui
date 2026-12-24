@@ -105,7 +105,7 @@ import Demo from '../components/Demo';
 const zh = {
   guides: '指南',
   frameworks: '選擇框架',
-  unpublished: '套件還沒有發到 npm，下面是發佈後的步驟',
+  unpublished: '套件還沒有發布到 npm，下面是發布後的步驟',
   addPackages: '安裝套件',
   config: '加一行設定',
   configText:
@@ -131,7 +131,7 @@ const zh = {
   nextNote: 'Server Component 裡可以直接用；要傳事件處理函式時，那個檔案要加 `use client`',
   astroNote: '需要互動的元件要加 `client:load`，沒加只會輸出靜態 HTML',
   performance: '效能',
-  intro: '手繪的線條是圖，比一般元件庫重一些；下面是實際大小和可以做的事',
+  intro: '手繪線條是圖，所以這套比一般元件庫重一些；下面是實際大小和可以做的事',
   sizes: '實際大小',
   sizesText: '用 Vite 建置、gzip 之後、不含 React 本身',
   what: '引入什麼',
@@ -171,14 +171,14 @@ const zh = {
     '用 `font-display: swap`，字型到之前先用系統字顯示',
     'Google Fonts 會把中日韓字型切成很多小塊，瀏覽器只下載頁面用到的部分',
     '自己放字型檔時，授權允許才做子集',
-    '文件站的中文標題字辰宇落雁體整個檔案約 5.4 MB（壓縮後的下載量），所以切成只含標題用到的字',
+    '文件站的中文標題用辰宇落雁體，整個檔案約 5.4 MB（壓縮後的下載量），所以只切出標題用到的字',
   ],
 };
 
 const en: typeof zh = {
   guides: 'Guides',
   frameworks: 'Pick your framework',
-  unpublished: 'The packages are not on npm yet. These are the steps once they are',
+  unpublished: 'The packages are not on npm yet. These steps will work once they are',
   addPackages: 'Install the packages',
   config: 'Add one setting',
   configText:
@@ -205,10 +205,10 @@ const en: typeof zh = {
   useIt: 'Use a component',
   nextNote:
     'Components work inside a Server Component. A file that passes event handlers needs `use client`',
-  astroNote: 'Interactive components need `client:load`, without it you get static HTML',
+  astroNote: 'Interactive components need `client:load`; without it you get static HTML',
   performance: 'Performance',
   intro:
-    'Hand-drawn lines are drawings, so this is heavier than a usual component library. Here are the real sizes and what you can do',
+    'Every hand-drawn line is a drawing, so this is heavier than a typical component library. Here are the real sizes and what you can do',
   sizes: 'Real sizes',
   sizesText: 'Built with Vite, gzipped, not counting React itself',
   what: 'You import',
@@ -217,7 +217,7 @@ const en: typeof zh = {
   everything: 'Every component',
   drawings: 'How the drawings are handled',
   drawingsText:
-    'Traced hand-drawn lines make very long vector paths, heavy to use as they are. The build does this',
+    'Traced hand-drawn lines make very long vector paths, too heavy to use as they are. So the build',
   drawingsList: [
     'Redraws them on a coarser grid, from about 160 units per pixel to 6: all the originals are 2.3 MB (601 KB gzipped), the resulting paths 880 KB (167 KB gzipped)',
     'Cuts stretchable frames into three or nine pieces with fixed corners, so one drawing fits any size, and keeps in each piece only the strokes it shows',
@@ -244,7 +244,7 @@ const en: typeof zh = {
     'The drawings are inside each component’s CSS, so there are no image files to upload, and only the components you use reach your site. Serve the built CSS and JS compressed with long caching. A CDN is up to you',
   fonts: 'Fonts',
   fontsText:
-    'The packages load no font, that is your choice. Chinese, Japanese and Korean fonts are usually bigger than all the components',
+    'The packages load no fonts, so the choice is yours. Chinese, Japanese and Korean fonts are usually bigger than all the components',
   fontsList: [
     'Load only the languages and weights you use',
     'Use `font-display: swap` so text shows before the font arrives',
@@ -261,7 +261,7 @@ const ja: typeof zh = {
   addPackages: 'パッケージをインストール',
   config: '設定を一行追加',
   configText:
-    'このフレームワークはサーバー側でパッケージを直接読むため、コンポーネントが読み込む CSS を扱えません。`ssr.noExternal` を指定するとアプリと一緒にバンドルされます',
+    'このフレームワークはサーバー側でパッケージを直接読むため、コンポーネントが読み込む CSS を扱えません　`ssr.noExternal` を指定するとアプリと一緒にバンドルされます',
   addReact: 'React の設定がまだなら実行します',
   createLaravel: 'プロジェクトがまだなら作成し、React を選びます',
   laravelConfig:
@@ -282,11 +282,12 @@ const ja: typeof zh = {
     'テーマエディターで色、フォント、サイズを調整するとすぐに反映されます　できた CSS をプロジェクトにコピーしてください',
   useIt: 'コンポーネントを使う',
   nextNote:
-    'Server Component でそのまま使えます。イベントハンドラーを渡すファイルには `use client` が必要です',
+    'Server Component でそのまま使えます　イベントハンドラーを渡すファイルには `use client` が必要です',
   astroNote:
-    '操作するコンポーネントには `client:load` を付けます　付けないと静的な HTML になります',
+    '操作を受け付けるコンポーネントには `client:load` を付けます　付けないと静的な HTML になります',
   performance: 'パフォーマンス',
-  intro: '手描きの線は画像なので、一般的なコンポーネントより重めです　実際のサイズとできる工夫です',
+  intro:
+    '手描きの線は画像なので、一般的なコンポーネントライブラリより重めです　以下は実際のサイズと、軽くするためにできることです',
   sizes: '実際のサイズ',
   sizesText: 'Vite でビルドし gzip した値で、React 本体は含みません',
   what: '読み込むもの',
@@ -297,7 +298,7 @@ const ja: typeof zh = {
   drawingsText:
     '手描きの線をトレースするとパスがとても長くなり、そのままでは重くなります　ビルド時に次の処理をしています',
   drawingsList: [
-    '1 ピクセルあたり約 160 単位の座標を 6 単位に描き直す：元の絵は全部で 2.3 MB（gzip 601 KB）、処理後のパスは 880 KB（gzip 167 KB）',
+    '座標の細かさを 1 ピクセルあたり約 160 単位から 6 単位に落として描き直す：元の絵は全部で 2.3 MB（gzip 601 KB）、処理後のパスは 880 KB（gzip 167 KB）',
     '伸び縮みする枠は三分割か九分割にして角を固定し、一枚の絵をどんな大きさにも使う　各部分には見える線だけを残す',
     '絵は CSS の `mask` として使い、色は CSS で指定するので、ダークモード用の絵は要らない',
     'コンポーネントごとの CSS ファイルに、そのコンポーネントの絵だけを入れる',
@@ -314,21 +315,21 @@ const ja: typeof zh = {
   limitsList: [
     '`Button` のスタイルは gzip で約 44 KB：三サイズ、三段階のラフさ、枠線と塗りがあり、一種類しか使わなくても全部読み込まれる',
     '印刷ではブラウザーが初期設定で背景を省くため、手描きの線は印刷されない',
-    '大量のコンポーネントを一画面に置いたときの描画コストは未計測なので、ご自身のページで確認してください',
+    '大量のコンポーネントを一画面に置いたときの描画コストは未計測のため、ご自身のページで要確認',
     'Windows のハイコントラストは Chrome のエミュレーションでボタンを確認しただけで、全コンポーネントは未確認',
   ],
   art: '絵とスタイル',
   artText:
-    '絵は各コンポーネントの CSS に入っているので、画像をアップロードする必要はありません。使うコンポーネントだけがサイトに含まれます。ビルドした CSS と JS は圧縮して長めにキャッシュしてください　CDN を使うかはサイト次第です',
+    '絵は各コンポーネントの CSS に入っているので、画像をアップロードする必要はありません　使うコンポーネントだけがサイトに含まれます　ビルドした CSS と JS は圧縮して長めにキャッシュしてください　CDN を使うかはサイト次第です',
   fonts: 'フォント',
   fontsText:
-    'パッケージはフォントを読み込みません。日中韓のフォントは全コンポーネントより大きいことが多いです',
+    'パッケージはフォントを読み込みません　日中韓のフォントは全コンポーネントより大きいことが多いです',
   fontsList: [
     '使う言語とウェイトだけを読み込む',
     '`font-display: swap` で、届くまではシステムフォントを表示する',
     'Google Fonts は日中韓のフォントを細かく分割していて、必要な部分だけがダウンロードされる',
     'フォントファイルを自分で置く場合、サブセット化はライセンスが許すときだけ',
-    'このサイトの中国語の見出しフォント、辰宇落雁体は全体で約 5.4 MB（圧縮後）あるため、見出しに使う文字だけに絞っています',
+    'このサイトの中国語の見出しフォント、辰宇落雁体は全体で約 5.4 MB（圧縮後）あるため、見出しに使う文字だけに絞っている',
   ],
 };
 
@@ -340,8 +341,8 @@ const ko: typeof zh = {
   config: '설정 한 줄 추가',
   configText:
     '이 프레임워크는 서버에서 패키지를 직접 읽기 때문에 컴포넌트가 불러오는 CSS를 처리하지 못합니다. `ssr.noExternal`을 지정하면 앱과 함께 번들됩니다',
-  addReact: 'React를 아직 설정하지 않았다면 실행합니다',
-  createLaravel: '프로젝트가 아직 없다면 만들고 React를 선택합니다',
+  addReact: 'React를 아직 설정하지 않았다면 먼저 실행하세요',
+  createLaravel: '프로젝트가 아직 없다면 먼저 만들고 React를 선택하세요',
   laravelConfig:
     '서버 사이드 렌더링(SSR)을 켤 때만 필요합니다. 서버는 컴포넌트의 CSS를 읽지 못하므로 `ssr.noExternal`을 지정합니다',
   optimize: '패키지 최적화 설정',
@@ -365,7 +366,7 @@ const ko: typeof zh = {
   astroNote: '상호작용하는 컴포넌트에는 `client:load`를 붙입니다. 없으면 정적 HTML만 나옵니다',
   performance: '성능',
   intro:
-    '손으로 그린 선은 그림이라 일반 컴포넌트 라이브러리보다 무겁습니다. 실제 크기와 할 수 있는 일입니다',
+    '손으로 그린 선이 이미지라서 이 패키지는 일반 컴포넌트 라이브러리보다 무겁습니다. 아래에서 실제 크기와 직접 할 수 있는 일을 확인하세요',
   sizes: '실제 크기',
   sizesText: 'Vite로 빌드하고 gzip으로 압축한 크기이며 React는 제외했습니다',
   what: '가져오는 것',
@@ -376,7 +377,7 @@ const ko: typeof zh = {
   drawingsText:
     '손으로 그린 선을 벡터로 옮기면 경로가 매우 길어져 그대로 쓰면 무겁습니다. 빌드할 때 다음과 같이 처리합니다',
   drawingsList: [
-    '픽셀당 약 160단위이던 좌표를 6단위로 다시 그립니다: 원본 전체는 2.3 MB(gzip 601 KB), 처리한 경로는 880 KB(gzip 167 KB)입니다',
+    '좌표 단위를 픽셀당 약 160에서 6으로 줄여 다시 그립니다: 원본 전체는 2.3 MB(gzip 601 KB), 처리한 경로는 880 KB(gzip 167 KB)입니다',
     '늘어나는 테두리는 세 조각이나 아홉 조각으로 나눠 모서리를 고정하므로 그림 하나가 모든 크기에 맞고, 조각마다 보이는 획만 남깁니다',
     '그림을 CSS `mask`로 사용해 색은 CSS가 정하며, 다크 모드용 그림이 따로 필요 없습니다',
     '컴포넌트마다 CSS 파일이 있고 자기 그림만 담습니다',
@@ -391,7 +392,7 @@ const ko: typeof zh = {
   ],
   limits: '제약과 아직 해결하지 못한 점',
   limitsList: [
-    '`Button` 스타일은 gzip 기준 약 44 KB입니다: 세 가지 크기, 세 단계의 거칠기, 외곽선과 채움이 있으며 하나만 써도 전부 불러옵니다',
+    '`Button`의 CSS는 gzip 기준 약 44 KB입니다: 세 가지 크기, 세 단계의 거칠기, 외곽선과 채움이 있으며 하나만 써도 전부 불러옵니다',
     '브라우저는 인쇄할 때 기본적으로 배경을 생략하므로 손그림 선이 인쇄되지 않습니다',
     '한 페이지에 아주 많은 컴포넌트를 둘 때의 렌더링 비용은 아직 측정하지 않았으니 직접 확인해 주세요',
     'Windows 고대비 모드는 Chrome 에뮬레이션에서 버튼만 확인했고 모든 컴포넌트를 확인하지는 않았습니다',
@@ -405,7 +406,7 @@ const ko: typeof zh = {
   fontsList: [
     '사용하는 언어와 굵기만 불러오기',
     '`font-display: swap`으로 글꼴이 오기 전에는 시스템 글꼴 표시',
-    'Google Fonts는 한중일 글꼴을 작게 나눠 두어 페이지에 필요한 부분만 내려받음',
+    'Google Fonts는 한중일 글꼴을 작게 나눠 두므로 브라우저가 페이지에 필요한 부분만 내려받습니다',
     '글꼴 파일을 직접 제공할 때는 라이선스가 허용할 때만 서브셋 만들기',
     '이 사이트의 중국어 제목 글꼴 ChenYuluoyan은 전체 파일이 약 5.4 MB(압축 전송량)라서 제목에 쓰는 글자만 남겼습니다',
   ],

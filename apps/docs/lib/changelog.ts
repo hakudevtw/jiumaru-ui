@@ -17,7 +17,7 @@ export const CHANGELOG: Record<
   'zh-Hant': {
     title: '更新紀錄',
     intro: '每一版的新元件和重大改動',
-    empty: '第一版還沒發佈',
+    empty: '第一版還沒發布',
     added: '新元件',
   },
   en: {

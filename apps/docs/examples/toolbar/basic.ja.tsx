@@ -10,7 +10,7 @@ export default function Example() {
         <ToolbarButton render={<Toggle size="sm" value="underline" />}>下線</ToolbarButton>
       </ToggleGroup>
       <ToolbarSeparator orientation="vertical" />
-      <ToggleGroup aria-label="配置" defaultValue={['left']}>
+      <ToggleGroup aria-label="文字揃え" defaultValue={['left']}>
         <ToolbarButton render={<Toggle size="sm" value="left" />}>左揃え</ToolbarButton>
         <ToolbarButton render={<Toggle size="sm" value="center" />}>中央揃え</ToolbarButton>
         <ToolbarButton render={<Toggle size="sm" value="right" />}>右揃え</ToolbarButton>

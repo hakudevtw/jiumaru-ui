@@ -53,7 +53,7 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
   '--sk-on-ink': {
     'zh-Hant': '深色色塊上的字',
     en: 'Text on solid blocks',
-    ja: '塗りの上の文字',
+    ja: '濃い塗りの上の文字',
     ko: '진한 배경 위의 글자',
   },
   '--sk-fill': {
@@ -191,7 +191,7 @@ const OUTPUT = {
     '프로젝트에 복사',
     '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
-    '아직 설치하지 않았다면 시작하기 보기',
+    '아직 설치 전이라면 ‘시작하기’ 참고',
     '코드 받기',
     '본문 글꼴',
     '닫기',

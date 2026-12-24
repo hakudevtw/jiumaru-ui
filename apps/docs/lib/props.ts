@@ -433,10 +433,10 @@ export const PROPS: Record<string, Prop[]> = {
       'string',
       undefined,
       d(
-        '這組輪播叫什麼，給螢幕報讀',
+        '這組輪播叫什麼，給螢幕閱讀器',
         'Names the carousel, for screen readers',
         'カルーセルの名前（読み上げ用）',
-        '캐러셀의 이름(화면 낭독용)',
+        '캐러셀의 이름(스크린 리더용)',
       ),
     ),
     carousel('onIndexChange', '(index) => void'),
@@ -447,8 +447,8 @@ export const PROPS: Record<string, Prop[]> = {
       d(
         'Embla 的設定，例如 `{ loop: true }` 繞回第一張；張數不夠時會自動不繞',
         'Embla options, such as `{ loop: true }`; too few slides and it does not loop',
-        'Embla の設定。例：`{ loop: true }`。枚数が足りないとループしない',
-        'Embla 옵션. 예: `{ loop: true }`. 장수가 부족하면 반복하지 않는다',
+        'Embla の設定　例：`{ loop: true }`　枚数が足りないとループしない',
+        'Embla 옵션. 예: `{ loop: true }`. 장수가 부족하면 반복하지 않습니다',
       ),
     ),
     carousel(
@@ -458,7 +458,7 @@ export const PROPS: Record<string, Prop[]> = {
       d(
         'Embla 的外掛，例如自動播放 `embla-carousel-autoplay`',
         'Embla plugins, such as `embla-carousel-autoplay`',
-        'Embla のプラグイン。例：`embla-carousel-autoplay`',
+        'Embla のプラグイン　例：`embla-carousel-autoplay`',
         'Embla 플러그인. 예: `embla-carousel-autoplay`',
       ),
     ),
@@ -468,8 +468,8 @@ export const PROPS: Record<string, Prop[]> = {
       undefined,
       d(
         '`--sk-carousel-size` 決定一張多寬（`50%` 一次兩張，手機仍是一張），`--sk-carousel-gap` 是間距，預設 16px',
-        '`--sk-carousel-size` is how wide a slide is (`50%` shows two, a phone one); `--sk-carousel-gap` the space, 16px',
-        '`--sk-carousel-size` は1枚の幅（`50%` で2枚、スマホは1枚）、`--sk-carousel-gap` は間隔（16px）',
+        '`--sk-carousel-size` sets the slide width (`50%` shows two, phones still show one); `--sk-carousel-gap` sets the gap, 16px by default',
+        '`--sk-carousel-size` は1枚の幅（`50%` で2枚、スマホは1枚）、`--sk-carousel-gap` は間隔（初期値 16px）',
         '`--sk-carousel-size`는 한 장의 너비(`50%`면 두 장, 모바일은 한 장), `--sk-carousel-gap`은 간격(16px)',
       ),
     ),
@@ -478,9 +478,9 @@ export const PROPS: Record<string, Prop[]> = {
       'string',
       "'Previous slide'",
       d(
-        '往前按鈕的名稱。到第一張時停用，開 `loop` 就不會',
+        '「上一張」按鈕的名稱。到第一張時停用，開 `loop` 就不會',
         'Names the button. Disabled on the first slide unless it loops',
-        '前へボタンの名前。ループしない場合は最初の1枚で無効',
+        '「前へ」ボタンの名前　ループしない場合は最初の1枚で無効',
         '이전 버튼의 이름. 반복이 아니면 첫 장에서 비활성화',
       ),
     ),
@@ -489,10 +489,10 @@ export const PROPS: Record<string, Prop[]> = {
       'string',
       "'Next slide'",
       d(
-        '往後按鈕的名稱。到最後一張時按鈕停用',
-        'Names the button. It is disabled on the last slide',
-        '次へボタンの名前。最後の1枚では無効になる',
-        '다음 버튼의 이름. 마지막 장에서는 비활성화된다',
+        '「下一張」按鈕的名稱。到最後一張時停用，開 `loop` 就不會',
+        'Names the button. Disabled on the last slide unless it loops',
+        '「次へ」ボタンの名前　最後の1枚では無効になる',
+        '다음 버튼의 이름. loop가 아니면 마지막 장에서 비활성화됩니다',
       ),
     ),
     carouselDots(
@@ -500,10 +500,10 @@ export const PROPS: Record<string, Prop[]> = {
       'string',
       "'Slide'",
       d(
-        '每個點點名稱的開頭，後面接第幾張，給螢幕報讀。手機寬度有點點時會收起箭頭',
-        'Starts each dot’s name, before its number. With dots, a phone hides the arrows',
-        '各ドットの名前の先頭（後ろに番号）。ドットがあるとスマホ幅では矢印を隠す',
-        '각 점 이름의 앞부분(뒤에 번호). 점이 있으면 모바일 너비에서 화살표를 숨긴다',
+        '每個圓點名稱的開頭，後面接第幾張，給螢幕閱讀器。手機寬度下只要有圓點，箭頭就會收起來',
+        'Prefix for each dot’s name, followed by the slide number. With dots, the arrows are hidden on phones',
+        '各ドットの名前の先頭（後ろに番号）　ドットがあるとスマホ幅では矢印を隠す',
+        '각 점 이름의 앞부분(뒤에 번호). 점이 있으면 모바일 너비에서 화살표를 숨깁니다',
       ),
     ),
     carouselState(
@@ -524,8 +524,8 @@ export const PROPS: Record<string, Prop[]> = {
       d(
         '跳到某一張；自己做縮圖列或自動播放時用',
         'Moves to a slide, for thumbnails or autoplay of your own',
-        '指定のスライドへ移動。サムネイルや自動再生を自作するときに',
-        '해당 슬라이드로 이동. 섬네일이나 자동 재생을 직접 만들 때',
+        '指定のスライドへ移動　サムネイルや自動再生を自作するときに',
+        '지정한 슬라이드로 이동. 섬네일이나 자동 재생을 직접 만들 때 사용',
       ),
     ),
   ],
@@ -592,8 +592,8 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     ko: '아이콘',
   },
   label: {
-    'zh-Hant': '名稱，Meter 會顯示在上方，其他只給螢幕報讀',
-    en: 'Its name: above a Meter, for screen readers only elsewhere',
+    'zh-Hant': '名稱，Meter 會顯示在上方，其他只給螢幕閱讀器',
+    en: 'Name shown above a Meter; elsewhere only screen readers get it',
     ja: '名前（Meter は上に表示、ほかは読み上げ用）',
     ko: '이름(Meter는 위에 표시, 나머지는 스크린 리더용)',
   },
@@ -601,7 +601,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   loopFocus: {
     'zh-Hant': '方向鍵是否繞回開頭',
     en: 'Whether arrow keys wrap around',
-    ja: '矢印キーで端から戻るか',
+    ja: '矢印キーの移動が端で反対側にループするか',
     ko: '방향키 이동이 끝에서 처음으로 순환할지 여부',
   },
   title: { 'zh-Hant': '標題', en: 'Heading', ja: '見出し', ko: '제목' },
@@ -614,9 +614,9 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   },
   rough: d(
     '線條粗糙度，越大筆觸越多',
-    'Roughness: higher adds pen strokes',
-    '線の粗さ　大きいほど線が重なる',
-    '선의 거칠기. 클수록 획이 늘어남',
+    'Line roughness; higher values add more pen strokes',
+    'ラフさ　大きいほど線が重なる',
+    '선의 거칠기. 클수록 덧그은 획이 많아짐',
   ),
   variant: d('樣式', 'Look', '見た目', '스타일'),
   size: d('大小', 'Size', 'サイズ', '크기'),
@@ -763,7 +763,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   ),
   swipeDirection: {
     'zh-Hant': '貼在哪一邊（down 是下面），往同一邊拖就關閉',
-    en: 'The edge it sits on (down is the bottom); drag that way to close',
+    en: 'The edge it sits on (`down` means the bottom); drag toward that edge to close',
     ja: 'どの端に付くか（down は下）　その向きにドラッグすると閉じる',
     ko: '붙는 가장자리(down은 아래). 그 방향으로 끌면 닫힘',
   },
@@ -776,8 +776,8 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示', '× 버튼 표시'),
   spare: d(
     '頁面上備用的開關：側邊欄裡的按鈕看不到時才出現，例如在手機上，或側邊欄整個收起來時',
-    'A second button for the page: it shows only while the one in the sidebar is out of reach, on a phone or when the sidebar has gone away',
-    'ページ側の予備のボタン。サイドバーの中のボタンが見えないとき（スマホや、完全に閉じたとき）だけ出ます',
+    'A backup button for the page, shown only when the sidebar’s own button is out of reach: on a phone, or when the sidebar is hidden',
+    'ページ側の予備のボタン　サイドバーの中のボタンが見えないとき（スマホや、完全に閉じたとき）だけ出ます',
     '페이지에 두는 예비 버튼. 사이드바 안의 버튼이 보이지 않을 때(휴대폰, 완전히 접었을 때)만 나타납니다',
   ),
   closeLabel: d(
@@ -824,20 +824,20 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   renderDay: d(
     '日期格裡顯示的內容，例如日期加價格；格子要用 CSS 變數調大',
     'What a day shows, such as its number and a price; make the days bigger with the CSS variables',
-    '日付のマスに表示する内容（日付と料金など）。マスは CSS 変数で大きくする',
-    '날짜 칸에 표시할 내용(날짜와 가격 등). 칸은 CSS 변수로 키운다',
+    '日付のマスに表示する内容（日付と料金など）　マスは CSS 変数で大きくする',
+    '날짜 칸에 표시할 내용(날짜와 가격 등). 칸은 CSS 변수로 키우세요',
   ),
   hideNavigation: d(
     '拿掉箭頭；超過一個月時改成上下排，適合手機',
-    'No arrows; with more than one month they go under each other, for a phone',
-    '矢印をなくす。2か月以上なら縦に並ぶ（スマホ向け）',
-    '화살표를 없앤다. 두 달 이상이면 세로로 놓인다(모바일용)',
+    'Hides the arrows and stacks multiple months vertically, for phones',
+    '矢印をなくす　2か月以上なら縦に並ぶ（スマホ向け）',
+    '화살표를 없앱니다. 두 달 이상이면 세로로 놓입니다(모바일용)',
   ),
   fixedWeeks: d(
     '每個月都顯示六週，換月時高度不變',
     'Six rows in any month, so the height stays',
     'どの月も6週表示にして高さを変えない',
-    '모든 달을 6주로 보여 높이를 유지한다',
+    '모든 달을 6주로 보여 높이를 유지합니다',
   ),
   startMonth: d(
     '最早可以翻到哪個月',
@@ -852,15 +852,15 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '볼 수 있는 가장 늦은 달',
   ),
   previousLabel: d(
-    '往前按鈕的名稱，給螢幕報讀',
+    '「上個月」按鈕的名稱，給螢幕閱讀器',
     'Name of the back button, for screen readers',
-    '戻るボタンの名前（読み上げ用）',
+    '「前の月」ボタンの名前（読み上げ用）',
     '이전 버튼의 이름(스크린 리더용)',
   ),
   nextLabel: d(
-    '往後按鈕的名稱，給螢幕報讀',
+    '「下個月」按鈕的名稱，給螢幕閱讀器',
     'Name of the forward button, for screen readers',
-    '進むボタンの名前（読み上げ用）',
+    '「次の月」ボタンの名前（読み上げ用）',
     '다음 버튼의 이름(스크린 리더용)',
   ),
   disabledDays: d('不能選的日期', 'Days that cannot be picked', '選べない日', '고를 수 없는 날짜'),
@@ -868,7 +868,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '每一欄的標題、內容和能不能排序',
     'Heading, contents and sorting of each column',
     '各列の見出し、中身、並べ替えの可否',
-    '각 열의 제목, 내용, 정렬 여부',
+    '각 열의 제목, 내용, 정렬 가능 여부',
   ),
   data: d('全部資料', 'All the rows', 'すべての行', '전체 데이터'),
   rowKey: d(
@@ -928,7 +928,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   ),
   collapsed: d(
     '收起來時留下圖示，或整個不見',
-    'Closed, keep the icons or nothing',
+    'What stays when closed: the icons or nothing',
     '閉じたときアイコンを残すか、すべて隠すか',
     '접었을 때 아이콘을 남길지 모두 숨길지',
   ),
@@ -955,7 +955,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   ),
   withHandle: d(
     '中間是否有把手',
-    'Show the bar to hold',
+    'Show a grip on the divider',
     '中央につまみを出すか',
     '가운데 손잡이 표시 여부',
   ),
