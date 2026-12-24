@@ -24,7 +24,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
             <Link href={href} aria-current={path === href ? 'page' : undefined}>
               {c.name}
             </Link>
-            {isNew(c) && <Badge variant="outline">New</Badge>}
+            {isNew(c) && <Badge variant="secondary">New</Badge>}
           </span>
         );
       })}
