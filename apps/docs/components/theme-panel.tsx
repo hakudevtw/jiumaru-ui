@@ -10,7 +10,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-  Checkbox,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -133,19 +132,11 @@ const HEADING: Partial<Record<Lang, { google?: string; face?: string }>> = {
   ko: { google: 'Gamja+Flower' },
 };
 // the face tokens.css gives each language
-/** The samples read in the site's own cut of WenKai, like the page around them. */
-const sampleFace = (font: Font) =>
-  font === 'LXGW WenKai' ? `'LXGW WenKai TC', ${FONTS[font]}` : FONTS[font];
-
-const DEFAULTS: Record<Lang, { font: Font; name: string; sample: string }> = {
-  'zh-Hant': { font: 'LXGW WenKai', name: '中文', sample: '週末市集，下午兩點見' },
-  en: {
-    font: 'Shantell Sans',
-    name: 'English',
-    sample: 'Weekend market, see you at two',
-  },
-  ja: { font: 'Klee One', name: '日本語', sample: '週末の市場、午後二時に' },
-  ko: { font: 'Gowun Dodum', name: '한국어', sample: '주말 장터, 오후 두 시에 만나요' },
+const DEFAULTS: Record<Lang, { font: Font; name: string }> = {
+  'zh-Hant': { font: 'LXGW WenKai', name: '中文' },
+  en: { font: 'Shantell Sans', name: 'English' },
+  ja: { font: 'Klee One', name: '日本語' },
+  ko: { font: 'Gowun Dodum', name: '한국어' },
 };
 const CHOICES: Record<Lang, Font[]> = {
   'zh-Hant': ['LXGW WenKai', 'System'],
@@ -163,44 +154,48 @@ const SELECTOR: Record<Lang, string> = {
 // the code dialog: only what changes with the settings, the rest is on the installation page
 const OUTPUT = {
   'zh-Hant': [
-    '語言與字型',
+    '你的網站有哪些語言？各用什麼內文字型？',
     '複製到你的專案',
     '把字型貼到 `<head>`',
     '把這段加進你的 CSS',
     '還沒裝套件？看開始使用',
     '取得程式碼',
-    '字型',
+    '內文字型',
     '關閉',
+    '不使用',
   ],
   en: [
-    'Languages and fonts',
+    'Which languages is your site in, and with what body font?',
     'Copy into your project',
     'Paste the fonts into `<head>`',
     'Add this to your CSS',
     'Not installed yet? Getting started',
     'Get code',
-    'Fonts',
+    'Body font',
     'Close',
+    'Not used',
   ],
   ja: [
-    '言語とフォント',
+    'サイトで使う言語と本文フォントは？',
     'プロジェクトにコピー',
     'フォントを `<head>` に貼る',
     'この CSS を追加する',
     'まだインストールしていなければ「はじめに」へ',
     'コードを取得',
-    'フォント',
+    '本文フォント',
     '閉じる',
+    '使わない',
   ],
   ko: [
-    '언어와 글꼴',
+    '사이트에서 쓰는 언어와 본문 글꼴은?',
     '프로젝트에 복사',
     '글꼴을 `<head>`에 붙여 넣기',
     '이 CSS 추가하기',
     '아직 설치하지 않았다면 시작하기 보기',
     '코드 받기',
-    '글꼴',
+    '본문 글꼴',
     '닫기',
+    '사용 안 함',
   ],
 };
 const GROUPS = ['rough', 'fonts', 'colors'];
@@ -299,7 +294,7 @@ export function ThemePanel({
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
   const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
-  const [langsT, outputT, linkT, cssT, installT, getT, fontsT, closeT] = OUTPUT[lang];
+  const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT, unusedT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
@@ -402,6 +397,43 @@ export function ThemePanel({
                     <DialogContent className="theme__code" closeLabel={closeT}>
                       <DialogTitle>{outputT}</DialogTitle>
                       <div className="theme__code-body">
+                        {/* decides which fonts the code below loads */}
+                        <p id="theme-langs">{askT}</p>
+                        <div className="theme__langs" role="group" aria-labelledby="theme-langs">
+                          {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
+                            <div key={l}>
+                              <label htmlFor={`font-${l}`}>{DEFAULTS[l].name}</label>
+                              <Select
+                                items={{ none: unusedT }}
+                                value={langs.includes(l) ? faceOf(l) : 'none'}
+                                onValueChange={(face) => {
+                                  if (face === 'none') {
+                                    setLangs((old) => old.filter((x) => x !== l));
+                                    return;
+                                  }
+                                  setFonts({ ...fonts, [l]: face as Font });
+                                  setLangs((old) => (old.includes(l) ? old : [...old, l]));
+                                }}
+                              >
+                                <SelectTrigger id={`font-${l}`} />
+                                <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                                  {CHOICES[l].map((face) => (
+                                    <SelectItem key={face} value={face}>
+                                      {face}
+                                    </SelectItem>
+                                  ))}
+                                  {/* at least one language stays on */}
+                                  <SelectItem
+                                    value="none"
+                                    disabled={langs.length === 1 && langs[0] === l}
+                                  >
+                                    {unusedT}
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          ))}
+                        </div>
                         {link && (
                           <>
                             <p>
@@ -438,40 +470,26 @@ export function ThemePanel({
                 </ToggleGroup>
               </div>
               <div className="theme__group" data-open={open === 'fonts' || undefined}>
-                <span>{langsT}</span>
-                <div className="theme__langs">
-                  {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
-                    <div key={l} className="theme__lang">
-                      <label>
-                        <Checkbox
-                          checked={langs.includes(l)}
-                          // at least one language stays on
-                          disabled={langs.length === 1 && langs[0] === l}
-                          onCheckedChange={(on) =>
-                            setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
-                          }
-                        />
-                        {DEFAULTS[l].name}
-                      </label>
-                      {langs.includes(l) && (
-                        <Select
-                          value={faceOf(l)}
-                          onValueChange={(face) => setFonts({ ...fonts, [l]: face as Font })}
-                        >
-                          <SelectTrigger aria-label={DEFAULTS[l].name} />
-                          {/* the list opens outside this page's box, so it needs the variables too */}
-                          <SelectContent className={isDark ? 'dark' : ''} style={vars}>
-                            {CHOICES[l].map((face) => (
-                              <SelectItem key={face} value={face}>
-                                {face}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                <span>{fontsT}</span>
+                {/* the face of the language the page is in; the header switches it */}
+                <Select
+                  value={faceOf(lang)}
+                  onValueChange={(face) => {
+                    setFonts({ ...fonts, [lang]: face as Font });
+                    // a chosen face belongs in the code
+                    setLangs((old) => (old.includes(lang) ? old : [...old, lang]));
+                  }}
+                >
+                  <SelectTrigger aria-label={fontsT} />
+                  {/* the list opens outside this page's box, so it needs the variables too */}
+                  <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                    {CHOICES[lang].map((face) => (
+                      <SelectItem key={face} value={face}>
+                        {face}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="theme__group" data-open={open === 'colors' || undefined}>
                 <span>{colorsT}</span>
@@ -508,13 +526,6 @@ export function ThemePanel({
         </aside>
         <div className="theme__main">
           <div className="theme__preview" role="group" aria-label={previewT}>
-            <div className="theme__samples">
-              {langs.map((l) => (
-                <p key={l} lang={l} style={{ '--sk-font': sampleFace(faceOf(l)) } as CSSProperties}>
-                  {DEFAULTS[l].sample}
-                </p>
-              ))}
-            </div>
             <ThemeSamples lang={lang} />
           </div>
         </div>

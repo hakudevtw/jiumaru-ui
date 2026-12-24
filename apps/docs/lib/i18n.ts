@@ -50,6 +50,8 @@ const zh = {
     '啾！我叫啾丸\n這裡的線都歪歪的 跟我一樣',
     '我是啾丸 身體圓圓的\n工作是站在這裡可愛',
   ],
+  /** Said by the mascot on the way in from the home page, in two lines. */
+  magic: ['你即將看到的是', '世界上最可愛的元件庫'],
   status: '還沒有發布；個人和非營利可以免費使用，要署名，不可商用',
   components: '元件',
   icons: 'Icon',
@@ -128,6 +130,7 @@ const en: Strings = {
     'Chirp! I’m jiumaru\nThe lines here wobble like me',
     'I’m jiumaru and I’m round\nMy job is looking cute',
   ],
+  magic: ['You’re about to see', 'the cutest UI library in the world'],
   status: 'Not released yet. Free for personal and nonprofit use with credit, no commercial use',
   components: 'Components',
   icons: 'Icons',
@@ -206,6 +209,7 @@ const ja: Strings = {
     'ちゅん！じゅまるだよ\n線がゆらゆら 体もゆらゆら',
     'じゅまるだよ まんまるでしょ\nお仕事は かわいく立つこと',
   ],
+  magic: ['これから始まるのは', '世界でいちばんかわいい UI ライブラリ'],
   status: 'まだ公開していません　個人と非営利ならクレジット表記で無料です　商用利用はできません',
   components: 'コンポーネント',
   icons: 'アイコン',
@@ -289,6 +293,7 @@ const ko: Strings = {
     '쮸! 난 쮸마루야\n여기 선들은 나처럼 삐뚤빼뚤해',
     '난 쮸마루, 몸이 동글동글해\n내 일은 여기서 귀엽게 서 있기야',
   ],
+  magic: ['이제 곧 만나게 될 건', '세상에서 제일 귀여운 UI 라이브러리'],
   status:
     '아직 공개하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
   components: '컴포넌트',
