@@ -1670,6 +1670,12 @@ strong code {
 .theme__side .theme__actions {
   justify-content: space-between;
 }
+/* red words and hover strokes, no frame */
+.theme__actions > .sk-btn {
+  --sk-ink: var(--sk-bad-text);
+  /* keeps the strokes off the scrollbar */
+  margin-inline-end: 10px;
+}
 /* one column of name then control, as the panel is narrow */
 .theme .playground__controls {
   grid-template-columns: 1fr;

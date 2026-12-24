@@ -317,7 +317,7 @@ export function ThemePanel({
               <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
             </label>
             <AlertDialog>
-              <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+              <AlertDialogTrigger render={<Button variant="ghost" size="sm" />}>
                 {resetT}
               </AlertDialogTrigger>
               <AlertDialogContent>
