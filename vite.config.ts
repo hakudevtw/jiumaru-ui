@@ -5,7 +5,7 @@ const ignorePatterns = [
   'packages/icons/src/{index,thin,thick}.ts',
   '**/next-env.d.ts',
   // skills copied from elsewhere, kept as they came
-  '.claude/skills/{seo-audit,modern-web-guidance}/**',
+  '.claude/skills/{content-strategy,seo-audit,modern-web-guidance}/**',
 ];
 
 export default defineConfig({
