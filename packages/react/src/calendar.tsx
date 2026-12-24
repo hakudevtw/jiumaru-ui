@@ -1,7 +1,5 @@
 'use client';
 import '@jiumaru-ui/core/tokens.css';
-import '@jiumaru-ui/core/avatar.css';
-import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/calendar.css';
 import '@jiumaru-ui/core/focus.css';
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from '@jiumaru-ui/icons';
