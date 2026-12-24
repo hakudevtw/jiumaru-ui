@@ -85,10 +85,13 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               <DropdownMenuLinkItem
                 key={other}
                 closeOnClick
+                className="sk-menu__choice"
                 aria-current={other === lang ? 'true' : undefined}
                 render={<Link href={path.replace(`/${lang}`, `/${other}`)} hrefLang={other} />}
               >
                 <span lang={other}>{LANG_NAMES[other]}</span>
+                {/* the tick of the menu's own choice items, on what stays a link */}
+                {other === lang && <span className="sk-menu__tick" aria-hidden="true" />}
               </DropdownMenuLinkItem>
             ))}
           </DropdownMenuContent>
