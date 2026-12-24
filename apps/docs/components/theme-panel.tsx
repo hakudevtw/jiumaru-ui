@@ -398,17 +398,38 @@ export function ThemePanel({
                         <p id="theme-langs">{askT}</p>
                         <div className="theme__langs" role="group" aria-labelledby="theme-langs">
                           {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
-                            <label key={l}>
-                              <Checkbox
-                                checked={langs.includes(l)}
-                                // at least one language stays on
-                                disabled={langs.length === 1 && langs[0] === l}
-                                onCheckedChange={(on) =>
-                                  setLangs((old) => (on ? [...old, l] : old.filter((x) => x !== l)))
-                                }
-                              />
-                              {DEFAULTS[l].name}
-                            </label>
+                            <div key={l}>
+                              <label>
+                                <Checkbox
+                                  checked={langs.includes(l)}
+                                  // at least one language stays on
+                                  disabled={langs.length === 1 && langs[0] === l}
+                                  onCheckedChange={(on) =>
+                                    setLangs((old) =>
+                                      on ? [...old, l] : old.filter((x) => x !== l),
+                                    )
+                                  }
+                                />
+                                {DEFAULTS[l].name}
+                              </label>
+                              {langs.includes(l) && (
+                                <Select
+                                  value={faceOf(l)}
+                                  onValueChange={(face) =>
+                                    setFonts({ ...fonts, [l]: face as Font })
+                                  }
+                                >
+                                  <SelectTrigger aria-label={`${DEFAULTS[l].name} ${fontsT}`} />
+                                  <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                                    {CHOICES[l].map((face) => (
+                                      <SelectItem key={face} value={face}>
+                                        {face}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              )}
+                            </div>
                           ))}
                         </div>
                         {link && (
