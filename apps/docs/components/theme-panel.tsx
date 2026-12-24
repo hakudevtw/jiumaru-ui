@@ -1,5 +1,5 @@
 'use client';
-import { CheckIcon, CopyIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
+import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
   AlertDialog,
@@ -23,7 +23,6 @@ import {
   Toggle,
   ToggleGroup,
   Separator,
-  Switch,
   Toaster,
   ToastProvider,
   useToast,
@@ -32,6 +31,7 @@ import { useState, type CSSProperties } from 'react';
 import { allFontsSheet } from '../lib/fonts';
 import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
+import { ModeSwitch } from './mode-switch';
 import { ThemeSamples } from './theme-samples';
 import type { Lang } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -343,8 +343,6 @@ export function ThemePanel({
     .filter(Boolean)
     .join('\n');
 
-  const Mode = isDark ? MoonIcon : SunIcon;
-
   return (
     <ToastProvider>
       {/* the variables apply to this whole page, controls and focus rings included */}
@@ -358,31 +356,13 @@ export function ThemePanel({
         <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
         <aside className="theme__side">
           <ScrollArea>
-            <h1>{title}</h1>
+            <div className="theme__head">
+              <h1>{title}</h1>
+              <ModeSwitch dark={isDark} onChange={setDark} label={dark} />
+            </div>
             <p>
               <InlineCode text={text} />
             </p>
-            <div className="row theme__actions">
-              <label className="site-header__mode">
-                <Mode aria-hidden="true" />
-                <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
-              </label>
-              <AlertDialog>
-                <AlertDialogTrigger render={<Button variant="ghost" size="sm" />}>
-                  {resetT}
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
-                  <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
-                  <AlertDialogFooter>
-                    <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
-                    <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
-                      {resetT}
-                    </AlertDialogClose>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
             <div className="playground__controls theme__dock">
               <div className="theme__bar">
                 {/* narrow screens only */}
@@ -398,29 +378,46 @@ export function ThemePanel({
                     </Toggle>
                   ))}
                 </ToggleGroup>
-                <Dialog>
-                  <DialogTrigger render={<Button variant="primary" size="sm" />}>
-                    {getT}
-                  </DialogTrigger>
-                  <DialogContent className="theme__code" closeLabel={closeT}>
-                    <DialogTitle>{outputT}</DialogTitle>
-                    <div className="theme__code-body">
-                      {link && (
-                        <>
-                          <p>
-                            <InlineCode text={linkT} />
-                          </p>
-                          <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-                        </>
-                      )}
-                      <p>{cssT}</p>
-                      <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-                      <p>
-                        <Link href={`/${lang}/installation`}>{installT} →</Link>
-                      </p>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                <div className="theme__buttons">
+                  <AlertDialog>
+                    <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+                      {resetT}
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
+                      <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
+                      <AlertDialogFooter>
+                        <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
+                        <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
+                          {resetT}
+                        </AlertDialogClose>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                  <Dialog>
+                    <DialogTrigger render={<Button variant="primary" size="sm" />}>
+                      {getT}
+                    </DialogTrigger>
+                    <DialogContent className="theme__code" closeLabel={closeT}>
+                      <DialogTitle>{outputT}</DialogTitle>
+                      <div className="theme__code-body">
+                        {link && (
+                          <>
+                            <p>
+                              <InlineCode text={linkT} />
+                            </p>
+                            <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+                          </>
+                        )}
+                        <p>{cssT}</p>
+                        <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                        <p>
+                          <Link href={`/${lang}/installation`}>{installT} →</Link>
+                        </p>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                </div>
               </div>
               <div className="theme__group" data-open={open === 'rough' || undefined}>
                 <span>{roughT}</span>
