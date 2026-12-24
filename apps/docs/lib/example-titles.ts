@@ -38,18 +38,12 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '현재 값 표시',
       },
     },
-    arrows: {
+    unavailable: {
       title: {
-        'zh-Hant': '只用箭頭換月',
-        en: 'Arrows only',
-        ja: '矢印だけで月を送る',
-        ko: '화살표로만 달 넘기기',
-      },
-      note: {
-        'zh-Hant': '只選最近幾天的日期時，上面可以更簡單',
-        en: 'A simpler top, when only the next few weeks matter',
-        ja: '近い日付だけを選ぶなら、上の部分をもっと簡単にできます',
-        ko: '가까운 날짜만 고를 때는 윗부분을 더 단순하게 할 수 있습니다',
+        'zh-Hant': '部分日期不能選',
+        en: 'Some days unavailable',
+        ja: '選べない日がある',
+        ko: '일부 날짜 선택 불가',
       },
     },
     label: {
