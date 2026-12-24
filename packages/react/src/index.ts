@@ -232,6 +232,8 @@ export {
   CarouselNext,
   CarouselPrevious,
   useCarousel,
+  type CarouselOptions,
+  type CarouselPlugins,
   type CarouselProps,
 } from './carousel';
 export {

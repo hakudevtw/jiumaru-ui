@@ -324,6 +324,14 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '`cell`은 표시만 바꾸고, 정렬과 검색은 원래 값을 사용합니다',
       },
     },
+    loop: {
+      title: {
+        'zh-Hant': '繞回第一張',
+        en: 'Looping back to the first',
+        ja: '最初に戻る',
+        ko: '처음으로 되돌아가기',
+      },
+    },
     several: {
       title: {
         'zh-Hant': '一次看好幾張',
@@ -332,10 +340,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '한 번에 여러 장',
       },
       note: {
-        'zh-Hant': '在 `CarouselItem` 設 `flexBasis`',
-        en: 'Set `flexBasis` on `CarouselItem`',
-        ja: '`CarouselItem` に `flexBasis` を指定します',
-        ko: '`CarouselItem`에 `flexBasis`를 지정합니다',
+        'zh-Hant': '在 `CarouselContent` 設 `--sk-carousel-size`，手機上會變回一張',
+        en: 'Set `--sk-carousel-size` on `CarouselContent`; a phone still shows one',
+        ja: '`CarouselContent` に `--sk-carousel-size` を設定。スマホでは1枚',
+        ko: '`CarouselContent`에 `--sk-carousel-size`를 설정. 모바일에서는 한 장',
       },
     },
     dialog: {

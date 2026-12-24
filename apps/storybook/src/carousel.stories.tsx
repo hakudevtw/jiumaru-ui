@@ -9,6 +9,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@jiumaru-ui/react';
+import type { CSSProperties } from 'react';
 
 type Args = { slides: number; atOnce: number };
 const meta = {
@@ -21,12 +22,9 @@ const meta = {
   render: ({ slides, atOnce }) => (
     <Carousel aria-label="市集" style={{ width: 420 }}>
       <CarouselPrevious aria-label="上一張" />
-      <CarouselContent>
+      <CarouselContent style={{ '--sk-carousel-size': `${100 / atOnce}%` } as CSSProperties}>
         {Array.from({ length: slides }, (_, i) => (
-          <CarouselItem
-            key={i}
-            style={{ flexBasis: `calc((100% - ${(atOnce - 1) * 16}px) / ${atOnce})` }}
-          >
+          <CarouselItem key={i}>
             <Card>第 {i + 1} 張</Card>
           </CarouselItem>
         ))}

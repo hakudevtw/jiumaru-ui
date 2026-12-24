@@ -19,7 +19,7 @@ export const EXAMPLES: Record<string, string[]> = {
   calendar: ['basic', 'days', 'unavailable', 'custom-day', 'drawer'],
   'date-picker': ['basic', 'days', 'invalid'],
   'data-table': ['basic', 'cells'],
-  carousel: ['basic', 'several'],
+  carousel: ['basic', 'several', 'loop'],
   command: ['basic', 'dialog'],
   sidebar: ['basic', 'hidden'],
   resizable: ['basic', 'vertical'],
