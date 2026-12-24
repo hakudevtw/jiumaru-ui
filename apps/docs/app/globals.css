@@ -2251,6 +2251,8 @@ strong code {
 @keyframes magic-spray {
   from {
     opacity: 0;
+    /* said, so that it follows the curve below too */
+    transform: none;
     animation-timing-function: cubic-bezier(0.08, 0.75, 0.3, 1);
   }
   2% {
