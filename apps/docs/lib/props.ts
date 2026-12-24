@@ -27,6 +27,7 @@ const command = of<P<'Command'>>('Command');
 const commandDialog = of<P<'CommandDialog'>>('CommandDialog');
 const sidebar = of<P<'Sidebar'>>('Sidebar');
 const sidebarProvider = of<P<'SidebarProvider'>>('SidebarProvider');
+const sidebarTrigger = of<P<'SidebarTrigger'>>('SidebarTrigger');
 const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
 const panelGroup = of<P<'ResizablePanelGroup'>>('ResizablePanelGroup');
 const panel = of<P<'ResizablePanel'>>('ResizablePanel');
@@ -422,6 +423,7 @@ export const PROPS: Record<string, Prop[]> = {
     sidebar('footer', 'ReactNode'),
     sidebar('label', 'string', "'Sidebar'"),
     sidebar('closeLabel', 'string', "'Close'"),
+    sidebarTrigger('spare', 'boolean', 'false'),
     sidebarItem('icon', 'ReactNode'),
     sidebarItem('isActive', 'boolean', 'false'),
   ],
@@ -654,6 +656,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '끌 수 있는 막대 표시(아래에서 나올 때만)',
   ),
   showClose: d('是否顯示 × 按鈕', 'Show the × button', '× ボタンを表示', '× 버튼 표시'),
+  spare: d(
+    '頁面上備用的開關：側邊欄裡的按鈕看不到時才出現，例如在手機上，或側邊欄整個收起來時',
+    'A second button for the page: it shows only while the one in the sidebar is out of reach, on a phone or when the sidebar has gone away',
+    'ページ側の予備のボタン。サイドバーの中のボタンが見えないとき（スマホや、完全に閉じたとき）だけ出ます',
+    '페이지에 두는 예비 버튼. 사이드바 안의 버튼이 보이지 않을 때(휴대폰, 완전히 접었을 때)만 나타납니다',
+  ),
   closeLabel: d(
     '× 按鈕的名稱（給螢幕閱讀器）',
     'Name of the × button for screen readers',

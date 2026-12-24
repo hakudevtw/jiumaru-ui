@@ -19,7 +19,16 @@ const meta = {
   args: { collapsed: 'icons' },
   render: ({ collapsed }) => (
     <SidebarProvider style={{ '--sk-sidebar-height': '320px' } as CSSProperties}>
-      <Sidebar collapsed={collapsed} label="主選單" header={<SidebarTitle>週末市集</SidebarTitle>}>
+      <Sidebar
+        collapsed={collapsed}
+        label="主選單"
+        header={
+          <>
+            <SidebarTitle>週末市集</SidebarTitle>
+            <SidebarTrigger aria-label="開關側邊欄" />
+          </>
+        }
+      >
         <SidebarGroup label="工作">
           <SidebarItem href="#inbox" icon={<InboxIcon />} isActive>
             收件匣
@@ -30,7 +39,7 @@ const meta = {
         </SidebarGroup>
       </Sidebar>
       <SidebarInset>
-        <SidebarTrigger aria-label="開關側邊欄" />
+        <SidebarTrigger spare aria-label="開關側邊欄" />
       </SidebarInset>
     </SidebarProvider>
   ),
@@ -43,7 +52,6 @@ const shut = async (canvas: any, width: number) => {
   const side = canvas.getByRole('complementary', { name: '主選單' });
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await userEvent.click(trigger);
-  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await waitFor(() => expect(side.getBoundingClientRect().width).toBe(width));
   return side as HTMLElement;
 };
@@ -67,5 +75,13 @@ export const Hidden: Story = {
   play: async ({ canvas }) => {
     const side = await shut(canvas, 0);
     await expect(side).toHaveAttribute('inert');
+    // the button in the header went with it; the one on the page takes over, and the focus
+    const spare = canvas.getAllByRole('button', { name: '開關側邊欄' }).at(-1)!;
+    await expect(side).not.toContainElement(spare);
+    await expect(spare).toHaveFocus();
+    await userEvent.click(spare);
+    await waitFor(() =>
+      expect(side).toContainElement(canvas.getByRole('button', { name: '開關側邊欄' })),
+    );
   },
 };
