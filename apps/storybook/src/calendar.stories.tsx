@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, userEvent } from 'storybook/test';
+import { expect, screen, userEvent } from 'storybook/test';
 import { Calendar, type DateRange } from '@jiumaru-ui/react';
 
 const labels = { locale: 'zh-TW', previousLabel: '上個月', nextLabel: '下個月' };
@@ -71,5 +71,20 @@ export const Dates: Story = {
       ).maskImage;
     await expect(line(16)).toBe(line(14));
     await expect(new Set([13, 16, 18].map(line)).size).toBe(3);
+  },
+};
+
+export const YearAndMonth: Story = {
+  play: async ({ canvas }) => {
+    // written year first in Chinese, and reached in that order
+    const [year, month] = canvas.getAllByRole('combobox');
+    await expect(year).toHaveTextContent('2027年');
+    await expect(month).toHaveTextContent('1月');
+    await userEvent.click(year);
+    await userEvent.click(await screen.findByRole('option', { name: '1998年' }));
+    await expect(canvas.getByRole('grid')).toHaveAccessibleName('1998年1月');
+    await userEvent.click(month);
+    await userEvent.click(await screen.findByRole('option', { name: '6月' }));
+    await expect(canvas.getByRole('grid')).toHaveAccessibleName('1998年6月');
   },
 };
