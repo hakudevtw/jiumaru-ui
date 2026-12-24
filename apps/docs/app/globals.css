@@ -1610,6 +1610,31 @@ a.sk-btn {
   display: grid;
   place-items: center;
 }
+/* the examples under it too; what fills a line, or sets its own width, keeps it */
+.example .preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.example
+  .preview-box
+  > :is(
+    [style*='max-width'],
+    .row,
+    .sk-card,
+    .sk-empty,
+    .sk-sep,
+    .sk-skeleton,
+    .sk-scroll,
+    .sk-data-table
+  ) {
+  width: 100%;
+}
+.example
+  .preview-box
+  :is(.row, .sk-breadcrumb ol, .sk-pagination, .sk-pagination ul, div[style*='display: flex']) {
+  justify-content: center;
+}
 /* a value you would type is set off from the words around it */
 .props code,
 p code,
