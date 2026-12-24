@@ -16,7 +16,7 @@ export const EXAMPLES: Record<string, string[]> = {
   menubar: ['basic'],
   toolbar: ['basic'],
   'scroll-area': ['basic'],
-  calendar: ['basic', 'days', 'unavailable'],
+  calendar: ['basic', 'days', 'unavailable', 'prices', 'drawer'],
   'date-picker': ['basic', 'days', 'invalid'],
   'data-table': ['basic', 'cells'],
   carousel: ['basic', 'several'],

@@ -1120,6 +1120,11 @@ a.scroll-hint {
   border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
   border-radius: 12px;
 }
+@media (max-width: 420px) {
+  .preview-box {
+    padding-inline: 10px;
+  }
+}
 .preview-box .row:last-child {
   margin-bottom: 0;
 }

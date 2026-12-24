@@ -40,6 +40,11 @@ export type CalendarProps = Without<DayPickerProps, 'locale' | 'classNames' | 'c
   /** Names of the two arrow buttons, for screen readers. */
   previousLabel?: string;
   nextLabel?: string;
+  /**
+   * What a day shows instead of its number, such as the number and a price. It stays inside the
+   * day's button, whose name is the date: add to `labels.labelDayButton` what should be read out.
+   */
+  renderDay?: (date: Date) => ReactNode;
   /** Which frame is drawn: 1 plain, 2 hung on rings, 3 a pad with a turned corner. Default 3. */
   rough?: 1 | 2 | 3;
 };
@@ -235,10 +240,11 @@ export function Calendar({
   locale = 'en-US',
   previousLabel = 'Previous month',
   nextLabel = 'Next month',
-  captionLayout = 'dropdown',
+  captionLayout,
   startMonth,
   endMonth,
   numberOfMonths = 1,
+  renderDay,
   rough,
   className,
   formatters,
@@ -262,32 +268,38 @@ export function Calendar({
     () => matchMedia(NARROW).matches,
     () => false,
   );
-  // on a phone one month at a time, rather than one under the other
-  const months = narrow ? 1 : numberOfMonths;
+  // without the arrows, several months are a list to scroll through, as on a phone
+  const list = Boolean(props.hideNavigation) && numberOfMonths > 1;
+  // with them, a phone shows one month at a time, rather than one under the other
+  const months = narrow && !list ? 1 : numberOfMonths;
+  const layout = captionLayout ?? (list ? 'label' : 'dropdown');
   const defaultMonth =
     props.defaultMonth ?? firstPicked('selected' in props ? props.selected : undefined);
   const today = props.today ?? (inBrowser ? new Date() : new Date(2000, 0, 1));
   // the years to choose from, unless told: enough for a birthday and for a plan
   const years = [today, defaultMonth ?? today].map((date) => date.getFullYear());
-  const listed = captionLayout !== 'label';
+  const listed = layout !== 'label';
   return (
     <DayPicker
       key={String(inBrowser)}
       // beside each other, the days of one month would show up again in the next
       showOutsideDays={months === 1}
+      // six rows in any month, so nothing below moves when the month is turned
+      fixedWeeks={!list}
       // a range that is complete is not stretched: the next press starts a new one
       {...(props.mode === 'range' && { resetOnSelect: true })}
       {...(props as DayPickerProps)}
       numberOfMonths={months}
       defaultMonth={defaultMonth}
       today={today}
-      captionLayout={captionLayout}
+      captionLayout={layout}
       startMonth={startMonth ?? (listed ? new Date(Math.min(...years) - 100, 0) : undefined)}
       endMonth={endMonth ?? (listed ? new Date(Math.max(...years) + 10, 11) : undefined)}
       data-rough={rough}
       lang={locale}
       className={cx(
         'sk-calendar',
+        list && 'sk-calendar--list',
         !inBrowser && !props.month && !defaultMonth && 'sk-calendar--waiting',
         className,
       )}
@@ -296,6 +308,8 @@ export function Calendar({
         formatMonthDropdown: format({ month: 'long' }),
         formatYearDropdown: format({ year: 'numeric' }),
         ...formatters,
+        // an element does as well as the string it is typed as
+        ...(renderDay && { formatDay: (date: Date) => renderDay(date) as string }),
         // shown as it is, so an element does as well as the string it is typed as
         formatWeekdayName: (date, ...rest) =>
           (<span data-weekend={weekend(date)}>{weekday(date, ...rest)}</span>) as unknown as string,

@@ -5,10 +5,15 @@
  *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
  *       > td.sk-calendar__day[data-selected][data-today][data-outside][data-weekend]
  *         > button.sk-calendar__button.sk-framed
+ *
+ * For more than a number in a day, such as a price, make the days bigger with
+ * --sk-calendar-day-width and --sk-calendar-day-height.
  */
 .sk-calendar {
   /* from the top of the frame to the line under the month */
   --sk-calendar-line: 56px;
+  --sk-calendar-day-width: 38px;
+  --sk-calendar-day-height: 38px;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -17,6 +22,12 @@
   color: var(--sk-ink);
   font: 400 14px/1.4 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
+}
+/* on a phone the room goes to the days */
+@media (max-width: 420px) {
+  .sk-calendar {
+    padding-inline: 6px 9px;
+  }
 }
 /* the frame, and the line under the month; which drawing is up to the roughness */
 .sk-calendar::before {
@@ -44,6 +55,18 @@
 .sk-card.sk-popover:has(> .sk-calendar)::before,
 .sk-card.sk-popover:has(> .sk-calendar)::after {
   content: none;
+}
+/* a list of months has no frame of its own: it goes inside something that scrolls, as a drawer */
+.sk-calendar--list {
+  margin-inline: auto;
+  padding: 0;
+}
+.sk-calendar--list::before,
+.sk-calendar--list::after {
+  content: none;
+}
+.sk-calendar--list > .sk-calendar__months {
+  flex-direction: column;
 }
 .sk-calendar--waiting {
   visibility: hidden;
@@ -137,7 +160,7 @@
   border-collapse: collapse;
 }
 .sk-calendar__weekday {
-  width: 38px;
+  width: var(--sk-calendar-day-width);
   height: 30px;
   padding: 0;
   font-size: 13px;
@@ -146,10 +169,13 @@
   opacity: 0.65;
 }
 .sk-calendar__day {
+  /* half of the circle: what fits the shorter side */
+  --sk-calendar-half: calc(min(var(--sk-calendar-day-width), var(--sk-calendar-day-height)) / 2);
+  --sk-calendar-end: calc(var(--sk-calendar-day-height) / 2 - 3px);
   position: relative;
   isolation: isolate;
-  width: 38px;
-  height: 38px;
+  width: var(--sk-calendar-day-width);
+  height: var(--sk-calendar-day-height);
   padding: 0;
   text-align: center;
 }
@@ -166,7 +192,7 @@
 .sk-calendar__button {
   position: relative;
   width: 100%;
-  height: 38px;
+  height: var(--sk-calendar-day-height);
   padding: 0;
   border: 0;
   background: none;
@@ -187,7 +213,7 @@
   position: absolute;
   z-index: -1;
   inset: 3px;
-  border-radius: 16px;
+  border-radius: var(--sk-calendar-end);
   pointer-events: none;
 }
 .sk-calendar__day::after {
@@ -211,12 +237,12 @@
 }
 /* on a narrow screen the days get narrower, but the circle stays round */
 .sk-calendar__day:not([data-range])::before {
-  right: calc(50% - 16px);
-  left: calc(50% - 16px);
+  right: calc(50% - var(--sk-calendar-half) + 3px);
+  left: calc(50% - var(--sk-calendar-half) + 3px);
 }
 .sk-calendar__day:not([data-range])::after {
-  right: calc(50% - 19px);
-  left: calc(50% - 19px);
+  right: calc(50% - var(--sk-calendar-half));
+  left: calc(50% - var(--sk-calendar-half));
 }
 /* A range is one capsule. It closes at its first and last day only: where a week ends in between,
    it is left open, and goes on open in the next. */
@@ -226,11 +252,11 @@
 }
 .sk-calendar__day[data-range='start']::before {
   left: 3px;
-  border-radius: 16px 0 0 16px;
+  border-radius: var(--sk-calendar-end) 0 0 var(--sk-calendar-end);
 }
 .sk-calendar__day[data-range='end']::before {
   right: 3px;
-  border-radius: 0 16px 16px 0;
+  border-radius: 0 var(--sk-calendar-end) var(--sk-calendar-end) 0;
 }
 .sk-calendar__day[data-range='start']::after {
   mask-image: var(--sk-calendar-l);
