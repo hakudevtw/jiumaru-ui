@@ -113,8 +113,8 @@ a:not([class*='sk-']):focus-visible::after {
 }
 .icons {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 28px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 18px 16px;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -138,10 +138,10 @@ a:not([class*='sk-']):focus-visible::after {
   padding: 5px;
   background-clip: content-box;
   place-items: center;
-  height: 150px;
-  margin-bottom: 10px;
+  height: 100px;
+  margin-bottom: 6px;
   color: var(--sk-ink);
-  font-size: 34px;
+  font-size: 30px;
   transition: background-color 0.12s;
 }
 .icons li button:hover .tile {
