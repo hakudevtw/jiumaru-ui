@@ -80,7 +80,7 @@
   font-size: 20px;
   opacity: 0.45;
 }
-/* a hard shadow to the lower right: this column is in order, or can be pressed */
+/* a hard shadow to the lower right: the table is in this column's order */
 .sk-data-table__sort[data-sort] > svg {
   opacity: 1;
   filter: drop-shadow(1.5px var(--drop) 0 color-mix(in oklab, var(--sk-ink) 30%, transparent));
@@ -91,10 +91,15 @@
   --drop: -1.5px;
   scale: 1 -1;
 }
+/* pressed down onto its shadow, as a button is */
+.sk-data-table__sort:active > svg {
+  opacity: 1;
+  filter: none;
+  translate: 2px 2px;
+}
 @media (hover: hover) {
   .sk-data-table__sort:hover > svg {
     opacity: 1;
-    filter: drop-shadow(1.5px var(--drop) 0 color-mix(in oklab, var(--sk-ink) 30%, transparent));
   }
   .sk-table tbody .sk-data-table__empty:hover > :first-child::before {
     opacity: 0;
