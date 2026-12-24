@@ -1,9 +1,11 @@
 {
   "name": "@jiumaru-ui/react",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Hand-drawn React components on Base UI",
+  "license": "SEE LICENSE IN LICENSE",
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "type": "module",
   "sideEffects": false,
@@ -12,10 +14,14 @@
     ".": "./dist/index.mjs",
     "./*": "./dist/*.mjs"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "vp pack src/index.ts src/*.tsx --dts --unbundle",
     "standalone": "node scripts/standalone.mjs",
-    "registry": "node scripts/registry.mjs"
+    "registry": "node scripts/registry.mjs",
+    "prepack": "cp ../../LICENSE ../../THIRD-PARTY-NOTICES.txt ."
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

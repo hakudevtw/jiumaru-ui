@@ -1,9 +1,11 @@
 {
   "name": "@jiumaru-ui/core",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Framework-free CSS for JIUMARU UI, a hand-drawn UI library",
+  "license": "SEE LICENSE IN LICENSE",
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "type": "module",
   "sideEffects": [
@@ -70,8 +72,12 @@
     "./resizable.css": "./dist/resizable.css",
     "./rough-1/*": "./dist/rough-1/*"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "node scripts/build-css.mjs"
+    "build": "node scripts/build-css.mjs",
+    "prepack": "cp ../../LICENSE ../../THIRD-PARTY-NOTICES.txt ."
   },
   "devDependencies": {
     "svgpath": "^2.6.0"
