@@ -9,3 +9,6 @@ packages/icons/src/thin.ts
 packages/icons/src/thick.ts
 dist-standalone
 dist-registry
+# copied in by each package's prepack
+packages/*/LICENSE
+packages/*/THIRD-PARTY-NOTICES.txt

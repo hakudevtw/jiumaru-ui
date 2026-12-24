@@ -1,19 +1,26 @@
 {
   "name": "@jiumaru-ui/icons",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Hand-drawn React icons in three weights, from JIUMARU UI",
+  "license": "SEE LICENSE IN LICENSE",
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "type": "module",
+  "sideEffects": false,
   "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
     "./thin": "./dist/thin.mjs",
     "./thick": "./dist/thick.mjs"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "node scripts/generate.mjs && vp pack src/index.ts src/thin.ts src/thick.ts --dts"
+    "build": "node scripts/generate.mjs && vp pack src/index.ts src/thin.ts src/thick.ts --dts",
+    "prepack": "cp ../../LICENSE ../../THIRD-PARTY-NOTICES.txt ."
   },
   "devDependencies": {
     "@types/react": "catalog:",
