@@ -8,7 +8,7 @@ import drawing from '../lib/magic.json';
 /** All in ms from the press. By GO the paper hides the home page, so the next one can go under it. */
 const GO = 500;
 /** The stars are falling; the wand goes, and a heart opens in the paper: two beats, then the whole screen. */
-const OPEN = 2400;
+const OPEN = 3000;
 const BEATS = 600;
 const RUN = 800;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
@@ -42,7 +42,7 @@ const BLAST = Array.from({ length: 42 }, (_, i) => {
     side: -Math.cos(angle) * far,
     up: Math.sin(angle) * far * 0.85,
     down: 60 + ((i * 5) % 7) * 22,
-    size: 12 + ((i * 5) % 6) * 4,
+    size: 9 + ((i * 5) % 6) * 2,
     turn: ((i * 13) % 9) * 60 - 240,
   };
 });
