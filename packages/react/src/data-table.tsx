@@ -9,7 +9,7 @@ import {
   ChevronRightIcon,
   SearchIcon,
 } from '@jiumaru-ui/icons';
-import { useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
 import { cx } from './cx';
@@ -26,6 +26,7 @@ export type DataTableColumn<Row> = {
   /** What the cell shows; the value itself when left out. */
   cell?: (row: Row) => ReactNode;
   sortable?: boolean;
+  /** Which side the cells line up on. Use `end` for numbers. */
   align?: 'start' | 'end';
 };
 
@@ -117,6 +118,29 @@ export function DataTable<Row>({
   const foundKeys = rows.map(rowKey);
   const picked = foundKeys.filter((key) => selected.includes(key));
 
+  // a column sits centred under its heading as one block, as wide as its widest cell, so that
+  // words still start and numbers still end on one line
+  const root = useRef<HTMLDivElement>(null);
+  const shownKeys = shown.map(rowKey).join('\n');
+  useLayoutEffect(() => {
+    const table = root.current!;
+    const cells = [...table.querySelectorAll<HTMLElement>('[data-column]')];
+    const measure = () => {
+      const widest: Record<string, number> = {};
+      for (const cell of cells) {
+        const index = cell.dataset.column!;
+        widest[index] = Math.max(widest[index] ?? 0, cell.getBoundingClientRect().width);
+      }
+      for (const [index, width] of Object.entries(widest))
+        table.style.setProperty(`--sk-column-${index}`, `${width}px`);
+    };
+    measure();
+    // the drawn font can arrive after the first look
+    const watch = new ResizeObserver(measure);
+    for (const cell of cells) watch.observe(cell);
+    return () => watch.disconnect();
+  }, [shownKeys, columns.length]);
+
   // up, down, then back to the order the data came in
   const turn = (key: string) => {
     setPage(0);
@@ -124,7 +148,7 @@ export function DataTable<Row>({
   };
 
   return (
-    <div className={cx('sk-data-table', className)} data-rough={rough}>
+    <div ref={root} className={cx('sk-data-table', className)} data-rough={rough}>
       {searchable && (
         <InputGroup className="sk-data-table__search">
           <InputAddon>
@@ -160,13 +184,12 @@ export function DataTable<Row>({
                 />
               </TableHead>
             )}
-            {columns.map(({ key, header, sortable, align }) => {
+            {columns.map(({ key, header, sortable }) => {
               const active = sort?.key === key ? sort : null;
               const Icon = active ? ArrowDownWideNarrowIcon : ArrowUpDownIcon;
               return (
                 <TableHead
                   key={key}
-                  data-align={align}
                   aria-sort={active ? (active.down ? 'descending' : 'ascending') : undefined}
                 >
                   {sortable ? (
@@ -203,9 +226,16 @@ export function DataTable<Row>({
                     />
                   </TableCell>
                 )}
-                {columns.map((column) => (
+                {columns.map((column, index) => (
                   <TableCell key={column.key} data-align={column.align}>
-                    {column.cell ? column.cell(row) : read(column, row)}
+                    <span
+                      className="sk-data-table__cell"
+                      style={{ minWidth: `var(--sk-column-${index})` }}
+                    >
+                      <span data-column={index}>
+                        {column.cell ? column.cell(row) : read(column, row)}
+                      </span>
+                    </span>
                   </TableCell>
                 ))}
               </TableRow>
