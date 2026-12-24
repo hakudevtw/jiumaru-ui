@@ -259,6 +259,8 @@ export function Calendar({
     <DayPicker
       key={String(inBrowser)}
       showOutsideDays
+      // a range that is complete is not stretched: the next press starts a new one
+      {...(props.mode === 'range' && { resetOnSelect: true })}
       {...(props as DayPickerProps)}
       defaultMonth={defaultMonth}
       today={today}
