@@ -24,6 +24,15 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
   const t = STRINGS[lang];
   return (
     <main className="home">
+      {/* a mask in the CSS, so the browser would only ask for it once the CSS is in. A mask is
+          fetched with CORS, and the preload has to match or it is downloaded twice */}
+      <link
+        rel="preload"
+        as="image"
+        href="/mascot-body.svg"
+        crossOrigin="anonymous"
+        fetchPriority="high"
+      />
       <IconTrail>
         <div className="hero">
           <IconParade />
