@@ -1990,21 +1990,14 @@ strong code {
 }
 .theme__langs {
   display: grid;
-  gap: 8px;
-  font-size: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 24px;
 }
-/* one row each: the language, then its face once ticked */
+/* the language over its face */
 .theme__langs > div {
   display: grid;
-  grid-template-columns: 7em minmax(0, 240px);
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-.theme__langs label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 4px;
+  font-size: 14px;
 }
 /* marks a link that opens another site */
 .external {

@@ -10,7 +10,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-  Checkbox,
   Dialog,
   DialogContent,
   DialogTitle,
@@ -163,6 +162,7 @@ const OUTPUT = {
     '取得程式碼',
     '字型',
     '關閉',
+    '不使用',
   ],
   en: [
     'Which languages is your site in?',
@@ -173,6 +173,7 @@ const OUTPUT = {
     'Get code',
     'Fonts',
     'Close',
+    'Not used',
   ],
   ja: [
     'サイトで使う言語は？',
@@ -183,6 +184,7 @@ const OUTPUT = {
     'コードを取得',
     'フォント',
     '閉じる',
+    '使わない',
   ],
   ko: [
     '사이트에서 쓰는 언어는?',
@@ -193,6 +195,7 @@ const OUTPUT = {
     '코드 받기',
     '글꼴',
     '닫기',
+    '사용 안 함',
   ],
 };
 const GROUPS = ['rough', 'fonts', 'colors'];
@@ -291,7 +294,7 @@ export function ThemePanel({
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
   const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
-  const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT] = OUTPUT[lang];
+  const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT, unusedT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
@@ -399,36 +402,35 @@ export function ThemePanel({
                         <div className="theme__langs" role="group" aria-labelledby="theme-langs">
                           {(Object.keys(DEFAULTS) as Lang[]).map((l) => (
                             <div key={l}>
-                              <label>
-                                <Checkbox
-                                  checked={langs.includes(l)}
-                                  // at least one language stays on
-                                  disabled={langs.length === 1 && langs[0] === l}
-                                  onCheckedChange={(on) =>
-                                    setLangs((old) =>
-                                      on ? [...old, l] : old.filter((x) => x !== l),
-                                    )
+                              <label htmlFor={`font-${l}`}>{DEFAULTS[l].name}</label>
+                              <Select
+                                items={{ none: unusedT }}
+                                value={langs.includes(l) ? faceOf(l) : 'none'}
+                                onValueChange={(face) => {
+                                  if (face === 'none') {
+                                    setLangs((old) => old.filter((x) => x !== l));
+                                    return;
                                   }
-                                />
-                                {DEFAULTS[l].name}
-                              </label>
-                              {langs.includes(l) && (
-                                <Select
-                                  value={faceOf(l)}
-                                  onValueChange={(face) =>
-                                    setFonts({ ...fonts, [l]: face as Font })
-                                  }
-                                >
-                                  <SelectTrigger aria-label={`${DEFAULTS[l].name} ${fontsT}`} />
-                                  <SelectContent className={isDark ? 'dark' : ''} style={vars}>
-                                    {CHOICES[l].map((face) => (
-                                      <SelectItem key={face} value={face}>
-                                        {face}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                              )}
+                                  setFonts({ ...fonts, [l]: face as Font });
+                                  setLangs((old) => (old.includes(l) ? old : [...old, l]));
+                                }}
+                              >
+                                <SelectTrigger id={`font-${l}`} />
+                                <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                                  {CHOICES[l].map((face) => (
+                                    <SelectItem key={face} value={face}>
+                                      {face}
+                                    </SelectItem>
+                                  ))}
+                                  {/* at least one language stays on */}
+                                  <SelectItem
+                                    value="none"
+                                    disabled={langs.length === 1 && langs[0] === l}
+                                  >
+                                    {unusedT}
+                                  </SelectItem>
+                                </SelectContent>
+                              </Select>
                             </div>
                           ))}
                         </div>
