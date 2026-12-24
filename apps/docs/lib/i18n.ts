@@ -43,6 +43,7 @@ const zh = {
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪 icon（React、SVG）',
   seoStart: '安裝與開始使用',
+  seoHomeTitle: 'JIUMARU UI｜手繪風格 React 元件庫',
   seoComponent: '{name}：手繪風格的 React 元件，{text}',
   seoFramework: '在 {name} 安裝手繪風格 React 元件',
   seoFrameworkText: '在 {name} 專案安裝 JIUMARU UI：套件、設定和第一個手繪風格的按鈕',
@@ -130,6 +131,7 @@ const en: Strings = {
   seoComponents: 'Hand-drawn React components',
   seoIcons: 'Hand-drawn icons for React and SVG',
   seoStart: 'Installation and getting started',
+  seoHomeTitle: 'Hand-drawn React UI Components & Icons | JIUMARU UI',
   seoComponent: '{name}, a hand-drawn React component: {text}',
   seoFramework: 'Hand-drawn React components in {name}',
   seoFrameworkText:
@@ -218,6 +220,7 @@ const ja: Strings = {
   seoComponents: '手描き風の React コンポーネント',
   seoIcons: '手描きアイコン（React・SVG）',
   seoStart: 'インストールと使い方',
+  seoHomeTitle: 'JIUMARU UI｜手描き風 React コンポーネント',
   seoComponent: '手描き風の React コンポーネント {name}：{text}',
   seoFramework: '{name} に手描き風 React コンポーネントを入れる',
   seoFrameworkText:
@@ -312,6 +315,7 @@ const ko: Strings = {
   seoComponents: '손그림 스타일 React 컴포넌트',
   seoIcons: '손그림 아이콘(React, SVG)',
   seoStart: '설치와 시작하기',
+  seoHomeTitle: 'JIUMARU UI | 손그림 React 컴포넌트 라이브러리',
   seoComponent: '손그림 스타일 React 컴포넌트 {name}: {text}',
   seoFramework: '{name}에 손그림 React 컴포넌트 설치하기',
   seoFrameworkText: '{name} 프로젝트에 JIUMARU UI 설치하기: 패키지, 설정, 첫 손그림 버튼',
