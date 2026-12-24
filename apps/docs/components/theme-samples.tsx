@@ -12,6 +12,9 @@ import {
   Checkbox,
   Input,
   Meter,
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
   Progress,
   Radio,
   RadioGroup,
@@ -38,6 +41,19 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
   return (
     <>
       <Card>
+        <NavigationMenu aria-label={t('Shop')}>
+          {['Goods', 'About'].map((name) => (
+            <NavigationMenuItem key={name}>
+              <NavigationMenuLink
+                href="#samples"
+                active={name === 'Goods'}
+                onClick={(event) => event.preventDefault()}
+              >
+                {t(name)}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          ))}
+        </NavigationMenu>
         <CardTitle>
           {t('Weekend market')} <Badge>{t('badge:New')}</Badge>
         </CardTitle>

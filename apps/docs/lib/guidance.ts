@@ -180,10 +180,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '사이트의 최상위 내비게이션',
     },
     avoid: {
-      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu',
-      en: 'Use Menubar or Dropdown Menu for commands',
-      ja: 'コマンドは Menubar か Dropdown Menu',
-      ko: '명령에는 Menubar나 Dropdown Menu를 사용합니다',
+      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu，黃色螢光筆一個畫面建議只出現在一個地方',
+      en: 'Use Menubar or Dropdown Menu for commands, and keep the yellow highlighter to one place on a screen',
+      ja: 'コマンドは Menubar か Dropdown Menu、黄色の蛍光ペンは1画面に1か所がおすすめ',
+      ko: '명령에는 Menubar나 Dropdown Menu를 사용하고, 노란 형광펜은 한 화면에 한 곳만 권장합니다',
     },
   },
   menubar: {
