@@ -430,5 +430,12 @@ for (const name of [
   'navigation-menu',
   'menubar',
   'toolbar',
+  'calendar',
+  'date-picker',
+  'data-table',
+  'carousel',
+  'command',
+  'sidebar',
+  'resizable',
 ])
   writeFileSync(new URL(`dist/${name}.css`, root), readFileSync(new URL(`src/${name}.css`, root)));
