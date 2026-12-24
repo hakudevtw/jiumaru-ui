@@ -1989,10 +1989,17 @@ strong code {
   }
 }
 .theme__langs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 24px;
+  display: grid;
+  gap: 8px;
   font-size: 14px;
+}
+/* one row each: the language, then its face once ticked */
+.theme__langs > div {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 240px);
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
 }
 .theme__langs label {
   display: flex;
