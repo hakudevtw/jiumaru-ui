@@ -16,7 +16,7 @@ export const EXAMPLES: Record<string, string[]> = {
   menubar: ['basic'],
   toolbar: ['basic'],
   'scroll-area': ['basic'],
-  calendar: ['basic', 'days', 'unavailable', 'prices', 'drawer'],
+  calendar: ['basic', 'days', 'unavailable', 'custom-day', 'drawer'],
   'date-picker': ['basic', 'days', 'invalid'],
   'data-table': ['basic', 'cells'],
   carousel: ['basic', 'several'],
@@ -58,3 +58,6 @@ export const EXAMPLES: Record<string, string[]> = {
   'context-menu': ['basic'],
   toast: ['basic', 'action', 'types', 'position', 'close'],
 };
+
+/** Pages whose other examples come in every language too, not only the top one. */
+export const TRANSLATED = ['calendar', 'date-picker'];

@@ -38,12 +38,12 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '현재 값 표시',
       },
     },
-    prices: {
+    'custom-day': {
       title: {
-        'zh-Hant': '日期下面放價格',
-        en: 'Prices under the days',
-        ja: '日付の下に料金',
-        ko: '날짜 아래 가격',
+        'zh-Hant': '自訂日期格的內容',
+        en: 'Custom day content',
+        ja: '日付マスの中身を変える',
+        ko: '날짜 칸 내용 바꾸기',
       },
     },
     drawer: {
@@ -64,14 +64,19 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     label: {
       title: {
-        'zh-Hant': '附文字和百分比',
-        en: 'With a label',
-        ja: 'ラベルと割合を添える',
-        ko: '레이블과 백분율 포함',
+        'zh-Hant': '說明正在做什麼、做到多少',
+        en: 'Saying what is in progress',
+        ja: '何がどこまで進んだかを示す',
+        ko: '무엇이 얼마나 진행됐는지 표시',
       },
     },
     user: {
-      title: { 'zh-Hant': '頭像加名字', en: 'With a name', ja: '名前を添える', ko: '이름 포함' },
+      title: {
+        'zh-Hant': '顯示使用者',
+        en: 'Showing who a user is',
+        ja: 'ユーザーを表示する',
+        ko: '사용자 표시',
+      },
     },
     actions: {
       title: {
@@ -220,10 +225,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     position: { title: { 'zh-Hant': '改變出現位置', en: 'Position', ja: '表示位置', ko: '위치' } },
     profile: {
       title: {
-        'zh-Hant': '頭像加文字',
-        en: 'Avatar and text',
-        ja: 'アバターと文章',
-        ko: '아바타와 텍스트',
+        'zh-Hant': '個人資料載入中',
+        en: 'A profile still loading',
+        ja: 'プロフィールの読み込み中',
+        ko: '프로필을 불러오는 중',
       },
     },
     radio: {
