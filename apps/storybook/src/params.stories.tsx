@@ -544,9 +544,12 @@ export const ToastOptions: Story = {
       await live(<Success rich={rich} />, async () => {
         const toast = await found('.sk-toast');
         await expect(toast.classList.contains('sk-toast--rich')).toBe(rich);
-        const ink = getComputedStyle(document.body).getPropertyValue('--sk-ink').trim();
-        const own = getComputedStyle(toast).getPropertyValue('--sk-ink').trim();
-        await expect(own === ink).toBe(!rich);
+        // only the frame and the icon take a color, never the words
+        const ink = 'oklch(0.1776 0 0)';
+        const title = toast.querySelector('h2')!;
+        await expect(getComputedStyle(title).color).toBe(ink);
+        const frame = getComputedStyle(toast, '::after').backgroundColor;
+        await expect(frame === ink).toBe(!rich);
       });
     }
   },
