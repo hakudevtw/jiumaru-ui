@@ -1,0 +1,59 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, userEvent } from 'storybook/test';
+import { Calendar, type DateRange } from '@jiumaru-ui/react';
+
+const labels = { locale: 'zh-TW', previousLabel: '上個月', nextLabel: '下個月' };
+
+function Single() {
+  const [day, setDay] = useState<Date>();
+  return (
+    <Calendar
+      {...labels}
+      mode="single"
+      defaultMonth={new Date(2027, 0)}
+      today={new Date(2027, 0, 5)}
+      selected={day}
+      onSelect={setDay}
+    />
+  );
+}
+function Range() {
+  const [range, setRange] = useState<DateRange | undefined>({
+    from: new Date(2027, 0, 13),
+    to: new Date(2027, 0, 18),
+  });
+  return <Calendar {...labels} mode="range" selected={range} onSelect={setRange} />;
+}
+
+const meta = { title: 'Calendar', render: () => <Single /> } satisfies Meta;
+export default meta;
+type Story = StoryObj;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('grid')).toHaveAccessibleName('2027年1月');
+    const day = canvas.getByRole('button', { name: /2027年1月12日/ });
+    await userEvent.click(day);
+    const cell = day.closest('td')!;
+    await expect(cell).toHaveAttribute('aria-selected', 'true');
+    await expect(getComputedStyle(cell, '::before').maskImage).toContain('url(');
+    // the focus moves by day, and into the next month
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('button', { name: /1月13日/ })).toHaveFocus();
+    const next = canvas.getByRole('button', { name: '下個月' });
+    await userEvent.click(next);
+    await expect(canvas.getByRole('grid')).toHaveAccessibleName('2027年2月');
+    // the same button is still there to press again
+    await expect(canvas.getByRole('button', { name: '下個月' })).toBe(next);
+  },
+};
+
+export const Dates: Story = {
+  render: () => <Range />,
+  play: async ({ canvas }) => {
+    const part = (day: number) =>
+      canvas.getByRole('button', { name: new RegExp(`1月${day}日`) }).closest('td')!.dataset.range;
+    await expect([13, 14, 18, 19].map(part)).toEqual(['start', 'middle', 'end', undefined]);
+  },
+};
