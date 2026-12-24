@@ -1,5 +1,6 @@
 /*
- * Framework-free. Needs button.css (the arrows), arrow.css and focus.css. DOM:
+ * Framework-free. Needs button.css, focus.css, and for the lists of months and years selected.css,
+ * dropdown-menu.css and scroll-area.css. DOM:
  *   div.sk-calendar[data-rough] > div.sk-calendar__months > nav.sk-calendar__nav > button.sk-calendar__arrow * 2
  *     + div.sk-calendar__month > div.sk-calendar__caption + table.sk-calendar__grid
  *       > td.sk-calendar__day[data-selected][data-today][data-outside][data-weekend]
@@ -7,7 +8,7 @@
  */
 .sk-calendar {
   /* from the top of the frame to the line under the month */
-  --sk-calendar-line: 51px;
+  --sk-calendar-line: 56px;
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
@@ -56,7 +57,7 @@
 .sk-calendar__nav {
   position: absolute;
   z-index: 1;
-  top: 0;
+  top: 2px;
   right: 0;
   left: 0;
   display: flex;
@@ -73,40 +74,64 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 41px;
   margin-bottom: 14px;
   padding-inline: 38px;
   font-size: 16px;
 }
-.sk-calendar__dropdowns {
-  display: flex;
-  gap: 14px;
-}
-/* the month and the year each open a list */
-.sk-calendar__pick {
+/* the month and year on a button: open, two lists stand where the days were */
+.sk-calendar__month {
   position: relative;
-  display: inline-flex;
-  align-items: center;
+}
+.sk-btn.sk-calendar__pick {
+  padding: 0 11px 3px 13px;
+  font-size: 15px;
   gap: 5px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  white-space: nowrap;
-  cursor: pointer;
 }
-.sk-calendar__pick > .sk-arrow {
-  scale: 0.75;
+.sk-calendar__pick > svg:last-child {
+  font-size: 18px;
 }
-.sk-calendar__pick.sk-framed::after {
-  inset: -2px -6px;
+.sk-calendar__pick[aria-expanded='true'] > svg:last-child {
+  rotate: 180deg;
 }
-.sk-calendar__pick[data-disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
+.sk-calendar__month:has(.sk-calendar__lists) > .sk-calendar__grid,
+.sk-calendar:has(.sk-calendar__lists) .sk-calendar__nav {
+  visibility: hidden;
+}
+.sk-calendar__lists {
+  position: absolute;
+  inset: 52px 0 auto;
+  /* whole rows only, so the two lists stay level with each other */
+  height: 217px;
+  height: round(down, 100% - 52px, 31px);
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 18px;
+}
+.sk-calendar__lists > .sk-scroll {
+  min-height: 0;
+}
+.sk-calendar__choices {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sk-calendar__choices .sk-menu__item {
+  padding: 6px 30px 6px 10px;
+  font-size: 15px;
+  line-height: 19px;
+}
+.sk-calendar__choices .sk-menu__item.sk-framed::after {
+  inset: 0;
+}
+.sk-calendar__choices [aria-selected='true']::before {
+  opacity: var(--sk-hover-opacity);
+}
+@media (hover: hover) {
+  .sk-calendar__choices .sk-menu__item:not([aria-selected='true'], [data-disabled]):hover::before {
+    opacity: 0.08;
+  }
 }
 .sk-calendar__grid {
   border-collapse: collapse;
