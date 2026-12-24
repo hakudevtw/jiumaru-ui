@@ -46,6 +46,15 @@
 .sk-carousel__next {
   grid-area: next;
 }
+/* on a phone the width goes to the slides: swipe, or press a dot. Without dots the buttons stay */
+@media (max-width: 600px) {
+  .sk-carousel:has(> .sk-carousel__dots) {
+    column-gap: 0;
+  }
+  .sk-carousel:has(> .sk-carousel__dots) > :is(.sk-carousel__previous, .sk-carousel__next) {
+    display: none;
+  }
+}
 .sk-carousel__dots {
   grid-area: dots;
   display: flex;
