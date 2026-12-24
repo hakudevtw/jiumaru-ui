@@ -356,28 +356,13 @@ export function ThemePanel({
         <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
         <aside className="theme__side">
           <ScrollArea>
-            <h1>{title}</h1>
+            <div className="theme__head">
+              <h1>{title}</h1>
+              <ModeSwitch dark={isDark} onChange={setDark} label={dark} />
+            </div>
             <p>
               <InlineCode text={text} />
             </p>
-            <div className="row theme__actions">
-              <ModeSwitch dark={isDark} onChange={setDark} label={dark} />
-              <AlertDialog>
-                <AlertDialogTrigger render={<Button variant="ghost" size="sm" />}>
-                  {resetT}
-                </AlertDialogTrigger>
-                <AlertDialogContent>
-                  <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
-                  <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
-                  <AlertDialogFooter>
-                    <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
-                    <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
-                      {resetT}
-                    </AlertDialogClose>
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
             <div className="playground__controls theme__dock">
               <div className="theme__bar">
                 {/* narrow screens only */}
@@ -393,29 +378,46 @@ export function ThemePanel({
                     </Toggle>
                   ))}
                 </ToggleGroup>
-                <Dialog>
-                  <DialogTrigger render={<Button variant="primary" size="sm" />}>
-                    {getT}
-                  </DialogTrigger>
-                  <DialogContent className="theme__code" closeLabel={closeT}>
-                    <DialogTitle>{outputT}</DialogTitle>
-                    <div className="theme__code-body">
-                      {link && (
-                        <>
-                          <p>
-                            <InlineCode text={linkT} />
-                          </p>
-                          <CodeBlock code={link} label="html" copy={copy} copied={copied} />
-                        </>
-                      )}
-                      <p>{cssT}</p>
-                      <CodeBlock code={css} label="css" copy={copy} copied={copied} />
-                      <p>
-                        <Link href={`/${lang}/installation`}>{installT} →</Link>
-                      </p>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                <div className="theme__buttons">
+                  <AlertDialog>
+                    <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+                      {resetT}
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
+                      <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
+                      <AlertDialogFooter>
+                        <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
+                        <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
+                          {resetT}
+                        </AlertDialogClose>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                  <Dialog>
+                    <DialogTrigger render={<Button variant="primary" size="sm" />}>
+                      {getT}
+                    </DialogTrigger>
+                    <DialogContent className="theme__code" closeLabel={closeT}>
+                      <DialogTitle>{outputT}</DialogTitle>
+                      <div className="theme__code-body">
+                        {link && (
+                          <>
+                            <p>
+                              <InlineCode text={linkT} />
+                            </p>
+                            <CodeBlock code={link} label="html" copy={copy} copied={copied} />
+                          </>
+                        )}
+                        <p>{cssT}</p>
+                        <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                        <p>
+                          <Link href={`/${lang}/installation`}>{installT} →</Link>
+                        </p>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                </div>
               </div>
               <div className="theme__group" data-open={open === 'rough' || undefined}>
                 <span>{roughT}</span>
