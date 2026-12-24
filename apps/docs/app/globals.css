@@ -281,6 +281,10 @@ a:not([class*='sk-']):focus-visible::after {
 .sidebar__body a[aria-current] {
   font-weight: 700;
 }
+/* "New" beside a name, without making its row taller */
+.sidebar__body .sk-badge {
+  margin: -6px 0 -6px 8px;
+}
 .shell {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
