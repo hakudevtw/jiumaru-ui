@@ -1,9 +1,9 @@
 'use client';
 import '@jiumaru-ui/core/selected.css';
-import { Separator } from '@jiumaru-ui/react';
+import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { COMPONENTS, GROUPS } from '../lib/components';
+import { COMPONENTS, GROUPS, isNew } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 
@@ -24,6 +24,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
             <Link href={href} aria-current={path === href ? 'page' : undefined}>
               {c.name}
             </Link>
+            {isNew(c) && <Badge variant="outline">New</Badge>}
           </span>
         );
       })}
