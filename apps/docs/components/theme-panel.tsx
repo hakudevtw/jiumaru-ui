@@ -2,6 +2,13 @@
 import { CheckIcon, CopyIcon, MoonIcon, SunIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
   Checkbox,
   Dialog,
@@ -193,6 +200,16 @@ const OUTPUT = {
   ],
 };
 const GROUPS = ['colors', 'fonts', 'rough'];
+const RESET = {
+  'zh-Hant': ['要重設主題嗎？', '改過的顏色、字型和粗糙度都會回到預設', '取消'],
+  en: ['Reset the theme?', 'Your colours, fonts and roughness go back to the defaults', 'Cancel'],
+  ja: [
+    'テーマをリセットしますか？',
+    '変更した色、フォント、ラフさがすべて初期設定に戻ります',
+    'キャンセル',
+  ],
+  ko: ['테마를 초기화할까요?', '바꾼 색상, 글꼴, 거칠기가 모두 기본값으로 돌아갑니다', '취소'],
+};
 const TEXT = {
   'zh-Hant': ['顏色', '粗糙度', '重設', '預覽'],
   en: ['Colours', 'Roughness', 'Reset', 'Preview'],
@@ -229,6 +246,7 @@ export function ThemePanel({
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
   const [rough, setRough] = useState<1 | 2 | 3>(3);
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
+  const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
   const [langsT, outputT, linkT, cssT, installT, getT, fontsT, closeT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
@@ -296,9 +314,21 @@ export function ThemePanel({
             <Mode aria-hidden="true" />
             <Switch checked={isDark} onCheckedChange={setDark} aria-label={dark} />
           </label>
-          <Button variant="ghost" onClick={reset}>
-            {resetT}
-          </Button>
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+              {resetT}
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogTitle>{resetTitleT}</AlertDialogTitle>
+              <AlertDialogDescription>{resetTextT}</AlertDialogDescription>
+              <AlertDialogFooter>
+                <AlertDialogClose render={<Button />}>{cancelT}</AlertDialogClose>
+                <AlertDialogClose render={<Button variant="destructive" />} onClick={reset}>
+                  {resetT}
+                </AlertDialogClose>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
         <div className="playground__controls theme__dock">
           <div className="theme__bar">
