@@ -33,6 +33,8 @@ export type CommandProps = {
   groups: CommandGroup[];
   /** Runs for any command, after its own `onSelect`. */
   onSelect?: (item: CommandItem) => void;
+  /** Told what is typed, for a list that depends on it. It is empty again when the box goes away. */
+  onQueryChange?: (query: string) => void;
   placeholder?: string;
   /** Shown when nothing matches. */
   emptyText?: string;
@@ -48,6 +50,7 @@ const words = ({ label, keywords = [] }: CommandItem) => [label, ...keywords].jo
 export function Command({
   groups,
   onSelect,
+  onQueryChange,
   placeholder = 'Search for a command',
   emptyText = 'No results',
   rough,
@@ -65,7 +68,9 @@ export function Command({
       value={query}
       onValueChange={(value, { reason }) => {
         // choosing a command would otherwise type its name into the box
-        if (reason !== 'item-press') setQuery(value);
+        if (reason === 'item-press') return;
+        setQuery(value);
+        onQueryChange?.(value);
       }}
       itemToStringValue={words}
     >

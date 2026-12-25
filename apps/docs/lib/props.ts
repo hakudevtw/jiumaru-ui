@@ -532,6 +532,7 @@ export const PROPS: Record<string, Prop[]> = {
   command: [
     command('groups', '{ label, items }[]'),
     command('onSelect', '(item) => void'),
+    command('onQueryChange', '(query) => void'),
     command('placeholder', 'string', "'Search for a command'"),
     command('emptyText', 'string', "'No results'"),
     command('rough', ROUGH),
@@ -678,6 +679,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '열기 버튼의 스크린 리더용 이름',
   ),
   items: d('全部選項', 'All the options', 'すべての選択肢', '전체 선택지'),
+  onQueryChange: d(
+    '打字時呼叫，清單要跟著打的字換時用',
+    'Called while typing, for a list that depends on it',
+    '入力のたびに呼ばれる　入力に合わせて一覧を変えるときに',
+    '입력할 때 호출. 입력에 따라 목록을 바꿀 때 사용',
+  ),
   emptyText: d(
     '找不到時顯示的字',
     'Text when nothing matches',
