@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>流程圖試驗：Mermaid 語法，她的圖</title>
+    <!--
+      試驗用，不是套件。Mermaid（從 CDN 載）負責解析和排版，畫面上的框、線、箭頭換成現有的圖。
+      打開前要先 build 過 core（讀 packages/core/dist 的 CSS）。
+    -->
+    <link rel="stylesheet" href="../../packages/core/dist/tokens.css" />
+    <link rel="stylesheet" href="../../packages/core/dist/card.css" />
+    <link rel="stylesheet" href="../../packages/core/dist/separator.css" />
+    <link rel="stylesheet" href="../../packages/core/dist/arrow.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: var(--sk-bg);
+        color: var(--sk-ink);
+        font:
+          16px/1.4 'LXGW WenKai TC',
+          serif;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 32px 0 8px;
+      }
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        height: 190px;
+        font: 13px/1.5 monospace;
+        background: none;
+        color: inherit;
+      }
+      .controls {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .canvas {
+        position: relative;
+        margin: 16px 0;
+      }
+      .canvas > * {
+        position: absolute;
+      }
+      .node.sk-card {
+        box-sizing: border-box;
+        display: grid;
+        place-content: center;
+        padding: 4px 8px;
+        text-align: center;
+        white-space: pre-line;
+      }
+      .edge.sk-sep {
+        height: 8px;
+        transform-origin: 0 50%;
+      }
+      .head {
+        width: 16px;
+        height: 14px;
+      }
+      /* Mermaid's own svg uses .label, .node and .edge, so these names stay compound or distinct */
+      .edge-label {
+        transform: translate(-50%, -50%);
+        padding: 0 6px;
+        background: var(--sk-bg);
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      #source {
+        position: absolute;
+        visibility: hidden;
+        left: 0;
+        top: 0;
+      }
+      #error {
+        color: var(--sk-bad);
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <textarea id="code" spellcheck="false">
+flowchart TD
+  A[客人下單] --> B[確認庫存]
+  B --> C{有貨嗎？}
+  C -->|有| D[付款]
+  C -->|沒有| E[通知補貨]
+  E -.-> B
+  D --> F[出貨]
+  F --> G[完成]</textarea>
+    <div class="controls">
+      <label>
+        粗糙度
+        <select id="rough">
+          <option>1</option>
+          <option>2</option>
+          <option selected>3</option>
+        </select>
+      </label>
+      <span>缺圖：菱形等形狀（先用方框代替）</span>
+    </div>
+    <p id="error"></p>
+
+    <h2>用她的圖</h2>
+    <div class="canvas" id="ours"></div>
+
+    <h2>對照：Mermaid 內建的手繪模式</h2>
+    <div id="theirs"></div>
+    <div id="source"></div>
+
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+      const $ = (id) => document.getElementById(id);
+      const font = "'LXGW WenKai TC', serif";
+
+      const add = (className, style) => {
+        const el = document.createElement('div');
+        el.className = className;
+        Object.assign(el.style, style);
+        $('ours').append(el);
+        return el;
+      };
+
+      /** Drops the points a drawn line would only kink at. */
+      const straighten = (points) =>
+        points.filter((p, i) => {
+          const a = points[i - 1];
+          const b = points[i + 1];
+          if (!a || !b) return true;
+          const off =
+            Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) /
+            Math.hypot(b.x - a.x, b.y - a.y);
+          return off > 6;
+        });
+
+      let drawn = 0;
+      async function draw() {
+        const code = $('code').value;
+        const config = {
+          startOnLoad: false,
+          fontFamily: font,
+          themeVariables: { fontSize: '16px' },
+          flowchart: { useMaxWidth: false, curve: 'linear', padding: 20 },
+        };
+        try {
+          mermaid.initialize(config);
+          const { svg } = await mermaid.render(`plain${++drawn}`, code);
+          $('source').innerHTML = svg;
+          mermaid.initialize({ ...config, look: 'handDrawn' });
+          $('theirs').innerHTML = (await mermaid.render(`rough${drawn}`, code)).svg;
+          $('error').textContent = '';
+        } catch (error) {
+          $('error').textContent = error.message;
+          return;
+        }
+
+        const root = $('source').querySelector('svg');
+        const origin = root.getBoundingClientRect();
+        const box = (el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x - origin.x, y: r.y - origin.y, w: r.width, h: r.height };
+        };
+        const px = (n) => `${n}px`;
+        $('ours').replaceChildren();
+        Object.assign($('ours').style, { width: px(origin.width), height: px(origin.height) });
+        $('ours').dataset.rough = $('rough').value;
+
+        for (const path of root.querySelectorAll('.edgePaths path')) {
+          // the points are in the drawing's own units; the matrix puts them on the page
+          const matrix = path.getScreenCTM();
+          const points = straighten(
+            JSON.parse(atob(path.dataset.points)).map(({ x, y }) => {
+              const p = new DOMPoint(x, y).matrixTransform(matrix);
+              return { x: p.x - origin.x, y: p.y - origin.y };
+            }),
+          );
+          const dashed = /dashed|dotted/.test(path.getAttribute('class'));
+          let angle = 0;
+          points.slice(1).forEach((to, i) => {
+            const from = points[i];
+            angle = Math.atan2(to.y - from.y, to.x - from.x);
+            add(`edge sk-sep${dashed ? ' sk-sep--dashed' : ''}`, {
+              left: px(from.x),
+              top: px(from.y - 4),
+              width: px(Math.hypot(to.x - from.x, to.y - from.y)),
+              transform: `rotate(${angle}rad)`,
+            });
+          });
+          if (!path.getAttribute('marker-end')) continue;
+          const end = points.at(-1);
+          const head = add('head sk-arrow', {
+            left: px(end.x - 8 - Math.cos(angle) * 5),
+            top: px(end.y - 7 - Math.sin(angle) * 5),
+            // the drawing points down
+            transform: `rotate(${angle - Math.PI / 2}rad)`,
+          });
+          head.innerHTML = '<i class="sk-arrow__body"></i><i class="sk-arrow__shade"></i>';
+        }
+
+        for (const node of root.querySelectorAll('g.node')) {
+          const shape = node.querySelector('.label-container') ?? node;
+          // a shape with no drawing of its own yet, a diamond say, gets a box of its full size
+          const { x, y, w, h } = box(shape);
+          const card = add('node sk-card', {
+            left: px(x),
+            top: px(y),
+            width: px(w),
+            height: px(h),
+            background: 'var(--sk-bg)',
+          });
+          const words = node.querySelector('.nodeLabel')?.cloneNode(true);
+          words?.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+          card.textContent = words?.textContent.trim() ?? '';
+        }
+
+        for (const label of root.querySelectorAll('g.edgeLabel')) {
+          const text = label.textContent.trim();
+          if (!text) continue;
+          const { x, y, w, h } = box(label);
+          add('edge-label', { left: px(x + w / 2), top: px(y + h / 2) }).textContent = text;
+        }
+      }
+
+      await document.fonts.load(`16px ${font}`, '客人下單確認庫存');
+      await draw();
+      let wait;
+      $('code').addEventListener('input', () => {
+        clearTimeout(wait);
+        wait = setTimeout(draw, 400);
+      });
+      $('rough').addEventListener('change', draw);
+    </script>
+  </body>
+</html>
