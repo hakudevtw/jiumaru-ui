@@ -5,9 +5,9 @@
 /* in a layer, so your own :root overrides win whatever order the files load in */
 @layer jiumaru-tokens {
   :root {
-    --sk-bg: oklch(98.51% 0 0);
+    --sk-bg: oklch(97.02% 0 0);
     --sk-ink: oklch(17.76% 0 0);
-    --sk-on-ink: oklch(98.51% 0 0);
+    --sk-on-ink: oklch(97.02% 0 0);
     --sk-fill: oklch(90.67% 0 0);
     --sk-focus: oklch(67.1% 0.1446 264.32);
     --sk-bad: oklch(54.02% 0.1922 26.81);
