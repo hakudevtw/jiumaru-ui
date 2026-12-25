@@ -56,6 +56,7 @@ const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
 const panelGroup = of<P<'ResizablePanelGroup'>>('ResizablePanelGroup');
 const panel = of<P<'ResizablePanel'>>('ResizablePanel');
 const handle = of<P<'ResizableHandle'>>('ResizableHandle');
+const toTop = of<P<'BackToTop'>>('BackToTop');
 const badge = of<P<'Badge'>>('Badge');
 const input = of<P<'Input'>>('Input');
 const textarea = of<P<'Textarea'>>('Textarea');
@@ -552,6 +553,32 @@ export const PROPS: Record<string, Prop[]> = {
     sidebarTrigger('spare', 'boolean', 'false'),
     sidebarItem('icon', 'ReactNode'),
     sidebarItem('isActive', 'boolean', 'false'),
+  ],
+  'back-to-top': [
+    toTop(
+      'after',
+      'number',
+      undefined,
+      d(
+        '往下滑多少 px 才出現 預設是一個畫面的高度',
+        'How many pixels down it appears; one screen by default',
+        '何pxスクロールしたら現れるか（初期値は1画面分）',
+        '몇 px 내리면 나타날지(기본은 한 화면 높이)',
+      ),
+    ),
+    toTop(
+      'target',
+      'RefObject<HTMLElement>',
+      undefined,
+      d(
+        '捲動的不是整頁時 放捲動的那一塊',
+        'What scrolls, when that is not the page',
+        'ページ全体でない場合に、スクロールする要素',
+        '페이지 전체가 아닐 때 스크롤되는 요소',
+      ),
+    ),
+    toTop('label', 'string', "'Back to top'"),
+    toTop('rough', '1 | 2 | 3'),
   ],
   resizable: [
     panelGroup('orientation', "'horizontal' | 'vertical'", "'horizontal'"),

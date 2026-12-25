@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { Magic } from '../../components/magic';
 import { SiteHeader } from '../../components/site-header';
 import { SiteToaster } from '../../components/site-toaster';
-import { ToTop } from '../../components/to-top';
+import { BackToTop } from '@jiumaru-ui/react';
 import { fontSheet } from '../../lib/fonts';
 import { isLang, LANGS, STRINGS } from '../../lib/i18n';
 import { SITE_URL } from '../../lib/site';
@@ -45,7 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <SiteHeader lang={lang} />
         {children}
         <Magic lang={lang} />
-        <ToTop label={STRINGS[lang].toTop} />
+        <BackToTop className="to-top" label={STRINGS[lang].toTop} />
         <SiteToaster />
         {/* nobody who reads Korean natively has seen it yet */}
         {lang === 'ko' && (

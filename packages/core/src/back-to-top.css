@@ -1,0 +1,61 @@
+/*
+ * Framework-free. Needs button.css, avatar.css, focus.css and spark.css. DOM:
+ *   button.sk-btn.sk-btn--outline.sk-to-top[data-shown] > svg
+ * In the corner of the window; data-inside puts it in the corner of the positioned box round it.
+ * How far from the corner: --sk-to-top-inset.
+ */
+.sk-btn.sk-to-top {
+  position: fixed;
+  /* under dialogs and toasts */
+  z-index: 30;
+  right: var(--sk-to-top-inset, 24px);
+  bottom: var(--sk-to-top-inset, 24px);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.sk-btn.sk-to-top[data-inside] {
+  position: absolute;
+  z-index: 1;
+}
+.sk-btn.sk-to-top[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+/* round: the avatar's circle, and the shaky one over it, which goes while it is pressed */
+.sk-btn.sk-to-top::before,
+.sk-btn.sk-to-top::after {
+  mask: var(--sk-avatar-line1) center / 100% 100% no-repeat;
+}
+.sk-btn.sk-to-top:not(:active, [data-rough='1'])::after {
+  mask-image: var(--sk-avatar-line1), var(--sk-avatar-line2);
+}
+[data-rough='1'] .sk-btn.sk-to-top:not([data-rough])::after {
+  mask-image: var(--sk-avatar-line1);
+}
+/* the page passes underneath */
+.sk-btn.sk-to-top::before {
+  content: '';
+  background: var(--sk-bg);
+  mask-image: var(--sk-avatar-mask1);
+}
+.sk-to-top > .sk-spark {
+  top: -8px;
+  right: -9px;
+}
+@media (max-width: 720px) {
+  .sk-btn.sk-to-top {
+    right: var(--sk-to-top-inset, 16px);
+    bottom: var(--sk-to-top-inset, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-btn.sk-to-top {
+    transition: none;
+  }
+}

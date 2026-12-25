@@ -23,6 +23,7 @@ export const EXAMPLES: Record<string, string[]> = {
   command: ['basic', 'dialog'],
   sidebar: ['basic', 'hidden'],
   resizable: ['basic', 'vertical'],
+  'back-to-top': ['basic'],
   button: ['basic', 'variants', 'sizes', 'icon', 'loading'],
   field: ['basic', 'validation', 'horizontal', 'fieldset'],
   input: ['basic', 'button', 'invalid'],

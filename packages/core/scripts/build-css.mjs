@@ -553,6 +553,7 @@ for (const name of [
   'date-picker',
   'data-table',
   'command',
+  'back-to-top',
 ]) {
   const source = readFileSync(new URL(`src/${name}.css`, root));
   writeFileSync(new URL(`dist/${name}.css`, root), source);
