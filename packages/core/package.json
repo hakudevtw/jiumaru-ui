@@ -78,6 +78,7 @@
     "./command.css": "./dist/command.css",
     "./sidebar.css": "./dist/sidebar.css",
     "./resizable.css": "./dist/resizable.css",
+    "./chart.css": "./dist/chart.css",
     "./rough-1/*": "./dist/rough-1/*"
   },
   "publishConfig": {
