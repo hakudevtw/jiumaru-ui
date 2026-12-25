@@ -1,6 +1,7 @@
 # @jiumaru-ui/mermaid
 
-Mermaid flowcharts drawn by hand, for React. Not on npm yet.
+Mermaid diagrams drawn by hand, for React. A draft: flowchart, sequence, state, entity relationship,
+class, mindmap, timeline, user journey and kanban. Not on npm yet.
 
 ```tsx
 import { Mermaid } from '@jiumaru-ui/mermaid';
@@ -12,7 +13,7 @@ import { Mermaid } from '@jiumaru-ui/mermaid';
 />;
 ```
 
-Already using Mermaid? One import draws the flowcharts in your `.mermaid` blocks; other kinds keep
+Already using Mermaid? One import draws those kinds in your `.mermaid` blocks; the rest keep
 Mermaid's own look. It needs a bundler and React.
 
 ```ts

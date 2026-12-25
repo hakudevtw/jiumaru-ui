@@ -2644,3 +2644,15 @@ strong code {
   justify-content: center;
   gap: 1rem;
 }
+
+.diagram-draft {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sk-card.sk-dialog.diagram-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-width: none;
+  max-height: 85dvh;
+  overflow-y: auto;
+}

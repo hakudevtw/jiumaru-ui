@@ -1,12 +1,12 @@
 /*
- * Needs tokens.css, card.css, separator.css and arrow.css, and JavaScript that places the pieces
+ * Needs tokens.css, card.css, separator.css, arrow.css and chart.css, and JavaScript that places the pieces
  * (the mermaid package does). DOM:
  *   figure.sk-flow > div.sk-flow__canvas >
  *       div.sk-flow__group.sk-card > span       (a subgraph and its title)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
  *     + span.sk-arrow.sk-flow__head
  *     + span.sk-flow__label
- *     + div.sk-card.sk-flow__node
+ *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
  */
 .sk-flow {
   box-sizing: border-box;
@@ -79,6 +79,53 @@
   background: var(--sk-bg);
   font-size: 14px;
   white-space: nowrap;
+}
+.sk-flow__node .sk-sep {
+  display: block;
+  margin: 4px -8px;
+}
+.sk-flow__rows {
+  display: block;
+  font-size: 13px;
+  text-align: start;
+}
+.sk-flow__node--note.sk-card {
+  font-size: 14px;
+}
+.sk-flow__dot {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+  width: 24px;
+  height: 24px;
+}
+.sk-flow__dot > .sk-point {
+  top: 50%;
+}
+.sk-flow__fill {
+  --sk-mark-paper: var(--sk-ink);
+}
+.sk-flow__ring {
+  scale: 1.6;
+}
+/* her jiumaru, standing for a person */
+.sk-flow__actor {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: 160px;
+  text-align: center;
+}
+.sk-flow__actor > i {
+  width: 48px;
+  height: 48px;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-actor) center / contain no-repeat;
+}
+.sk-flow__bare {
+  width: max-content;
+  font-size: 13px;
+  text-align: center;
 }
 .sk-flow__text {
   position: absolute;

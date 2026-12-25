@@ -3,12 +3,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
 import { CopyPage } from '../../../../components/copy-page';
+import { DiagramDialog } from '../../../../components/diagram-dialog';
 import { Demo } from '../../../../components/example';
 import { Heading } from '../../../../components/heading';
 import { InlineCode } from '../../../../components/inline-code';
 import { Toc } from '../../../../components/toc';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { DIAGRAMS, MERMAID_PAGE, mermaidMarkdown, SYNTAX_URL } from '../../../../lib/mermaid';
+import { samples } from '../../../../lib/mermaid-samples';
 import { pageMetadata } from '../../../../lib/seo';
 
 export async function generateMetadata({
@@ -39,6 +41,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
   if (!isLang(lang)) notFound();
   const t = MERMAID_PAGE[lang];
   const { copy, copied, copyPage, copyPageHint } = STRINGS[lang];
+  const drawn = samples(lang, DIAGRAMS[lang].down);
   return (
     <div className="doc">
       <article className="page">
@@ -70,16 +73,35 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
               </tr>
             </thead>
             <tbody>
-              {t.chooseRows.map(([want, kind], i) => (
-                <tr key={kind}>
-                  <td>{want}</td>
-                  <td>{kind}</td>
-                  <td data-label={t.status}>{i ? t.notYet : t.supported}</td>
-                </tr>
-              ))}
+              {t.chooseRows
+                .filter(([, kind]) => kind in drawn)
+                .map(([want, kind]) => (
+                  <tr key={kind}>
+                    <td>{want}</td>
+                    <td>{kind}</td>
+                    <td data-label={t.status}>
+                      <DiagramDialog
+                        name={kind}
+                        code={drawn[kind]}
+                        draft={t.draft}
+                        see={t.see}
+                        close={t.close}
+                        copy={copy}
+                        copied={copied}
+                      />
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>
+        <p>
+          {t.notYet}：
+          {t.chooseRows
+            .filter(([, kind]) => !(kind in drawn))
+            .map(([, kind]) => kind)
+            .join('、')}
+        </p>
         <ul>
           {t.chooseNotes.map((item) => (
             <li key={item}>{item}</li>

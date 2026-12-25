@@ -603,3 +603,16 @@ for (const name of [
   writeFileSync(new URL(`dist/${name}.css`, root), source);
   writeFileSync(new URL(`dist/rough-1/${name}.css`, root), source);
 }
+
+// her jiumaru head, for the people in a diagram
+// her SVG is in double quotes and lines, neither of which may sit inside url("")
+const actor = uri(
+  readFileSync(new URL('assets/actor-1.svg', root), 'utf8')
+    .trim()
+    .replace(/"/g, "'")
+    .replace(/\s+/g, ' '),
+);
+for (const dir of ['dist', 'dist/rough-1']) {
+  const file = new URL(`${dir}/mermaid.css`, root);
+  writeFileSync(file, `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-actor:${actor}}\n`);
+}

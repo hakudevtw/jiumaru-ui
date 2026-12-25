@@ -1,0 +1,229 @@
+import type { Lang } from './i18n';
+
+/** The words in the samples, so that each language reads its own. */
+const WORDS = {
+  'zh-Hant': [
+    '客人',
+    '商店',
+    '下單',
+    '收到',
+    '有貨',
+    '沒貨',
+    '出貨',
+    '道歉',
+    '每天檢查庫存',
+    '待付款',
+    '已付款',
+    '付款',
+    '訂單',
+    '點心',
+    '飲料',
+    '紅茶',
+    '蛋糕',
+    '出門',
+    '排隊',
+    '點餐',
+    '店員',
+    '買咖啡',
+    '早期',
+    '開店',
+    '擴建',
+    '待辦',
+    '寫稿',
+    '完成',
+    '發布',
+    '菜單',
+  ],
+  en: [
+    'Guest',
+    'Shop',
+    'Order',
+    'Got it',
+    'In stock',
+    'Sold out',
+    'Ship',
+    'Apologise',
+    'Check stock daily',
+    'Unpaid',
+    'Paid',
+    'Pay',
+    'Order',
+    'Sweets',
+    'Drinks',
+    'Tea',
+    'Cake',
+    'Going out',
+    'Queue',
+    'Order',
+    'Staff',
+    'Buying coffee',
+    'Early days',
+    'Opened',
+    'Grew',
+    'To do',
+    'Draft',
+    'Done',
+    'Publish',
+    'Menu',
+  ],
+  ja: [
+    'お客さん',
+    'お店',
+    '注文',
+    '了解',
+    '在庫あり',
+    '在庫なし',
+    '発送',
+    'お詫び',
+    '毎日在庫を確認',
+    '未払い',
+    '支払済',
+    '支払う',
+    '注文票',
+    'お菓子',
+    '飲み物',
+    '紅茶',
+    'ケーキ',
+    '外出',
+    '並ぶ',
+    '注文する',
+    '店員',
+    'コーヒーを買う',
+    '初期',
+    '開店',
+    '拡張',
+    '未着手',
+    '執筆',
+    '完了',
+    '公開',
+    'メニュー',
+  ],
+  ko: [
+    '손님',
+    '가게',
+    '주문',
+    '확인',
+    '재고 있음',
+    '품절',
+    '발송',
+    '사과',
+    '매일 재고 확인',
+    '미결제',
+    '결제 완료',
+    '결제',
+    '주문서',
+    '간식',
+    '음료',
+    '홍차',
+    '케이크',
+    '외출',
+    '줄 서기',
+    '주문하기',
+    '점원',
+    '커피 사기',
+    '초기',
+    '개점',
+    '확장',
+    '할 일',
+    '원고',
+    '완료',
+    '발행',
+    '메뉴',
+  ],
+} satisfies Record<Lang, string[]>;
+
+/** One sample for each kind drawn by hand, by the name the table gives it. */
+export const samples = (lang: Lang, flowchart: string): Record<string, string> => {
+  const [
+    guest,
+    shop,
+    order,
+    got,
+    inStock,
+    soldOut,
+    ship,
+    sorry,
+    daily,
+    unpaid,
+    paid,
+    pay,
+    ticket,
+    sweets,
+    drinks,
+    tea,
+    cake,
+    out,
+    queue,
+    choose,
+    staff,
+    coffee,
+    early,
+    opened,
+    grew,
+    todo,
+    draft,
+    done,
+    publish,
+    menu,
+  ] = WORDS[lang];
+  return {
+    Flowchart: flowchart,
+    Sequence: `sequenceDiagram
+  actor A as ${guest}
+  participant B as ${shop}
+  A->>B: ${order}
+  B-->>A: ${got}
+  loop ${daily}
+    B->>B: ${daily}
+  end
+  alt ${inStock}
+    B->>A: ${ship}
+  else ${soldOut}
+    B->>A: ${sorry}
+  end`,
+    State: `stateDiagram-v2
+  [*] --> ${unpaid.replaceAll(' ', '_')}
+  ${unpaid.replaceAll(' ', '_')} --> ${paid.replaceAll(' ', '_')}: ${pay}
+  ${paid.replaceAll(' ', '_')} --> [*]`,
+    'Entity Relationship': `erDiagram
+  CUSTOMER ||--o{ ORDER : "${order}"
+  CUSTOMER {
+    int id PK
+    string name
+  }
+  ORDER {
+    int id PK
+    date created
+  }`,
+    Class: `classDiagram
+  Item <|-- Drink
+  Order *-- Item : ${ticket}
+  class Item {
+    +int price
+    +total()
+  }`,
+    Mindmap: `mindmap
+  ${menu}
+    ${sweets}
+      ${cake}
+    ${drinks}
+      ${tea}`,
+    Timeline: `timeline
+  title ${shop}
+  section ${early}
+    2024 : ${opened}
+    2025 : ${grew} : ${menu}`,
+    'User Journey': `journey
+  title ${coffee}
+  section ${out}
+    ${queue}: 2: ${guest}
+    ${choose}: 4: ${guest}, ${staff}
+    ${pay}: 5: ${guest}`,
+    Kanban: `kanban
+  todo[${todo}]
+    a[${draft}]
+    b[${menu}]
+  done[${done}]
+    c[${publish}]`,
+  };
+};

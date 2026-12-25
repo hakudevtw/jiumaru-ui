@@ -15,7 +15,7 @@ Hand-drawn React components built on Base UI. Not released. Free with credit, co
 
 - Import components from @jiumaru-ui/react and icons from @jiumaru-ui/icons (also /thin and /thick).
 - The charts are a package of their own, @jiumaru-ui/chart.
-- Flowcharts in Mermaid syntax are a package too, @jiumaru-ui/mermaid: see "Mermaid" at the end.
+- Diagrams in Mermaid syntax are a package too, @jiumaru-ui/mermaid: see "Mermaid" at the end.
 - CSS comes with each component; there are no stylesheets to import. Only the components you use are bundled.
 - React Router, TanStack Start and Laravel with SSR need ssr.noExternal: [/^@jiumaru-ui\\//] in the Vite config; Astro needs vite.resolve.noExternal with the same value.
 - Theme with CSS variables (--sk-ink, --sk-bg, --sk-font, --sk-control-height, ...); add .dark for dark mode.

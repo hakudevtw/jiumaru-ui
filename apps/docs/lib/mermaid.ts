@@ -1,8 +1,9 @@
 import type { Lang } from './i18n';
+import { samples } from './mermaid-samples';
 
 const zh = {
   title: 'Mermaid',
-  intro: '用 Mermaid 語法寫流程圖 畫出來是手繪的',
+  intro: '用 Mermaid 語法寫圖 畫出來是手繪的',
   when: '什麼時候用',
   whenList: [
     '文件或部落格裡的流程、決策、系統之間的關係',
@@ -11,7 +12,7 @@ const zh = {
   ],
   limits: '目前的限制',
   limitList: [
-    '只有流程圖（flowchart 和 graph）其他圖種之後慢慢補',
+    '手繪版目前是草稿 只有上表那幾種 其他圖種之後慢慢補',
     '菱形、圓形等形狀還在畫 目前都是方框',
     '很大的圖線可能重疊 請拆成幾張',
     '顏色樣式（`classDef`、`style`、`linkStyle`、主題）和 `click` 連結不會套用',
@@ -29,9 +30,12 @@ const zh = {
   choose: '該用哪一種圖',
   want: '想讓人看懂什麼',
   kind: '用哪一種',
+  draft: '草稿',
+  see: '看範例',
+  close: '關閉',
   status: '手繪版',
-  supported: '支援',
-  notYet: '還沒',
+  supported: '草稿',
+  notYet: '還沒做',
   chooseRows: [
     ['做事的步驟 中間有判斷', 'Flowchart'],
     ['誰和誰依序傳什麼', 'Sequence'],
@@ -96,7 +100,7 @@ const zh = {
 
 const en: typeof zh = {
   title: 'Mermaid',
-  intro: 'Write flowcharts in Mermaid syntax and get them drawn by hand',
+  intro: 'Write diagrams in Mermaid syntax and get them drawn by hand',
   when: 'When to use it',
   whenList: [
     'Processes, decisions and how systems connect, in docs or a blog',
@@ -105,7 +109,7 @@ const en: typeof zh = {
   ],
   limits: 'Limits for now',
   limitList: [
-    'Flowcharts only (flowchart and graph); other kinds will follow',
+    'The hand-drawn versions are drafts, and only the kinds in the table above have one',
     'Diamonds, circles and other shapes are still being drawn, so every node is a box',
     'Lines can overlap in very large diagrams, so split them up',
     'Colours and themes (`classDef`, `style`, `linkStyle`) and `click` links are not applied',
@@ -123,8 +127,11 @@ const en: typeof zh = {
   choose: 'Which diagram to use',
   want: 'To show',
   kind: 'Use',
+  draft: 'Draft',
+  see: 'Sample',
+  close: 'Close',
   status: 'Drawn by hand',
-  supported: 'Yes',
+  supported: 'Draft',
   notYet: 'Not yet',
   chooseRows: [
     ['Steps of a task, with decisions', 'Flowchart'],
@@ -190,7 +197,7 @@ const en: typeof zh = {
 
 const ja: typeof zh = {
   title: 'Mermaid',
-  intro: 'Mermaid の書き方でフローチャートを書くと 手描きで表示されます',
+  intro: 'Mermaid の書き方で図を書くと 手描きで表示されます',
   when: '使いどころ',
   whenList: [
     'ドキュメントやブログの 手順、分岐、システムのつながり',
@@ -199,7 +206,7 @@ const ja: typeof zh = {
   ],
   limits: '今の制限',
   limitList: [
-    'フローチャート（flowchart と graph）のみ ほかの図は順次追加します',
+    '手描き版はまだ下書きで 上の表の図だけです',
     'ひし形や円などは作画中のため すべて四角で表示されます',
     '大きな図では線が重なることがあるので 分けてください',
     '色やテーマ（`classDef`、`style`、`linkStyle`）と `click` のリンクは反映されません',
@@ -217,8 +224,11 @@ const ja: typeof zh = {
   choose: 'どの図を使うか',
   want: '伝えたいこと',
   kind: '図の種類',
+  draft: '下書き',
+  see: '例を見る',
+  close: '閉じる',
   status: '手描き',
-  supported: '対応',
+  supported: '下書き',
   notYet: '未対応',
   chooseRows: [
     ['判断を含む作業の手順', 'Flowchart'],
@@ -284,7 +294,7 @@ const ja: typeof zh = {
 
 const ko: typeof zh = {
   title: 'Mermaid',
-  intro: 'Mermaid 문법으로 순서도를 쓰면 손그림으로 그려집니다',
+  intro: 'Mermaid 문법으로 그림을 쓰면 손그림으로 그려집니다',
   when: '언제 쓰나요',
   whenList: [
     '문서나 블로그의 절차, 분기, 시스템 간의 관계',
@@ -293,7 +303,7 @@ const ko: typeof zh = {
   ],
   limits: '지금의 제한',
   limitList: [
-    '순서도(flowchart, graph)만 지원하며 다른 그림은 차차 추가합니다',
+    '손그림 버전은 아직 초안이며 위 표의 그림만 있습니다',
     '마름모, 원 같은 모양은 그리는 중이라 모두 네모로 나옵니다',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '색과 테마(`classDef`, `style`, `linkStyle`)와 `click` 링크는 적용되지 않습니다',
@@ -311,8 +321,11 @@ const ko: typeof zh = {
   choose: '어떤 그림을 쓸까',
   want: '보여 주려는 것',
   kind: '그림 종류',
+  draft: '초안',
+  see: '예시 보기',
+  close: '닫기',
   status: '손그림',
-  supported: '지원',
+  supported: '초안',
   notYet: '아직',
   chooseRows: [
     ['판단이 있는 작업 절차', 'Flowchart'],
@@ -447,8 +460,9 @@ export const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
 /** The page as plain Markdown, for llms.txt and the copy button. In English. */
 export function mermaidMarkdown() {
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
+  const drawn = samples('en', DIAGRAMS.en.down);
   const rows = en.chooseRows
-    .map(([want, kind], i) => `| ${want} | ${kind} | ${i ? en.notYet : en.supported} |`)
+    .map(([want, kind]) => `| ${want} | ${kind} | ${kind in drawn ? en.supported : en.notYet} |`)
     .join('\n');
   return `## ${en.title}
 

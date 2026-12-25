@@ -4,12 +4,22 @@ import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/card.css';
 import '@jiumaru-ui/core/separator.css';
 import '@jiumaru-ui/core/arrow.css';
+import '@jiumaru-ui/core/chart.css';
 import '@jiumaru-ui/core/mermaid.css';
-import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
-import { place, words, type FlowModel, type Placed, type Size } from './layout';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
+import type { Diagram } from './diagram';
+import { drawer } from './kinds';
+import { words, type FlowModel, type Placed, type Size } from './layout';
 
 export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-label'> & {
-  /** The diagram in Mermaid's syntax. Flowcharts only, for now. */
+  /** The diagram in Mermaid's syntax. See the docs for which kinds are drawn. */
   code: string;
   /** Says what the diagram shows, to someone who cannot see it. */
   'aria-label': string;
@@ -17,30 +27,57 @@ export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-lab
 
 // a small screen shrinks the diagram this far, then it scrolls sideways
 const SMALLEST = 0.6;
-// a diagram across that would have to shrink past this is laid out downwards instead
-const TURN = 0.8;
 
-/** Places the diagram for the width it has, and says how far to shrink it. */
-const fit = (model: FlowModel, sizes: Record<string, Size>, room: number) => {
-  let placed = place(model, sizes);
-  const across = model.direction === 'LR' || model.direction === 'RL';
-  if (across && placed.width * TURN > room) placed = place({ ...model, direction: 'TB' }, sizes);
-  return { ...placed, zoom: Math.max(SMALLEST, Math.min(1, room / placed.width)) };
-};
-
-type Read = { model: FlowModel } | { error: string };
+type Read = { diagram: Diagram } | { error: string };
 
 async function read(code: string): Promise<Read> {
   try {
     // loaded when a diagram is first drawn: it is large, and it needs a browser
     const { default: mermaid } = await import('mermaid');
     const { diagramType, parse } = await mermaid.prepare(code);
-    if (!diagramType.startsWith('flowchart'))
-      return { error: `Only flowcharts can be drawn so far, not "${diagramType}"` };
-    return { model: (parse as unknown as { model: FlowModel }).model };
+    const draw = drawer(diagramType);
+    if (!draw) return { error: `There is no hand-drawn "${diagramType}" diagram yet` };
+    return { diagram: draw((parse as unknown as { model: never }).model) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : String(error) };
   }
+}
+
+function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
+  const { id, kind, rows, type, labelType } = node;
+  const text = words(node.text ?? id, labelType);
+  const shared = { 'data-node': id, 'data-shape': type, style };
+  if (kind === 'start' || kind === 'end')
+    return (
+      <div {...shared} className={`sk-flow__dot sk-flow__dot--${kind}`}>
+        {kind === 'end' && <span className="sk-point sk-flow__ring" />}
+        <span className="sk-point sk-flow__fill" />
+      </div>
+    );
+  if (kind === 'actor')
+    return (
+      <div {...shared} className="sk-flow__actor">
+        <i />
+        {text}
+      </div>
+    );
+  if (kind === 'bare')
+    return (
+      <div {...shared} className="sk-flow__bare">
+        {text}
+      </div>
+    );
+  return (
+    <div {...shared} className={`sk-card sk-flow__node${kind ? ` sk-flow__node--${kind}` : ''}`}>
+      {text}
+      {rows && rows.length > 0 && (
+        <>
+          <span className="sk-sep" />
+          <span className="sk-flow__rows">{rows.join('\n')}</span>
+        </>
+      )}
+    </div>
+  );
 }
 
 /** A Mermaid diagram with its boxes, lines and arrows drawn by hand. */
@@ -56,13 +93,11 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
     return () => void (stale = true);
   }, [code]);
 
-  const model = result && 'model' in result ? result.model : undefined;
-  const groupIds = new Set(model?.subgraphs.map((group) => group.id));
-  const vertices = model?.vertices.filter((vertex) => !groupIds.has(vertex.id)) ?? [];
+  const diagram = result && 'diagram' in result ? result.diagram : undefined;
 
   // the boxes are as big as their words, which only the page knows, and only once its font is in
   useLayoutEffect(() => {
-    if (!model || !canvas.current) return;
+    if (!diagram || !canvas.current) return;
     const figure = canvas.current.parentElement!;
     const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
     const layout = () => {
@@ -72,19 +107,14 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
           width: element.offsetWidth,
           height: element.offsetHeight,
         };
-      setPlaced(fit(model, sizes, figure.clientWidth));
+      const next = diagram.place(sizes, figure.clientWidth);
+      const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
+      setPlaced({ ...next, zoom });
     };
     const observer = new ResizeObserver(layout);
     [figure, ...elements].forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [model]);
-
-  const name = (id: string) =>
-    words(
-      model?.vertices.find((vertex) => vertex.id === id)?.text ??
-        model?.subgraphs.find((group) => group.id === id)?.title ??
-        id,
-    ).replace(/\n/g, ' ');
+  }, [diagram]);
 
   // calm lines by default: a diagram has many boxes, and the rougher drawings crowd it
   return (
@@ -94,9 +124,9 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
           {result.error}
         </pre>
       )}
-      {model && (
+      {diagram && (
         <>
-          {model.title && <figcaption className="sk-flow__title">{model.title}</figcaption>}
+          {diagram.title && <figcaption className="sk-flow__title">{diagram.title}</figcaption>}
           <div
             ref={canvas}
             className="sk-flow__canvas"
@@ -156,26 +186,24 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                 {label.text}
               </span>
             ))}
-            {vertices.map((vertex) => {
-              const box = placed?.nodes[vertex.id];
+            {diagram.nodes.map((node) => {
+              const box = placed?.nodes[node.id];
               return (
-                <div
-                  key={vertex.id}
-                  data-node={vertex.id}
-                  data-shape={vertex.type}
-                  className="sk-card sk-flow__node"
-                  style={{ left: box?.x ?? 0, top: box?.y ?? 0 }}
-                >
-                  {words(vertex.text ?? vertex.id, vertex.labelType)}
-                </div>
+                <Node
+                  key={node.id}
+                  node={node}
+                  style={{
+                    left: box?.x ?? 0,
+                    top: box?.y ?? 0,
+                    ...(box?.stretch && { width: box.width, maxWidth: box.width }),
+                  }}
+                />
               );
             })}
           </div>
           <ul className="sk-flow__text">
-            {model.edges.map((edge, i) => (
-              <li key={i}>
-                {`${name(edge.start)} → ${name(edge.end)}${edge.text ? ` (${words(edge.text)})` : ''}`}
-              </li>
+            {diagram.text.map((line, i) => (
+              <li key={i}>{line}</li>
             ))}
           </ul>
         </>
