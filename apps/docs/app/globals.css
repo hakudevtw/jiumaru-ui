@@ -930,6 +930,22 @@ a.scroll-hint {
   display: block;
   overflow: visible;
 }
+/* the same three strokes as on a button, over the corner of the words */
+.scroll-hint > .sk-spark {
+  top: -12px;
+  right: -16px;
+}
+@media (hover: hover) {
+  .scroll-hint:hover > .sk-spark > i {
+    animation: sk-spark 0.1s ease-out forwards;
+  }
+  .scroll-hint:hover > .sk-spark > i:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .scroll-hint:hover > .sk-spark > i:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   html:has(.scroll-hint) {
     scroll-behavior: smooth;

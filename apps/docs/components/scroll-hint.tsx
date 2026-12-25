@@ -18,6 +18,11 @@ export function ScrollHint({ href }: { href: string }) {
         document.querySelector(href)?.scrollIntoView();
       }}
     >
+      <span className="sk-spark" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
       <svg viewBox="0 0 1056 1552" fill="currentColor" aria-hidden="true">
         {/* the middle of the line: a wide pen along it uncovers the drawing from start to end */}
         <mask
