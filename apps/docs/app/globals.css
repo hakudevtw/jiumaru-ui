@@ -46,14 +46,14 @@ h2,
   font-family: var(--docs-title);
 }
 /* the Chinese and Korean title faces draw small */
-:is(h1, h2, .site-header__brand):lang(zh):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(zh):not([class*='sk-'], .group-title) {
   font-size-adjust: 0.59;
 }
-:is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-'], .group-title) {
   font-size-adjust: 0.42;
 }
 /* Yusei Magic has one weight, already heavy; a faked bold would smear it */
-:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-']) {
+:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-'], .group-title) {
   font-weight: 400;
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
@@ -1143,6 +1143,11 @@ a.scroll-hint {
 }
 .preview-box .row:last-child {
   margin-bottom: 0;
+}
+/* a kind of component: in the reading face, as in the sidebar, and a step above the cards' names */
+h2.group-title {
+  font-family: inherit;
+  font-size: 22px;
 }
 .component-grid {
   display: grid;

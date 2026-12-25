@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components'>) 
       <h1>{t.components}</h1>
       {GROUPS.map((group) => (
         <section key={group}>
-          <h2>{t.groups[group]}</h2>
+          <h2 className="group-title">{t.groups[group]}</h2>
           <ComponentGrid lang={lang} group={group} />
         </section>
       ))}
