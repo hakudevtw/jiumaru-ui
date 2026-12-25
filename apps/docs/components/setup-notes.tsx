@@ -1,8 +1,8 @@
 import { ExternalLinkIcon } from '@jiumaru-ui/icons';
-import Link from 'next/link';
 import { Fragment } from 'react';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { ButtonLink } from './button-link';
 import { CodeBlock } from './code-block';
 import { Heading } from './heading';
 import { InlineCode } from './inline-code';
@@ -101,7 +101,9 @@ export function SetupNotes({ lang, head }: { lang: Lang; head: string }) {
         <InlineCode text={GUIDE[lang].customizeText} />
       </p>
       <p>
-        <Link href={`/${lang}/theme`}>{t.themeOpen} →</Link>
+        <ButtonLink variant="outline" href={`/${lang}/theme`}>
+          {t.themeOpen}
+        </ButtonLink>
       </p>
       <Heading id="ai">{t.ai}</Heading>
       <p>
