@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { Lang, Strings } from '../lib/i18n';
 import { exampleSource } from '../lib/source';
 import { CodeBlock } from './code-block';
@@ -20,9 +21,30 @@ export async function Example({
   const source = await exampleSource(slug, file);
   const { default: Preview } = await import(`../examples/${slug}/${file}`);
   return (
+    <Demo code={source} lang={lang} t={t}>
+      <Preview />
+    </Demo>
+  );
+}
+
+/** The box itself: what is shown, and under it the code that made it. */
+export function Demo({
+  children,
+  code,
+  label,
+  lang,
+  t,
+}: {
+  children: ReactNode;
+  code: string;
+  label?: string;
+  lang: Lang;
+  t: Strings;
+}) {
+  return (
     <div className="example">
       <div className="preview-box" lang={lang}>
-        <Preview />
+        {children}
       </div>
       <details>
         <summary>
@@ -33,7 +55,7 @@ export async function Example({
           </span>
           {t.showCode}
         </summary>
-        <CodeBlock code={source} copy={t.copy} copied={t.copied} />
+        <CodeBlock code={code} label={label} copy={t.copy} copied={t.copied} />
       </details>
     </div>
   );
