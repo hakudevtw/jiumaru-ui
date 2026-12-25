@@ -23,8 +23,23 @@ export const EXAMPLES: Record<string, string[]> = {
   command: ['basic', 'dialog'],
   sidebar: ['basic', 'hidden'],
   resizable: ['basic', 'vertical'],
-  'bar-chart': ['basic', 'bar-stacked', 'bar-horizontal', 'bar-target', 'fills', 'bar-colors'],
+  'bar-chart': [
+    'basic',
+    'bar-stacked',
+    'bar-horizontal',
+    'bar-target',
+    'bar-values',
+    'bar-highlight',
+    'fills',
+    'bar-colors',
+  ],
   'line-chart': ['basic', 'line-names', 'line-target', 'one-line', 'gap', 'line-colors'],
+  'area-chart': ['basic', 'area-stacked', 'area-target'],
+  sparkline: ['basic', 'sparkline-table'],
+  'scatter-chart': ['basic', 'scatter-groups', 'scatter-colors'],
+  'pie-chart': ['basic', 'pie-inside', 'pie-values', 'pie-one'],
+  'donut-chart': ['basic', 'donut-inside', 'donut-colors'],
+  'radial-chart': ['basic', 'radial-text', 'radial-several'],
   'back-to-top': ['basic'],
   button: ['basic', 'variants', 'sizes', 'icon', 'loading'],
   field: ['basic', 'validation', 'horizontal', 'fieldset'],
@@ -63,4 +78,15 @@ export const EXAMPLES: Record<string, string[]> = {
 };
 
 /** Pages whose other examples come in every language too, not only the top one. */
-export const TRANSLATED = ['calendar', 'date-picker', 'bar-chart', 'line-chart'];
+export const TRANSLATED = [
+  'calendar',
+  'date-picker',
+  'bar-chart',
+  'line-chart',
+  'area-chart',
+  'sparkline',
+  'scatter-chart',
+  'pie-chart',
+  'donut-chart',
+  'radial-chart',
+];

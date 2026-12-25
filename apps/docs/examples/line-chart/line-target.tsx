@@ -20,7 +20,6 @@ export default function Example() {
         { key: 'tea', label: 'Tea' },
         { key: 'coffee', label: 'Coffee' },
       ]}
-      names="end"
       target={{ value: 240, label: 'Target' }}
     />
   );

@@ -20,7 +20,6 @@ export default function Example() {
         { key: 'tea', label: '홍차' },
         { key: 'coffee', label: '커피' },
       ]}
-      names="end"
       target={{ value: 240, label: '목표' }}
     />
   );

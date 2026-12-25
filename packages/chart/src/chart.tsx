@@ -78,11 +78,14 @@ type Props<Row, Series extends ChartSeries<Row>> = ChartProps<Row> & {
     series: Series,
     index: number,
     place: Place,
-    /** All of the values in the same place. */
-    values: (number | null)[],
+    /** The place it is in: which one it is, its row, and the values of all of the series there. */
+    here: { place: number; row: Row; values: (number | null)[]; write: (value: number) => string },
   ) => ReactNode;
   /** Writes the names beside the last values instead of above the chart, each after this mark. */
   endMark?: (series: Series, index: number) => ReactNode;
+  /** Writes the goal on its line, for a drawing that leaves room there. Without it the goal is beside
+   * the chart. */
+  goalInside?: boolean;
   /** Hides names that would run into each other, for places that follow on in order. */
   thinLabels?: boolean;
 };
@@ -97,6 +100,29 @@ function spread<Name extends { top: number }>(names: Name[], height: number) {
   });
   sorted.reduceRight((below, name) => (name.top = Math.min(name.top, below)) - NAME_HEIGHT, height);
   return sorted;
+}
+
+/** The end of a goal's line, and the side of it, where lines leave the most room for its name. */
+function roomiest(goal: number, lines: (number | null)[][], { at, height }: Place) {
+  const top = (value: number) => (at(value) / 100) * height;
+  const room = (end: 'left' | 'right', side: 'above' | 'below') => {
+    const middle = top(goal) + (side === 'above' ? -NAME_HEIGHT / 2 : NAME_HEIGHT / 2);
+    const gaps = lines.flatMap((line) => {
+      const [outer, inner] = end === 'left' ? [line.at(0), line.at(1)] : [line.at(-1), line.at(-2)];
+      if (typeof outer !== 'number') return [];
+      // along the stretch to the next point, about as far as the name reaches
+      const to = typeof inner === 'number' ? inner : outer;
+      return [0, 0.25, 0.5].map((way) => Math.abs(top(outer + (to - outer) * way) - middle));
+    });
+    return { end, side, gap: Math.min(...gaps, NAME_HEIGHT) };
+  };
+  // the first is kept unless another has more room
+  return [
+    room('left', 'above'),
+    room('right', 'above'),
+    room('left', 'below'),
+    room('right', 'below'),
+  ].reduce((best, next) => (next.gap > best.gap ? next : best));
 }
 
 /** All that the bar chart and the line chart have in common. */
@@ -114,6 +140,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   mark,
   endMark,
   target,
+  goalInside,
   thinLabels,
   stacked,
   horizontal,
@@ -149,12 +176,20 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   const bottom = steps[0];
   const place = { at, height };
   const floor = Math.max(0, bottom);
+  const written =
+    target && goalInside
+      ? roomiest(
+          target.value,
+          series.map(({ key }) => data.map((row) => amount(row[key]))),
+          place,
+        )
+      : undefined;
   // the same place on the scale, from the top and from the left
   const spot = (value: number) => vars({ '--y': `${at(value)}%`, '--x': `${100 - at(value)}%` });
 
   const ends = spread(
     [
-      ...(goal && !horizontal
+      ...(goal && !horizontal && !written
         ? [{ key: '', top: (at(target.value) / 100) * height, color: target.color, content: goal }]
         : []),
       ...(endMark
@@ -276,7 +311,9 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
               onKeyDown={(event) => move(event, index)}
             >
               {series.map((s, i) => (
-                <Fragment key={s.key}>{mark(values[i], s, i, place, values)}</Fragment>
+                <Fragment key={s.key}>
+                  {mark(values[i], s, i, place, { place: index, row, values, write })}
+                </Fragment>
               ))}
             </div>
           );
@@ -288,7 +325,11 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
             style={{ ...spot(target.value), ...vars({ '--sk-series': target.color }) }}
           >
             <i />
-            {horizontal && <span>{goal}</span>}
+            {(horizontal || written) && (
+              <span data-end={written?.end} data-side={written?.side}>
+                {goal}
+              </span>
+            )}
           </div>
         )}
       </div>
@@ -335,7 +376,9 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
               <div className="sk-chart__rows">
                 {series.map((s, i) => (
                   <Fragment key={s.key}>
-                    {swatch(s, i)}
+                    <span style={vars({ '--sk-series': seriesColor(s.color, i) })}>
+                      {swatch(s, i)}
+                    </span>
                     <span>{s.label}</span>
                     <b>{write(amount(current[s.key]))}</b>
                   </Fragment>

@@ -830,6 +830,90 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '순서가 없는 항목은 Bar Chart를 사용합니다. 정확한 숫자가 필요하면 Table도 함께 둡니다',
     },
   },
+  'area-chart': {
+    use: {
+      'zh-Hant': '總量怎麼累積 或幾個部分加起來多少',
+      en: 'An amount over time, or parts that add up to one',
+      ja: '総量の変化や、足し合わせた合計',
+      ko: '시간에 따른 총량이나 여러 부분을 더한 합계',
+    },
+    avoid: {
+      'zh-Hant': '要比較幾條線誰高誰低就用 Line Chart',
+      en: 'To compare several lines with each other, use Line Chart',
+      ja: '系列どうしを比べるなら Line Chart',
+      ko: '여러 선을 서로 비교하려면 Line Chart를 사용합니다',
+    },
+  },
+  sparkline: {
+    use: {
+      'zh-Hant': '數字旁邊或表格裡 只看往上還是往下',
+      en: 'Beside a number or in a table, to see if it goes up or down',
+      ja: '数字の横や表の中で、上がり下がりだけを見る',
+      ko: '숫자 옆이나 표 안에서 오르내림만 볼 때',
+    },
+    avoid: {
+      'zh-Hant': '需要讀出每一點的數字就用 Line Chart',
+      en: 'When each number has to be read, use Line Chart',
+      ja: 'それぞれの数字を読むなら Line Chart',
+      ko: '각 숫자를 읽어야 하면 Line Chart를 사용합니다',
+    },
+  },
+  'scatter-chart': {
+    use: {
+      'zh-Hant': '一筆資料有兩個數字 想看它們有沒有一起變',
+      en: 'Two numbers for each thing, to see if they move together',
+      ja: '1 件に数字が 2 つあり、一緒に変わるかを見る',
+      ko: '항목마다 숫자가 두 개이고 함께 변하는지 볼 때',
+    },
+    avoid: {
+      'zh-Hant': '時間的變化用 Line Chart 點疊到看不清楚就分成幾張',
+      en: 'For change over time, use Line Chart. Split it up when the points cover each other',
+      ja: '時間の変化は Line Chart　点が重なるなら分ける',
+      ko: '시간에 따른 변화는 Line Chart를 사용합니다. 점이 너무 겹치면 나눕니다',
+    },
+  },
+  'pie-chart': {
+    use: {
+      'zh-Hant': '一個整體分成 2 到 5 塊 看某塊大約佔多少',
+      en: 'One whole in 2 to 5 parts, to see roughly how big one is',
+      ja: '全体を 2〜5 個に分け、おおよその割合を見る',
+      ko: '전체를 2~5개로 나누고 한 부분의 비율을 대략 볼 때',
+    },
+    avoid: {
+      'zh-Hant': '要比誰大誰小用 Bar Chart 長度比角度好比',
+      en: 'To compare the parts, use Bar Chart: lengths are easier than angles',
+      ja: '大小を比べるなら Bar Chart　角度より長さのほうが比べやすい',
+      ko: '크기를 비교하려면 Bar Chart를 사용합니다. 각도보다 길이가 비교하기 쉽습니다',
+    },
+  },
+  'donut-chart': {
+    use: {
+      'zh-Hant': '跟圓餅圖一樣 但總數也重要',
+      en: 'Like a pie, when the total matters too',
+      ja: '円グラフと同じで、合計も大事なとき',
+      ko: '원그래프와 같지만 합계도 중요할 때',
+    },
+    avoid: {
+      'zh-Hant': '超過五塊就合併成「其他」 或改用 Bar Chart',
+      en: 'With more than five parts, put the rest in "Other" or use Bar Chart',
+      ja: '5 個を超えたら「その他」にまとめるか Bar Chart',
+      ko: '다섯 개가 넘으면 「기타」로 묶거나 Bar Chart를 사용합니다',
+    },
+  },
+  'radial-chart': {
+    use: {
+      'zh-Hant': '一個目標完成幾 % 放在儀表板上',
+      en: 'How much of one goal is done, on a dashboard',
+      ja: '1 つの目標が何 % 進んだか　ダッシュボードに',
+      ko: '대시보드에서 한 가지 목표가 몇 % 됐는지',
+    },
+    avoid: {
+      'zh-Hant': '正在跑的進度用 Progress 好幾個要互相比就用 Bar Chart',
+      en: 'For something still running, use Progress. To compare several, use Bar Chart',
+      ja: '進行中の処理は Progress　いくつも比べるなら Bar Chart',
+      ko: '진행 중인 작업은 Progress, 여러 개를 비교하려면 Bar Chart를 사용합니다',
+    },
+  },
   'back-to-top': {
     use: {
       'zh-Hant': '要滑好幾個畫面的長頁面、長清單',

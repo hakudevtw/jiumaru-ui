@@ -4,12 +4,19 @@
  *   figure.sk-chart[data-rough] > div.sk-chart__legend > span.sk-chart__key > mark + text
  *     + div.sk-chart__ticks > span
  *     + div.sk-chart__plot > div.sk-chart__grid + div.sk-chart__axis + div.sk-chart__line
- *       + div.sk-chart__target > i
+ *       + div.sk-chart__target > i + span[data-end][data-side]
  *       + div.sk-chart__band.sk-framed > div.sk-chart__slot > div.sk-bar[data-look] > i
  *           (in a stack, data-under has a bar above it and data-over has one below)
  *                                      + div.sk-point[data-shape]
  *     + div.sk-chart__ends > span
  *     + div.sk-chart__labels > span
+ *   Scatter: div.sk-chart__spot.sk-framed > span.sk-point in the plot, div.sk-chart__title for the
+ *     names of the two sides, [data-across] on what belongs to the bottom one
+ *   figure.sk-pie > div.sk-pie__disc[data-kind] > span.sk-pie__slice > span.sk-pie__inside >
+ *     i.sk-chart__fill[data-look] + span.sk-pie__edge, then span.sk-pie__rim + span.sk-pie__number
+ *     + ul.sk-pie__names > li
+ *   div.sk-radial > div.sk-pie__disc + span.sk-radial__label
+ *   span.sk-sparkline > span.sk-sparkline__plot > span.sk-chart__line + span.sk-point
  * Colours: --sk-chart-1 to --sk-chart-5, one for each series in order; unset, they are the ink.
  */
 .sk-chart {
@@ -18,6 +25,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 8px;
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   color: var(--sk-ink);
@@ -92,6 +100,22 @@
   inset: 0;
   background: var(--sk-series, var(--sk-mark));
   mask: var(--sk-chart-target) 0 0 / auto 8px repeat-x;
+}
+/* the name of the goal, on the end of its line where there is room */
+.sk-chart__target > span[data-end] {
+  position: absolute;
+  left: 4px;
+  bottom: 7px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sk-chart__target > span[data-end='right'] {
+  left: auto;
+  right: 4px;
+}
+.sk-chart__target > span[data-side='below'] {
+  top: 8px;
+  bottom: auto;
 }
 /* names beside the chart, level with what they name */
 .sk-chart__ends {
@@ -260,21 +284,47 @@
   inset: 0 calc(8 * var(--s) - 3px) 0 calc(3 * var(--s) - 2px);
   background: var(--sk-mark-paper);
 }
-.sk-bar[data-look='solid'] > i {
+:is(.sk-bar[data-look='solid'] > i, .sk-chart__fill[data-look='solid']) {
   background: var(--sk-series, var(--sk-mark));
 }
-.sk-bar > i::before {
+.sk-bar > i::before,
+.sk-chart__fill::before {
   position: absolute;
   inset: 0;
   background: var(--sk-series, var(--sk-mark));
 }
-.sk-bar[data-look='dots'] > i::before {
+:is(.sk-bar[data-look='dots'] > i, .sk-chart__fill[data-look='dots'])::before {
   content: '';
   mask: var(--sk-bar-dots) 0 0 / 25px 25px;
 }
-.sk-bar[data-look='grid'] > i::before {
+:is(.sk-bar[data-look='grid'] > i, .sk-chart__fill[data-look='grid'])::before {
   content: '';
   mask: var(--sk-bar-grid) 0 0 / 43px 43px;
+}
+/* `rough` goes by the roughness of what the chart is in: a grid, unless that is 1 or 2 */
+:is(.sk-bar[data-look='rough'] > i, .sk-chart__fill[data-look='rough'])::before {
+  content: '';
+  mask: var(--sk-bar-grid) 0 0 / 43px 43px;
+}
+[data-rough='1'] :is(.sk-bar[data-look='rough'] > i, .sk-chart__fill[data-look='rough'])::before {
+  content: none;
+}
+:is(.sk-bar[data-look='inverse'] > i, .sk-chart__fill[data-look='inverse']),
+[data-rough='2'] :is(.sk-bar[data-look='rough'] > i, .sk-chart__fill[data-look='rough']),
+[data-rough='1'] .sk-pie__slice .sk-chart__fill[data-look='rough'] {
+  background: var(--sk-series, var(--sk-mark));
+}
+:is(.sk-bar[data-look='inverse'] > i, .sk-chart__fill[data-look='inverse'])::before,
+[data-rough='2'] :is(.sk-bar[data-look='rough'] > i, .sk-chart__fill[data-look='rough'])::before {
+  content: '';
+  background: var(--sk-mark-paper);
+  mask: var(--sk-bar-dots) 0 0 / 25px 25px;
+}
+/* the same filling in any other shape: the shape is its clip-path */
+.sk-chart__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-mark-paper);
 }
 .sk-bar[data-shine] > i::before {
   content: '';
@@ -306,6 +356,10 @@
 .sk-chart__swatch::before {
   background: var(--sk-series, var(--sk-mark));
   mask: var(--sk-chart-line-1) var(--from, 0px) 0 / auto 8px repeat-x;
+}
+/* without points over them, the corners of a line have to meet */
+.sk-chart__line[data-bare] {
+  mask-image: var(--sk-chart-line-1-straight);
 }
 .sk-chart__line[data-look='dashed'],
 .sk-chart__swatch[data-look='dashed']::before {
@@ -344,7 +398,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--sk-mark-paper);
+  background: var(--sk-fill, var(--sk-mark-paper));
   mask: var(--fill) 0 0 / 100% 100% no-repeat;
 }
 .sk-point::after {
@@ -386,10 +440,22 @@
   height: 100%;
 }
 
-/* light marks on the dark tooltip, told apart by how they are drawn and not by colour */
+/* light lines on the dark tooltip */
 .sk-chart__tooltip {
   --sk-mark: var(--sk-on-ink);
   --sk-mark-paper: var(--sk-ink);
+}
+/* A bar is filled as it is in the chart, black for black, and only its outline is light. */
+.sk-chart__rows > :has(> .sk-chart__swatch--bar) {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+}
+.sk-chart__rows .sk-bar::before,
+.sk-chart__rows .sk-bar::after {
+  background: var(--sk-on-ink);
+}
+.sk-chart__rows > :has(> .sk-chart__swatch) {
+  display: flex;
 }
 .sk-chart__rows {
   display: grid;
@@ -568,6 +634,289 @@
   translate: 0 -50%;
 }
 
+/* the number at the end of a bar */
+.sk-chart__value {
+  position: absolute;
+  top: calc(var(--y) - 6px);
+  left: 50%;
+  translate: -50% -100%;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  /* a line behind it stops short of the number */
+  text-shadow:
+    0 0 2px var(--sk-bg),
+    0 0 2px var(--sk-bg),
+    0 0 3px var(--sk-bg),
+    0 0 4px var(--sk-bg),
+    2px 0 2px var(--sk-bg),
+    -2px 0 2px var(--sk-bg);
+}
+.sk-chart__value[data-below] {
+  top: calc(var(--y) + 6px);
+  translate: -50%;
+}
+.sk-chart[data-values] {
+  padding-top: 20px;
+}
+.sk-chart[data-horizontal][data-values] {
+  padding-top: 0;
+  padding-inline-end: 4em;
+}
+.sk-chart[data-horizontal] .sk-chart__value {
+  top: 50%;
+  left: calc(var(--x) + 9px);
+  translate: 0 -50%;
+}
+.sk-chart[data-horizontal] .sk-chart__value[data-below] {
+  left: calc(var(--x) - 7px);
+  translate: -100% -50%;
+}
+
+/* an area is read by its edge, so its points only show where they are pointed at */
+.sk-chart__band:not([data-active]) > .sk-point[data-quiet] {
+  display: none;
+}
+
+/* scatter: numbers on both sides */
+.sk-chart__title {
+  grid-column: 1 / -1;
+  margin-bottom: 14px;
+}
+.sk-chart__title[data-across] {
+  margin: 4px 0 0;
+  text-align: end;
+}
+.sk-chart__ticks[data-across] {
+  grid-column: 2;
+  position: relative;
+  height: 1.4em;
+  margin-top: 8px;
+}
+.sk-chart__ticks[data-across] > span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  height: auto;
+  line-height: inherit;
+  translate: -50%;
+}
+.sk-chart__axis[data-upright] {
+  top: 0;
+  right: auto;
+  left: calc(var(--x) + 4px);
+  width: var(--sk-chart-height);
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
+.sk-chart:has(> .sk-chart__title) {
+  padding-inline-end: 1.5em;
+}
+.sk-chart__spot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+}
+.sk-chart__spot > .sk-point {
+  top: 50%;
+}
+.sk-chart__spot:is([data-active], :focus-visible) {
+  z-index: 1;
+}
+.sk-chart__swatch--point {
+  width: 16px;
+}
+.sk-chart__swatch--point::before {
+  content: none;
+}
+.sk-chart__rows[data-pairs] {
+  grid-template-columns: auto auto;
+}
+
+/* Pie, donut and radial. The drawn circles are 100, 60 and 42px from the middle to the line, in a
+   box of 216px; the radial chart is a box of 136px cut from the middle of that. */
+.sk-pie {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+  margin: 0;
+  color: var(--sk-ink);
+  font: 400 13px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-pie__disc {
+  --pad: 3.7%;
+  --hole: 0;
+  --rim: var(--sk-chart-ring-1);
+  --rim-in: none;
+  --box: 100%;
+  position: relative;
+  flex: none;
+  width: 216px;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+.sk-pie__disc[data-kind='donut'] {
+  --hole: 60%;
+  --rim-in: var(--sk-chart-ring-2);
+}
+.sk-pie__disc[data-kind='radial'] {
+  --pad: 5.88%;
+  --hole: 70%;
+  --rim: var(--sk-chart-ring-2);
+  --rim-in: var(--sk-chart-ring-3);
+  --box: 158.82%;
+  width: 136px;
+}
+.sk-pie__slice,
+.sk-pie__rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-pie__slice {
+  transition: translate 0.15s ease-out;
+}
+.sk-pie__slice[data-active] {
+  translate: calc(var(--out-x) * 5px) calc(var(--out-y) * 5px);
+}
+.sk-pie__inside {
+  position: absolute;
+  inset: var(--pad);
+  overflow: hidden;
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, #0000 var(--hole), #000 calc(var(--hole) + 0.1%));
+}
+.sk-pie__inside > .sk-chart__fill {
+  border-radius: 50%;
+  pointer-events: auto;
+}
+.sk-pie__edge {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: 50%;
+  width: 50%;
+  height: 8px;
+  transform-origin: 0 50%;
+  rotate: var(--turn);
+  background: var(--sk-mark);
+  mask: var(--sk-chart-line-1) var(--from) 0 / auto 8px repeat-x;
+}
+.sk-pie__rim {
+  background: var(--sk-mark);
+  mask:
+    var(--rim) center / var(--box) var(--box) no-repeat,
+    var(--rim-in) center / var(--box) var(--box) no-repeat;
+}
+/* the number in a slice, on a little paper where the filling has a pattern */
+.sk-pie__number {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 3px 4px;
+  border-radius: 6px;
+  background: var(--sk-mark-paper);
+  color: var(--sk-mark);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sk-pie__number[data-bare] {
+  background: none;
+}
+.sk-pie__number[data-bare][data-look='solid'] {
+  color: var(--sk-mark-paper);
+}
+.sk-pie__middle {
+  position: absolute;
+  inset: 24%;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  text-align: center;
+}
+.sk-pie__middle > b {
+  font-size: 22px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.sk-pie__names {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-pie__names > li {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 10px;
+  padding: 4px 10px;
+}
+/* what is pointed at is grey here as in the other charts */
+.sk-pie__names > li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--sk-ink);
+  opacity: 0;
+}
+.sk-pie__names > li[data-active]::before {
+  opacity: 0.06;
+}
+.sk-pie__names b {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+/* written in its slice already, so only read out here */
+.sk-pie__names b[data-inside] {
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sk-radial {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+  display: inline-grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--sk-ink);
+  font: 400 13px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+  text-align: center;
+}
+
+/* a line beside a number */
+.sk-sparkline {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.sk-sparkline__plot {
+  position: absolute;
+  inset: 8px;
+  container-type: inline-size;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-pie__slice {
+    transition: none;
+  }
+}
+
 [data-rough='1'] .sk-chart,
 [data-rough='1'] .sk-chart__tooltip,
 .sk-chart[data-rough='1'],
@@ -587,12 +936,21 @@
 }
 @media (forced-colors: active) {
   .sk-chart,
+  .sk-pie,
+  .sk-radial,
+  .sk-sparkline,
   .sk-chart__tooltip {
     --sk-mark: CanvasText;
     --sk-mark-paper: Canvas;
     forced-color-adjust: none;
     color: CanvasText;
   }
+  .sk-chart__rows > :has(> .sk-chart__swatch--bar) {
+    --sk-mark: CanvasText;
+    --sk-mark-paper: Canvas;
+  }
+  .sk-chart__rows .sk-bar::before,
+  .sk-chart__rows .sk-bar::after,
   .sk-chart__grid,
   .sk-chart__axis,
   .sk-chart__target > i {
