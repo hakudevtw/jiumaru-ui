@@ -371,6 +371,24 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '완전히 접기',
       },
     },
+    'bar-stacked': {
+      title: { 'zh-Hant': '堆疊', en: 'Stacked', ja: '積み上げ', ko: '누적' },
+      note: {
+        'zh-Hant': '看每一季總共多少 順便看組成 中間那段比較難互相比',
+        en: 'For the total of each place and what makes it up; the middle parts are harder to compare',
+        ja: '合計と内訳を見る　真ん中の部分は比べにくい',
+        ko: '합계와 구성을 봅니다. 가운데 부분은 서로 비교하기 어렵습니다',
+      },
+    },
+    'bar-horizontal': {
+      title: { 'zh-Hant': '橫的', en: 'Horizontal', ja: '横向き', ko: '가로' },
+      note: {
+        'zh-Hant': '名稱長或類別多時用 沒有天生順序就由大到小排',
+        en: 'For long names or many things. Sort by value when they have no order of their own',
+        ja: '名前が長いときや項目が多いとき　順番がなければ大きい順に並べる',
+        ko: '이름이 길거나 항목이 많을 때 씁니다. 순서가 없으면 큰 값부터 정렬합니다',
+      },
+    },
     fills: {
       title: {
         'zh-Hant': '四種花紋',

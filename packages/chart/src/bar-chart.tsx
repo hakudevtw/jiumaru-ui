@@ -16,6 +16,10 @@ export type BarChartProps<Row> = ChartProps<Row> & {
   barWidth?: number;
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
+  /** One bar for each place, the series on top of each other. */
+  stacked?: boolean;
+  /** Lies the bars down, for long names or many of them. */
+  horizontal?: boolean;
 };
 
 /** Compares a few things by height. The bars always start from 0. */
@@ -33,9 +37,21 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
           </span>
         </span>
       )}
-      mark={(value, series, index, { at, height }) => {
-        const [top, bottom] = [at(Math.max(0, value ?? 0)), at(Math.min(0, value ?? 0))];
-        const tall = ((bottom - top) / 100) * height > SHINE_FROM;
+      mark={(value, series, index, { at, height }, values) => {
+        // stacked, a bar starts where those before it on the same side of 0 end
+        const base = props.stacked
+          ? values
+              .slice(0, index)
+              .reduce<number>(
+                (sum, other) =>
+                  Math.sign(other ?? 0) === Math.sign(value ?? 0) ? sum + (other ?? 0) : sum,
+                0,
+              )
+          : 0;
+        const end = base + (value ?? 0);
+        const [top, bottom] = [at(Math.max(base, end)), at(Math.min(base, end))];
+        // the highlight is drawn for a standing bar
+        const tall = !props.horizontal && ((bottom - top) / 100) * height > SHINE_FROM;
         const drawn = look(series, index);
         return (
           <div
@@ -47,8 +63,12 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
                 className="sk-bar"
                 data-look={drawn}
                 data-shine={(drawn === 'solid' && tall) || undefined}
-                data-below={value < 0 || undefined}
-                style={vars({ '--y': `${top}%`, '--h': `${bottom - top}%` })}
+                data-below={(!props.horizontal && value < 0) || undefined}
+                style={vars(
+                  props.horizontal
+                    ? { '--x': `${100 - bottom}%`, '--w': `${bottom - top}%` }
+                    : { '--y': `${top}%`, '--h': `${bottom - top}%` },
+                )}
               >
                 <i />
               </div>

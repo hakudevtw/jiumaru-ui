@@ -590,6 +590,28 @@ export const PROPS: Record<string, Prop[]> = {
     barChart('format', 'Intl.NumberFormatOptions'),
     barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
     barChart('barWidth', 'number', '40'),
+    barChart(
+      'stacked',
+      'boolean',
+      'false',
+      d(
+        '同一個位置的各組往上疊',
+        'Puts the series of one place on top of each other',
+        '同じ場所の系列を積み上げる',
+        '같은 자리의 계열을 쌓습니다',
+      ),
+    ),
+    barChart(
+      'horizontal',
+      'boolean',
+      'false',
+      d(
+        '長條躺下來 名稱長或類別多時用',
+        'Lies the bars down, for long names or many of them',
+        '棒を横向きにする　名前が長いときや項目が多いとき',
+        '막대를 눕힙니다. 이름이 길거나 항목이 많을 때 씁니다',
+      ),
+    ),
     barChart('rough', '1 | 2 | 3', '3'),
   ],
   'line-chart': [
