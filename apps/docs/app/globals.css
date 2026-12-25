@@ -1786,6 +1786,9 @@ a.sk-btn {
     .sk-data-table
   ) {
   width: 100%;
+  /* counts the padding too, so a card's frame stays inside on a phone */
+  width: -webkit-fill-available;
+  width: stretch;
 }
 .example
   .preview-box
