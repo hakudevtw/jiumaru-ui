@@ -75,7 +75,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         ))}
       </NavigationMenu>
       <div className="site-header__tools">
-        <SiteSearch lang={lang} />
+        <SiteSearch lang={lang} showKey />
         <SiteCommand lang={lang} />
         <Separator orientation="vertical" />
         <a

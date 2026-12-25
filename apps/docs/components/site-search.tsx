@@ -8,7 +8,6 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxLabel,
-  Kbd,
 } from '@jiumaru-ui/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FunctionComponent } from 'react';
@@ -83,7 +82,16 @@ export function siteGroups(lang: Lang): Group[] {
 }
 
 /** Finds pages, components and icons. Icons only show up once something is typed. */
-export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }) {
+export function SiteSearch({
+  lang,
+  onPick,
+  showKey,
+}: {
+  lang: Lang;
+  onPick?: () => void;
+  /** Names the shortcut in the box; leave it out where there is no keyboard. */
+  showKey?: boolean;
+}) {
   const t = STRINGS[lang];
   const router = useRouter();
   const [query, setQuery] = useState('');
@@ -117,9 +125,12 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
           onPick?.();
         }}
       >
-        <ComboboxInput aria-label={t.siteSearch} placeholder={t.siteSearch} showTrigger={false} />
+        <ComboboxInput
+          aria-label={t.siteSearch}
+          placeholder={showKey ? t.siteSearchKey(key) : t.siteSearch}
+          showTrigger={false}
+        />
         <icons.SearchIcon className="site-search__icon" />
-        <Kbd className="site-search__key">{key}</Kbd>
         <ComboboxContent emptyText={t.noResult(query.trim())}>
           {(group: Group) => (
             <ComboboxGroup key={group.label} items={group.items}>
