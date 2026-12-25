@@ -3,7 +3,32 @@ import '@jiumaru-ui/core/tooltip.css';
 import { Separator } from '@jiumaru-ui/react';
 import type { ReactNode } from 'react';
 
-/** A whole page of the mascot saying what went wrong; `children` hold the way on. */
+/** The mascot behind its line, saying something. */
+export function MascotSays({
+  title,
+  text,
+  as: Title = 'p',
+}: {
+  title: string;
+  text: string;
+  as?: 'h1' | 'p';
+}) {
+  return (
+    <div className="lost__stage">
+      <div className="sk-tooltip hero__hello lost__says" data-rough="2">
+        <Title className="lost__title">{title}</Title>
+        <p>{text}</p>
+        {/* turned by the CSS: it points down on a narrow screen, where the bubble is above */}
+        <span className="sk-tooltip__arrow lost__tail" data-side="left" aria-hidden="true" />
+        <span className="sk-tooltip__arrow lost__tail" data-side="top" aria-hidden="true" />
+      </div>
+      <span className="lost__mascot" aria-hidden="true" />
+      <Separator className="lost__edge" />
+    </div>
+  );
+}
+
+/** A whole page of it, for what went wrong; `children` hold the way on. */
 export function Lost({
   title,
   text,
@@ -15,17 +40,7 @@ export function Lost({
 }) {
   return (
     <main className="lost">
-      <div className="lost__stage">
-        <div className="sk-tooltip hero__hello lost__says" data-rough="2">
-          <h1>{title}</h1>
-          <p>{text}</p>
-          {/* turned by the CSS: it points down on a narrow screen, where the bubble is above */}
-          <span className="sk-tooltip__arrow lost__tail" data-side="left" aria-hidden="true" />
-          <span className="sk-tooltip__arrow lost__tail" data-side="top" aria-hidden="true" />
-        </div>
-        <span className="lost__mascot" aria-hidden="true" />
-        <Separator className="lost__edge" />
-      </div>
+      <MascotSays as="h1" title={title} text={text} />
       {children}
     </main>
   );

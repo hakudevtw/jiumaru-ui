@@ -2,7 +2,7 @@
 import * as regular from '@jiumaru-ui/icons';
 import * as thick from '@jiumaru-ui/icons/thick';
 import * as thin from '@jiumaru-ui/icons/thin';
-import { Button, Empty, Input } from '@jiumaru-ui/react';
+import { Button, Empty, Input, Separator } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
 import { copyText } from '../lib/copy';
@@ -93,7 +93,11 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         {shown.length === 0 && (
           <Empty
             className="icons-none"
-            icon={<span className="mini-mascot" />}
+            icon={
+              <span className="mini-mascot">
+                <Separator />
+              </span>
+            }
             title={t.noIcon}
             description={t.noIconText}
           >
