@@ -132,6 +132,9 @@ const WORDS = {
   ],
 } satisfies Record<Lang, string[]>;
 
+/** The kinds she has been through, by the name the table gives them: theirs are no longer drafts. */
+export const FINISHED = new Set<string>([]);
+
 /** One sample for each kind drawn by hand, by the name the table gives it. */
 export const samples = (lang: Lang, flowchart: string): Record<string, string> => {
   const [
