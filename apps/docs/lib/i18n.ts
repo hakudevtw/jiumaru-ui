@@ -69,7 +69,7 @@ const zh = {
   reload: '重新整理',
   /** On the way in from the home page; three dots follow. */
   magic: '你即將看到的是世界上最可愛的元件庫',
-  status: '還沒有發布 個人和非營利可以免費使用 要署名 不可商用',
+  status: '還沒有發布 商用也可以免費使用 要署名',
   components: '元件',
   charts: '圖表',
   seoCharts: '手繪風格 React 圖表',
@@ -182,7 +182,7 @@ const en: Strings = {
   brokenText: 'Chirp! Try a reload',
   reload: 'Reload',
   magic: 'You’re about to see the cutest UI library in the world',
-  status: 'Not released yet. Free for personal and nonprofit use with credit, no commercial use',
+  status: 'Not released yet. Free with credit, commercial use included',
   components: 'Components',
   charts: 'Charts',
   seoCharts: 'Hand-drawn React charts',
@@ -301,8 +301,7 @@ const ja: Strings = {
   brokenText: '再読み込みしてみてね ちゅん！',
   reload: '再読み込み',
   magic: 'これからお見せするのは、世界でいちばんかわいい UI ライブラリ',
-  status:
-    'まだ公開していません　個人と非営利目的なら、クレジットを表記すれば無料で使えます　商用利用はできません',
+  status: 'まだ公開していません　クレジットを表記すれば、商用利用も無料です',
   components: 'コンポーネント',
   charts: 'グラフ',
   seoCharts: '手描き風の React グラフ',
@@ -419,8 +418,7 @@ const ko: Strings = {
   brokenText: '새로고침해 봐 쮸!',
   reload: '새로고침',
   magic: '이제 곧 만나게 될 건 세상에서 제일 귀여운 UI 라이브러리',
-  status:
-    '아직 출시하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
+  status: '아직 출시하지 않았습니다. 출처를 밝히면 상업적 이용도 무료입니다',
   components: '컴포넌트',
   charts: '차트',
   seoCharts: '손그림 스타일 React 차트',

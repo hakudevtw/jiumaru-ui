@@ -8,12 +8,14 @@ import { CHANGELOG } from '../lib/changelog';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { LICENSE_PAGE } from '../lib/license';
 
 /** The pages that are read, not looked up. */
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
+  ['license', LICENSE_PAGE[lang].title],
 ];
 
 export function ComponentLinks({ lang }: { lang: Lang }) {

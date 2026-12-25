@@ -3,7 +3,7 @@
 # jiumaru-ui
 
 Hand-drawn UI components on Base UI. Not published; every package is `private`.
-Free for noncommercial use with credit; no commercial use: see [LICENSE](LICENSE)
+Free with credit, commercial use included; a one-time payment removes the credit: see [LICENSE](LICENSE)
 and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 | Path             | What                                                         |
