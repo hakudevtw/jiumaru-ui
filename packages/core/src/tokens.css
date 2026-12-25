@@ -22,8 +22,8 @@
     --sk-info: oklch(66.05% 0.1136 249.56);
     /* small blue text, which needs more contrast than the lines on light */
     --sk-info-text: oklch(50% 0.15 252);
-    /* toasts are light words on black; on dark a lifted grey, as plain white would glare */
-    --sk-toast-bg: var(--sk-ink);
+    /* toasts are light words on a soft black; on dark a lifted grey, as plain white would glare */
+    --sk-toast-bg: color-mix(in oklab, var(--sk-ink) 86%, var(--sk-bg));
     --sk-toast-ink: var(--sk-on-ink);
     --sk-overlay: oklch(0% 0 0 / 0.62);
     --sk-shadow: 0 6px 20px oklch(0% 0 0 / 0.12), 0 1px 4px oklch(0% 0 0 / 0.08);
