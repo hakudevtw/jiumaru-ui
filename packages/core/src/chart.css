@@ -413,10 +413,22 @@
   height: 100%;
 }
 
-/* light marks on the dark tooltip, told apart by how they are drawn and not by colour */
+/* light lines on the dark tooltip */
 .sk-chart__tooltip {
   --sk-mark: var(--sk-on-ink);
   --sk-mark-paper: var(--sk-ink);
+}
+/* A bar is filled as it is in the chart, black for black, and only its outline is light. */
+.sk-chart__rows > :has(> .sk-chart__swatch--bar) {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+}
+.sk-chart__rows .sk-bar::before,
+.sk-chart__rows .sk-bar::after {
+  background: var(--sk-on-ink);
+}
+.sk-chart__rows > :has(> .sk-chart__swatch) {
+  display: flex;
 }
 .sk-chart__rows {
   display: grid;
@@ -882,6 +894,12 @@
     forced-color-adjust: none;
     color: CanvasText;
   }
+  .sk-chart__rows > :has(> .sk-chart__swatch--bar) {
+    --sk-mark: CanvasText;
+    --sk-mark-paper: Canvas;
+  }
+  .sk-chart__rows .sk-bar::before,
+  .sk-chart__rows .sk-bar::after,
   .sk-chart__grid,
   .sk-chart__axis,
   .sk-chart__target > i {

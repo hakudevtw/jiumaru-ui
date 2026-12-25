@@ -337,7 +337,9 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
               <div className="sk-chart__rows">
                 {series.map((s, i) => (
                   <Fragment key={s.key}>
-                    {swatch(s, i)}
+                    <span style={vars({ '--sk-series': seriesColor(s.color, i) })}>
+                      {swatch(s, i)}
+                    </span>
                     <span>{s.label}</span>
                     <b>{write(amount(current[s.key]))}</b>
                   </Fragment>
