@@ -24,12 +24,22 @@ export type ChartSeries<Row> = {
   color?: string;
 };
 
+export type ChartTarget = {
+  value: number;
+  /** Written beside the line, before the number: "Target" gives "Target 100". */
+  label: string;
+  /** Any CSS colour. The ink without one. */
+  color?: string;
+};
+
 export type ChartProps<Row> = Omit<ComponentProps<'figure'>, 'children' | 'aria-label'> & {
   /** Says what the chart shows, to someone who cannot see it. */
   'aria-label': string;
   data: Row[];
   /** Which value of a row names it along the bottom. */
   x: keyof Row & string;
+  /** A dashed line across the chart, for a goal or an average. */
+  target?: ChartTarget;
   /** Height of the drawing in px, without the names under it. Default 240. */
   height?: number;
   /** How numbers are written, as in `Intl.NumberFormat`. */
@@ -71,9 +81,23 @@ type Props<Row, Series extends ChartSeries<Row>> = ChartProps<Row> & {
     /** All of the values in the same place. */
     values: (number | null)[],
   ) => ReactNode;
+  /** Writes the names beside the last values instead of above the chart, each after this mark. */
+  endMark?: (series: Series, index: number) => ReactNode;
   /** Hides names that would run into each other, for places that follow on in order. */
   thinLabels?: boolean;
 };
+
+/** How far apart names on the side have to be to be read, in px. */
+const NAME_HEIGHT = 20;
+/** Moves names that would touch apart, and back up where the last would hang out below. */
+function spread<Name extends { top: number }>(names: Name[], height: number) {
+  const sorted = names.toSorted((a, b) => a.top - b.top);
+  sorted.forEach((name, i) => {
+    if (i) name.top = Math.max(name.top, sorted[i - 1].top + NAME_HEIGHT);
+  });
+  sorted.reduceRight((below, name) => (name.top = Math.min(name.top, below)) - NAME_HEIGHT, height);
+  return sorted;
+}
 
 /** All that the bar chart and the line chart have in common. */
 export function Chart<Row, Series extends ChartSeries<Row>>({
@@ -88,6 +112,8 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   swatch,
   behind,
   mark,
+  endMark,
+  target,
   thinLabels,
   stacked,
   horizontal,
@@ -106,6 +132,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   const number = new Intl.NumberFormat(locale, format);
   const write = (value: number | null) => (value === null ? '–' : number.format(value));
 
+  const goal = target && `${target.label} ${write(target.value)}`;
   const all = data.flatMap((row) => {
     const values = series.flatMap(({ key }) => amount(row[key]) ?? []);
     if (!stacked) return values;
@@ -113,6 +140,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
       values.filter((value) => Math.sign(value) === sign).reduce((a, b) => a + b, 0);
     return [total(1), total(-1)];
   });
+  if (target) all.push(target.value);
   const lowest = min ?? all.reduce((a, b) => Math.min(a, b), 0);
   const { steps, at } = scale(
     lowest,
@@ -123,6 +151,33 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   const floor = Math.max(0, bottom);
   // the same place on the scale, from the top and from the left
   const spot = (value: number) => vars({ '--y': `${at(value)}%`, '--x': `${100 - at(value)}%` });
+
+  const ends = spread(
+    [
+      ...(goal && !horizontal
+        ? [{ key: '', top: (at(target.value) / 100) * height, color: target.color, content: goal }]
+        : []),
+      ...(endMark
+        ? series.flatMap((s, i) => {
+            const value = data.map((row) => amount(row[s.key])).findLast((v) => v !== null);
+            return value === undefined || value === null
+              ? []
+              : {
+                  key: s.key,
+                  top: (at(value) / 100) * height,
+                  color: seriesColor(s.color, i),
+                  content: (
+                    <>
+                      {endMark(s, i)}
+                      {s.label}
+                    </>
+                  ),
+                };
+          })
+        : []),
+    ],
+    height,
+  );
 
   useLayoutEffect(() => {
     const row = labels.current;
@@ -163,10 +218,11 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
       data-rough={rough}
       data-stacked={stacked || undefined}
       data-horizontal={horizontal || undefined}
+      data-target={target ? '' : undefined}
       className={['sk-chart', className].filter(Boolean).join(' ')}
       style={{ ...vars({ '--sk-chart-height': `${height}px` }), ...style }}
     >
-      {series.length > 1 && (
+      {series.length > 1 && !endMark && (
         <div className="sk-chart__legend">
           {series.map((s, i) => (
             <span
@@ -226,7 +282,30 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
           );
         })}
         <div className="sk-chart__axis" style={spot(floor)} />
+        {target && (
+          <div
+            className="sk-chart__target"
+            style={{ ...spot(target.value), ...vars({ '--sk-series': target.color }) }}
+          >
+            <i />
+            {horizontal && <span>{goal}</span>}
+          </div>
+        )}
       </div>
+      {ends.length > 0 && (
+        <div className="sk-chart__ends">
+          {ends.map(({ key, top, color, content }) => (
+            <span
+              key={key}
+              // the values of the series are read out by name already
+              aria-hidden={key !== '' || undefined}
+              style={vars({ '--y': `${top}px`, '--sk-series': color })}
+            >
+              {content}
+            </span>
+          ))}
+        </div>
+      )}
       <div
         ref={labels}
         className="sk-chart__labels"

@@ -58,3 +58,35 @@ export const Lines: Story = {
 export const NoData: Story = {
   render: () => <LineChart aria-label="還沒有資料" data={[]} x="month" series={series} />,
 };
+
+export const TargetAndNames: Story = {
+  render: () => (
+    <>
+      <BarChart
+        aria-label="長條"
+        data={data}
+        x="month"
+        series={series}
+        target={{ value: 300, label: '目標' }}
+      />
+      <BarChart
+        horizontal
+        aria-label="橫的長條"
+        data={data}
+        x="month"
+        series={series}
+        target={{ value: 200, label: '平均' }}
+      />
+      <LineChart aria-label="折線" data={data} x="month" series={series} names="end" />
+    </>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    // above all of the values, so the scale had to grow
+    await expect(canvas.getByText('目標 300')).toBeVisible();
+    await expect(canvas.getByText('平均 200')).toBeVisible();
+    const [, , lines] = canvasElement.querySelectorAll('.sk-chart');
+    await expect(lines.querySelector('.sk-chart__legend')).toBeNull();
+    const names = [...lines.querySelectorAll('.sk-chart__ends > span')];
+    await expect(names.map((name) => name.textContent)).toEqual(['咖啡', '紅茶']);
+  },
+};
