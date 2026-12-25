@@ -27,7 +27,7 @@ export function CopyPage({
             size="sm"
             onClick={async ({ currentTarget }) => {
               const page = currentTarget.closest('article') ?? currentTarget;
-              if (!(await copyText(text, page))) return;
+              if (!(await copyText(text, page, [done, hint]))) return;
               setCopied(true);
               setTimeout(() => setCopied(false), 1500);
             }}

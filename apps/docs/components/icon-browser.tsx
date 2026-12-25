@@ -5,7 +5,6 @@ import * as thin from '@jiumaru-ui/icons/thin';
 import { Button, Input } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { copyText } from '../lib/copy';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { findIcons, guessIcons } from '../lib/icon-search';
 import { iconSlug as slug } from '../lib/icon-slug';
@@ -47,21 +46,12 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const [query, setQuery] = useState('');
   const [weight, setWeight] = useState<Weight>('regular');
-  const [copied, setCopied] = useState('');
   const icons = WEIGHTS[weight];
   const shown = query.trim() ? findIcons(NAMES, slug, query) : NAMES;
   const guesses = shown.length ? [] : guessIcons(NAMES, slug, query);
 
   const [selected, setSelected] = useState<(typeof NAMES)[number] | null>(null);
 
-  const copy = async (text: string, what: string, source: Element) => {
-    if (!(await copyText(text, source))) return;
-    setCopied(`${t.copied}: ${what}`);
-  };
-  const select = (name: (typeof NAMES)[number] | null) => {
-    setCopied('');
-    setSelected(name);
-  };
   // the search stays in the address, for coming back to it; without `?icon=`, so that picking the
   // same icon again is a new address
   const keep = (typed: string) => {
@@ -81,7 +71,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
     const Icon = icons[name];
     return (
       <li key={name}>
-        <button type="button" onClick={() => select(name)}>
+        <button type="button" onClick={() => setSelected(name)}>
           <span className="sk-card tile">
             <Icon />
           </span>
@@ -108,7 +98,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   return (
     <>
       <Suspense>
-        <IconFromUrl onIcon={select} onSearch={search} />
+        <IconFromUrl onIcon={setSelected} onSearch={search} />
       </Suspense>
       <h1>{t.iconCount(NAMES.length)}</h1>
       <p>{t.iconText}</p>
@@ -146,11 +136,9 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           }
         }
         onClose={() => {
-          select(null);
+          setSelected(null);
           keep(query);
         }}
-        onCopy={copy}
-        status={copied}
         weights={tabs}
       />
     </>
