@@ -78,8 +78,8 @@ type Props<Row, Series extends ChartSeries<Row>> = ChartProps<Row> & {
     series: Series,
     index: number,
     place: Place,
-    /** All of the values in the same place. */
-    values: (number | null)[],
+    /** The place it is in: which one it is, its row, and the values of all of the series there. */
+    here: { place: number; row: Row; values: (number | null)[]; write: (value: number) => string },
   ) => ReactNode;
   /** Writes the names beside the last values instead of above the chart, each after this mark. */
   endMark?: (series: Series, index: number) => ReactNode;
@@ -276,7 +276,9 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
               onKeyDown={(event) => move(event, index)}
             >
               {series.map((s, i) => (
-                <Fragment key={s.key}>{mark(values[i], s, i, place, values)}</Fragment>
+                <Fragment key={s.key}>
+                  {mark(values[i], s, i, place, { place: index, row, values, write })}
+                </Fragment>
               ))}
             </div>
           );

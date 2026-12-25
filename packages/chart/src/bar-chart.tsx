@@ -21,15 +21,26 @@ export type BarChartProps<Row> = ChartProps<Row> & {
   stacked?: boolean;
   /** Lies the bars down, for long names or many of them. */
   horizontal?: boolean;
+  /** Writes each number at the end of its bar, or the total at the end of a stack. */
+  values?: boolean;
+  /** The place to look at, as `x` names it. The bars of the others are drawn faintly. */
+  highlight?: string;
 };
 
 /** Compares a few things by height. The bars always start from 0. */
-export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>) {
+export function BarChart<Row>({
+  barWidth,
+  values: written,
+  highlight,
+  style,
+  ...props
+}: BarChartProps<Row>) {
   const look = (series: BarSeries<Row>, index: number) =>
     series.look ?? LOOKS[index % LOOKS.length];
   return (
     <Chart
       {...props}
+      data-values={written || undefined}
       style={{ ...vars({ '--sk-bar-width': barWidth && `${barWidth}px` }), ...style }}
       swatch={(series, index) => (
         <span className="sk-chart__swatch sk-chart__swatch--bar">
@@ -38,7 +49,7 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
           </span>
         </span>
       )}
-      mark={(value, series, index, { at, height }, values) => {
+      mark={(value, series, index, { at, height }, { row, values, write }) => {
         // stacked, a bar starts where those before it on the same side of 0 end
         const base = props.stacked
           ? values
@@ -65,10 +76,20 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
         const above = values
           .slice(index + 1)
           .some((other) => !!other && Math.sign(other) === Math.sign(value ?? 0));
+        const color = seriesColor(series.color, index);
+        const faint = highlight !== undefined && String(row[props.x]) !== highlight;
+        // a stack has one number, the total, at the end of what is above 0
+        const total = values.reduce<number>((a, b) => a + (b ?? 0), 0);
+        const number = props.stacked ? (index === values.length - 1 ? total : null) : value;
+        const edge = props.stacked
+          ? values.reduce<number>((a, b) => a + Math.max(0, b ?? 0), 0)
+          : (value ?? 0);
         return (
           <div
             className="sk-chart__slot"
-            style={vars({ '--sk-series': seriesColor(series.color, index) })}
+            style={vars({
+              '--sk-series': faint ? `color-mix(in oklab, ${color} 35%, var(--sk-bg))` : color,
+            })}
           >
             {!!value && (
               <div
@@ -86,6 +107,15 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
               >
                 <i />
               </div>
+            )}
+            {written && number !== null && (
+              <span
+                className="sk-chart__value"
+                data-below={edge < 0 || undefined}
+                style={vars({ '--y': `${at(edge)}%`, '--x': `${100 - at(edge)}%` })}
+              >
+                {write(number)}
+              </span>
             )}
           </div>
         );
