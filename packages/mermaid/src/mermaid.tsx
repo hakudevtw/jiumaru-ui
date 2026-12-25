@@ -86,8 +86,9 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
         id,
     ).replace(/\n/g, ' ');
 
+  // calm lines by default: a diagram has many boxes, and the rougher drawings crowd it
   return (
-    <figure className={className ? `sk-flow ${className}` : 'sk-flow'} {...props}>
+    <figure data-rough="1" className={className ? `sk-flow ${className}` : 'sk-flow'} {...props}>
       {result && 'error' in result && (
         <pre className="sk-flow__error" role="alert">
           {result.error}
@@ -95,6 +96,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
       )}
       {model && (
         <>
+          {model.title && <figcaption className="sk-flow__title">{model.title}</figcaption>}
           <div
             ref={canvas}
             className="sk-flow__canvas"
@@ -164,7 +166,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                   className="sk-card sk-flow__node"
                   style={{ left: box?.x ?? 0, top: box?.y ?? 0 }}
                 >
-                  {words(vertex.text ?? vertex.id)}
+                  {words(vertex.text ?? vertex.id, vertex.labelType)}
                 </div>
               );
             })}

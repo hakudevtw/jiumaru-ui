@@ -3,8 +3,16 @@ import dagre from '@dagrejs/dagre';
 /** What this package reads of Mermaid's flowchart model. */
 export type FlowModel = {
   direction?: string;
-  vertices: { id: string; text?: string; type?: string }[];
-  edges: { start: string; end: string; type?: string; stroke?: string; text?: string }[];
+  title?: string;
+  vertices: { id: string; text?: string; labelType?: string; type?: string }[];
+  edges: {
+    start: string;
+    end: string;
+    type?: string;
+    stroke?: string;
+    text?: string;
+    labelType?: string;
+  }[];
   subgraphs: { id: string; title?: string; nodes: string[] }[];
 };
 
@@ -24,7 +32,25 @@ export type Placed = {
   labels: (Point & { text: string })[];
 };
 
-export const words = (text = '') => text.replace(/<br\s*\/?>/gi, '\n').trim();
+const ENTITIES: Record<string, string> = {
+  quot: '"',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  apos: "'",
+  nbsp: ' ',
+};
+
+/** A label as plain text: what would be formatting or an icon in Mermaid is left out. */
+export const words = (text = '', type?: string) => {
+  const plain = text
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?(b|i|u|em|strong|small|sub|sup|code)>/gi, '')
+    .replace(/\bfa[a-z]?:fa-[\w-]+/g, '')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&(\w+);/g, (all, name) => ENTITIES[name] ?? all);
+  return (type === 'markdown' ? plain.replace(/\*\*|__|[*`]/g, '') : plain).trim();
+};
 
 const center = (box: Box) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
@@ -64,8 +90,66 @@ const route = (a: Box, b: Box): Point[] => {
   ];
 };
 
+/** A small loop out of the side, for a line from a box to itself. */
+const loop = (box: Box): Point[] => {
+  const right = box.x + box.width;
+  const top = box.y + box.height * 0.25;
+  const bottom = box.y + box.height * 0.75;
+  return [
+    { x: right, y: top },
+    { x: right + 28, y: top },
+    { x: right + 28, y: bottom },
+    { x: right, y: bottom },
+  ];
+};
+
+const within = (box: Box, frame: Box) =>
+  box.x >= frame.x &&
+  box.y >= frame.y &&
+  box.x + box.width <= frame.x + frame.width &&
+  box.y + box.height <= frame.y + frame.height;
+
+/** Whether any straight piece of the line runs through one of the boxes. */
+const crosses = (points: Point[], boxes: Box[]) =>
+  points.slice(1).some((to, i) => {
+    const from = points[i];
+    return boxes.some(
+      (box) =>
+        Math.max(from.x, to.x) > box.x + 2 &&
+        Math.min(from.x, to.x) < box.x + box.width - 2 &&
+        Math.max(from.y, to.y) > box.y + 2 &&
+        Math.min(from.y, to.y) < box.y + box.height - 2,
+    );
+  });
+
+/** Round the outside of everything between the two boxes, leaving and arriving through the gaps. */
+const around = (a: Box, b: Box, boxes: Box[], taken: { left: number; right: number }): Point[] => {
+  const from = center(a);
+  const to = center(b);
+  const top = Math.min(a.y, b.y);
+  const bottom = Math.max(a.y + a.height, b.y + b.height);
+  const between = boxes.filter((box) => box.y < bottom && box.y + box.height > top);
+  const left = Math.min(...between.map((box) => box.x));
+  const right = Math.max(...between.map((box) => box.x + box.width));
+  const side = right - from.x + (right - to.x) <= from.x - left + (to.x - left) ? 'right' : 'left';
+  const lane = side === 'right' ? right + 24 + taken.right * 12 : left - 24 - taken.left * 12;
+  taken[side]++;
+  const down = to.y >= from.y;
+  const out = down ? a.y + a.height : a.y;
+  const into = down ? b.y : b.y + b.height;
+  const step = down ? 18 : -18;
+  return [
+    { x: from.x, y: out },
+    { x: from.x, y: out + step },
+    { x: lane, y: out + step },
+    { x: lane, y: into - step },
+    { x: to.x, y: into - step },
+    { x: to.x, y: into },
+  ];
+};
+
 const PAD = 28;
-const TITLE = 24;
+const TITLE = 32;
 // room round the drawing for the lines that go back up
 const MARGIN = 40;
 
@@ -91,6 +175,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     // dagre cannot join a subgraph; such a line is still drawn, to the subgraph's frame
     if (groupIds.has(edge.start) || groupIds.has(edge.end)) return;
     const size = edge.text ? { width: words(edge.text).length * 14, height: 20 } : {};
+    // dagre takes a line from a box to itself as a rank of its own; it is drawn here instead
+    if (edge.start === edge.end) return;
     graph.setEdge(edge.start, edge.end, size, String(i));
   });
   dagre.layout(graph);
@@ -134,11 +220,30 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
   const lines: Line[] = [];
   const heads: Head[] = [];
   const labels: Placed['labels'] = [];
-  for (const edge of model.edges) {
-    const a = boxes[edge.start];
-    const b = boxes[edge.end];
-    if (!a || !b || a === b || edge.stroke === 'invisible') continue;
-    const points = route(turnBox(a), turnBox(b)).map(turnBack);
+  const taken = { left: 0, right: 0 };
+  const drawn = model.edges.filter(
+    (edge) => boxes[edge.start] && boxes[edge.end] && edge.stroke !== 'invisible',
+  );
+  const pair = (edge: FlowModel['edges'][number]) => `${edge.start}\n${edge.end}`;
+  for (const [index, edge] of drawn.entries()) {
+    const a = turnBox(boxes[edge.start]);
+    const b = turnBox(boxes[edge.end]);
+    // several lines between the same two boxes sit side by side
+    const twins = drawn.filter((other) => pair(other) === pair(edge));
+    const twin = twins.indexOf(drawn[index]);
+    const others = Object.entries(boxes)
+      .filter(([id]) => !groupIds.has(id) && id !== edge.start && id !== edge.end)
+      .map(([, box]) => turnBox(box))
+      // what sits inside a frame the line starts or ends at is not in its way
+      .filter((box) => !within(box, a) && !within(box, b));
+    let path = edge.start === edge.end ? loop(a) : route(a, b);
+    if (edge.start !== edge.end && crosses(path, others))
+      path = around(a, b, [a, b, ...others], taken);
+    else if (path.length === 2 && twins.length > 1) {
+      const shift = (twin - (twins.length - 1) / 2) * 24;
+      path = path.map((p) => ({ x: p.x + shift, y: p.y }));
+    }
+    const points = path.map(turnBack);
     const stroke = edge.stroke ?? 'normal';
     const pieces = points.slice(1).map((to, i) => {
       const from = points[i];
@@ -155,8 +260,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
       const long = pieces.reduce((best, piece) => (piece.length > best.length ? piece : best));
       labels.push({
         x: long.x + (Math.cos(long.angle) * long.length) / 2,
-        y: long.y + (Math.sin(long.angle) * long.length) / 2,
-        text: words(edge.text),
+        y: long.y + (Math.sin(long.angle) * long.length) / 2 + twin * 20,
+        text: words(edge.text, edge.labelType),
       });
     }
     const type = edge.type ?? '';
@@ -164,14 +269,35 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     if (type.startsWith('double_')) heads.push({ ...points[0], angle: pieces[0].angle + Math.PI });
   }
 
+  // lines that go round the outside can reach past what dagre measured
   const size = graph.graph();
+  const ends = lines.flatMap((line) => [
+    line,
+    {
+      x: line.x + Math.cos(line.angle) * line.length,
+      y: line.y + Math.sin(line.angle) * line.length,
+    },
+  ]);
+  const room = (side: 'x' | 'y', dagreSize = 0) => {
+    const values = ends.map((point) => point[side]);
+    const shift = Math.max(0, 12 - Math.min(12, ...values));
+    const full = Number.isFinite(dagreSize) ? dagreSize : 0;
+    return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
+  };
+  const across = room('x', size.width);
+  const down = room('y', size.height);
+  const move = <T extends Point>(item: T): T => ({
+    ...item,
+    x: item.x + across.shift,
+    y: item.y + down.shift,
+  });
   return {
-    width: size.width ?? 0,
-    height: size.height ?? 0,
-    nodes,
-    groups,
-    lines,
-    heads,
-    labels,
+    width: across.length,
+    height: down.length,
+    nodes: Object.fromEntries(Object.entries(nodes).map(([id, box]) => [id, move(box)])),
+    groups: groups.map(move),
+    lines: lines.map(move),
+    heads: heads.map(move),
+    labels: labels.map(move),
   };
 }
