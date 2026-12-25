@@ -48,10 +48,10 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     drawer: {
       title: {
-        'zh-Hant': '手機：在抽屜裡往下滑',
-        en: 'On a phone: scroll in a drawer',
-        ja: 'スマホ：ドロワーでスクロール',
-        ko: '모바일: 드로어에서 스크롤',
+        'zh-Hant': '電腦用彈出框 手機用抽屜',
+        en: 'A popover on a computer, a drawer on a phone',
+        ja: 'パソコンはポップオーバー、スマホはドロワー',
+        ko: '컴퓨터에서는 팝오버, 휴대폰에서는 드로어',
       },
     },
     unavailable: {
