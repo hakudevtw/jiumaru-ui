@@ -11,6 +11,7 @@ import {
 } from '@jiumaru-ui/react';
 import { useRef, type FunctionComponent, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { copyText, toastDone } from '../lib/copy';
 import type { Strings } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
@@ -32,13 +33,11 @@ function download(name: string, svg: string) {
 type Props = {
   icon: { name: string; component: string; path: string; Icon: FunctionComponent } | null;
   onClose: () => void;
-  onCopy: (text: string, what: string, source: Element) => void;
-  status: string;
   weights: ReactNode;
   t: Strings;
 };
 
-export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props) {
+export function IconDialog({ icon, onClose, weights, t }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
   const code = (label: string, text: string) => (
     <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
@@ -60,11 +59,19 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
               <div className="main">
                 <div className="row">
                   <Button
-                    onClick={() => title.current && onCopy(svgOf(icon.Icon), 'SVG', title.current)}
+                    onClick={() =>
+                      title.current &&
+                      copyText(svgOf(icon.Icon), title.current, [t.copied, `${icon.name} SVG`])
+                    }
                   >
                     Copy SVG
                   </Button>
-                  <Button onClick={() => download(icon.name, svgOf(icon.Icon))}>
+                  <Button
+                    onClick={() => {
+                      download(icon.name, svgOf(icon.Icon));
+                      toastDone(t.downloaded, `${icon.name}.svg`);
+                    }}
+                  >
                     {t.download}
                   </Button>
                 </div>
@@ -87,9 +94,6 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
                     <div className="code-scroll">{code('jsx', jsxOf(icon.Icon))}</div>
                   </TabsContent>
                 </Tabs>
-                <p role="status" className="status">
-                  {status}
-                </p>
               </div>
             </div>
           </>

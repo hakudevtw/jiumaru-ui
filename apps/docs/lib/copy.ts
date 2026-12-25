@@ -41,13 +41,28 @@ function fillNextCopy(text: string) {
   };
 }
 
+/** The site's words in the language of the page. */
+export const pageStrings = () => {
+  const { lang } = document.documentElement;
+  return STRINGS[isLang(lang) ? lang : 'en'];
+};
+
+/** Says that a press worked. One at a time, so pressing several in a row does not pile them up. */
+export const toastDone = (title: string, description?: string) =>
+  siteToast.add({ id: 'done', type: 'success', title, description, timeout: 3000 });
+
 /**
- * Copies, and answers whether it did. When it could not, `source`, the element showing the text or
+ * Copies, says so in a toast, and answers whether it did. When it could not, `source`, the element showing the text or
  * naming it, is left selected and a toast says which keys to press.
  */
-export async function copyText(text: string, source: Element) {
+export async function copyText(
+  text: string,
+  source: Element,
+  [title, description]: string[] = [pageStrings().copied],
+) {
   try {
     await navigator.clipboard.writeText(text);
+    toastDone(title, description);
     return true;
   } catch {
     // on to the other ways
@@ -56,11 +71,11 @@ export async function copyText(text: string, source: Element) {
   getSelection()?.selectAllChildren(source);
   if (copyByCommand(text)) {
     getSelection()?.removeAllRanges();
+    toastDone(title, description);
     return true;
   }
   fillNextCopy(text);
-  const { lang } = document.documentElement;
-  const t = STRINGS[isLang(lang) ? lang : 'en'];
+  const t = pageStrings();
   const keys = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl C';
   siteToast.add({
     // one id, so pressing again does not pile them up
