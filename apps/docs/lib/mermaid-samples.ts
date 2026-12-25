@@ -261,6 +261,96 @@ Drinks,Tea,60`,
   set A["${drinks}"]
   set B["${sweets}"]
   union A,B["${menu}"]`,
+    Gantt: `gantt
+  title ${shop}
+  dateFormat YYYY-MM-DD
+  section ${early}
+  ${draft} :a, 2026-01-01, 3d
+  ${menu} :after a, 4d
+  ${publish} :milestone, 2026-01-10, 0d`,
+    GitGraph: `gitGraph
+  commit
+  branch dev
+  commit
+  commit tag: "v1"
+  checkout main
+  commit
+  merge dev`,
+    Block: `block-beta
+  columns 3
+  a["${guest}"] b["${shop}"]:2
+  c["${order}"] d["${pay}"] e["${ship}"]
+  c-->d`,
+    C4: `C4Context
+  Person(u, "${guest}")
+  System_Boundary(b, "${shop}") {
+    System(s, "${order}", "${menu}")
+    System(p, "${pay}")
+  }
+  Rel(u, s, "${order}")
+  Rel(s, p, "${pay}")`,
+    Requirement: `requirementDiagram
+  requirement order {
+    id: 1
+    text: "${order}"
+  }
+  element app {
+    type: "${shop}"
+  }
+  app - satisfies -> order`,
+    Architecture: `architecture-beta
+  group g(cloud)[Cloud]
+  service web(server)[Web] in g
+  service db(database)[DB] in g
+  web:R --> L:db`,
+    'Use Case': `usecase-beta
+  actor "${guest}"
+  "${guest}" --> o["${order}"]
+  "${guest}" --> p["${pay}"]`,
+    TreeView: `treeView-beta
+  "src"
+    "app.ts"
+    "menu.ts"
+  "README.md"`,
+    Ishikawa: `ishikawa-beta
+  ${soldOut}
+    ${staff}
+      ${queue}
+    ${menu}
+      ${cake}`,
+    'JSON & YAML': `json-beta
+  {"menu": {"tea": 40, "cake": 30}, "open": true}`,
+    Railroad: `railroad-ebnf-beta
+  order = "tea" | "cake" ;`,
+    Wardley: `wardley-beta
+  component Guest [0.9, 0.6]
+  component Menu [0.6, 0.4]
+  component Payment [0.3, 0.8]
+  Guest -> Menu
+  Menu -> Payment`,
+    Cynefin: `cynefin-beta
+  complex
+    "${menu}"
+  complicated
+    "${pay}"
+  chaotic
+    "${soldOut}"
+  clear
+    "${order}"`,
+    'Event Modeling': `eventmodeling
+  tf 01 ui Menu
+  tf 02 cmd Order
+  tf 03 evt Ordered`,
+    Agentflow: `agentflow-beta
+  a["${order}"] --> b["${pay}"] --> c["${ship}"]`,
+    Swimlanes: `swimlane-beta LR
+  subgraph A [${guest}]
+    a["${order}"]
+  end
+  subgraph B [${shop}]
+    b["${ship}"]
+  end
+  a --> b`,
     Kanban: `kanban
   todo[${todo}]
     a[${draft}]
