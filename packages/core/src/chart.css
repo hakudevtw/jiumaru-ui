@@ -354,6 +354,91 @@
   text-align: end;
 }
 
+/* stacked, the bars of one place stand on the same spot */
+.sk-chart[data-stacked] .sk-chart__slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(var(--sk-bar-width, 40px), 70%);
+  translate: -50%;
+}
+
+/* lying down: names at the side, one under another, and the numbers underneath */
+.sk-chart[data-horizontal] {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  padding-inline-end: 1.5em;
+}
+.sk-chart[data-horizontal] .sk-chart__labels {
+  grid-area: 2 / 1;
+  flex-direction: column;
+  height: var(--sk-chart-height);
+  margin: 0;
+  text-align: end;
+}
+.sk-chart[data-horizontal] .sk-chart__labels > span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.sk-chart[data-horizontal] .sk-chart__plot {
+  grid-area: 2 / 2;
+  flex-direction: column;
+}
+.sk-chart[data-horizontal] .sk-chart__ticks {
+  grid-area: 3 / 2;
+  position: relative;
+  height: 1.4em;
+  margin-top: 8px;
+}
+.sk-chart[data-horizontal] .sk-chart__ticks > span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  height: auto;
+  line-height: inherit;
+  translate: -50%;
+}
+/* the same strokes, turned to stand up */
+.sk-chart[data-horizontal] :is(.sk-chart__grid, .sk-chart__axis) {
+  top: 0;
+  right: auto;
+  left: calc(var(--x) + 4px);
+  width: var(--sk-chart-height);
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
+.sk-chart[data-horizontal] .sk-chart__band {
+  flex-direction: column;
+  min-height: 0;
+  padding: 5px 0;
+  gap: 3px;
+}
+.sk-chart[data-horizontal] .sk-chart__band::before {
+  inset: 2px -4px 2px 0;
+}
+.sk-chart[data-horizontal] .sk-chart__slot {
+  min-height: 0;
+  max-width: none;
+  max-height: var(--sk-bar-width, 40px);
+}
+.sk-chart[data-horizontal] .sk-chart__plot .sk-bar {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  left: var(--x);
+  width: var(--w);
+  height: auto;
+}
+.sk-chart[data-horizontal][data-stacked] .sk-chart__slot {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: min(var(--sk-bar-width, 40px), 70%);
+  translate: 0 -50%;
+}
+
 [data-rough='1'] .sk-chart,
 [data-rough='1'] .sk-chart__tooltip,
 .sk-chart[data-rough='1'],

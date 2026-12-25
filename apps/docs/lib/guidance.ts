@@ -804,16 +804,16 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'bar-chart': {
     use: {
-      'zh-Hant': '比較八個以內的類別 每一類最多放四組',
-      en: 'Comparing up to eight things, with at most four bars for each',
-      ja: '8 個までの比較　1 か所に棒は 4 本まで',
-      ko: '여덟 개까지 비교할 때. 한 자리에 막대는 네 개까지',
+      'zh-Hant': '比較幾樣東西 每一類最多放四組 名稱長或超過八類用 `horizontal`',
+      en: 'Comparing things, with at most four series; add `horizontal` for long names or more than eight',
+      ja: '項目の比較　系列は 4 つまで　名前が長いか 8 個を超えるなら `horizontal`',
+      ko: '항목을 비교할 때. 계열은 네 개까지, 이름이 길거나 여덟 개가 넘으면 `horizontal`',
     },
     avoid: {
-      'zh-Hant': '類別再多就改用 Table 看時間的變化用 Line Chart',
-      en: 'With more than that, use Table. For change over time, use Line Chart',
-      ja: 'それより多いなら Table　時間の変化は Line Chart',
-      ko: '그보다 많으면 Table, 시간에 따른 변화는 Line Chart를 사용합니다',
+      'zh-Hant': '類別幾十個就改用 Table 看時間的變化用 Line Chart',
+      en: 'With dozens of things, use Table. For change over time, use Line Chart',
+      ja: '何十個もあるなら Table　時間の変化は Line Chart',
+      ko: '수십 개면 Table, 시간에 따른 변화는 Line Chart를 사용합니다',
     },
   },
   'line-chart': {

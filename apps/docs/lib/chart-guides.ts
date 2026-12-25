@@ -137,22 +137,22 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
       items: {
         'zh-Hant': [
           '長條一定從 0 開始 切掉下面會把差距放大 這個元件固定從 0',
-          '名稱很長或超過八類 直的長條會擠在一起 改用表格',
+          '名稱很長或超過八類 直的長條會擠在一起 加上 `horizontal`',
           '人數很少的組別不要單獨下結論',
         ],
         en: [
           'Bars start at 0, or the difference looks bigger than it is; this chart always does',
-          'Long names or more than eight things crowd upright bars: use a table',
+          'Long names or more than eight things crowd upright bars: add `horizontal`',
           'Do not draw conclusions from a group with very few in it',
         ],
         ja: [
           '棒は 0 から　途中で切ると差が大きく見える　この部品は常に 0 から',
-          '名前が長い　または 8 個を超えると縦棒は詰まる　表にする',
+          '名前が長い　または 8 個を超えると縦棒は詰まる　`horizontal` を付ける',
           '件数の少ないグループだけで結論を出さない',
         ],
         ko: [
           '막대는 0부터 시작합니다. 아래를 자르면 차이가 커 보입니다. 이 컴포넌트는 항상 0부터입니다',
-          '이름이 길거나 여덟 개가 넘으면 세로 막대는 빽빽해집니다. 표를 사용합니다',
+          '이름이 길거나 여덟 개가 넘으면 세로 막대는 빽빽해집니다. `horizontal`을 붙입니다',
           '건수가 아주 적은 그룹만 보고 결론을 내리지 않습니다',
         ],
       },
@@ -163,22 +163,22 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
       items: {
         'zh-Hant': [
           SLIDES['zh-Hant'],
-          '比例在日本常用一整條的 100% 長條（帯グラフ） 這個元件還沒有堆疊',
+          '比例在日本常用一整條的 100% 長條（帯グラフ） 把資料換算成百分比再用 `horizontal` 加 `stacked`',
           '日文和韓文資料裡的 `△` `▲` 可能代表減少 增減請寫 `+` `-`',
         ],
         en: [
           SLIDES.en,
-          'Japan often shows shares as one 100% bar (帯グラフ); this chart does not stack yet',
+          'Japan often shows shares as one 100% bar (帯グラフ): turn the data into percentages and use `horizontal` with `stacked`',
           'In Japanese and Korean documents `△` and `▲` can mean a decrease: write `+` and `-`',
         ],
         ja: [
           SLIDES.ja,
-          '構成比は帯グラフがよく使われる　この部品はまだ積み上げに対応していない',
+          '構成比は帯グラフがよく使われる　割合に直して `horizontal` と `stacked` を使う',
           '`▲` `△` はマイナスを表すことが多い　増減は `+` `-` で書くと海外の人にも伝わる',
         ],
         ko: [
           SLIDES.ko,
-          '일본에서는 비율을 100% 누적 막대(帯グラフ)로 자주 보여 줍니다. 이 컴포넌트는 아직 누적을 지원하지 않습니다',
+          '일본에서는 비율을 100% 누적 막대(帯グラフ)로 자주 보여 줍니다. 비율로 바꾼 뒤 `horizontal`과 `stacked`를 씁니다',
           '`△`, `▲`는 조직마다 뜻이 다릅니다. 증감은 `+`, `-`로 씁니다',
         ],
       },

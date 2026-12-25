@@ -53,13 +53,24 @@ export type Place = {
 type Props<Row, Series extends ChartSeries<Row>> = ChartProps<Row> & {
   series: Series[];
   rough?: 1 | 2 | 3;
+  /** The series of one place add up, those below 0 downwards. */
+  stacked?: boolean;
+  /** Places run down the side and values to the right. */
+  horizontal?: boolean;
   /** The lowest number on the side. Without one it starts at 0, or lower for negative values. */
   min?: number;
   swatch: (series: Series, index: number) => ReactNode;
   /** Drawn behind every place, such as the lines between them. */
   behind?: (place: Place) => ReactNode;
   /** Drawn inside one place along the bottom. */
-  mark: (value: number | null, series: Series, index: number, place: Place) => ReactNode;
+  mark: (
+    value: number | null,
+    series: Series,
+    index: number,
+    place: Place,
+    /** All of the values in the same place. */
+    values: (number | null)[],
+  ) => ReactNode;
   /** Hides names that would run into each other, for places that follow on in order. */
   thinLabels?: boolean;
 };
@@ -69,7 +80,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   data,
   x,
   series,
-  height = 240,
+  height: given,
   format,
   locale = 'en-US',
   rough,
@@ -78,6 +89,8 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   behind,
   mark,
   thinLabels,
+  stacked,
+  horizontal,
   className,
   style,
   ...props
@@ -86,10 +99,20 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   const [tabStop, setTabStop] = useState(0);
   const labels = useRef<HTMLDivElement>(null);
   const [every, setEvery] = useState(1);
+  // lying down, each row needs room for its bars; standing up, the drawing has one height
+  const height =
+    given ??
+    (horizontal ? data.length * Math.max(36, (stacked ? 1 : series.length) * 22 + 14) : 240);
   const number = new Intl.NumberFormat(locale, format);
   const write = (value: number | null) => (value === null ? '–' : number.format(value));
 
-  const all = data.flatMap((row) => series.flatMap(({ key }) => amount(row[key]) ?? []));
+  const all = data.flatMap((row) => {
+    const values = series.flatMap(({ key }) => amount(row[key]) ?? []);
+    if (!stacked) return values;
+    const total = (sign: number) =>
+      values.filter((value) => Math.sign(value) === sign).reduce((a, b) => a + b, 0);
+    return [total(1), total(-1)];
+  });
   const lowest = min ?? all.reduce((a, b) => Math.min(a, b), 0);
   const { steps, at } = scale(
     lowest,
@@ -98,6 +121,8 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   const bottom = steps[0];
   const place = { at, height };
   const floor = Math.max(0, bottom);
+  // the same place on the scale, from the top and from the left
+  const spot = (value: number) => vars({ '--y': `${at(value)}%`, '--x': `${100 - at(value)}%` });
 
   useLayoutEffect(() => {
     const row = labels.current;
@@ -121,7 +146,8 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   // the numbers open above the whole drawing, so they never cover what they are about
   const show = (index: number, anchor: Element) => setActive({ index, anchor });
   const move = (event: KeyboardEvent<HTMLElement>, index: number) => {
-    const to = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: last }[event.key];
+    const [next, back] = horizontal ? ['ArrowDown', 'ArrowUp'] : ['ArrowRight', 'ArrowLeft'];
+    const to = { [next]: index + 1, [back]: index - 1, Home: 0, End: last }[event.key];
     if (to === undefined) return;
     event.preventDefault();
     const bands = event.currentTarget.parentElement!.querySelectorAll<HTMLElement>(
@@ -135,6 +161,8 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
     <figure
       {...props}
       data-rough={rough}
+      data-stacked={stacked || undefined}
+      data-horizontal={horizontal || undefined}
       className={['sk-chart', className].filter(Boolean).join(' ')}
       style={{ ...vars({ '--sk-chart-height': `${height}px` }), ...style }}
     >
@@ -154,7 +182,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
       )}
       <div className="sk-chart__ticks" aria-hidden>
         {steps.map((step) => (
-          <span key={step} style={vars({ '--y': `${at(step)}%` })}>
+          <span key={step} style={spot(step)}>
             {write(step)}
           </span>
         ))}
@@ -168,7 +196,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
         {steps
           .filter((step) => step !== floor)
           .map((step) => (
-            <div key={step} className="sk-chart__grid" style={vars({ '--y': `${at(step)}%` })} />
+            <div key={step} className="sk-chart__grid" style={spot(step)} />
           ))}
         {behind?.(place)}
         {data.map((row, index) => {
@@ -192,12 +220,12 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
               onKeyDown={(event) => move(event, index)}
             >
               {series.map((s, i) => (
-                <Fragment key={s.key}>{mark(values[i], s, i, place)}</Fragment>
+                <Fragment key={s.key}>{mark(values[i], s, i, place, values)}</Fragment>
               ))}
             </div>
           );
         })}
-        <div className="sk-chart__axis" style={vars({ '--y': `${at(floor)}%` })} />
+        <div className="sk-chart__axis" style={spot(floor)} />
       </div>
       <div
         ref={labels}
