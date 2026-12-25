@@ -81,7 +81,7 @@ export const ShowsAndExpires: Story = {
     await expect(getComputedStyle(toast, '::after').backgroundColor).toBe(
       getComputedStyle(toast, '::before').backgroundColor,
     );
-    await expect(getComputedStyle(title).color).toBe('oklch(0.9851 0 0)');
+    await expect(getComputedStyle(title).color).toBe('oklch(0.9702 0 0)');
     await userEvent.unhover(toast);
     await waitFor(
       () => expect(screen.queryByText('便利貼放好了。', { selector: 'p' })).toBeNull(),

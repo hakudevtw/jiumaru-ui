@@ -36,11 +36,11 @@ import { CodeBlock } from './code-block';
 
 const LIGHT = {
   '--sk-ink': '#111111',
-  '--sk-on-ink': '#fafafa',
+  '--sk-on-ink': '#f5f5f5',
   '--sk-fill': '#e0e0e0',
   '--sk-highlight': '#ffd23f',
   '--sk-focus': '#6892ee',
-  '--sk-bg': '#fafafa',
+  '--sk-bg': '#f5f5f5',
   '--sk-bad': '#c62a29',
   '--sk-success': '#55a17b',
   '--sk-warning': '#c1870a',
