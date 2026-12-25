@@ -1,3 +1,4 @@
+import { CHART_GUIDES } from './chart-guides';
 import { CHARTS, COMPONENTS } from './components';
 import { EXAMPLES } from './examples';
 import { GUIDANCE } from './guidance';
@@ -20,5 +21,10 @@ export async function componentMarkdown(slug: string) {
   const table = props.length
     ? `\n| Part | Prop | Type | Default | Description |\n| --- | --- | --- | --- | --- |\n${props.join('\n')}\n`
     : '';
-  return `## ${name}\n\n${text.en}\n\nUse when: ${GUIDANCE[slug].use.en}\nKeep in mind: ${GUIDANCE[slug].avoid.en}\n\n${code}\n${table}`;
+  const guide = (CHART_GUIDES[slug] ?? [])
+    .map(
+      ({ title, items }) => `\n${title.en}:\n${items.en.map((item) => `- ${item}`).join('\n')}\n`,
+    )
+    .join('');
+  return `## ${name}\n\n${text.en}\n\nUse when: ${GUIDANCE[slug].use.en}\nKeep in mind: ${GUIDANCE[slug].avoid.en}\n${guide}\n${code}\n${table}`;
 }

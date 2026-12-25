@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { ButtonLink } from './button-link';
 import { Callout } from './callout';
 import { CodeBlock } from './code-block';
+import { CHART_GUIDES } from '../lib/chart-guides';
 import { CopyPage } from './copy-page';
 import { InlineCode } from './inline-code';
 import { Example } from './example';
@@ -35,8 +36,10 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
     .filter(([, names]) => names)
     .map(([pkg, names]) => `import { ${names} } from '@jiumaru-ui/${pkg}';`)
     .join('\n');
+  const guide = CHART_GUIDES[slug] ?? [];
   const toc = [
     ['when', t.whenUse],
+    ...guide.map(({ id, title }) => [id, title[lang]]),
     ['install', t.install],
     ...(rest.length ? [['examples', t.examples]] : []),
     ...rest.map((key) => [key, TITLES[key].title[lang]]),
@@ -94,6 +97,19 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
             <InlineCode text={GUIDANCE[slug].avoid[lang]} />
           </Callout>
         </div>
+
+        {guide.map(({ id, title, items }) => (
+          <section key={id}>
+            <Heading id={id}>{title[lang]}</Heading>
+            <ul>
+              {items[lang].map((item) => (
+                <li key={item}>
+                  <InlineCode text={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
         <Heading id="install">{t.install}</Heading>
         <p>{t.installNote}</p>
