@@ -34,7 +34,7 @@ export type ChartProps<Row> = Omit<ComponentProps<'figure'>, 'children' | 'aria-
   height?: number;
   /** How numbers are written, as in `Intl.NumberFormat`. */
   format?: Intl.NumberFormatOptions;
-  /** The language numbers are written in. */
+  /** The language numbers are written in. Default `en-US`, so a server and a browser agree. */
   locale?: Intl.LocalesArgument;
 };
 
@@ -71,7 +71,7 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
   series,
   height = 240,
   format,
-  locale,
+  locale = 'en-US',
   rough,
   min,
   swatch,
