@@ -1,5 +1,5 @@
 'use client';
-import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
+import { ArrowRightIcon, CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import {
   AlertDialog,
@@ -516,7 +516,10 @@ export function ThemePanel({
                         <p>{cssT}</p>
                         <CodeBlock code={css} label="css" copy={copy} copied={copied} />
                         <p>
-                          <Link href={`/${lang}/installation`}>{installT} →</Link>
+                          <Link href={`/${lang}/installation`}>
+                            {installT}
+                            <ArrowRightIcon className="external" />
+                          </Link>
                         </p>
                       </div>
                     </DialogContent>
@@ -575,6 +578,8 @@ export function ThemePanel({
                             setPalettes({ ...palettes, [mode]: { ...colors, [k]: e.target.value } })
                           }
                         />
+                        {/* its focus frame */}
+                        <i aria-hidden="true" />
                       </span>
                       <label htmlFor={k}>
                         {COLOR_USE[k as keyof typeof LIGHT][lang]}

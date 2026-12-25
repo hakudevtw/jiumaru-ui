@@ -17,6 +17,7 @@ import { PLAYGROUNDS } from '../../../../../lib/playgrounds';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
 import { componentMarkdown } from '../../../../../lib/markdown';
 import { Playground } from '../../../../../components/playground';
+import { Toc } from '../../../../../components/toc';
 import { PropsTable } from '../../../../../components/props-table';
 import { pageMetadata } from '../../../../../lib/seo';
 import { exampleSource, importedNames } from '../../../../../lib/source';
@@ -51,11 +52,11 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
   const imports = `import { ${importedNames(sources).join(', ')} } from '@jiumaru-ui/react';`;
   const toc = [
-    ['when', t.whenUse],
-    ['install', t.install],
-    ...(rest.length ? [['examples', t.examples]] : []),
-    ...rest.map((key) => [key, TITLES[key].title[lang]]),
-    ['props', t.api],
+    { id: 'when', label: t.whenUse },
+    { id: 'install', label: t.install },
+    ...(rest.length ? [{ id: 'examples', label: t.examples }] : []),
+    ...rest.map((key) => ({ id: key, label: TITLES[key].title[lang], sub: true })),
+    { id: 'props', label: t.api },
   ];
   const neighbour = (other: (typeof COMPONENTS)[number] | undefined, label: string) =>
     other ? (
@@ -142,14 +143,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
           {neighbour(COMPONENTS[index + 1], t.next)}
         </nav>
       </article>
-      <aside className="toc">
-        <p>{t.onThisPage}</p>
-        {toc.map(([id, label]) => (
-          <a key={id} href={`#${id}`} data-sub={rest.includes(id) || undefined}>
-            {label}
-          </a>
-        ))}
-      </aside>
+      <Toc lang={lang} items={toc} />
     </div>
   );
 }

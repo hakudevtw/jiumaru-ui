@@ -25,7 +25,14 @@ export async function Example({
         <Preview />
       </div>
       <details>
-        <summary>{t.showCode}</summary>
+        <summary>
+          <span className="sk-arrow" aria-hidden="true">
+            <i className="sk-arrow__body" />
+            <i className="sk-arrow__shade" />
+            <i className="sk-arrow__shade-up" />
+          </span>
+          {t.showCode}
+        </summary>
         <CodeBlock code={source} copy={t.copy} copied={t.copied} />
       </details>
     </div>
