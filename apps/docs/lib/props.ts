@@ -703,10 +703,10 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '아래쪽 이름에 쓸 항목',
   ),
   target: d(
-    '目標或平均的虛線 旁邊寫名稱和數字',
-    'A dashed line for a goal or an average, named beside it',
-    '目標や平均の破線　横に名前と数字',
-    '목표나 평균을 나타내는 점선, 옆에 이름과 숫자',
+    '目標或平均的線 旁邊寫名稱和數字',
+    'A line for a goal or an average, named beside it',
+    '目標や平均の線　横に名前と数字',
+    '목표나 평균을 나타내는 선, 옆에 이름과 숫자',
   ),
   series: d('要畫的資料', 'What to draw', '描くデータ', '그릴 데이터'),
   'aria-label': d(

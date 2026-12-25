@@ -552,6 +552,7 @@ emit(
       'chart-line-1': ['chart-line-1'],
       'chart-line-2': ['chart-line-2'],
       'chart-line-3': ['chart-line-3'],
+      'chart-target': ['chart-target-1'],
       ...Object.fromEntries(POINTS.map((name) => [`point-${name}`, [`chart-point-${name}`]])),
     }),
   ],

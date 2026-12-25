@@ -91,7 +91,7 @@
   position: absolute;
   inset: 0;
   background: var(--sk-series, var(--sk-mark));
-  mask: var(--sk-chart-target, var(--sk-chart-line-2)) 0 0 / auto 8px repeat-x;
+  mask: var(--sk-chart-target) 0 0 / auto 8px repeat-x;
 }
 /* names beside the chart, level with what they name */
 .sk-chart__ends {
