@@ -9,6 +9,7 @@ import {
   Trash2Icon,
   UserIcon,
 } from '@jiumaru-ui/icons';
+import { BarChart } from '@jiumaru-ui/chart';
 import * as ui from '@jiumaru-ui/react';
 import { useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
@@ -61,6 +62,12 @@ function PickDay(props: Partial<ui.CalendarProps>) {
   const [day, setDay] = useState<Date>();
   return <ui.Calendar {...props} mode="single" selected={day} onSelect={setDay} />;
 }
+const SEASONS: [name: string, tea: number, coffee: number][] = [
+  ['Spring', 86, 64],
+  ['Summer', 132, 48],
+  ['Autumn', 74, 91],
+  ['Winter', 58, 120],
+];
 const FRUITS = ['Apple', 'Banana', 'Grape', 'Mango', 'Pineapple'];
 const CITIES = ['Kaohsiung', 'Taichung', 'Tainan', 'Taipei'];
 const FAQ = ['When does it ship?', 'Can I return it?'];
@@ -150,6 +157,34 @@ const DEMOS: Record<string, Demo> = {
     controls: [pick('variant', 'primary', 'secondary', 'outline', 'destructive'), rough],
     render: (v, t) => <ui.Badge {...v}>{t('badge:New')}</ui.Badge>,
     code: (p, t) => `<Badge${p}>${t('badge:New')}</Badge>`,
+  },
+  'bar-chart': {
+    controls: [rough],
+    render: (v, t) => (
+      <BarChart
+        {...v}
+        aria-label={t('Cups sold each season')}
+        data={SEASONS.map(([season, tea, coffee]) => ({ season: t(season), tea, coffee }))}
+        x="season"
+        series={[
+          { key: 'tea', label: t('Tea') },
+          { key: 'coffee', label: t('Coffee') },
+        ]}
+      />
+    ),
+    code: (p, t) => `const data = [
+${SEASONS.map(([season, tea, coffee]) => `  { season: '${t(season)}', tea: ${tea}, coffee: ${coffee} },`).join('\n')}
+];
+
+<BarChart
+  aria-label="${t('Cups sold each season')}"
+  data={data}
+  x="season"
+  series={[
+    { key: 'tea', label: '${t('Tea')}' },
+    { key: 'coffee', label: '${t('Coffee')}' },
+  ]}${p && `\n ${p}`}
+/>`,
   },
   card: {
     controls: [rough],
@@ -1035,8 +1070,9 @@ function snippet({ code, controls }: Demo, values: Record<string, Value>, t: Say
   const from = (list: string[], pkg: string) =>
     list.length ? `import { ${list.join(', ')} } from '${pkg}';\n` : '';
   const isIcon = (name: string) => name.endsWith('Icon');
-  return `${from(names.filter(isIcon), '@jiumaru-ui/icons')}${from(
-    names.filter((name) => !isIcon(name)),
+  const isChart = (name: string) => name.endsWith('Chart');
+  return `${from(names.filter(isChart), '@jiumaru-ui/chart')}${from(names.filter(isIcon), '@jiumaru-ui/icons')}${from(
+    names.filter((name) => !isIcon(name) && !isChart(name)),
     '@jiumaru-ui/react',
   )}\n${usage}`;
 }

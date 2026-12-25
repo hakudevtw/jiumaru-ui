@@ -802,4 +802,32 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '휴대폰에서는 끌기 어려우니 위아래로 배치합니다',
     },
   },
+  'bar-chart': {
+    use: {
+      'zh-Hant': '比較八個以內的類別 每一類最多放四組',
+      en: 'Comparing up to eight things, with at most four bars for each',
+      ja: '8 個までの比較　1 か所に棒は 4 本まで',
+      ko: '여덟 개까지 비교할 때. 한 자리에 막대는 네 개까지',
+    },
+    avoid: {
+      'zh-Hant': '類別再多就改用 Table 看時間的變化用 Line Chart',
+      en: 'With more than that, use Table. For change over time, use Line Chart',
+      ja: 'それより多いなら Table　時間の変化は Line Chart',
+      ko: '그보다 많으면 Table, 시간에 따른 변화는 Line Chart를 사용합니다',
+    },
+  },
+  'line-chart': {
+    use: {
+      'zh-Hant': '一段時間裡的變化 最多五條線',
+      en: 'Change over time, with up to five lines',
+      ja: '時間による変化　線は 5 本まで',
+      ko: '시간에 따른 변화. 선은 다섯 개까지',
+    },
+    avoid: {
+      'zh-Hant': '沒有先後順序的類別用 Bar Chart 要看精確數字就附上 Table',
+      en: 'Use Bar Chart for things with no order. Add a Table when the exact numbers matter',
+      ja: '順番のないものは Bar Chart　正確な数字が要るなら Table も添える',
+      ko: '순서가 없는 항목은 Bar Chart를 사용합니다. 정확한 숫자가 필요하면 Table도 함께 둡니다',
+    },
+  },
 };

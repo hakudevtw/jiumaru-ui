@@ -371,4 +371,74 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '완전히 접기',
       },
     },
+    fills: {
+      title: {
+        'zh-Hant': '四種花紋',
+        en: 'Four fills',
+        ja: '4 種類の塗り',
+        ko: '네 가지 무늬',
+      },
+      note: {
+        'zh-Hant': '照順序是空白、實心、網點、格子 想自己選就填 `look`',
+        en: 'They come in this order: plain, solid, dots, grid. Pick your own with `look`',
+        ja: '順番に無地、黒、ドット、格子　自分で選ぶなら `look`',
+        ko: '순서대로 무지, 검정, 점, 격자입니다. 직접 고르려면 `look`을 씁니다',
+      },
+    },
+    'bar-colors': {
+      title: {
+        'zh-Hant': '改顏色',
+        en: 'Colours',
+        ja: '色を変える',
+        ko: '색 바꾸기',
+      },
+      note: {
+        'zh-Hant': '`color` 填任何 CSS 顏色 想全站統一就在 CSS 設 `--sk-chart-1` 到 `--sk-chart-5`',
+        en: '`color` takes any CSS colour. For a whole site, set `--sk-chart-1` to `--sk-chart-5` in your CSS',
+        ja: '`color` には CSS の色をそのまま書けます　サイト全体なら CSS で `--sk-chart-1`〜`--sk-chart-5` を設定',
+        ko: '`color`에는 어떤 CSS 색이든 쓸 수 있습니다. 사이트 전체라면 CSS에서 `--sk-chart-1`~`--sk-chart-5`를 설정합니다',
+      },
+    },
+    'line-colors': {
+      title: {
+        'zh-Hant': '改顏色',
+        en: 'Colours',
+        ja: '色を変える',
+        ko: '색 바꾸기',
+      },
+      note: {
+        'zh-Hant': '`color` 填任何 CSS 顏色 想全站統一就在 CSS 設 `--sk-chart-1` 到 `--sk-chart-5`',
+        en: '`color` takes any CSS colour. For a whole site, set `--sk-chart-1` to `--sk-chart-5` in your CSS',
+        ja: '`color` には CSS の色をそのまま書けます　サイト全体なら CSS で `--sk-chart-1`〜`--sk-chart-5` を設定',
+        ko: '`color`에는 어떤 CSS 색이든 쓸 수 있습니다. 사이트 전체라면 CSS에서 `--sk-chart-1`~`--sk-chart-5`를 설정합니다',
+      },
+    },
+    'one-line': {
+      title: {
+        'zh-Hant': '只有一條線',
+        en: 'One line',
+        ja: '線が 1 本',
+        ko: '선 하나',
+      },
+      note: {
+        'zh-Hant': '數字都很接近時 用 `min` 讓左邊不從 0 開始',
+        en: 'When the numbers are all close together, `min` starts the side above 0',
+        ja: '数字が近いときは `min` で 0 以外から始められます',
+        ko: '숫자가 서로 비슷하면 `min`으로 0이 아닌 값부터 시작합니다',
+      },
+    },
+    gap: {
+      title: {
+        'zh-Hant': '缺一天的資料',
+        en: 'A missing day',
+        ja: 'データが抜けた日',
+        ko: '빠진 날',
+      },
+      note: {
+        'zh-Hant': '沒有數字的地方填 `null` 線會斷開 不會當成 0',
+        en: 'Use `null` where there is no number: the line breaks instead of dropping to 0',
+        ja: '数字がないところは `null`　線は 0 に落ちず途切れます',
+        ko: '숫자가 없는 곳은 `null`로 둡니다. 0으로 떨어지지 않고 선이 끊깁니다',
+      },
+    },
   };

@@ -1,6 +1,6 @@
 import type { Lang } from './i18n';
 
-export const GROUPS = ['forms', 'display', 'navigation', 'overlays'] as const;
+export const GROUPS = ['forms', 'display', 'navigation', 'overlays', 'charts'] as const;
 export type Group = (typeof GROUPS)[number];
 
 type Component = {
@@ -638,6 +638,28 @@ export const COMPONENTS: Component[] = [
       en: 'Drag the line to resize both sides',
       ja: '間の線をドラッグして両側の大きさを変える',
       ko: '가운데 선을 끌어 양쪽 크기를 조절합니다',
+    },
+  },
+  {
+    slug: 'bar-chart',
+    name: 'Bar Chart',
+    group: 'charts',
+    text: {
+      'zh-Hant': '長條圖 比較幾樣東西誰多誰少',
+      en: 'Compares a few things by height',
+      ja: '棒グラフ　いくつかの量を高さで比べる',
+      ko: '막대그래프. 몇 가지의 크기를 높이로 비교합니다',
+    },
+  },
+  {
+    slug: 'line-chart',
+    name: 'Line Chart',
+    group: 'charts',
+    text: {
+      'zh-Hant': '折線圖 看一段時間裡的變化',
+      en: 'Shows how something changes over time',
+      ja: '折れ線グラフ　時間による変化を見る',
+      ko: '꺾은선그래프. 시간에 따른 변화를 보여 줍니다',
     },
   },
 ];

@@ -23,6 +23,8 @@ export const EXAMPLES: Record<string, string[]> = {
   command: ['basic', 'dialog'],
   sidebar: ['basic', 'hidden'],
   resizable: ['basic', 'vertical'],
+  'bar-chart': ['basic', 'fills', 'bar-colors'],
+  'line-chart': ['basic', 'one-line', 'gap', 'line-colors'],
   button: ['basic', 'variants', 'sizes', 'icon', 'loading'],
   field: ['basic', 'validation', 'horizontal', 'fieldset'],
   input: ['basic', 'button', 'invalid'],
@@ -60,4 +62,4 @@ export const EXAMPLES: Record<string, string[]> = {
 };
 
 /** Pages whose other examples come in every language too, not only the top one. */
-export const TRANSLATED = ['calendar', 'date-picker'];
+export const TRANSLATED = ['calendar', 'date-picker', 'bar-chart', 'line-chart'];
