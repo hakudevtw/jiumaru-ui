@@ -1786,6 +1786,9 @@ a.sk-btn {
     .sk-data-table
   ) {
   width: 100%;
+  /* counts the padding too, so a card's frame stays inside on a phone */
+  width: -webkit-fill-available;
+  width: stretch;
 }
 .example
   .preview-box
@@ -2242,8 +2245,15 @@ strong code {
 /* 16px apart so a hover spark does not touch the next button */
 .doc-head__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-block: 8px;
+}
+/* a phone has no hover, and the Japanese label needs the room */
+@media (max-width: 420px) {
+  .doc-head__actions {
+    gap: 8px;
+  }
 }
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */

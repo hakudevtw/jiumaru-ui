@@ -1,7 +1,6 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
 import { ButtonLink } from './button-link';
 import { Callout } from './callout';
 import { CodeBlock } from './code-block';
@@ -55,15 +54,16 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
     ) : (
       <span />
     );
-  const step = (other: Component | undefined, label: string, icon: ReactNode) =>
+  const step = (other: Component | undefined, label: string, back = false) =>
     other && (
       <ButtonLink
         href={`/${lang}/${section}/${other.slug}`}
         variant="outline"
         size="sm"
         label={`${label}: ${other.name}`}
+        sparkLeft={back}
       >
-        {icon}
+        {back ? <ArrowLeftIcon /> : <ArrowRightIcon />}
       </ButtonLink>
     );
   return (
@@ -78,8 +78,8 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
               hint={t.copyPageHint}
               done={t.copied}
             />
-            {step(list[index - 1], t.prev, <ArrowLeftIcon />)}
-            {step(list[index + 1], t.next, <ArrowRightIcon />)}
+            {step(list[index - 1], t.prev, true)}
+            {step(list[index + 1], t.next)}
           </div>
         </div>
         <p className="lead">{component.text[lang]}</p>
