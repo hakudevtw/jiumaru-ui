@@ -1,14 +1,17 @@
 {
   "name": "@jiumaru-ui/chart",
   "version": "0.1.0",
-  "description": "Hand-drawn bar and line charts for React",
+  "description": "Hand-drawn charts for React",
   "keywords": [
     "bar-chart",
     "chart",
+    "donut-chart",
     "doodle",
     "hand-drawn",
     "line-chart",
+    "pie-chart",
     "react",
+    "scatter-plot",
     "sketch"
   ],
   "license": "SEE LICENSE IN LICENSE",

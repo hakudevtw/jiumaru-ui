@@ -1,5 +1,6 @@
 'use client';
-import { Chart, seriesColor, vars, type ChartProps, type ChartSeries, type Place } from './chart';
+import { Chart, seriesColor, vars, type ChartProps, type ChartSeries } from './chart';
+import { Line } from './line';
 import { amount } from './scale';
 
 const LOOKS = ['solid', 'dashed', 'dotted'] as const;
@@ -25,28 +26,6 @@ export function LineChart<Row>({ data, series, names, ...props }: LineChartProps
   const shape = (index: number) =>
     SHAPES[(index + Math.floor(index / LOOKS.length)) % SHAPES.length];
 
-  const stretches = (line: LineSeries<Row>, index: number, { at, height }: Place) =>
-    data.slice(1).map((row, i) => {
-      const [from, to] = [amount(data[i][line.key]), amount(row[line.key])];
-      if (from === null || to === null) return null;
-      return (
-        <div
-          key={`${line.key}-${i}`}
-          className="sk-chart__line"
-          data-look={look(line, index)}
-          style={vars({
-            '--sk-series': seriesColor(line.color, index),
-            '--x': `${((i + 0.5) / data.length) * 100}%`,
-            '--y': `${at(from)}%`,
-            '--dx': 1 / data.length,
-            '--dy': `${((at(to) - at(from)) / 100) * height}px`,
-            // starts somewhere else in the drawing each time, or every stretch would look the same
-            '--from': `${-i * 53}px`,
-          })}
-        />
-      );
-    });
-
   return (
     <Chart
       {...props}
@@ -63,7 +42,20 @@ export function LineChart<Row>({ data, series, names, ...props }: LineChartProps
           <span className="sk-point" data-shape={shape(index)} />
         </span>
       )}
-      behind={(place) => series.map((line, index) => stretches(line, index, place))}
+      behind={({ at, height }) =>
+        series.map((line, index) => (
+          <Line
+            key={line.key}
+            spots={data.map((row, i) => {
+              const value = amount(row[line.key]);
+              return value === null ? null : { x: (i + 0.5) / data.length, y: at(value) };
+            })}
+            height={height}
+            look={look(line, index)}
+            color={seriesColor(line.color, index)}
+          />
+        ))
+      }
       mark={(value, line, index, { at }) =>
         value !== null && (
           <div
