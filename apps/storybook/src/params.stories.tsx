@@ -548,8 +548,11 @@ export const ToastOptions: Story = {
         const ink = 'oklch(0.1776 0 0)';
         const title = toast.querySelector('h2')!;
         await expect(getComputedStyle(title).color).toBe(rich ? ink : 'oklch(0.9851 0 0)');
+        // without a color of its own the frame disappears into the fill
         const frame = getComputedStyle(toast, '::after').backgroundColor;
-        await expect(frame === ink).toBe(!rich);
+        await expect(frame).not.toBe(ink);
+        const fill = getComputedStyle(toast, '::before').backgroundColor;
+        await expect(frame === fill).toBe(!rich);
       });
     }
   },
