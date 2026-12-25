@@ -70,7 +70,7 @@ _, _, w, h = map(float, re.search(r'viewBox="([^"]+)"', mascot)[1].split())
 bird = re.search(r'<g .*</g>', mascot, re.S)[0]
 # a white edge round every hair, so the letters behind do not run into them
 edge = HALO * 2 * w / BIRD * 10  # the drawing is scaled by 0.1
-bird = bird.replace('stroke="none"', f'stroke="#fafafa" stroke-width="{edge:.0f}" stroke-linejoin="round" paint-order="stroke"')
+bird = bird.replace('stroke="none"', f'stroke="#f5f5f5" stroke-width="{edge:.0f}" stroke-linejoin="round" paint-order="stroke"')
 # the middle picture has the beak open: the parts of components/mascot.tsx, as on the home page but wider
 source = (public.parent / 'components/mascot.tsx').read_text()
 beak, brows = (re.search(name + r" =\s*'([^']+)'", source)[1] for name in ('BEAK', 'BROWS'))
@@ -94,7 +94,7 @@ for lang, (face, tall, line, words) in WORDS.items():
         pair = word.split() if ' ' in word else tuple(word)
         (public / 'banner' / f'{name}.{lang}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" color="#111" fill="#111">'
-            f'<rect width="{W}" height="{H}" fill="#fafafa"/>'
+            f'<rect width="{W}" height="{H}" fill="#f5f5f5"/>'
             f'{letters(font, pair, tall, line)}'
-            f'<svg x="{(W - BIRD) / 2:g}" y="{TOP}" width="{BIRD}" height="{BIRD * h / w:.0f}" viewBox="0 0 {w:g} {h:g}"><path fill="#fafafa" stroke="#fafafa" stroke-width="140" stroke-linejoin="round" d="{BODY}"/>{opened if name == "cute" else bird}</svg></svg>\n'
+            f'<svg x="{(W - BIRD) / 2:g}" y="{TOP}" width="{BIRD}" height="{BIRD * h / w:.0f}" viewBox="0 0 {w:g} {h:g}"><path fill="#f5f5f5" stroke="#f5f5f5" stroke-width="140" stroke-linejoin="round" d="{BODY}"/>{opened if name == "cute" else bird}</svg></svg>\n'
         )
