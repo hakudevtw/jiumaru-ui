@@ -79,6 +79,7 @@
     "./sidebar.css": "./dist/sidebar.css",
     "./resizable.css": "./dist/resizable.css",
     "./chart.css": "./dist/chart.css",
+    "./back-to-top.css": "./dist/back-to-top.css",
     "./rough-1/*": "./dist/rough-1/*"
   },
   "publishConfig": {

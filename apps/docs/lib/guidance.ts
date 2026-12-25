@@ -830,4 +830,18 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '순서가 없는 항목은 Bar Chart를 사용합니다. 정확한 숫자가 필요하면 Table도 함께 둡니다',
     },
   },
+  'back-to-top': {
+    use: {
+      'zh-Hant': '要滑好幾個畫面的長頁面、長清單',
+      en: 'A page or list several screens long',
+      ja: '何画面も続く長いページや一覧',
+      ko: '여러 화면에 걸친 긴 페이지나 목록',
+    },
+    avoid: {
+      'zh-Hant': '一兩個畫面就看完的短頁面 會擋到內容',
+      en: 'A page of a screen or two, where it only covers things',
+      ja: '1、2画面で終わる短いページでは内容に重なるだけ',
+      ko: '한두 화면이면 끝나는 짧은 페이지에서는 내용만 가립니다',
+    },
+  },
 };

@@ -259,3 +259,4 @@ export {
   type SidebarTriggerProps,
 } from './sidebar';
 export { ResizableHandle, ResizablePanel, ResizablePanelGroup } from './resizable';
+export { BackToTop, type BackToTopProps } from './back-to-top';
