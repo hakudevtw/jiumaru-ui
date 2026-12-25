@@ -1,4 +1,4 @@
-import { COMPONENTS } from './components';
+import { CHARTS, COMPONENTS } from './components';
 import { EXAMPLES } from './examples';
 import { GUIDANCE } from './guidance';
 import { PROP_TEXT, PROPS } from './props';
@@ -8,7 +8,7 @@ const cell = (text: string) => text.replaceAll('|', '\\|');
 
 /** One component's page as plain Markdown, for llms.txt and the copy button. In English. */
 export async function componentMarkdown(slug: string) {
-  const { name, text } = COMPONENTS.find((c) => c.slug === slug)!;
+  const { name, text } = [...COMPONENTS, ...CHARTS].find((c) => c.slug === slug)!;
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
   const code = sources.map((source) => `\`\`\`tsx\n${source}\`\`\``).join('\n\n');
   const props = (PROPS[slug] ?? []).map((p) => {

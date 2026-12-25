@@ -9,7 +9,7 @@ import { CodeBlock } from '../../../../../components/code-block';
 import { CopyPage } from '../../../../../components/copy-page';
 import { InlineCode } from '../../../../../components/inline-code';
 import { Example } from '../../../../../components/example';
-import { COMPONENTS } from '../../../../../lib/components';
+import { CHARTS, COMPONENTS } from '../../../../../lib/components';
 import { TITLES } from '../../../../../lib/example-titles';
 import { EXAMPLES, TRANSLATED } from '../../../../../lib/examples';
 import { GUIDANCE } from '../../../../../lib/guidance';
@@ -22,14 +22,14 @@ import { pageMetadata } from '../../../../../lib/seo';
 import { exampleSource, importedNames } from '../../../../../lib/source';
 import { Heading } from '../../../../../components/heading';
 
-export const generateStaticParams = () => COMPONENTS.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => [...COMPONENTS, ...CHARTS].map(({ slug }) => ({ slug }));
 export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
 }: PageProps<'/[lang]/components/[slug]'>): Promise<Metadata> {
   const { lang, slug } = await params;
-  const component = COMPONENTS.find((c) => c.slug === slug);
+  const component = [...COMPONENTS, ...CHARTS].find((c) => c.slug === slug);
   if (!isLang(lang) || !component) return {};
   return pageMetadata(
     lang,
@@ -43,8 +43,9 @@ export async function generateMetadata({
 
 export default async function Page({ params }: PageProps<'/[lang]/components/[slug]'>) {
   const { lang, slug } = await params;
-  const index = COMPONENTS.findIndex((c) => c.slug === slug);
-  const component = COMPONENTS[index];
+  const list = CHARTS.some((c) => c.slug === slug) ? CHARTS : COMPONENTS;
+  const index = list.findIndex((c) => c.slug === slug);
+  const component = list[index];
   if (!isLang(lang) || !component) notFound();
   const t = STRINGS[lang];
   const [main, ...rest] = EXAMPLES[slug];
@@ -93,8 +94,8 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
               hint={t.copyPageHint}
               done={t.copied}
             />
-            {step(COMPONENTS[index - 1], t.prev, <ArrowLeftIcon />)}
-            {step(COMPONENTS[index + 1], t.next, <ArrowRightIcon />)}
+            {step(list[index - 1], t.prev, <ArrowLeftIcon />)}
+            {step(list[index + 1], t.next, <ArrowRightIcon />)}
           </div>
         </div>
         <p className="lead">{component.text[lang]}</p>
@@ -142,8 +143,8 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         <PropsTable slug={slug} lang={lang} />
 
         <nav className="pager">
-          {neighbour(COMPONENTS[index - 1], t.prev)}
-          {neighbour(COMPONENTS[index + 1], t.next)}
+          {neighbour(list[index - 1], t.prev)}
+          {neighbour(list[index + 1], t.next)}
         </nav>
       </article>
       <aside className="toc">
