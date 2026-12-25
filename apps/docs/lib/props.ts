@@ -1,4 +1,13 @@
-import type { BarChartProps, LineChartProps } from '@jiumaru-ui/chart';
+import type {
+  AreaChartProps,
+  BarChartProps,
+  DonutChartProps,
+  LineChartProps,
+  PieChartProps,
+  RadialChartProps,
+  ScatterChartProps,
+  SparklineProps,
+} from '@jiumaru-ui/chart';
 import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
@@ -56,6 +65,12 @@ const sidebarTrigger = of<P<'SidebarTrigger'>>('SidebarTrigger');
 const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
 const barChart = of<BarChartProps<any>>('BarChart');
 const lineChart = of<LineChartProps<any>>('LineChart');
+const areaChart = of<AreaChartProps<any>>('AreaChart');
+const scatterChart = of<ScatterChartProps<any>>('ScatterChart');
+const pieChart = of<PieChartProps<any>>('PieChart');
+const donutChart = of<DonutChartProps<any>>('DonutChart');
+const radialChart = of<RadialChartProps>('RadialChart');
+const sparkline = of<SparklineProps>('Sparkline');
 const chartLocale = d(
   '數字用哪種語言寫',
   'Language the numbers are written in',
@@ -619,6 +634,28 @@ export const PROPS: Record<string, Prop[]> = {
     barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
     barChart('barWidth', 'number', '40'),
     barChart(
+      'values',
+      'boolean',
+      'false',
+      d(
+        '把數字寫在長條頂端 堆疊時寫總數',
+        'Writes each number at the end of its bar, or the total on a stack',
+        '棒の先に数字を書く　積み上げでは合計',
+        '막대 끝에 숫자를 씁니다. 누적이면 합계',
+      ),
+    ),
+    barChart(
+      'highlight',
+      'string',
+      undefined,
+      d(
+        '要強調的那一根的名稱 其他變灰',
+        'The name of the place to stress; the others turn grey',
+        '目立たせる棒の名前　ほかは灰色',
+        '강조할 막대의 이름. 나머지는 회색',
+      ),
+    ),
+    barChart(
       'stacked',
       'boolean',
       'false',
@@ -676,6 +713,362 @@ export const PROPS: Record<string, Prop[]> = {
         'Names above the chart, or beside the end of each line',
         '名前をグラフの上に置くか、線の端の横に置くか',
         '이름을 차트 위에 둘지, 선 끝 옆에 둘지',
+      ),
+    ),
+  ],
+  'area-chart': [
+    areaChart('data', 'Row[]'),
+    areaChart('x', 'keyof Row'),
+    areaChart(
+      'series',
+      '{ key, label, color?, look? }[]',
+      undefined,
+      d(
+        '每一組資料 兩組以上會疊起來 look 可以是 dots、plain、grid、solid',
+        'The sets of data, stacked when there are several. `look` is dots, plain, grid or solid',
+        'データの組　2 つ以上は積み上げ　look は dots、plain、grid、solid',
+        '데이터 묶음. 둘 이상이면 쌓습니다. look은 dots, plain, grid, solid',
+      ),
+    ),
+    areaChart('aria-label', 'string'),
+    areaChart('target', '{ value, label, color? }'),
+    areaChart('height', 'number', '240'),
+    areaChart('format', 'Intl.NumberFormatOptions'),
+    areaChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  'scatter-chart': [
+    scatterChart(
+      'data',
+      'Row[]',
+      undefined,
+      d('一列是一個點', 'One row is one point', '1 行が 1 つの点', '한 행이 점 하나'),
+    ),
+    scatterChart(
+      'x',
+      'keyof Row',
+      undefined,
+      d(
+        '左右位置用哪個欄位',
+        'Which value says how far across a point is',
+        '横の位置に使う項目',
+        '가로 위치에 쓸 항목',
+      ),
+    ),
+    scatterChart(
+      'y',
+      'keyof Row',
+      undefined,
+      d(
+        '上下位置用哪個欄位',
+        'Which value says how high a point is',
+        '縦の位置に使う項目',
+        '세로 위치에 쓸 항목',
+      ),
+    ),
+    scatterChart(
+      'xLabel',
+      'string',
+      undefined,
+      d(
+        '下面那排數字是什麼',
+        'What the numbers along the bottom are',
+        '下の数字が何か',
+        '아래쪽 숫자가 무엇인지',
+      ),
+    ),
+    scatterChart(
+      'yLabel',
+      'string',
+      undefined,
+      d(
+        '左邊那排數字是什麼',
+        'What the numbers at the side are',
+        '左の数字が何か',
+        '왼쪽 숫자가 무엇인지',
+      ),
+    ),
+    scatterChart('aria-label', 'string'),
+    scatterChart(
+      'group',
+      'keyof Row',
+      undefined,
+      d(
+        '照哪個欄位分組 最多三組',
+        'Which value sorts the points into groups, up to three',
+        'グループ分けに使う項目　3 つまで',
+        '그룹을 나눌 항목. 세 개까지',
+      ),
+    ),
+    scatterChart(
+      'name',
+      'keyof Row',
+      undefined,
+      d(
+        '點的名稱用哪個欄位 滑到時顯示',
+        'Which value names a point, shown when it is pointed at',
+        '点の名前に使う項目　ホバーで表示',
+        '점 이름에 쓸 항목. 가리키면 표시',
+      ),
+    ),
+    scatterChart('height', 'number', '280'),
+    scatterChart('format', 'Intl.NumberFormatOptions'),
+    scatterChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  'pie-chart': [
+    pieChart(
+      'data',
+      'Row[]',
+      undefined,
+      d(
+        '一列是一塊 從最上面順時針排',
+        'One row is one slice, clockwise from the top',
+        '1 行が 1 つ　上から時計回り',
+        '한 행이 한 조각. 위에서 시계 방향',
+      ),
+    ),
+    pieChart(
+      'name',
+      'keyof Row',
+      undefined,
+      d(
+        '每一塊的名稱用哪個欄位',
+        'Which value names each slice',
+        '名前に使う項目',
+        '이름에 쓸 항목',
+      ),
+    ),
+    pieChart(
+      'value',
+      'keyof Row',
+      undefined,
+      d(
+        '每一塊的大小用哪個欄位',
+        'Which value is the size of each slice',
+        '大きさに使う項目',
+        '크기에 쓸 항목',
+      ),
+    ),
+    pieChart('aria-label', 'string'),
+    pieChart(
+      'show',
+      "'percent' | 'value'",
+      "'percent'",
+      d(
+        '名稱後面寫百分比還是原本的數字',
+        'What follows each name: its share or its number',
+        '名前の後に割合と数字のどちらを書くか',
+        '이름 뒤에 비율과 숫자 중 무엇을 쓸지',
+      ),
+    ),
+    pieChart(
+      'looks',
+      "('solid' | 'dots' | 'plain' | 'inverse' | 'grid')[]",
+      undefined,
+      d(
+        '照順序選花紋',
+        'The filling of each slice, in order',
+        '順番に塗りを選ぶ',
+        '순서대로 무늬를 고릅니다',
+      ),
+    ),
+    pieChart(
+      'colors',
+      'string[]',
+      undefined,
+      d('照順序填 CSS 顏色', 'CSS colours, in order', 'CSS の色を順番に', 'CSS 색을 순서대로'),
+    ),
+    pieChart(
+      'size',
+      'number',
+      '216',
+      d('圓的寬度 px', 'Width of the circle in px', '円の幅（px）', '원의 너비(px)'),
+    ),
+    pieChart('format', 'Intl.NumberFormatOptions'),
+    pieChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  'donut-chart': [
+    donutChart(
+      'data',
+      'Row[]',
+      undefined,
+      d(
+        '一列是一塊 從最上面順時針排',
+        'One row is one slice, clockwise from the top',
+        '1 行が 1 つ　上から時計回り',
+        '한 행이 한 조각. 위에서 시계 방향',
+      ),
+    ),
+    donutChart(
+      'name',
+      'keyof Row',
+      undefined,
+      d(
+        '每一塊的名稱用哪個欄位',
+        'Which value names each slice',
+        '名前に使う項目',
+        '이름에 쓸 항목',
+      ),
+    ),
+    donutChart(
+      'value',
+      'keyof Row',
+      undefined,
+      d(
+        '每一塊的大小用哪個欄位',
+        'Which value is the size of each slice',
+        '大きさに使う項目',
+        '크기에 쓸 항목',
+      ),
+    ),
+    donutChart('aria-label', 'string'),
+    donutChart(
+      'children',
+      'ReactNode',
+      undefined,
+      d(
+        '中間的字 例如總數',
+        'What is written in the hole, such as the total',
+        '真ん中の文字　合計など',
+        '가운데 글자. 합계 등',
+      ),
+    ),
+    donutChart(
+      'show',
+      "'percent' | 'value'",
+      "'percent'",
+      d(
+        '名稱後面寫百分比還是原本的數字',
+        'What follows each name: its share or its number',
+        '名前の後に割合と数字のどちらを書くか',
+        '이름 뒤에 비율과 숫자 중 무엇을 쓸지',
+      ),
+    ),
+    donutChart(
+      'looks',
+      "('solid' | 'dots' | 'plain' | 'inverse' | 'grid')[]",
+      undefined,
+      d(
+        '照順序選花紋',
+        'The filling of each slice, in order',
+        '順番に塗りを選ぶ',
+        '순서대로 무늬를 고릅니다',
+      ),
+    ),
+    donutChart(
+      'colors',
+      'string[]',
+      undefined,
+      d('照順序填 CSS 顏色', 'CSS colours, in order', 'CSS の色を順番に', 'CSS 색을 순서대로'),
+    ),
+    donutChart(
+      'size',
+      'number',
+      '216',
+      d('圓的寬度 px', 'Width of the circle in px', '円の幅（px）', '원의 너비(px)'),
+    ),
+    donutChart('format', 'Intl.NumberFormatOptions'),
+    donutChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  'radial-chart': [
+    radialChart(
+      'value',
+      'number',
+      undefined,
+      d('現在到多少', 'How far along it is', '今の数', '지금 값'),
+    ),
+    radialChart(
+      'max',
+      'number',
+      '100',
+      d('全部完成是多少', 'The value when it is done', '終わったときの数', '모두 끝났을 때의 값'),
+    ),
+    radialChart(
+      'label',
+      'string',
+      undefined,
+      d(
+        '寫在圓環下面的名稱',
+        'What it is about, written under the ring',
+        '輪の下に書く名前',
+        '고리 아래에 쓰는 이름',
+      ),
+    ),
+    radialChart(
+      'children',
+      'ReactNode',
+      undefined,
+      d(
+        '中間的字 不填就是百分比',
+        'What is written in the ring; the percentage without it',
+        '真ん中の文字　書かなければ割合',
+        '가운데 글자. 없으면 비율',
+      ),
+    ),
+    radialChart(
+      'look',
+      "'solid' | 'dots' | 'inverse' | 'grid'",
+      "'solid'",
+      d('花紋', 'The filling', '塗り', '무늬'),
+    ),
+    radialChart(
+      'color',
+      'string',
+      undefined,
+      d(
+        '任何 CSS 顏色 不填就是黑色',
+        'Any CSS colour; the ink without one',
+        'CSS の色　書かなければ黒',
+        'CSS 색. 없으면 검정',
+      ),
+    ),
+    radialChart(
+      'size',
+      'number',
+      '136',
+      d('圓環的寬度 px', 'Width of the ring in px', '輪の幅（px）', '고리의 너비(px)'),
+    ),
+    radialChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  sparkline: [
+    sparkline(
+      'data',
+      '(number | null)[]',
+      undefined,
+      d(
+        '照順序的數字 缺的寫 null',
+        'The numbers in order; null for a missing one',
+        '順番に並べた数字　欠けた値は null',
+        '순서대로 놓은 숫자. 없는 값은 null',
+      ),
+    ),
+    sparkline(
+      'aria-label',
+      'string',
+      undefined,
+      d(
+        '這條線在講什麼 例如越來越多',
+        'What the line shows, such as "going up"',
+        '何を示す線か　「増えている」など',
+        '무엇을 보여 주는 선인지. 「늘고 있음」 등',
+      ),
+    ),
+    sparkline('width', 'number', '120', d('寬度 px', 'Width in px', '幅（px）', '너비(px)')),
+    sparkline('height', 'number', '32', d('高度 px', 'Height in px', '高さ（px）', '높이(px)')),
+    sparkline(
+      'look',
+      "'solid' | 'dashed' | 'dotted'",
+      "'solid'",
+      d('線的樣子', 'How the line is drawn', '線の種類', '선 모양'),
+    ),
+    sparkline(
+      'color',
+      'string',
+      undefined,
+      d(
+        '任何 CSS 顏色 不填就是黑色',
+        'Any CSS colour; the ink without one',
+        'CSS の色　書かなければ黒',
+        'CSS 색. 없으면 검정',
       ),
     ),
   ],

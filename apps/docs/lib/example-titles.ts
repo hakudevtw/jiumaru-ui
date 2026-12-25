@@ -398,6 +398,140 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '`target`은 선을 긋고 옆에 이름과 숫자를 씁니다. 색은 `color`로 바꿉니다',
       },
     },
+    'bar-values': {
+      title: {
+        'zh-Hant': '頂端標數字',
+        en: 'Numbers on the bars',
+        ja: '棒の上に数字',
+        ko: '막대 위에 숫자',
+      },
+      note: {
+        'zh-Hant': '`values` 把數字寫在每根的頂端 堆疊的只寫總數',
+        en: '`values` writes each number at the end of its bar, and only the total on a stack',
+        ja: '`values` で棒の先に数字を書く　積み上げは合計だけ',
+        ko: '`values`는 막대 끝에 숫자를 씁니다. 누적 막대는 합계만 씁니다',
+      },
+    },
+    'bar-highlight': {
+      title: {
+        'zh-Hant': '只強調一根',
+        en: 'One bar stands out',
+        ja: '1 本だけ目立たせる',
+        ko: '하나만 강조',
+      },
+      note: {
+        'zh-Hant': '`highlight` 填要看的那一根的名稱 其他變灰',
+        en: 'Give `highlight` the name of the bar to look at, and the others turn grey',
+        ja: '`highlight` に見せたい棒の名前を書くと、ほかは灰色になる',
+        ko: '`highlight`에 강조할 막대의 이름을 쓰면 나머지는 회색이 됩니다',
+      },
+    },
+    'area-stacked': {
+      title: {
+        'zh-Hant': '兩組以上會疊起來',
+        en: 'Several are stacked',
+        ja: '2 つ以上は積み上げ',
+        ko: '둘 이상이면 쌓기',
+      },
+      note: {
+        'zh-Hant': '最上面那條線是總數 最重要的放第一個 它在最底下最好讀',
+        en: 'The top line is the total. Put the one that matters first: at the bottom it is easiest to read',
+        ja: 'いちばん上の線が合計　大事なものを最初に書くと、下に来て読みやすい',
+        ko: '맨 위 선이 합계입니다. 중요한 것을 처음에 쓰면 맨 아래에 놓여 읽기 쉽습니다',
+      },
+    },
+    'area-target': {
+      title: {
+        'zh-Hant': '改顏色和目標線',
+        en: 'A colour and a target',
+        ja: '色と目標線',
+        ko: '색과 목표선',
+      },
+      note: {
+        'zh-Hant': '`color` 和 `target` 的用法跟 Line Chart 一樣',
+        en: '`color` and `target` work as they do in Line Chart',
+        ja: '`color` と `target` は Line Chart と同じ',
+        ko: '`color`와 `target`은 Line Chart와 같습니다',
+      },
+    },
+    'sparkline-table': {
+      title: { 'zh-Hant': '放在表格裡', en: 'In a table', ja: '表の中に', ko: '표 안에 넣기' },
+      note: {
+        'zh-Hant': '每一條都用自己的高低 所以只看走勢 不要互相比高度',
+        en: 'Each line has a scale of its own: read its direction, do not compare heights',
+        ja: '線ごとに目盛りが違うので、向きだけを見て高さは比べない',
+        ko: '선마다 눈금이 다르므로 방향만 보고 높이는 비교하지 않습니다',
+      },
+    },
+    'scatter-groups': {
+      title: { 'zh-Hant': '分組', en: 'Groups', ja: 'グループ分け', ko: '그룹 나누기' },
+      note: {
+        'zh-Hant': '`group` 填分組的欄位 圓、方、三角會自動分配 最多三組',
+        en: '`group` names the value to sort by. Circles, squares and triangles are given out for you, up to three groups',
+        ja: '`group` に分ける項目を書くと、丸・四角・三角を自動で割り当てる　3 つまで',
+        ko: '`group`에 나눌 항목을 쓰면 원, 사각형, 삼각형이 자동으로 정해집니다. 세 그룹까지입니다',
+      },
+    },
+    'pie-values': {
+      title: {
+        'zh-Hant': '寫數字 不寫百分比',
+        en: 'Numbers instead of percentages',
+        ja: '割合ではなく数字',
+        ko: '비율 대신 숫자',
+      },
+      note: {
+        'zh-Hant': '`show="value"` 會寫原本的數字',
+        en: '`show="value"` writes the numbers as they are',
+        ja: '`show="value"` で元の数字を書く',
+        ko: '`show="value"`는 원래 숫자를 씁니다',
+      },
+    },
+    'pie-one': {
+      title: {
+        'zh-Hant': '只強調一塊',
+        en: 'One slice stands out',
+        ja: '1 つだけ目立たせる',
+        ko: '한 조각만 강조',
+      },
+      note: {
+        'zh-Hant': '用 `looks` 照順序選花紋 重要的那塊用實心',
+        en: '`looks` picks the filling of each slice in order. Give the one that matters the solid one',
+        ja: '`looks` で順番に塗りを選ぶ　大事なものだけ黒に',
+        ko: '`looks`로 순서대로 무늬를 고릅니다. 중요한 조각만 검정으로 둡니다',
+      },
+    },
+    'donut-colors': {
+      title: { 'zh-Hant': '改顏色', en: 'Colours', ja: '色を変える', ko: '색 바꾸기' },
+      note: {
+        'zh-Hant': '`colors` 照順序填 CSS 顏色',
+        en: '`colors` takes CSS colours in order',
+        ja: '`colors` に CSS の色を順番に書く',
+        ko: '`colors`에 CSS 색을 순서대로 씁니다',
+      },
+    },
+    'radial-text': {
+      title: {
+        'zh-Hant': '中間寫別的字',
+        en: 'Something else in the middle',
+        ja: '真ん中に別の文字',
+        ko: '가운데에 다른 글자',
+      },
+      note: {
+        'zh-Hant': '`max` 是全部完成時的數字 中間的字自己寫',
+        en: '`max` is the number when it is all done, and what is in the middle is yours to write',
+        ja: '`max` は全部終わったときの数　真ん中の文字は自由',
+        ko: '`max`는 모두 끝났을 때의 숫자이고 가운데 글자는 자유롭게 씁니다',
+      },
+    },
+    'radial-several': {
+      title: { 'zh-Hant': '並排', en: 'Side by side', ja: '並べる', ko: '나란히' },
+      note: {
+        'zh-Hant': '最多三四個 再多就用 Bar Chart',
+        en: 'Three or four at most; with more, use Bar Chart',
+        ja: '3〜4 個まで　それ以上は Bar Chart',
+        ko: '서너 개까지, 더 많으면 Bar Chart를 사용합니다',
+      },
+    },
     'line-target': {
       title: { 'zh-Hant': '目標線', en: 'A target line', ja: '目標線', ko: '목표선' },
       note: {
