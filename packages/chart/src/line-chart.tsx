@@ -32,6 +32,7 @@ export function LineChart<Row>({ data, series, names, ...props }: LineChartProps
       data={data}
       series={series}
       thinLabels
+      goalInside
       endMark={
         names === 'end'
           ? (_, index) => <span className="sk-point" data-shape={shape(index)} />

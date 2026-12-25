@@ -14,6 +14,9 @@ function wedge(from: number, to: number) {
   return `polygon(50% 50%,${corners.join(',')})`;
 }
 
+/** What is written in a slice, and how far out it is, in % of half the box. */
+export type SliceNumber = { text: string; out: number; bare: boolean };
+
 /** Part of a circle, from one share of the way round to another, clockwise from the top. Each has
  * its own piece of the rim, so it can be pulled out. */
 export function Slice({
@@ -23,13 +26,16 @@ export function Slice({
   color,
   active,
   onPoint,
+  number,
 }: {
   from: number;
   to: number;
-  look: SliceLook;
+  /** `rough` leaves it to the roughness of what it is in. */
+  look: SliceLook | 'rough';
   color?: string;
   active?: boolean;
   onPoint?: () => void;
+  number?: SliceNumber;
 }) {
   const whole = to - from > 0.9999;
   const clipPath = whole ? undefined : wedge(from, to);
@@ -65,6 +71,21 @@ export function Slice({
           ))}
       </span>
       <span className="sk-pie__rim" style={{ clipPath }} />
+      {number && (
+        <span
+          className="sk-pie__number"
+          data-look={look}
+          data-bare={number.bare || undefined}
+          // it is in the list of names too, for those who hear it
+          aria-hidden
+          style={{
+            left: `${50 + (number.out / 2) * Math.sin(middle)}%`,
+            top: `${50 - (number.out / 2) * Math.cos(middle)}%`,
+          }}
+        >
+          {number.text}
+        </span>
+      )}
     </span>
   );
 }

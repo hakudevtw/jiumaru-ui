@@ -149,6 +149,56 @@ export const Round: Story = {
   },
 };
 
+export const Inside: Story = {
+  render: () => (
+    <>
+      <PieChart
+        inside
+        aria-label="花費"
+        data={[...costs.slice(0, 5), { item: '一點點', cost: 20 }]}
+        name="item"
+        value="cost"
+      />
+      <DonutChart inside aria-label="只有一項" data={costs.slice(0, 1)} name="item" value="cost" />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const [pie, whole] = canvasElement.querySelectorAll('.sk-pie');
+    const written = [...pie.querySelectorAll('.sk-pie__number')].map((n) => n.textContent);
+    await expect(written).toEqual(['39%', '25%', '15%', '12%', '8%']);
+    // the one without room keeps its number in the list
+    await expect(pie.querySelectorAll('li > b:not([data-inside])')).toHaveLength(1);
+    await expect(whole.querySelector('.sk-pie__number')).toHaveTextContent('100%');
+  },
+};
+
+export const Rough: Story = {
+  render: () => (
+    <>
+      {([1, 2, 3] as const).map((rough) => (
+        <div key={rough}>
+          <AreaChart
+            rough={rough}
+            aria-label={`面積 ${rough}`}
+            data={months}
+            x="month"
+            series={series.slice(0, 1)}
+          />
+          <RadialChart rough={rough} value={72} label={`環形 ${rough}`} />
+        </div>
+      ))}
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const looks = [...canvasElement.querySelectorAll('.sk-chart__plot > .sk-chart__fill')];
+    await expect(looks.map((fill) => fill.getAttribute('data-look'))).toEqual([
+      'plain',
+      'inverse',
+      'grid',
+    ]);
+  },
+};
+
 export const Small: Story = {
   render: () => (
     <p>
