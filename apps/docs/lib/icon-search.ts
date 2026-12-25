@@ -39,7 +39,15 @@ function distance(a: string, b: string) {
   return row[b.length];
 }
 
-/** For a search that found nothing: the icons with a word spelled almost like it, closest first. */
+const wordsOf = (slug: string) =>
+  `${slug.replaceAll('-', ' ')} ${(WORDS as Record<string, string>)[slug] ?? ''}`
+    .toLowerCase()
+    .split(' ');
+
+/**
+ * For a search that found nothing: the icons with a word spelled almost like it, closest first, then
+ * those that share the most words with the closest. Empty when nothing comes near.
+ */
 export function guessIcons<T>(all: T[], slugOf: (icon: T) => string, query: string) {
   const typed = query
     .normalize('NFKC')
@@ -47,8 +55,7 @@ export function guessIcons<T>(all: T[], slugOf: (icon: T) => string, query: stri
     .split(/[\s-]+/)
     .filter(Boolean);
   const wrong = (icon: T) => {
-    const slug = slugOf(icon);
-    const words = `${slug.replaceAll('-', ' ')} ${(WORDS as Record<string, string>)[slug] ?? ''}`;
+    const words = wordsOf(slugOf(icon));
     let least = Infinity;
     for (const one of typed) {
       // a letter says less than a character: `dog` is not a slip for `log`, 爱心 is one for 愛心
@@ -62,7 +69,7 @@ export function guessIcons<T>(all: T[], slugOf: (icon: T) => string, query: stri
         : one.length > 1
           ? 1
           : 0;
-      for (const word of words.toLowerCase().split(' '))
+      for (const word of words)
         if (Math.abs(word.length - one.length) <= allowed) {
           const off = distance(one, word);
           if (off <= allowed) least = Math.min(least, off);
@@ -70,9 +77,18 @@ export function guessIcons<T>(all: T[], slugOf: (icon: T) => string, query: stri
     }
     return least;
   };
-  return all
+  const near = all
     .map((icon) => ({ icon, off: wrong(icon) }))
     .filter(({ off }) => off < Infinity)
     .sort((a, b) => a.off - b.off)
     .map(({ icon }) => icon);
+  if (!near.length) return [];
+  const closest = new Set(wordsOf(slugOf(near[0])));
+  const related = all
+    .filter((icon) => !near.includes(icon))
+    .map((icon) => ({ icon, shared: wordsOf(slugOf(icon)).filter((w) => closest.has(w)).length }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared)
+    .map(({ icon }) => icon);
+  return [...near, ...related];
 }
