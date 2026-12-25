@@ -498,8 +498,44 @@ main {
 .toc a[data-sub] {
   padding-inline-start: 12px;
 }
+/* the row and the code are one box */
 .example details {
-  margin-top: 6px;
+  margin: 8px 0 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--sk-ink) 3%, transparent);
+}
+.example details[open] summary {
+  border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 10%, transparent);
+}
+.example summary::before {
+  inset: 4px;
+}
+.example summary:focus-visible {
+  outline-offset: -3px;
+}
+.example .source {
+  position: relative;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+/* only the copy button is left of the bar: the row above already says what this is */
+.example .source__bar {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 10px;
+  padding: 0;
+  border: 0;
+}
+.example .source__bar > span {
+  display: none;
+}
+.example .source pre {
+  padding-inline-end: 56px;
 }
 /* the whole row opens it, as in an Accordion */
 .example summary {

@@ -1,4 +1,3 @@
-import { Separator } from '@jiumaru-ui/react';
 import type { Lang, Strings } from '../lib/i18n';
 import { exampleSource } from '../lib/source';
 import { CodeBlock } from './code-block';
@@ -36,7 +35,6 @@ export async function Example({
         </summary>
         <CodeBlock code={source} copy={t.copy} copied={t.copied} />
       </details>
-      <Separator />
     </div>
   );
 }
