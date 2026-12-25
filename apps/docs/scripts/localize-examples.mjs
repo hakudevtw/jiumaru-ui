@@ -25,9 +25,9 @@ const others = {
   'line-chart': ['one-line', 'line-names', 'line-target', 'gap', 'line-colors'],
   'area-chart': ['area-stacked', 'area-target'],
   sparkline: ['sparkline-table'],
-  'scatter-chart': ['scatter-groups'],
-  'pie-chart': ['pie-values', 'pie-one'],
-  'donut-chart': ['donut-colors'],
+  'scatter-chart': ['scatter-groups', 'scatter-colors'],
+  'pie-chart': ['pie-inside', 'pie-values', 'pie-one'],
+  'donut-chart': ['donut-inside', 'donut-colors'],
   'radial-chart': ['radial-text', 'radial-several'],
 };
 for (const [slug, keys] of Object.entries(others)) names.push(...keys.map((key) => [slug, key]));
