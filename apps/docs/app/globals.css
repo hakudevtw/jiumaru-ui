@@ -2110,8 +2110,8 @@ strong code {
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
-  /* as the swing comes to its end: all of this goes with the times in magic.tsx */
-  --blow-at: 0.74s;
+  /* as the swing passes the middle: all of this goes with the times in magic.tsx */
+  --blow-at: 0.61s;
   /* less far on a narrow screen */
   --reach: clamp(0.42px, 0.0625vw, 0.8px);
   --magic-yellow: var(--sk-highlight-opacity);
@@ -2215,9 +2215,9 @@ strong code {
 /* blown out and falling: the outside goes sideways, the inside up and down */
 .magic__spark {
   position: absolute;
-  /* where the star of the wand is at the end of the swing */
-  top: 26px;
-  left: calc(50% + 37px);
+  /* where the star of the wand is halfway through the swing, so they fall evenly to both sides */
+  top: 16px;
+  left: 50%;
   line-height: 0;
   animation: magic-side 2.5s var(--blow-at) cubic-bezier(0.08, 0.75, 0.25, 1) both;
 }
