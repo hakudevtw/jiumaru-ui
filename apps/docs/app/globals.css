@@ -229,7 +229,7 @@ a:not([class*='sk-']):focus-visible::after {
   margin-inline-start: auto;
 }
 /* the site's reading face, not the components' monospaced one */
-.site-header .sk-nav__link {
+:is(.site-header, .site-header__guides) .sk-nav__link {
   font-family: inherit;
   font-size: 15px;
 }
