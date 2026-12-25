@@ -2387,3 +2387,39 @@ strong code {
     transform: translateY(-0.4em);
   }
 }
+
+/* the page that is not there: as small and as centred as the magic on the way in */
+.lost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(100dvh - 61px);
+  padding: 16px 16px 61px;
+}
+.sk-tooltip.lost__says[data-rough] {
+  --tw: 32px;
+  --th: 25px;
+  --corner: 20px;
+  --middle: calc(100% - 37px);
+  max-width: 100%;
+  padding: 20px 28px 22px;
+  font-size: clamp(16px, 4.6vw, 18px);
+}
+.lost__says h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.lost__says .sk-tooltip__arrow {
+  position: absolute;
+  left: calc(50% - var(--tw) / 2);
+}
+.lost__mascot {
+  width: 104px;
+  aspect-ratio: 1339 / 1734;
+  margin: 26px 0 28px;
+  background: var(--sk-ink);
+  mask: url('/mascot.svg') center / contain no-repeat;
+}
