@@ -409,6 +409,16 @@ main {
 .sidebar__body h2 {
   margin: 0 0 6px;
 }
+/* a kind of component, under the one name they share */
+.sidebar__body h3 {
+  margin: 18px 0 4px 10px;
+  color: color-mix(in srgb, var(--sk-ink) 62%, var(--sk-bg));
+  font-size: 13px;
+  font-weight: 400;
+}
+.sidebar__body h2 + h3 {
+  margin-top: 8px;
+}
 .sidebar__body div > span {
   display: block;
   padding: 6px 0 6px 10px;

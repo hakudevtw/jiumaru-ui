@@ -14,11 +14,13 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { GUIDE } from '../lib/guide';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { readStored, store } from '../lib/storage';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
+import { guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
@@ -51,7 +53,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     document.documentElement.classList.toggle('dark', on);
   };
   const sections = [
-    ['installation', t.start],
+    ['installation', GUIDE[lang].guides],
     ['components', t.components],
     ['icons', t.icons],
     ['theme', t.theme],
@@ -66,7 +68,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         {sections.map(([section, label]) => (
           <NavigationMenuItem key={section}>
             <NavigationMenuLink
-              active={path.startsWith(`/${lang}/${section}`)}
+              active={(section === 'installation'
+                ? guidePages(lang).map(([page]) => page)
+                : [section]
+              ).some((page) => path.startsWith(`/${lang}/${page}`))}
               render={<Link href={`/${lang}/${section}`} />}
             >
               {label}
