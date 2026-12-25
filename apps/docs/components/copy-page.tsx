@@ -11,8 +11,9 @@ export function CopyPage({ text, label, done }: { text: string; label: string; d
     <Button
       size="sm"
       onClick={async ({ currentTarget }) => {
-        const page = currentTarget.closest('article') ?? document.body;
-        if (!(await copyText(text, page))) return;
+        // only the name gets selected if it fails: the whole page looks as if the buttons came along
+        const name = currentTarget.closest('article')?.querySelector('h1') ?? currentTarget;
+        if (!(await copyText(text, name))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
