@@ -58,9 +58,15 @@
         text-align: center;
         white-space: pre-line;
       }
+      /* a short run cuts the drawing off; squeezing it in makes it scratchy */
       .edge.sk-sep {
         height: 8px;
         transform-origin: 0 50%;
+        --sk-line-size: max(100%, 176px) 8px;
+      }
+      .edge.sk-sep--dashed {
+        --sk-line-size: auto 8px;
+        --sk-line-repeat: repeat no-repeat;
       }
       .head {
         width: 16px;
@@ -130,17 +136,38 @@ flowchart TD
         return el;
       };
 
-      /** Drops the points a drawn line would only kink at. */
-      const straighten = (points) =>
-        points.filter((p, i) => {
-          const a = points[i - 1];
-          const b = points[i + 1];
-          if (!a || !b) return true;
-          const off =
-            Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) /
-            Math.hypot(b.x - a.x, b.y - a.y);
-          return off > 6;
-        });
+      /**
+       * Right angles from one box to another, for a chart that reads downwards. Mermaid places the
+       * boxes; its own slanted routes are not used.
+       */
+      const route = (a, b) => {
+        const mid = (s) => ({ x: s.x + s.w / 2, y: s.y + s.h / 2 });
+        const from = mid(a);
+        const to = mid(b);
+        // back up the chart: round the outside, clear of the lines going down
+        if (to.y < from.y) {
+          const right = from.x >= to.x;
+          const edge = (s) => (right ? s.x + s.w : s.x);
+          const lane = (right ? Math.max : Math.min)(edge(a), edge(b)) + (right ? 32 : -32);
+          return [
+            { x: edge(a), y: from.y },
+            { x: lane, y: from.y },
+            { x: lane, y: to.y },
+            { x: edge(b), y: to.y },
+          ];
+        }
+        // one above the other: straight down
+        const left = Math.max(a.x, b.x);
+        const right = Math.min(a.x + a.w, b.x + b.w);
+        if (right - left > 24) {
+          const inside = (x) => x > left + 12 && x < right - 12;
+          const x = inside(to.x) ? to.x : inside(from.x) ? from.x : (left + right) / 2;
+          return [{ x, y: a.y + a.h }, { x, y: b.y }];
+        }
+        // off to a side: out of the side, then down into the top
+        const side = to.x > from.x ? a.x + a.w : a.x;
+        return [{ x: side, y: from.y }, { x: to.x, y: from.y }, { x: to.x, y: b.y }];
+      };
 
       let drawn = 0;
       async function draw() {
@@ -174,42 +201,65 @@ flowchart TD
         Object.assign($('ours').style, { width: px(origin.width), height: px(origin.height) });
         $('ours').dataset.rough = $('rough').value;
 
-        for (const path of root.querySelectorAll('.edgePaths path')) {
-          // the points are in the drawing's own units; the matrix puts them on the page
+        // a chart reading sideways is routed with x and y swapped, then swapped back
+        const sideways = /^\s*(flowchart|graph)\s+(LR|RL)/.test(code);
+        const turn = ({ x, y, w, h }) => (sideways ? { x: y, y: x, w: h, h: w } : { x, y, w, h });
+        const nodes = [...root.querySelectorAll('g.node')].map((node) => ({
+          node,
+          // a shape with no drawing of its own yet, a diamond say, gets a box of its full size
+          ...box(node.querySelector('.label-container') ?? node),
+        }));
+        const nearest = (p) => {
+          const far = (s) =>
+            Math.hypot(
+              Math.max(s.x - p.x, 0, p.x - s.x - s.w),
+              Math.max(s.y - p.y, 0, p.y - s.y - s.h),
+            );
+          return nodes.reduce((best, s) => (far(s) < far(best) ? s : best));
+        };
+        const labels = [...root.querySelectorAll('g.edgeLabel')];
+
+        root.querySelectorAll('.edgePaths path').forEach((path, index) => {
+          // Mermaid's points say which two boxes are joined; they are in the drawing's own units
           const matrix = path.getScreenCTM();
-          const points = straighten(
-            JSON.parse(atob(path.dataset.points)).map(({ x, y }) => {
-              const p = new DOMPoint(x, y).matrixTransform(matrix);
-              return { x: p.x - origin.x, y: p.y - origin.y };
-            }),
+          const ends = JSON.parse(atob(path.dataset.points)).map(({ x, y }) => {
+            const p = new DOMPoint(x, y).matrixTransform(matrix);
+            return { x: p.x - origin.x, y: p.y - origin.y };
+          });
+          const points = route(turn(nearest(ends[0])), turn(nearest(ends.at(-1)))).map((p) =>
+            sideways ? { x: p.y, y: p.x } : p,
           );
           const dashed = /dashed|dotted/.test(path.getAttribute('class'));
           let angle = 0;
+          let longest = null;
           points.slice(1).forEach((to, i) => {
             const from = points[i];
             angle = Math.atan2(to.y - from.y, to.x - from.x);
+            const length = Math.hypot(to.x - from.x, to.y - from.y);
+            if (!longest || length > longest.length)
+              longest = { length, x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+            // a little past each end, so corners cross and lines reach into the boxes
             add(`edge sk-sep${dashed ? ' sk-sep--dashed' : ''}`, {
-              left: px(from.x),
-              top: px(from.y - 4),
-              width: px(Math.hypot(to.x - from.x, to.y - from.y)),
+              left: px(from.x - Math.cos(angle) * 3),
+              top: px(from.y - 4 - Math.sin(angle) * 3),
+              width: px(length + 6),
               transform: `rotate(${angle}rad)`,
             });
           });
-          if (!path.getAttribute('marker-end')) continue;
+          const words = labels[index]?.textContent.trim();
+          if (words) add('edge-label', { left: px(longest.x), top: px(longest.y) }).textContent = words;
+          if (!path.getAttribute('marker-end')) return;
           const end = points.at(-1);
           const head = add('head sk-arrow', {
-            left: px(end.x - 8 - Math.cos(angle) * 5),
-            top: px(end.y - 7 - Math.sin(angle) * 5),
+            left: px(end.x - 8 - Math.cos(angle) * 7),
+            top: px(end.y - 7 - Math.sin(angle) * 7),
             // the drawing points down
             transform: `rotate(${angle - Math.PI / 2}rad)`,
           });
           head.innerHTML = '<i class="sk-arrow__body"></i><i class="sk-arrow__shade"></i>';
-        }
+        });
 
-        for (const node of root.querySelectorAll('g.node')) {
-          const shape = node.querySelector('.label-container') ?? node;
-          // a shape with no drawing of its own yet, a diamond say, gets a box of its full size
-          const { x, y, w, h } = box(shape);
+        for (const { node, x, y, w, h } of nodes) {
           const card = add('node sk-card', {
             left: px(x),
             top: px(y),
@@ -220,13 +270,6 @@ flowchart TD
           const words = node.querySelector('.nodeLabel')?.cloneNode(true);
           words?.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
           card.textContent = words?.textContent.trim() ?? '';
-        }
-
-        for (const label of root.querySelectorAll('g.edgeLabel')) {
-          const text = label.textContent.trim();
-          if (!text) continue;
-          const { x, y, w, h } = box(label);
-          add('edge-label', { left: px(x + w / 2), top: px(y + h / 2) }).textContent = text;
         }
       }
 
