@@ -10,7 +10,8 @@
  */
 .sk-flow {
   box-sizing: border-box;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   min-height: 48px;
   margin: 0;
   overflow-x: auto;
@@ -45,7 +46,8 @@
   display: block;
   padding: 6px 12px;
   font-size: 13px;
-  text-align: center;
+  /* not centred: a line coming down into the frame would run through it */
+  text-align: start;
 }
 /* a short run cuts the drawing off; squeezing it in makes it scratchy */
 .sk-flow__line.sk-sep {
