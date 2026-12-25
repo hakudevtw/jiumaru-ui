@@ -1159,6 +1159,18 @@ a.scroll-hint {
 .component-grid .sk-card {
   box-sizing: border-box;
   height: 100%;
+  isolation: isolate;
+}
+/* the same grey under the pointer as on the icons, inside the drawn frame */
+.component-grid .sk-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  transition: background-color 0.12s;
+}
+.component-grid a:hover .sk-card::before {
+  background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
 }
 @media (max-width: 1100px) {
   .doc {
