@@ -33,6 +33,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     <html lang={lang} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME }} />
+        {/* by hand, to send cookies: the site is behind Cloudflare Access until launch */}
+        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
         {/* the site's choice of faces; the library itself loads no font */}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={fontSheet(lang)} />
