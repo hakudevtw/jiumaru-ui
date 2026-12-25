@@ -17,9 +17,7 @@ type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
 /** Shown when there is no guessing what was meant. */
-const FAVOURITES = NAMES.filter((name) =>
-  ['heart', 'star', 'smile', 'pig', 'rabbit'].includes(slug(name)),
-);
+const FAVOURITES = NAMES.filter((name) => ['heart', 'pig', 'rabbit'].includes(slug(name)));
 
 /** Opens the icon named in `?icon=`, which is how the site search links to one; an unknown name is searched for. */
 function IconFromUrl({
@@ -52,7 +50,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   const [copied, setCopied] = useState('');
   const icons = WEIGHTS[weight];
   const shown = query.trim() ? findIcons(NAMES, slug, query) : NAMES;
-  const guesses = shown.length ? [] : guessIcons(NAMES, slug, query).slice(0, 5);
+  const guesses = shown.length ? [] : guessIcons(NAMES, slug, query);
 
   const [selected, setSelected] = useState<(typeof NAMES)[number] | null>(null);
 
@@ -130,7 +128,9 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           <div role="status">
             <MascotSays title={t.noIcon} text={guesses.length ? t.iconGuess : t.iconSuggest} />
           </div>
-          <ul className="icons">{(guesses.length ? guesses : FAVOURITES).map(tile)}</ul>
+          <ul className="icons">
+            {[...new Set([...guesses, ...FAVOURITES])].slice(0, 3).map(tile)}
+          </ul>
           <Button onClick={() => search('')}>{t.allIcons}</Button>
         </div>
       )}
