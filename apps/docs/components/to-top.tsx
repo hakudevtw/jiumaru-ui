@@ -1,4 +1,5 @@
 'use client';
+import '@jiumaru-ui/core/avatar.css';
 import { ArrowUpIcon } from '@jiumaru-ui/icons';
 import { Button } from '@jiumaru-ui/react';
 import { useEffect, useRef, useState } from 'react';
