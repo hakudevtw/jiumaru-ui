@@ -24,6 +24,42 @@ const zh = {
   autoNote:
     '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 其他圖種照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
   later: '之後才加進畫面的區塊 再呼叫一次 `drawMermaid()`',
+  choose: '該用哪一種圖',
+  want: '想讓人看懂什麼',
+  kind: '用哪一種',
+  status: '手繪版',
+  supported: '支援',
+  notYet: '還沒',
+  chooseRows: [
+    ['做事的步驟 中間有判斷', 'Flowchart'],
+    ['誰和誰依序傳什麼', 'Sequence'],
+    ['一樣東西有哪些狀態 怎麼切換', 'State'],
+    ['資料表之間的關係', 'Entity Relationship'],
+    ['程式的類別和繼承', 'Class'],
+    ['工作排在什麼時候 誰卡住誰', 'Gantt'],
+    ['事情按時間發生的順序', 'Timeline'],
+    ['從一個主題往外發想和分類', 'Mindmap'],
+  ],
+  chooseNotes: [
+    '三到五步又沒有分支 寫成編號清單就好',
+    '兩個以上的角色來回溝通 用 Sequence 不要硬畫成流程圖',
+    '重點是現在是什麼狀態用 State 重點是接下來做什麼用流程圖',
+  ],
+  write: '怎麼寫得清楚',
+  writeList: [
+    '方向固定一種 由上往下 `TD` 或由左往右 `LR`',
+    '判斷的每一條出口都寫字 例如 `-->|有|`',
+    '目前所有框長一樣 開始和結束用文字寫明',
+    '一張圖只畫一個層次 超過大約 15 個框就拆開',
+    '文字有括號等符號時用引號包起來 `A["付款 (信用卡)"]` 換行用 `<br>`',
+  ],
+  mistakes: '常見錯誤',
+  mistakeList: [
+    '小寫的 `end` 是分組的結尾 框裡要寫就改成 `End`',
+    '`A---oB` 和 `A---xB` 會被當成圓點和叉叉的線頭 `---` 後面留一個空格',
+    '同一個代號給兩次文字 只有後面那次算數',
+    '拿流程圖畫很複雜的程式（例如遞迴）通常看不懂 換別種圖或直接看程式',
+  ],
   examples: '範例',
   syntax: 'Mermaid 官方的流程圖語法',
   down: '由上往下',
@@ -54,6 +90,42 @@ const en: typeof zh = {
   autoNote:
     'Add one import and the `.mermaid` blocks on the page are drawn by hand. Other kinds of diagram keep Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
   later: 'For blocks added later, call `drawMermaid()` again',
+  choose: 'Which diagram to use',
+  want: 'To show',
+  kind: 'Use',
+  status: 'Drawn by hand',
+  supported: 'Yes',
+  notYet: 'Not yet',
+  chooseRows: [
+    ['Steps of a task, with decisions', 'Flowchart'],
+    ['Who sends what to whom, in order', 'Sequence'],
+    ['The states of one thing and what changes them', 'State'],
+    ['How database tables relate', 'Entity Relationship'],
+    ['Classes and inheritance in code', 'Class'],
+    ['When work happens and what blocks what', 'Gantt'],
+    ['Events in the order they happened', 'Timeline'],
+    ['Ideas branching from one topic', 'Mindmap'],
+  ],
+  chooseNotes: [
+    'Three to five steps with no branch: a numbered list is enough',
+    'Two or more parties going back and forth: use Sequence, not a flowchart',
+    'Use State when the point is what it is now, a flowchart when the point is what happens next',
+  ],
+  write: 'Writing a clear one',
+  writeList: [
+    'Keep one direction: top to bottom `TD` or left to right `LR`',
+    'Label every exit of a decision, such as `-->|Yes|`',
+    'Every node is a box for now, so write Start and End in words',
+    'Keep one level of detail, and split past about 15 nodes',
+    'Quote text with brackets or symbols: `A["Pay (card)"]`. Break lines with `<br>`',
+  ],
+  mistakes: 'Common mistakes',
+  mistakeList: [
+    'Lowercase `end` closes a subgraph. Write `End` inside a node',
+    '`A---oB` and `A---xB` become circle and cross line ends, so leave a space after `---`',
+    'When one ID gets two labels, only the last one counts',
+    'Flowcharts suit simple processes. For something like recursion, use another diagram or read the code',
+  ],
   examples: 'Examples',
   syntax: 'Mermaid’s official flowchart syntax',
   down: 'Top to bottom',
@@ -84,6 +156,42 @@ const ja: typeof zh = {
   autoNote:
     'import を一行足すと ページの `.mermaid` が手描きになります ほかの図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
   later: 'あとから追加した図には `drawMermaid()` をもう一度呼びます',
+  choose: 'どの図を使うか',
+  want: '伝えたいこと',
+  kind: '図の種類',
+  status: '手描き',
+  supported: '対応',
+  notYet: '未対応',
+  chooseRows: [
+    ['判断を含む作業の手順', 'Flowchart'],
+    ['誰が誰に何を順に送るか', 'Sequence'],
+    ['ひとつのものの状態と その切り替わり', 'State'],
+    ['データベースのテーブル同士の関係', 'Entity Relationship'],
+    ['プログラムのクラスと継承', 'Class'],
+    ['作業の時期と 何が何を待つか', 'Gantt'],
+    ['出来事の起きた順番', 'Timeline'],
+    ['ひとつのテーマから広げる発想と分類', 'Mindmap'],
+  ],
+  chooseNotes: [
+    '分岐のない三〜五手順なら番号付きリストで十分',
+    '二者以上がやり取りするなら フローチャートではなく Sequence',
+    '今どの状態かが大事なら State　次に何をするかが大事ならフローチャート',
+  ],
+  write: 'わかりやすく書くには',
+  writeList: [
+    '向きはひとつに決める　上から下の `TD` か左から右の `LR`',
+    '判断の出口にはすべてラベルを付ける　例 `-->|はい|`',
+    '今はすべて四角なので 開始と終了は文字で書く',
+    '一枚は同じ細かさにそろえ 15 個ほどを超えたら分ける',
+    'かっこや記号を含む文字は引用符で囲む `A["支払い (カード)"]`　改行は `<br>`',
+  ],
+  mistakes: 'よくある間違い',
+  mistakeList: [
+    '小文字の `end` はグループの終わり　ノード内では `End` にする',
+    '`A---oB` と `A---xB` は丸と×の線端になるので `---` の後に空白を入れる',
+    '同じ ID に二回文字を付けると 後のものだけが使われる',
+    'フローチャートは単純な流れ向き　再帰などは別の図かコードで',
+  ],
   examples: '例',
   syntax: 'Mermaid 公式のフローチャート構文',
   down: '上から下',
@@ -114,6 +222,42 @@ const ko: typeof zh = {
   autoNote:
     'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다 다른 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',
   later: '나중에 추가한 블록은 `drawMermaid()`를 다시 호출하세요',
+  choose: '어떤 그림을 쓸까',
+  want: '보여 주려는 것',
+  kind: '그림 종류',
+  status: '손그림',
+  supported: '지원',
+  notYet: '아직',
+  chooseRows: [
+    ['판단이 있는 작업 절차', 'Flowchart'],
+    ['누가 누구에게 무엇을 차례로 보내는지', 'Sequence'],
+    ['한 대상의 상태와 전환', 'State'],
+    ['데이터베이스 테이블 간의 관계', 'Entity Relationship'],
+    ['코드의 클래스와 상속', 'Class'],
+    ['작업 일정과 선후 관계', 'Gantt'],
+    ['사건이 일어난 순서', 'Timeline'],
+    ['한 주제에서 뻗는 아이디어와 분류', 'Mindmap'],
+  ],
+  chooseNotes: [
+    '갈림길 없는 3~5단계라면 번호 목록으로 충분합니다',
+    '둘 이상이 주고받는다면 순서도 말고 Sequence를 쓰세요',
+    '지금 어떤 상태인지가 중요하면 State, 다음에 할 일이 중요하면 순서도',
+  ],
+  write: '알아보기 쉽게 쓰기',
+  writeList: [
+    '방향은 하나로: 위에서 아래 `TD` 또는 왼쪽에서 오른쪽 `LR`',
+    '판단에서 나가는 선마다 글자를 붙입니다. 예: `-->|예|`',
+    '지금은 모두 네모이므로 시작과 끝은 글자로 씁니다',
+    '한 장은 같은 수준으로, 15개쯤 넘으면 나눕니다',
+    '괄호나 기호가 있는 글은 따옴표로: `A["결제 (카드)"]`. 줄바꿈은 `<br>`',
+  ],
+  mistakes: '흔한 실수',
+  mistakeList: [
+    '소문자 `end`는 그룹의 끝입니다. 노드 안에서는 `End`로 쓰세요',
+    '`A---oB`와 `A---xB`는 원과 X 모양 선끝이 되므로 `---` 뒤에 공백을 두세요',
+    '같은 ID에 글을 두 번 주면 마지막 것만 적용됩니다',
+    '순서도는 단순한 흐름에 알맞습니다. 재귀 같은 것은 다른 그림이나 코드를 보세요',
+  ],
   examples: '예시',
   syntax: 'Mermaid 공식 순서도 문법',
   down: '위에서 아래로',
@@ -185,3 +329,45 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C --> D[발행]`,
   },
 };
+
+export const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
+
+/** The page as plain Markdown, for llms.txt and the copy button. In English. */
+export function mermaidMarkdown() {
+  const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
+  const rows = en.chooseRows
+    .map(([want, kind], i) => `| ${want} | ${kind} | ${i ? en.notYet : en.supported} |`)
+    .join('\n');
+  return `## ${en.title}
+
+${en.intro}. The package is @jiumaru-ui/mermaid: \`<Mermaid code={...} aria-label="..." />\`, or
+\`import '@jiumaru-ui/mermaid/auto'\` to draw the \`.mermaid\` blocks already on a page.
+Official syntax: ${SYNTAX_URL}
+
+### ${en.choose}
+
+| ${en.want} | ${en.kind} | ${en.status} |
+| --- | --- | --- |
+${rows}
+
+${list(en.chooseNotes)}
+
+### ${en.write}
+
+${list(en.writeList)}
+
+### ${en.mistakes}
+
+${list(en.mistakeList)}
+
+### ${en.limits}
+
+${list(en.limitList)}
+
+### Example
+
+\`\`\`mermaid
+${DIAGRAMS.en.down}
+\`\`\`
+`;
+}

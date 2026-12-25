@@ -64,8 +64,8 @@ const route = (a: Box, b: Box): Point[] => {
   ];
 };
 
-const PAD = 16;
-const TITLE = 26;
+const PAD = 28;
+const TITLE = 24;
 // room round the drawing for the lines that go back up
 const MARGIN = 40;
 
@@ -76,7 +76,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
   graph.setGraph({
     rankdir: sideways ? (reversed ? 'RL' : 'LR') : reversed ? 'BT' : 'TB',
     nodesep: 40,
-    ranksep: 56,
+    // a frame reaches into the gap on both sides of it
+    ranksep: model.subgraphs.length ? 80 : 56,
     marginx: MARGIN,
     marginy: MARGIN,
   });

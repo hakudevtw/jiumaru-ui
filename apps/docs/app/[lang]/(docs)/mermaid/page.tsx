@@ -2,12 +2,13 @@ import { Mermaid } from '@jiumaru-ui/mermaid';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
+import { CopyPage } from '../../../../components/copy-page';
 import { Demo } from '../../../../components/example';
 import { Heading } from '../../../../components/heading';
 import { InlineCode } from '../../../../components/inline-code';
 import { Toc } from '../../../../components/toc';
 import { isLang, STRINGS } from '../../../../lib/i18n';
-import { DIAGRAMS, MERMAID_PAGE } from '../../../../lib/mermaid';
+import { DIAGRAMS, MERMAID_PAGE, mermaidMarkdown, SYNTAX_URL } from '../../../../lib/mermaid';
 import { pageMetadata } from '../../../../lib/seo';
 
 export async function generateMetadata({
@@ -17,8 +18,6 @@ export async function generateMetadata({
   if (!isLang(lang)) return {};
   return pageMetadata(lang, '/mermaid', MERMAID_PAGE[lang].title, MERMAID_PAGE[lang].intro);
 }
-
-const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
 
 const COMPONENT = `import { Mermaid } from '@jiumaru-ui/mermaid';
 
@@ -39,11 +38,16 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = MERMAID_PAGE[lang];
-  const { copy, copied } = STRINGS[lang];
+  const { copy, copied, copyPage, copyPageHint } = STRINGS[lang];
   return (
     <div className="doc">
       <article className="page">
-        <h1>{t.title}</h1>
+        <div className="doc-head">
+          <h1>{t.title}</h1>
+          <div className="doc-head__actions">
+            <CopyPage text={mermaidMarkdown()} label={copyPage} hint={copyPageHint} done={copied} />
+          </div>
+        </div>
         <p className="lead">{t.intro}</p>
         <Demo code={DIAGRAMS[lang].down} label="mermaid" lang={lang} t={STRINGS[lang]}>
           <Mermaid code={DIAGRAMS[lang].down} aria-label={t.down} />
@@ -55,12 +59,51 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
           </a>
         </p>
 
-        <Heading id="when">{t.when}</Heading>
+        <Heading id="choose">{t.choose}</Heading>
+        <div className="props" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th>{t.want}</th>
+                <th>{t.kind}</th>
+                <th>{t.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {t.chooseRows.map(([want, kind], i) => (
+                <tr key={kind}>
+                  <td>{want}</td>
+                  <td>{kind}</td>
+                  <td data-label={t.status}>{i ? t.notYet : t.supported}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <ul>
-          {t.whenList.map((item) => (
+          {t.chooseNotes.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
+
+        {(
+          [
+            ['when', t.when, t.whenList],
+            ['write', t.write, t.writeList],
+            ['mistakes', t.mistakes, t.mistakeList],
+          ] as const
+        ).map(([id, title, items]) => (
+          <section key={id}>
+            <Heading id={id}>{title}</Heading>
+            <ul>
+              {items.map((item) => (
+                <li key={item}>
+                  <InlineCode text={item} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
         <Heading id="limits">{t.limits}</Heading>
         <ul>
           {t.limitList.map((item) => (
@@ -93,7 +136,10 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
       <Toc
         lang={lang}
         items={[
+          { id: 'choose', label: t.choose },
           { id: 'when', label: t.when },
+          { id: 'write', label: t.write },
+          { id: 'mistakes', label: t.mistakes },
           { id: 'limits', label: t.limits },
           { id: 'install', label: t.install },
           { id: 'examples', label: t.examples },
