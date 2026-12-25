@@ -2,6 +2,7 @@ import { Mermaid } from '@jiumaru-ui/mermaid';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
+import { Demo } from '../../../../components/example';
 import { Heading } from '../../../../components/heading';
 import { InlineCode } from '../../../../components/inline-code';
 import { Toc } from '../../../../components/toc';
@@ -42,9 +43,9 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
       <article className="page">
         <h1>{t.title}</h1>
         <p className="lead">{t.intro}</p>
-        <div className="diagram-demo">
+        <Demo code={DIAGRAMS[lang].down} label="mermaid" lang={lang} t={STRINGS[lang]}>
           <Mermaid code={DIAGRAMS[lang].down} aria-label={t.down} />
-        </div>
+        </Demo>
 
         <Heading id="when">{t.when}</Heading>
         <ul>
@@ -76,17 +77,10 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         </p>
 
         <Heading id="examples">{t.examples}</Heading>
-        {(['down', 'across'] as const).map((key) => (
-          <section key={key}>
-            <h3>{t[key]}</h3>
-            {key === 'across' && (
-              <div className="diagram-demo">
-                <Mermaid code={DIAGRAMS[lang][key]} aria-label={t[key]} />
-              </div>
-            )}
-            <CodeBlock code={DIAGRAMS[lang][key]} label="mermaid" copy={copy} copied={copied} />
-          </section>
-        ))}
+        <h3>{t.across}</h3>
+        <Demo code={DIAGRAMS[lang].across} label="mermaid" lang={lang} t={STRINGS[lang]}>
+          <Mermaid code={DIAGRAMS[lang].across} aria-label={t.across} />
+        </Demo>
       </article>
       <Toc
         lang={lang}
