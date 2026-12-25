@@ -19,6 +19,7 @@ export default function Example() {
       x="day"
       series={[{ key: 'weight', label: 'Weight' }]}
       min={51}
+      locale="en-US"
       format={{ style: 'unit', unit: 'kilogram' }}
     />
   );
