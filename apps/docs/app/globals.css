@@ -2110,8 +2110,8 @@ strong code {
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
-  /* it holds its breath from 0.4s, then: all of this goes with the times in magic.tsx */
-  --blow-at: 1.5s;
+  /* as the swing comes to its end: all of this goes with the times in magic.tsx */
+  --blow-at: 0.74s;
   /* less far on a narrow screen */
   --reach: clamp(0.42px, 0.0625vw, 0.8px);
   --magic-yellow: var(--sk-highlight-opacity);
@@ -2169,7 +2169,6 @@ strong code {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* room for the wand to be knocked down */
   gap: 32px;
   padding: 16px;
 }
@@ -2182,12 +2181,11 @@ strong code {
   display: block;
   width: 100%;
   height: auto;
-  rotate: 14deg;
+  rotate: 40deg;
   transform-origin: 50% 90%;
   animation:
-    magic-pop 0.4s 0.1s backwards,
-    magic-tremble 1.1s 0.4s linear,
-    magic-blow 2.04s 0.4s;
+    magic-in 0.2s 0.1s ease-out backwards,
+    magic-swing 0.95s 0.35s backwards;
 }
 .magic__inside {
   fill: var(--sk-bg);
@@ -2201,93 +2199,25 @@ strong code {
 .magic--open :is(.magic__stick, .magic__words) {
   opacity: 0;
 }
-@keyframes magic-pop {
+/* one wave of the hand, from the left to the upper right */
+@keyframes magic-swing {
   from {
-    opacity: 0;
-    scale: 0.4;
-    animation-timing-function: ease-out;
+    translate: -44px 10px;
+    rotate: -62deg;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
   }
-  65% {
-    opacity: 1;
-    scale: 1.12;
+  52% {
+    translate: 3px -2px;
+    rotate: 47deg;
     animation-timing-function: ease-in-out;
-  }
-}
-@keyframes magic-tremble {
-  30% {
-    translate: 0.5px 0;
-  }
-  40% {
-    translate: -0.5px 0;
-  }
-  50% {
-    translate: 1px 0;
-  }
-  60% {
-    translate: -1px 0;
-  }
-  70% {
-    translate: 1.5px 0;
-  }
-  80% {
-    translate: -2px 0;
-  }
-  90% {
-    translate: 2.5px 0;
-  }
-}
-/* crouches lower and lower, is knocked down by the blow, and swings back */
-@keyframes magic-blow {
-  from {
-    animation-timing-function: ease-in-out;
-  }
-  54% {
-    transform: translateY(7px) rotate(-22deg) scale(1.08, 0.88);
-    animation-timing-function: ease-out;
-  }
-  59% {
-    transform: translateY(26px) rotate(-34deg) scale(1.12, 0.8);
-    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
-  }
-  73% {
-    transform: translateY(-10px) rotate(12deg) scale(0.97, 1.06);
-    animation-timing-function: ease-in-out;
-  }
-  86% {
-    transform: translateY(3px) rotate(-5deg);
-    animation-timing-function: ease-in-out;
-  }
-}
-/* sucked into the star */
-.magic__gather {
-  position: absolute;
-  top: 13px;
-  left: 50%;
-  font-size: 11px;
-  line-height: 0;
-  animation: magic-gather 0.45s calc(0.4s + var(--i) * 0.058s) ease-in both;
-}
-@keyframes magic-gather {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) translate(var(--side), var(--up));
-  }
-  40% {
-    opacity: 1;
-  }
-  95% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
   }
 }
 /* blown out and falling: the outside goes sideways, the inside up and down */
 .magic__spark {
   position: absolute;
-  top: 13px;
-  left: 50%;
+  /* where the star of the wand is at the end of the swing */
+  top: 26px;
+  left: calc(50% + 37px);
   line-height: 0;
   animation: magic-side 2.5s var(--blow-at) cubic-bezier(0.08, 0.75, 0.25, 1) both;
 }
