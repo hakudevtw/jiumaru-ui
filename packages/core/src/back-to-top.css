@@ -1,0 +1,72 @@
+/*
+ * Framework-free. Needs button.css, focus.css and spark.css. DOM:
+ *   button.sk-btn.sk-btn--outline.sk-to-top[data-shown] > svg
+ * In the corner of the window; data-inside puts it in the corner of the positioned box round it.
+ * How far from the corner: --sk-to-top-inset.
+ */
+.sk-btn.sk-to-top {
+  position: fixed;
+  /* under dialogs and toasts */
+  z-index: 30;
+  right: var(--sk-to-top-inset, 24px);
+  bottom: var(--sk-to-top-inset, 24px);
+  width: 49px;
+  height: 49px;
+  padding: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.sk-btn.sk-to-top[data-inside] {
+  position: absolute;
+  z-index: 1;
+}
+.sk-btn.sk-to-top[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+/* round, and its shadow reaches past the right and the bottom */
+.sk-btn.sk-to-top::after {
+  inset: -2px -6px -4px -2px;
+  mask: var(--sk-to-top-1) 0 0 / 100% 100% no-repeat;
+  mask-image:
+    var(--sk-to-top-1), var(--shadow, var(--sk-to-top-2)), var(--hatch, var(--sk-to-top-3));
+}
+.sk-btn.sk-to-top:active,
+[data-rough='1'] .sk-btn.sk-to-top,
+.sk-btn.sk-to-top[data-rough='1'] {
+  --shadow: none;
+  --hatch: none;
+}
+[data-rough='2'] .sk-btn.sk-to-top,
+.sk-btn.sk-to-top[data-rough='2'] {
+  --hatch: none;
+}
+/* the page passes underneath */
+.sk-btn.sk-to-top::before {
+  content: '';
+  inset: 1px;
+  border-radius: 50%;
+  background: var(--sk-bg);
+  mask: none;
+}
+.sk-to-top > .sk-btn__ring {
+  inset: -6px -9px -8px -6px;
+}
+.sk-to-top > .sk-spark {
+  top: -8px;
+  right: -9px;
+}
+@media (max-width: 720px) {
+  .sk-btn.sk-to-top {
+    right: var(--sk-to-top-inset, 16px);
+    bottom: var(--sk-to-top-inset, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-btn.sk-to-top {
+    transition: none;
+  }
+}

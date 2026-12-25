@@ -49,7 +49,7 @@ export type CalendarProps = Without<DayPickerProps, 'locale' | 'classNames' | 'c
   rough?: 1 | 2 | 3;
 };
 
-const Arrow = (props: ComponentProps<'button'>) => (
+const Arrow = (props: ComponentProps<'button'> & { 'data-spark'?: 'left' }) => (
   <Button {...props} type="button" variant="ghost" size="sm" />
 );
 const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity };
@@ -210,7 +210,7 @@ const components = {
       }
     />
   ),
-  PreviousMonthButton: Arrow,
+  PreviousMonthButton: (props: ComponentProps<'button'>) => <Arrow {...props} data-spark="left" />,
   NextMonthButton: Arrow,
   Chevron: ({ orientation }: { orientation?: string }) => {
     const Icon = orientation === 'left' ? ChevronLeftIcon : ChevronRightIcon;

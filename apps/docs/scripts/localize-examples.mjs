@@ -15,7 +15,7 @@ for (const [slug, name] of [...names, ['carousel', 'banner']]) {
   // pages with an adjustable preview look the words up as they render
   if (playgrounds.includes(`'${slug}'`)) continue;
   const source = readFileSync(`${root}examples/${slug}/${name}.tsx`, 'utf8');
-  const file = ts.createSourceFile(name, source, ts.ScriptTarget.Latest, true);
+  const file = ts.createSourceFile(`${name}.tsx`, source, ts.ScriptTarget.Latest, true);
   const found = [];
   const visit = (node) => {
     if (ts.isImportDeclaration(node)) return;

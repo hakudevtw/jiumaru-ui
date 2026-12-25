@@ -56,8 +56,8 @@ const FALLBACKS = [
   [/^--sk-(dialog|toast|collapsible)-1[23]/, '--sk-$1-11'],
   [/^--sk-(arrow(-up)?)-[23]/, '--sk-$1'],
 ];
-// these two have no rough 1 counterpart
-const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23])/;
+// these have no rough 1 counterpart
+const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23]|to-top-[23])/;
 const plain = (declaration) => {
   const name = declaration.slice(0, declaration.indexOf(':'));
   if (NOTHING.test(name)) return `${name}:linear-gradient(#0000 0 0);`;
@@ -224,6 +224,17 @@ emit(
     mask1: 'avatar-1-mask',
     mask3: 'avatar-1-rough-2-mask',
   }).map(([name, file]) => `--sk-avatar-${name}:${uri(toSvg(read(file)))};`),
+  [],
+);
+
+// the circle, the line of its shadow, and the strokes in the shadow
+emit(
+  'back-to-top',
+  art({
+    'to-top-1': ['back-to-top-1'],
+    'to-top-2': ['back-to-top-1-rough-1'],
+    'to-top-3': ['back-to-top-1-rough-2'],
+  }),
   [],
 );
 
