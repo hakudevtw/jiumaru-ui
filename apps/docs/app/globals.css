@@ -2535,3 +2535,20 @@ strong code {
 .sk-combobox__empty {
   white-space: pre-line;
 }
+
+.credit-text {
+  white-space: pre-line;
+}
+
+/* what the credit line looks like on someone else's page */
+.credit-demo {
+  margin-bottom: 1rem;
+}
+
+.credit-demo__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}

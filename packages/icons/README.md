@@ -13,5 +13,6 @@ import { HeartIcon } from '@jiumaru-ui/icons';
 
 ## License
 
-Noncommercial use only, with this line shown on your site or in your README:
-"JIUMARU UI, drawings by jiumaru, code by maomaru". See `LICENSE`.
+Free, commercial use included, with this line shown on your site or app:
+"JIUMARU UI, drawings by jiumaru, code by maomaru". To use it without the line,
+see `LICENSE`.

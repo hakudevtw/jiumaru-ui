@@ -16,6 +16,7 @@ const PATHS = [
   '/theme',
   '/performance',
   '/changelog',
+  '/license',
 ];
 
 export const dynamic = 'force-static';
