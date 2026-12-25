@@ -106,6 +106,8 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         <div className="site-search search">
           <Input
             type="search"
+            // words typed before are no help here, and cover the icons
+            autoComplete="off"
             aria-label={t.searchLabel}
             placeholder={t.search}
             value={query}

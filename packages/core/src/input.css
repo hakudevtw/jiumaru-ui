@@ -69,6 +69,13 @@
   height: 30px;
   padding: 0;
 }
+/* Chrome paints a box it filled in blue, and lets no other colour win: cut that down to the letters,
+   and draw those in ink */
+:is(.sk-input__control, .sk-textarea__control):autofill {
+  -webkit-text-fill-color: var(--sk-ink);
+  background-clip: text;
+  caret-color: var(--sk-ink);
+}
 /* the browser's own × for emptying a search is blue and not drawn */
 .sk-input__control::-webkit-search-cancel-button {
   appearance: none;
