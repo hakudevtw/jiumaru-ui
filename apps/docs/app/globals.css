@@ -2398,28 +2398,72 @@ strong code {
   min-height: calc(100dvh - 61px);
   padding: 16px 16px 61px;
 }
+/* only its upper half, behind a line as on the home page */
+.lost__stage {
+  position: relative;
+  margin-bottom: 32px;
+}
+.lost__mascot {
+  display: block;
+  width: 220px;
+  height: 172px;
+  background: var(--sk-ink);
+  mask: url('/mascot.svg') center top / 100% auto no-repeat;
+}
+.lost__edge {
+  width: 260px;
+  margin: 0 -20px;
+}
 .sk-tooltip.lost__says[data-rough] {
   --tw: 32px;
   --th: 25px;
   --corner: 20px;
   --middle: calc(100% - 37px);
-  max-width: 100%;
-  padding: 20px 28px 22px;
-  font-size: clamp(16px, 4.6vw, 18px);
+  position: absolute;
+  top: 24px;
+  right: calc(100% + 14px);
+  width: max-content;
+  max-width: 250px;
+  padding: 20px 26px 22px;
+  font-size: 15px;
+  text-wrap: balance;
 }
-.lost__says h1 {
+.lost__says :is(h1, p) {
   margin: 0;
   font: inherit;
   letter-spacing: inherit;
 }
-.lost__says .sk-tooltip__arrow {
+.lost__says h1 {
+  font-size: 18px;
+}
+.lost__tail {
   position: absolute;
+}
+.lost__says .lost__tail[data-side='left'] {
+  top: calc(50% - var(--tw) / 2);
+  left: calc(100% - 9px);
+}
+.lost__says .lost__tail[data-side='top'] {
+  display: none;
+  top: calc(100% - 9px);
   left: calc(50% - var(--tw) / 2);
 }
-.lost__mascot {
-  width: 104px;
-  aspect-ratio: 1339 / 1734;
-  margin: 26px 0 28px;
-  background: var(--sk-ink);
-  mask: url('/mascot.svg') center / contain no-repeat;
+@media (max-width: 759px) {
+  .lost__stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sk-tooltip.lost__says[data-rough] {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin-bottom: 28px;
+  }
+  .lost__says .lost__tail[data-side='left'] {
+    display: none;
+  }
+  .lost__says .lost__tail[data-side='top'] {
+    display: block;
+  }
 }
