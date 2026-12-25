@@ -222,6 +222,45 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
     ${queue}: 2: ${guest}
     ${choose}: 4: ${guest}, ${staff}
     ${pay}: 5: ${guest}`,
+    Pie: `pie title ${shop}
+  "${tea}" : 45
+  "${cake}" : 30
+  "${menu}" : 25`,
+    'XY Chart': `xychart-beta
+  title "${shop}"
+  x-axis ["${tea}", "${cake}", "${menu}"]
+  bar [45, 30, 25]`,
+    Quadrant: `quadrantChart
+  x-axis "${todo}" --> "${done}"
+  y-axis "${early}" --> "${grew}"
+  quadrant-1 "${publish}"
+  quadrant-2 "${draft}"
+  "${tea}": [0.3, 0.7]
+  "${cake}": [0.75, 0.35]`,
+    Treemap: `treemap-beta
+"${menu}"
+  "${drinks}"
+    "${tea}": 40
+  "${sweets}"
+    "${cake}": 30`,
+    Packet: `packet-beta
+  0-15: "${order}"
+  16-31: "${paid}"
+  32-63: "${menu}"`,
+    // Mermaid takes only Latin letters and numbers here
+    Sankey: `sankey-beta
+Menu,Drinks,60
+Menu,Sweets,40
+Drinks,Tea,60`,
+    Radar: `radar-beta
+  axis a["${tea}"], b["${cake}"], c["${queue}"], d["${staff}"], e["${menu}"]
+  curve x{5, 3, 2, 4, 4}
+  curve y{3, 4, 4, 2, 3}
+  max 5`,
+    Venn: `venn-beta
+  set A["${drinks}"]
+  set B["${sweets}"]
+  union A,B["${menu}"]`,
     Kanban: `kanban
   todo[${todo}]
     a[${draft}]
