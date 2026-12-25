@@ -4,6 +4,7 @@
 .sk-toast-viewport {
   --sk-toast-gap: 10px;
   --sk-toast-peek: 14px;
+  --sk-toast-page: var(--sk-bg);
   /* 1 stacks downwards from the top edge, -1 upwards from the bottom */
   --sk-toast-dir: 1;
   position: fixed;
@@ -100,6 +101,30 @@
   background: var(--sk-bg);
   box-shadow: var(--sk-shadow);
 }
+/* Swapping the inks turns the buttons and the × inside out along with the words.
+   The frame takes the fill's colour, so its rough edge shows but no line does. */
+.sk-toast {
+  --sk-ink: var(--sk-toast-ink);
+  --sk-on-ink: var(--sk-toast-bg);
+  --sk-bg: var(--sk-toast-bg);
+}
+/* those stacked behind fade towards the page, or the pile reads as one black block */
+.sk-toast-viewport:not([data-expand]) > .sk-toast:not([data-expanded]) {
+  --sk-bg: color-mix(
+    in oklab,
+    var(--sk-toast-page) calc(min(var(--toast-index, 0), 3) * 22%),
+    var(--sk-toast-bg)
+  );
+}
+@media (forced-colors: none) {
+  .sk-card.sk-toast::after {
+    background: var(--sk-bg);
+  }
+}
+/* the plain red is too dark to see on black */
+.sk-toast[data-type='error'] .sk-toast__icon {
+  color: color-mix(in oklab, var(--sk-bad) 68%, var(--sk-toast-ink));
+}
 .sk-toast .sk-card__title {
   font-size: 16px;
 }
@@ -115,27 +140,6 @@
   left: 22px;
   width: 24px;
   height: 24px;
-}
-/* only the frame and icon take the colour: coloured text is too faint in light mode */
-.sk-toast--rich[data-type='success'] {
-  --sk-tone: var(--sk-success);
-}
-.sk-toast--rich[data-type='error'] {
-  --sk-tone: var(--sk-bad);
-}
-.sk-toast--rich[data-type='warning'] {
-  --sk-tone: var(--sk-warning);
-}
-.sk-toast--rich[data-type='info'] {
-  --sk-tone: var(--sk-info);
-}
-@media (forced-colors: none) {
-  .sk-card.sk-toast--rich::after {
-    background: var(--sk-tone, var(--sk-ink));
-  }
-}
-.sk-toast--rich .sk-toast__icon {
-  color: var(--sk-tone, inherit);
 }
 .sk-toast-viewport > .sk-card.sk-toast[data-starting-style],
 .sk-toast-viewport > .sk-card.sk-toast[data-ending-style] {

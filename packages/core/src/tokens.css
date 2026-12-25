@@ -5,9 +5,9 @@
 /* in a layer, so your own :root overrides win whatever order the files load in */
 @layer jiumaru-tokens {
   :root {
-    --sk-bg: oklch(100% 0 0);
+    --sk-bg: oklch(98.51% 0 0);
     --sk-ink: oklch(17.76% 0 0);
-    --sk-on-ink: oklch(100% 0 0);
+    --sk-on-ink: oklch(98.51% 0 0);
     --sk-fill: oklch(90.67% 0 0);
     --sk-focus: oklch(67.1% 0.1446 264.32);
     --sk-bad: oklch(54.02% 0.1922 26.81);
@@ -22,6 +22,9 @@
     --sk-info: oklch(66.05% 0.1136 249.56);
     /* small blue text, which needs more contrast than the lines on light */
     --sk-info-text: oklch(50% 0.15 252);
+    /* toasts are light words on a soft black; on dark a lifted grey, as plain white would glare */
+    --sk-toast-bg: color-mix(in oklab, var(--sk-ink) 86%, var(--sk-bg));
+    --sk-toast-ink: var(--sk-on-ink);
     --sk-overlay: oklch(0% 0 0 / 0.62);
     --sk-shadow: 0 6px 20px oklch(0% 0 0 / 0.12), 0 1px 4px oklch(0% 0 0 / 0.08);
     /* the black tape turns inside out on dark, or it disappears */
@@ -44,10 +47,10 @@
     --sk-field-gap: 24px;
   }
   .dark {
-    --sk-bg: oklch(18.22% 0 0);
+    --sk-bg: oklch(21.78% 0 0);
     --sk-ink: oklch(94.61% 0 0);
-    --sk-on-ink: oklch(18.22% 0 0);
-    --sk-fill: oklch(29.72% 0 0);
+    --sk-on-ink: oklch(21.78% 0 0);
+    --sk-fill: oklch(32.89% 0 0);
     --sk-focus: oklch(67.1% 0.1446 264.32);
     --sk-bad-text: oklch(64.05% 0.1682 23.5);
     --sk-highlight: oklch(76.31% 0.1565 84.43);
@@ -56,6 +59,8 @@
     --sk-warning: oklch(85.69% 0.1289 84.71);
     --sk-info: oklch(74.73% 0.0836 248.47);
     --sk-info-text: oklch(74.73% 0.1 250);
+    --sk-toast-bg: color-mix(in oklab, var(--sk-ink) 20%, var(--sk-bg));
+    --sk-toast-ink: var(--sk-ink);
     --sk-shadow: 0 6px 20px oklch(0% 0 0 / 0.5), 0 1px 4px oklch(0% 0 0 / 0.4);
     --sk-tape-black: oklch(100% 0 0);
     --sk-tape-black-dots: oklch(17.76% 0 0);

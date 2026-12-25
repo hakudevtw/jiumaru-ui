@@ -6,7 +6,7 @@ import { siteToast } from '../lib/copy';
 export function SiteToaster() {
   return (
     <ToastProvider toastManager={siteToast}>
-      <Toaster rich />
+      <Toaster />
     </ToastProvider>
   );
 }

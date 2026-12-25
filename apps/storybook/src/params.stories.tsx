@@ -540,31 +540,5 @@ export const ToastOptions: Story = {
         expect(all().filter((el) => !el.hasAttribute('data-limited')).length).toBe(5),
       );
     });
-    for (const rich of [false, true]) {
-      await live(<Success rich={rich} />, async () => {
-        const toast = await found('.sk-toast');
-        await expect(toast.classList.contains('sk-toast--rich')).toBe(rich);
-        // only the frame and the icon take a color, never the words
-        const ink = 'oklch(0.1776 0 0)';
-        const title = toast.querySelector('h2')!;
-        await expect(getComputedStyle(title).color).toBe(ink);
-        const frame = getComputedStyle(toast, '::after').backgroundColor;
-        await expect(frame === ink).toBe(!rich);
-      });
-    }
   },
 };
-
-function AddSuccess() {
-  const { add } = ui.useToast();
-  useEffect(() => void add({ id: 's', title: 'a', type: 'success' }), [add]);
-  return null;
-}
-function Success({ rich }: { rich: boolean }) {
-  return (
-    <ui.ToastProvider timeout={0}>
-      <AddSuccess />
-      <ui.Toaster rich={rich} />
-    </ui.ToastProvider>
-  );
-}
