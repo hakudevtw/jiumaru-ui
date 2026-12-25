@@ -1211,7 +1211,7 @@ a.scroll-hint {
   }
 }
 /* the header stays on one row: the menu takes over the search box, which would be cut off */
-@media (min-width: 761px) and (max-width: 1199px) {
+@media (min-width: 761px) and (max-width: 1279px) {
   /* the menu has both of these */
   .site-header__tools > :is(.site-search, .site-search + .sk-sep.sk-sep),
   .site-header__tools > :is(.site-header__github, .site-header__github + .sk-sep.sk-sep) {
@@ -1238,9 +1238,10 @@ a.scroll-hint {
     display: block;
   }
 }
-@media (min-width: 761px) and (max-width: 999px) {
-  .site-header {
-    column-gap: 8px;
+/* the longer languages have no room for the links either, and the menu has those too */
+@media (min-width: 761px) and (max-width: 899px) {
+  .site-header > nav {
+    display: none;
   }
 }
 /* wide type strings scroll inside the table's box */
