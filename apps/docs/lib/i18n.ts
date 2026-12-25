@@ -87,8 +87,8 @@ const zh = {
   ],
   iconCount: (n: number) => `${n} 個手繪風格 icon`,
   iconNote: [
-    '元件的圖都是我們手繪的',
-    'Icon 有一部分是我們親手畫，其他以 Lucide 為底，在 AI 協助下照我們的筆觸做成，每一個都看過',
+    '元件圖像皆為手繪',
+    '部分 Icon 為手繪，其餘以 Lucide 為基礎，經 AI 協助依手繪筆觸製作，並逐一檢視',
   ],
   iconText: '大小跟著 font-size，顏色跟著 color',
   search: '用英文名稱搜尋',
@@ -181,8 +181,8 @@ const en: Strings = {
   ],
   iconCount: (n) => `${n} hand-drawn style icons`,
   iconNote: [
-    'We drew all the component art by hand',
-    'We drew some of the icons by hand. The rest start from Lucide and were made with the help of AI to match our strokes, and we checked every one',
+    'All component artwork is drawn by hand',
+    'Some icons are drawn by hand. The rest are based on Lucide, made with AI assistance in the same hand-drawn style and reviewed one by one',
   ],
   iconText: 'Size follows font-size, colour follows color',
   search: 'Search by name',
@@ -280,8 +280,8 @@ const ja: Strings = {
   ],
   iconCount: (n) => `手描き風アイコン ${n} 個`,
   iconNote: [
-    'コンポーネントの絵はすべて私たちの手描きです',
-    'アイコンの一部は私たちの手描きで、残りは Lucide をもとに、AI の助けを借りて私たちの筆致に合わせて作り、ひとつずつ確認しています',
+    'コンポーネントの絵はすべて手描きです',
+    'アイコンは一部が手描き、その他は Lucide をもとに AI の支援を受けて手描きの筆致で制作し、一点ずつ確認しています',
   ],
   iconText: '大きさは font-size、色は color に従います',
   search: '英語名で検索',
@@ -373,8 +373,8 @@ const ko: Strings = {
   ],
   iconCount: (n) => `손그림 스타일 아이콘 ${n}개`,
   iconNote: [
-    '컴포넌트 그림은 모두 저희가 직접 그렸습니다',
-    '아이콘 일부는 저희가 직접 그렸고, 나머지는 Lucide를 바탕으로 AI의 도움을 받아 저희 필치에 맞춰 만들었으며 하나하나 확인했습니다',
+    '컴포넌트 그림은 모두 손으로 그렸습니다',
+    '아이콘 일부는 손으로 그렸으며, 나머지는 Lucide를 바탕으로 AI의 도움을 받아 손그림 필치로 제작하고 하나씩 검수했습니다',
   ],
   iconText: '크기는 font-size, 색은 color를 따릅니다',
   search: '영어 이름으로 검색',
