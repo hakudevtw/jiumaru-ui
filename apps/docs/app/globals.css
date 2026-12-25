@@ -91,7 +91,7 @@ a:not([class*='sk-']):focus-visible::after {
   --sk-sweep: 360deg;
   transition: --sk-sweep 0.25s ease-out;
 }
-.search {
+.site-search.search {
   width: 320px;
   max-width: 100%;
 }
