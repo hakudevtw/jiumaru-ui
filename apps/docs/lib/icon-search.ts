@@ -7,6 +7,7 @@ import WORDS from './icon-words.json';
 export function iconMatches(slug: string, query: string) {
   const words = ` ${(WORDS as Record<string, string>)[slug] ?? ''}`.toLowerCase();
   return query
+    .normalize('NFKC') // typed in full width: ｈｅａｒｔ
     .toLowerCase()
     .split(/[\s-]+/)
     .filter(Boolean)
@@ -20,7 +21,7 @@ export function iconMatches(slug: string, query: string) {
 
 /** The matching ones, those with it in their own name first. */
 export function findIcons<T>(all: T[], slugOf: (icon: T) => string, query: string) {
-  const typed = query.trim().toLowerCase().replace(/\s+/g, '-');
+  const typed = query.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '-');
   const found = all.filter((icon) => iconMatches(slugOf(icon), query));
   const named = (icon: T) => slugOf(icon).includes(typed);
   return [...found.filter(named), ...found.filter((icon) => !named(icon))];

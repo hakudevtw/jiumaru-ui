@@ -106,7 +106,9 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         filter={(entry: Entry, typed) =>
           // the icons listed are the ones found already
           Boolean(entry.Icon) ||
-          `${entry.name} ${entry.words ?? ''}`.toLowerCase().includes(typed.trim().toLowerCase())
+          `${entry.name} ${entry.words ?? ''}`
+            .toLowerCase()
+            .includes(typed.normalize('NFKC').trim().toLowerCase())
         }
         onValueChange={(entry: Entry | null) => {
           if (!entry) return;

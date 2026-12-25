@@ -9,13 +9,16 @@ export const LANG_NAMES: Record<Lang, string> = {
 export const isLang = (value: string): value is Lang =>
   (LANGS as readonly string[]).includes(value);
 
+/** What was typed, cut when someone pastes a whole paragraph. */
+const short = (text: string) => (text.length > 20 ? `${text.slice(0, 20)}…` : text);
+
 const zh = {
   themeOpen: '打開主題編輯器',
   installNote: '引入元件就好 需要的 CSS 會一起載入',
   language: '切換語言',
   goodFor: '適合用在',
   badFor: '不適合用在',
-  noResult: (query: string) => `找不到「${query}」\n換個字找找 啾！`,
+  noResult: (query: string) => `找不到「${short(query)}」\n換個字找找 啾！`,
   siteSearch: '搜尋',
   pages: '頁面',
   api: '參數',
@@ -73,8 +76,6 @@ const zh = {
   copied: '已複製',
   copyFailed: '沒複製到',
   copySelected: (keys: string) => `幫你選好了 按 ${keys} 啾！`,
-  copyLater: '稍等再試一次 啾！',
-  copyDownload: '改用下載也可以 啾！',
   copyPage: '複製整頁給 AI',
   theme: '主題編輯器',
   dark: '深色',
@@ -119,7 +120,7 @@ const en: Strings = {
   language: 'Language',
   goodFor: 'Good fit',
   badFor: 'Keep in mind',
-  noResult: (query: string) => `Can’t find “${query}”\nChirp! Try another word`,
+  noResult: (query: string) => `Can’t find “${short(query)}”\nChirp! Try another word`,
   siteSearch: 'Search',
   pages: 'Pages',
   api: 'Props',
@@ -178,8 +179,6 @@ const en: Strings = {
   copied: 'Copied',
   copyFailed: 'Couldn’t copy',
   copySelected: (keys: string) => `Chirp! It’s selected so press ${keys}`,
-  copyLater: 'Chirp! Try again in a moment',
-  copyDownload: 'Chirp! Download works too',
   copyPage: 'Copy page for AI',
   theme: 'Theme editor',
   dark: 'Dark',
@@ -224,7 +223,8 @@ const ja: Strings = {
   language: '言語',
   goodFor: '向いている場面',
   badFor: '向いていない場面',
-  noResult: (query: string) => `「${query}」は見つからないよ\n別の言葉で探してみてね ちゅん！`,
+  noResult: (query: string) =>
+    `「${short(query)}」は見つからないよ\n別の言葉で探してみてね ちゅん！`,
   siteSearch: '検索',
   pages: 'ページ',
   api: 'プロパティ',
@@ -289,8 +289,6 @@ const ja: Strings = {
   copied: 'コピーしました',
   copyFailed: 'コピーできなかったよ',
   copySelected: (keys: string) => `選んでおいたよ ${keys} を押してね ちゅん！`,
-  copyLater: '少し待ってからもう一度 ちゅん！',
-  copyDownload: 'ダウンロードも使えるよ ちゅん！',
   copyPage: 'AI 用にページをコピー',
   theme: 'テーマエディター',
   dark: 'ダーク',
@@ -335,7 +333,7 @@ const ko: Strings = {
   language: '언어 변경',
   goodFor: '적합한 경우',
   badFor: '적합하지 않은 경우',
-  noResult: (query: string) => `‘${query}’ 못 찾았어\n다른 말로 찾아봐 쮸!`,
+  noResult: (query: string) => `‘${short(query)}’ 못 찾았어\n다른 말로 찾아봐 쮸!`,
   siteSearch: '검색',
   pages: '페이지',
   api: '속성',
@@ -394,8 +392,6 @@ const ko: Strings = {
   copied: '복사했습니다',
   copyFailed: '복사하지 못했어',
   copySelected: (keys: string) => `골라 뒀으니 ${keys} 눌러 줘 쮸!`,
-  copyLater: '조금 있다가 다시 해 봐 쮸!',
-  copyDownload: '다운로드도 돼 쮸!',
   copyPage: 'AI용으로 페이지 복사',
   theme: '테마 편집기',
   dark: '다크',
