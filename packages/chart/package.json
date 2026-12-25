@@ -1,0 +1,48 @@
+{
+  "name": "@jiumaru-ui/chart",
+  "version": "0.1.0",
+  "description": "Hand-drawn bar and line charts for React",
+  "keywords": [
+    "bar-chart",
+    "chart",
+    "doodle",
+    "hand-drawn",
+    "line-chart",
+    "react",
+    "sketch"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./*": "./dist/*.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack src/index.ts src/*.tsx --dts --unbundle",
+    "prepack": "cp ../../LICENSE ../../THIRD-PARTY-NOTICES.txt ."
+  },
+  "dependencies": {
+    "@jiumaru-ui/core": "workspace:*",
+    "@jiumaru-ui/react": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}
