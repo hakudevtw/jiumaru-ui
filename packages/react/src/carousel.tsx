@@ -147,6 +147,7 @@ export function CarouselPrevious({ className, ...props }: ButtonProps) {
     <Button
       size="sm"
       aria-label="Previous slide"
+      data-spark="left"
       disabled={start}
       focusableWhenDisabled
       onClick={() => step(-1)}

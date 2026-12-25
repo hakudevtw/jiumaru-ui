@@ -262,6 +262,7 @@ export function DataTable<Row>({
                 size="sm"
                 rough={rough}
                 aria-label={t.previous}
+                data-spark="left"
                 disabled={page === 0}
                 focusableWhenDisabled
                 onClick={() => setPage(page - 1)}
