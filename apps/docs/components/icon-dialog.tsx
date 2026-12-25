@@ -9,7 +9,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@jiumaru-ui/react';
-import type { FunctionComponent, ReactNode } from 'react';
+import { useRef, type FunctionComponent, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Strings } from '../lib/i18n';
 import { CodeBlock } from './code-block';
@@ -32,13 +32,14 @@ function download(name: string, svg: string) {
 type Props = {
   icon: { name: string; component: string; path: string; Icon: FunctionComponent } | null;
   onClose: () => void;
-  onCopy: (text: string, what: string) => void;
+  onCopy: (text: string, what: string, source: Element) => void;
   status: string;
   weights: ReactNode;
   t: Strings;
 };
 
 export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props) {
+  const title = useRef<HTMLHeadingElement>(null);
   const code = (label: string, text: string) => (
     <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
   );
@@ -48,7 +49,7 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
       <DialogContent className="icon-dialog" closeLabel={t.close}>
         {icon && (
           <>
-            <DialogTitle>{icon.name}</DialogTitle>
+            <DialogTitle ref={title}>{icon.name}</DialogTitle>
             <div className="icon-dialog__columns">
               <div className="side">
                 <div className="sk-card preview">
@@ -58,7 +59,11 @@ export function IconDialog({ icon, onClose, onCopy, status, weights, t }: Props)
               </div>
               <div className="main">
                 <div className="row">
-                  <Button onClick={() => onCopy(svgOf(icon.Icon), 'SVG')}>Copy SVG</Button>
+                  <Button
+                    onClick={() => title.current && onCopy(svgOf(icon.Icon), 'SVG', title.current)}
+                  >
+                    Copy SVG
+                  </Button>
                   <Button onClick={() => download(icon.name, svgOf(icon.Icon))}>
                     {t.download}
                   </Button>

@@ -28,7 +28,7 @@ export function CodeBlock({
           size="sm"
           aria-label={done ? copied : `${copy} ${label}`}
           onClick={async () => {
-            if (!(await copyText(code, { source: shown.current }))) return;
+            if (!shown.current || !(await copyText(code, shown.current))) return;
             setDone(true);
             setTimeout(() => setDone(false), 1500);
           }}
