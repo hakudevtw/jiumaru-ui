@@ -454,7 +454,7 @@ export const PROPS: Record<string, Prop[]> = {
       'CarouselOptions',
       undefined,
       d(
-        'Embla 的設定 例如 `{ loop: true }` 繞回第一張；張數不夠時會自動不繞',
+        'Embla 的設定 例如 `{ loop: true }` 繞回第一張 張數不夠時會自動不繞',
         'Embla options, such as `{ loop: true }`; too few slides and it does not loop',
         'Embla の設定　例：`{ loop: true }`　枚数が足りないとループしない',
         'Embla 옵션. 예: `{ loop: true }`. 장수가 부족하면 반복하지 않습니다',
@@ -531,7 +531,7 @@ export const PROPS: Record<string, Prop[]> = {
       '(index) => void',
       undefined,
       d(
-        '跳到某一張；自己做縮圖列或自動播放時用',
+        '跳到某一張 自己做縮圖列或自動播放時用',
         'Moves to a slide, for thumbnails or autoplay of your own',
         '指定のスライドへ移動　サムネイルや自動再生を自作するときに',
         '지정한 슬라이드로 이동. 섬네일이나 자동 재생을 직접 만들 때 사용',
@@ -837,7 +837,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   multiple: d('可同時多個', 'Allow several at once', '複数を許可', '여러 개 허용'),
   position: d('位置', 'Position', '位置', '위치'),
   alt: d(
-    '名字；沒有圖時顯示第一個字',
+    '名字 沒有圖時顯示第一個字',
     'Name; its first letter shows without a picture',
     '名前　画像がなければ頭文字',
     '이름. 사진이 없으면 첫 글자 표시',
@@ -937,13 +937,13 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     '연월을 메뉴로 고를지 글자로만 보일지',
   ),
   renderDay: d(
-    '日期格裡顯示的內容 例如日期加價格；格子要用 CSS 變數調大',
+    '日期格裡顯示的內容 例如日期加價格 格子要用 CSS 變數調大',
     'What a day shows, such as its number and a price; make the days bigger with the CSS variables',
     '日付のマスに表示する内容（日付と料金など）　マスは CSS 変数で大きくする',
     '날짜 칸에 표시할 내용(날짜와 가격 등). 칸은 CSS 변수로 키우세요',
   ),
   hideNavigation: d(
-    '拿掉箭頭；超過一個月時改成上下排 適合手機',
+    '拿掉箭頭 超過一個月時改成上下排 適合手機',
     'Hides the arrows and stacks multiple months vertically, for phones',
     '矢印をなくす　2か月以上なら縦に並ぶ（スマホ向け）',
     '화살표를 없앱니다. 두 달 이상이면 세로로 놓입니다(모바일용)',

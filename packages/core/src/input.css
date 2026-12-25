@@ -69,6 +69,16 @@
   height: 30px;
   padding: 0;
 }
+/* the browser's own × for emptying a search is blue and not drawn */
+.sk-input__control::-webkit-search-cancel-button {
+  appearance: none;
+  width: 18px;
+  height: 17px;
+  margin-inline: 6px 0;
+  background: var(--sk-ink);
+  mask: var(--sk-clear) center / 100% 100% no-repeat;
+  cursor: pointer;
+}
 /* grows with its text where field-sizing is supported, so the ruled lines stay under it */
 .sk-textarea__control {
   display: block;

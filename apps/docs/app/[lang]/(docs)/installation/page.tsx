@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../../../components/button-link';
 import { CodeBlock } from '../../../../components/code-block';
 import { Heading } from '../../../../components/heading';
+import { Toc } from '../../../../components/toc';
 import { InlineCode } from '../../../../components/inline-code';
 import { InstallCommand } from '../../../../components/install-command';
 import { say } from '../../../../lib/demo-words';
@@ -35,44 +36,55 @@ export default function App() {
   return <Button variant="primary">${say(lang)('Save')}</Button>;
 }`;
   return (
-    <div className="page">
-      <h1>{t.start}</h1>
-      <Unpublished lang={lang} />
-      <Heading id="install">{t.install}</Heading>
-      <InstallCommand lang={lang} />
-      <p>{t.installNote}</p>
-      <CodeBlock code={usage} copy={t.copy} copied={t.copied} />
-      <Heading id="theme">{g.customize}</Heading>
-      <p>
-        <InlineCode text={g.customizeText} />
-      </p>
-      <p>
-        <ButtonLink variant="outline" href={`/${lang}/theme`}>
-          {t.themeOpen}
-        </ButtonLink>
-      </p>
-      <Heading id="frameworks">{g.frameworks}</Heading>
-      <p>{g.ssrHint}</p>
-      <ul className="component-grid frameworks">
-        {FRAMEWORKS.map(({ slug, name }) => (
-          <li key={slug}>
-            <Link href={`/${lang}/installation/${slug}`}>
-              <Card>
-                <FrameworkLogo slug={slug} />
-                <CardTitle>{name}</CardTitle>
-              </Card>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Heading id="ai">{t.ai}</Heading>
-      <p>{t.aiText}</p>
-      <p>
-        <a href="/llms.txt" target="_blank" rel="noreferrer">
-          /llms.txt
-          <ExternalLinkIcon className="external" />
-        </a>
-      </p>
+    <div className="doc">
+      <article className="page">
+        <h1>{t.start}</h1>
+        <Unpublished lang={lang} />
+        <Heading id="install">{t.install}</Heading>
+        <InstallCommand lang={lang} />
+        <p>{t.installNote}</p>
+        <CodeBlock code={usage} copy={t.copy} copied={t.copied} />
+        <Heading id="theme">{g.customize}</Heading>
+        <p>
+          <InlineCode text={g.customizeText} />
+        </p>
+        <p>
+          <ButtonLink variant="outline" href={`/${lang}/theme`}>
+            {t.themeOpen}
+          </ButtonLink>
+        </p>
+        <Heading id="frameworks">{g.frameworks}</Heading>
+        <p>{g.ssrHint}</p>
+        <ul className="component-grid frameworks">
+          {FRAMEWORKS.map(({ slug, name }) => (
+            <li key={slug}>
+              <Link href={`/${lang}/installation/${slug}`}>
+                <Card>
+                  <FrameworkLogo slug={slug} />
+                  <CardTitle>{name}</CardTitle>
+                </Card>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Heading id="ai">{t.ai}</Heading>
+        <p>{t.aiText}</p>
+        <p>
+          <a href="/llms.txt" target="_blank" rel="noreferrer">
+            /llms.txt
+            <ExternalLinkIcon className="external" />
+          </a>
+        </p>
+      </article>
+      <Toc
+        lang={lang}
+        items={[
+          { id: 'install', label: t.install },
+          { id: 'theme', label: g.customize },
+          { id: 'frameworks', label: g.frameworks },
+          { id: 'ai', label: t.ai },
+        ]}
+      />
     </div>
   );
 }

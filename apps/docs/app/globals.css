@@ -95,11 +95,6 @@ a:not([class*='sk-']):focus-visible::after {
   width: 320px;
   max-width: 100%;
 }
-.tabs {
-  display: flex;
-  /* 16px between buttons, or a hovered one's strokes land on the next */
-  gap: 16px;
-}
 .icons,
 .icon-dialog {
   --line: color-mix(in srgb, var(--sk-ink) 9%, var(--sk-bg));
@@ -146,9 +141,23 @@ a:not([class*='sk-']):focus-visible::after {
 .icons li button:focus-visible {
   outline: none;
 }
-.icons li button:focus-visible .tile {
-  outline: 2px solid var(--sk-focus);
-  outline-offset: -2px;
+.tile::before,
+.swatch input + i {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  background: var(--sk-focus);
+  mask: conic-gradient(from 290deg, #000 var(--sk-sweep), transparent 0), var(--sk-focus-frame);
+  mask-composite: var(--sk-focus-composite);
+}
+.swatch input + i {
+  inset: -5px;
+}
+.icons li button:focus-visible .tile::before,
+.swatch input:focus-visible + i {
+  --sk-sweep: 360deg;
+  transition: --sk-sweep 0.25s ease-out;
 }
 .sk-card.sk-dialog.icon-dialog {
   max-width: 760px;
@@ -219,8 +228,29 @@ a:not([class*='sk-']):focus-visible::after {
 .site-header__mascot {
   width: 38px;
   aspect-ratio: 1;
+  position: relative;
+}
+.site-header__mascot::before,
+.site-header__mascot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--sk-ink);
-  mask: url('/mascot-head.svg') center / contain no-repeat;
+  mask: url('/mascot-head.svg') top / 100% auto no-repeat;
+}
+/* its beak opens under the pointer; loaded from the start, so nothing blinks */
+.site-header__mascot::after {
+  bottom: -4px;
+  mask-image: url('/mascot-head-open.svg');
+  opacity: 0;
+}
+@media (hover: hover) {
+  .site-header__brand:hover .site-header__mascot::before {
+    opacity: 0;
+  }
+  .site-header__brand:hover .site-header__mascot::after {
+    opacity: 1;
+  }
 }
 .site-header__tools {
   display: flex;
@@ -299,7 +329,7 @@ main {
 }
 .page,
 .icons-page {
-  max-width: 1000px;
+  max-width: 980px;
   margin: 0 auto;
 }
 .icons-note {
@@ -380,7 +410,7 @@ main {
   position: static;
   display: inline-block;
 }
-.sidebar__body a::before {
+:is(.sidebar__body, .toc, .pager) a::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -393,7 +423,7 @@ main {
   opacity: 0;
 }
 @media (hover: hover) {
-  .sidebar__body a:hover::before {
+  :is(.sidebar__body, .toc, .pager) a:hover::before {
     opacity: 0.05;
   }
 }
@@ -433,6 +463,11 @@ main {
   justify-content: center;
   gap: 40px;
 }
+.doc > .page {
+  /* as wide as its column, whatever the code in it wants */
+  width: 100%;
+  min-width: 0;
+}
 .lead {
   font-size: 17px;
 }
@@ -465,9 +500,41 @@ main {
   margin-top: 6px;
 }
 .example summary {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: fit-content;
   padding: 6px 0;
   cursor: pointer;
   font-size: 13px;
+}
+.example summary::-webkit-details-marker {
+  display: none;
+}
+.example summary > .sk-arrow {
+  scale: 0.8;
+}
+.example details[open] .sk-arrow__body {
+  rotate: 180deg;
+}
+.example details[open] .sk-arrow__shade {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.example details[open] .sk-arrow__shade-up {
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+/* the grey under the pointer lies behind the words */
+.toc,
+.pager {
+  isolation: isolate;
+}
+.toc a::before {
+  inset: -3px -8px;
+}
+.pager a::before {
+  inset: -8px -12px;
 }
 .pager {
   display: flex;
@@ -1368,18 +1435,20 @@ h2.group-title {
 /* reading size for prose; code, tables and navigation keep their own */
 .doc article,
 .page,
+.icons-page,
 .home {
   font-size: 16px;
   line-height: 1.8;
 }
 .doc h1,
-.page h1 {
+.page h1,
+.icons-page h1 {
   margin: 8px 0 4px;
   font-size: 32px;
   line-height: 1.5;
 }
 /* no lead line follows here, so the title keeps its own distance */
-.page h1 {
+.page h1:not(:has(+ .lead)) {
   margin-bottom: 28px;
 }
 .doc h2,
@@ -1415,8 +1484,17 @@ h2.group-title {
 :where(.doc) p {
   margin: 0 0 12px;
 }
-.doc .lead {
-  margin-bottom: 24px;
+/* a line of its own for each sentence, where the text asks for it */
+.page :is(p, li) {
+  white-space: pre-line;
+}
+@media (hover: hover) {
+  :is(.page, .doc article) a:not([class], .pager a, .component-grid a):hover {
+    text-decoration-thickness: 2px;
+  }
+}
+:is(.doc, .page, .icons-page) .lead {
+  margin: 0 0 24px;
 }
 /* Chinese prose reads better in the proportional cut; components keep their own font */
 html[lang='zh-Hant'] body {
@@ -1874,10 +1952,6 @@ strong code {
   height: 100%;
   opacity: 0;
   cursor: pointer;
-}
-.swatch:has(input:focus-visible) {
-  outline: 2px solid var(--sk-focus);
-  outline-offset: 2px;
 }
 .theme__color code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

@@ -26,7 +26,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '수량처럼 조금씩 조절하는 작은 숫자',
     },
     avoid: {
-      'zh-Hant': '大範圍的概略值用 Slider；電話號碼用 Input',
+      'zh-Hant': '大範圍的概略值用 Slider 電話號碼用 Input',
       en: 'Use Slider for rough amounts and Input for phone numbers',
       ja: 'おおよその値は Slider、電話番号は Input',
       ko: '대략적인 값은 Slider, 전화번호는 Input을 사용합니다',
@@ -138,7 +138,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '대기 시간을 알 수 없는 작은 영역',
     },
     avoid: {
-      'zh-Hant': '按鈕用 loading 屬性；整塊內容用 Skeleton',
+      'zh-Hant': '按鈕用 loading 屬性 整塊內容用 Skeleton',
       en: 'Use Button’s loading state, or Skeleton for content',
       ja: 'ボタンは loading、内容全体は Skeleton',
       ko: '버튼에는 loading을, 전체 콘텐츠에는 Skeleton을 사용합니다',
@@ -180,7 +180,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '사이트의 최상위 내비게이션',
     },
     avoid: {
-      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu；另外 黃色螢光筆建議一個畫面只用在一處',
+      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu 另外 黃色螢光筆建議一個畫面只用在一處',
       en: 'Use Menubar or Dropdown Menu for commands, and keep the yellow highlighter to one place on a screen',
       ja: 'コマンドには Menubar か Dropdown Menu を使う　黄色の蛍光ペンは1画面に1か所がおすすめ',
       ko: '명령에는 Menubar나 Dropdown Menu를 사용하고, 노란 형광펜 표시는 한 화면에 한 곳에만 쓰는 것이 좋습니다',
@@ -264,7 +264,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '한 줄 텍스트, 이메일, 비밀번호',
     },
     avoid: {
-      'zh-Hant': '很多行用 Textarea；固定選項用 Select',
+      'zh-Hant': '很多行用 Textarea 固定選項用 Select',
       en: 'Use Textarea for long text and Select for fixed options',
       ja: '長文は Textarea、決まった選択肢は Select',
       ko: '긴 글은 Textarea, 정해진 선택지는 Select를 사용합니다',
@@ -292,7 +292,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '대략 다섯 개 이상의 정해진 목록에서 하나를 고를 때',
     },
     avoid: {
-      'zh-Hant': '只有兩三個選項用 Radio；選項很多要搜尋用 Combobox',
+      'zh-Hant': '只有兩三個選項用 Radio 選項很多要搜尋用 Combobox',
       en: 'Two or three options: Radio. Long lists that need search: Combobox',
       ja: '2〜3 個なら Radio、多くて検索したいなら Combobox',
       ko: '두세 개면 Radio, 검색이 필요한 긴 목록은 Combobox',
@@ -306,7 +306,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '목록이 길어서 입력하는 편이 빠를 때',
     },
     avoid: {
-      'zh-Hant': '不能輸入清單以外的值；選項很少用 Select',
+      'zh-Hant': '不能輸入清單以外的值 選項很少用 Select',
       en: 'It does not accept free text. For short lists use Select',
       ja: '一覧にない値は入力できない　項目が少ないなら Select',
       ko: '자유 입력은 받지 않습니다. 짧은 목록에는 Select를 사용합니다',
@@ -418,7 +418,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '무언가를 붙여 놓은 듯 보이게 하는 장식',
     },
     avoid: {
-      'zh-Hant': '它沒有功能；不要用它標示狀態；一頁太多會亂',
+      'zh-Hant': '它沒有功能 不要用它標示狀態 一頁太多會亂',
       en: 'Purely decorative: don’t use it to show status, and use it sparingly',
       ja: '機能はない　状態表示には使わず、多用しない',
       ko: '기능이 없으니 상태 표시에 쓰지 말고, 너무 많이 붙이지도 마세요',
@@ -440,7 +440,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   avatar: {
     use: {
-      'zh-Hant': '代表一個人；照片用 `src` 傳入；沒有照片時顯示名字的第一個字',
+      'zh-Hant': '代表一個人 照片用 `src` 傳入 沒有照片時顯示名字的第一個字',
       en: 'Stands for a person. Pass a photo as src; without one it shows their initial',
       ja: '人を表すとき　写真は `src` で渡し、ないときは名前の頭文字を表示',
       ko: '사람을 나타낼 때. `src`에 사진을 넣고, 없으면 이름 첫 글자가 보입니다',
@@ -474,7 +474,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '콘텐츠를 불러오는 중이고 모양을 알 때',
     },
     avoid: {
-      'zh-Hant': '很快就好的操作不用；按鈕裡用 loading',
+      'zh-Hant': '很快就好的操作不用 按鈕裡用 loading',
       en: 'Skip it for quick actions; Button has its own loading state',
       ja: 'すぐ終わる処理には不要　ボタン内では loading を使う',
       ko: '금방 끝나는 동작에는 쓰지 마세요. 버튼에는 loading이 있습니다',
