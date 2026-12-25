@@ -1,4 +1,4 @@
-import { COMPONENTS } from '../../lib/components';
+import { CHARTS, COMPONENTS, sectionOf } from '../../lib/components';
 import { componentMarkdown } from '../../lib/markdown';
 import { SITE_URL } from '../../lib/site';
 
@@ -6,7 +6,8 @@ export const dynamic = 'force-static';
 
 /** Everything an assistant needs to write code with the library, as one plain-text file. */
 export async function GET() {
-  const sections = await Promise.all(COMPONENTS.map(({ slug }) => componentMarkdown(slug)));
+  const all = [...COMPONENTS, ...CHARTS];
+  const sections = await Promise.all(all.map(({ slug }) => componentMarkdown(slug)));
   const intro = `# jiumaru-ui
 
 Hand-drawn React components built on Base UI. Not released. Free for noncommercial use with credit; no commercial use.
@@ -23,7 +24,8 @@ Hand-drawn React components built on Base UI. Not released. Free for noncommerci
     ['Installation', 'installation'],
     ['Performance', 'performance'],
     ['Components', 'components'],
-    ...COMPONENTS.map(({ slug, name }) => [name, `components/${slug}`]),
+    ['Charts', 'charts'],
+    ...all.map(({ slug, name }) => [name, `${sectionOf(slug)}/${slug}`]),
   ];
   const links = pages.map(([title, path]) => `- [${title}](${SITE_URL}/en/${path})`).join('\n');
   return new Response(`${intro}\n## Pages\n\n${links}\n\n${sections.join('\n')}`, {

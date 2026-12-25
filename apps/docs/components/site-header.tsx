@@ -53,6 +53,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const sections = [
     ['installation', t.start],
     ['components', t.components],
+    ['charts', t.charts],
     ['icons', t.icons],
     ['theme', t.theme],
   ];
