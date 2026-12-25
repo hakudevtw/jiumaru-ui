@@ -58,6 +58,7 @@ export function Command({
   className,
 }: CommandProps) {
   const [query, setQuery] = useState('');
+  const { contains } = Base.useFilter();
   return (
     <Base.Root
       inline
@@ -73,6 +74,8 @@ export function Command({
         onQueryChange?.(value);
       }}
       itemToStringValue={words}
+      // full width letters, as a Chinese or Japanese keyboard may leave them, count as plain ones
+      filter={(item, typed, toText) => contains(item, typed.normalize('NFKC'), toText)}
     >
       <div className={cx('sk-command', className)} data-rough={rough}>
         <div className="sk-command__search">
