@@ -7,6 +7,7 @@
     "build": "node ../../packages/react/scripts/registry.mjs ../../apps/docs/public/r/ && next build"
   },
   "dependencies": {
+    "@jiumaru-ui/chart": "workspace:*",
     "@jiumaru-ui/core": "workspace:*",
     "@jiumaru-ui/icons": "workspace:*",
     "@jiumaru-ui/react": "workspace:*",
