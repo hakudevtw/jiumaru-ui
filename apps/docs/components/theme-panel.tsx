@@ -36,11 +36,11 @@ import { CodeBlock } from './code-block';
 
 const LIGHT = {
   '--sk-ink': '#111111',
-  '--sk-on-ink': '#ffffff',
+  '--sk-on-ink': '#fafafa',
   '--sk-fill': '#e0e0e0',
   '--sk-highlight': '#ffd23f',
   '--sk-focus': '#6892ee',
-  '--sk-bg': '#ffffff',
+  '--sk-bg': '#fafafa',
   '--sk-bad': '#c62a29',
   '--sk-success': '#55a17b',
   '--sk-warning': '#c1870a',
@@ -91,11 +91,11 @@ const COLOR_USE: Record<keyof typeof LIGHT, Record<Lang, string>> = {
 };
 const DARK: typeof LIGHT = {
   '--sk-ink': '#ededed',
-  '--sk-on-ink': '#121212',
-  '--sk-fill': '#2d2d2d',
+  '--sk-on-ink': '#1a1a1a',
+  '--sk-fill': '#353535',
   '--sk-highlight': '#e0a800',
   '--sk-focus': '#6892ee',
-  '--sk-bg': '#121212',
+  '--sk-bg': '#1a1a1a',
   '--sk-bad': '#c62a29',
   '--sk-success': '#5ba881',
   '--sk-warning': '#f7c965',
