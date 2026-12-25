@@ -4,9 +4,11 @@
  *   figure.sk-chart[data-rough] > div.sk-chart__legend > span.sk-chart__key > mark + text
  *     + div.sk-chart__ticks > span
  *     + div.sk-chart__plot > div.sk-chart__grid + div.sk-chart__axis + div.sk-chart__line
+ *       + div.sk-chart__target > i
  *       + div.sk-chart__band.sk-framed > div.sk-chart__slot > div.sk-bar[data-look] > i
  *           (in a stack, data-under has a bar above it and data-over has one below)
  *                                      + div.sk-point[data-shape]
+ *     + div.sk-chart__ends > span
  *     + div.sk-chart__labels > span
  * Colours: --sk-chart-1 to --sk-chart-5, one for each series in order; unset, they are the ink.
  */
@@ -70,6 +72,47 @@
 .sk-chart__grid {
   mask: var(--sk-sep2) left / auto 8px round no-repeat;
   opacity: 0.3;
+}
+.sk-chart:has(> .sk-chart__ends) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+/* a goal: over the bars, with a little paper round it so it can be seen on a black one */
+.sk-chart__target {
+  position: absolute;
+  top: calc(var(--y) - 4px);
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  filter: drop-shadow(0 1.5px 0 var(--sk-bg)) drop-shadow(0 -1.5px 0 var(--sk-bg))
+    drop-shadow(2px 0 0 var(--sk-bg)) drop-shadow(-2px 0 0 var(--sk-bg));
+}
+.sk-chart__target > i {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-series, var(--sk-mark));
+  mask: var(--sk-chart-target, var(--sk-chart-line-2)) 0 0 / auto 8px repeat-x;
+}
+/* names beside the chart, level with what they name */
+.sk-chart__ends {
+  display: grid;
+  height: var(--sk-chart-height);
+}
+.sk-chart__ends > span {
+  grid-area: 1 / 1;
+  position: relative;
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 0;
+  white-space: nowrap;
+}
+.sk-chart__ends .sk-point {
+  position: relative;
+  flex: none;
+  inset: auto;
+  margin: 0;
 }
 .sk-chart__labels {
   grid-column: 2;
@@ -459,7 +502,33 @@
   line-height: inherit;
   translate: -50%;
 }
+/* the name of the goal is over the top end of its line */
+.sk-chart[data-horizontal][data-target] :is(.sk-chart__plot, .sk-chart__labels) {
+  margin-top: 26px;
+}
+.sk-chart[data-horizontal] .sk-chart__target {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  left: var(--x);
+  width: 0;
+  height: auto;
+}
+.sk-chart[data-horizontal] .sk-chart__target > span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  white-space: nowrap;
+  /* centred on its line, but never out at the side */
+  translate: calc(-1 * var(--x));
+}
 /* the same strokes, turned to stand up */
+.sk-chart[data-horizontal] .sk-chart__target > i {
+  inset: 0 auto auto 4px;
+  width: var(--sk-chart-height);
+  height: 8px;
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
 .sk-chart[data-horizontal] :is(.sk-chart__grid, .sk-chart__axis) {
   top: 0;
   right: auto;
@@ -525,7 +594,8 @@
     color: CanvasText;
   }
   .sk-chart__grid,
-  .sk-chart__axis {
+  .sk-chart__axis,
+  .sk-chart__target > i {
     background: CanvasText;
   }
 }

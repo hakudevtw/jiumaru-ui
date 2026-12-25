@@ -14,10 +14,12 @@ export type LineChartProps<Row> = ChartProps<Row> & {
   series: LineSeries<Row>[];
   /** The lowest number on the side. Default 0, or lower when there are negative values. */
   min?: number;
+  /** Where the names of the lines are: above the chart, or beside the end of each line. */
+  names?: 'legend' | 'end';
 };
 
 /** Shows how something changes over time. */
-export function LineChart<Row>({ data, series, ...props }: LineChartProps<Row>) {
+export function LineChart<Row>({ data, series, names, ...props }: LineChartProps<Row>) {
   const look = (line: LineSeries<Row>, index: number) => line.look ?? LOOKS[index % LOOKS.length];
   // after three, the same lines come round with other points
   const shape = (index: number) =>
@@ -51,6 +53,11 @@ export function LineChart<Row>({ data, series, ...props }: LineChartProps<Row>) 
       data={data}
       series={series}
       thinLabels
+      endMark={
+        names === 'end'
+          ? (_, index) => <span className="sk-point" data-shape={shape(index)} />
+          : undefined
+      }
       swatch={(line, index) => (
         <span className="sk-chart__swatch" data-look={look(line, index)}>
           <span className="sk-point" data-shape={shape(index)} />

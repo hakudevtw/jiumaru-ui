@@ -389,6 +389,29 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '이름이 길거나 항목이 많을 때 씁니다. 순서가 없으면 큰 값부터 정렬합니다',
       },
     },
+    'bar-target': {
+      title: { 'zh-Hant': '目標線', en: 'A target line', ja: '目標線', ko: '목표선' },
+      note: {
+        'zh-Hant': '`target` 畫一條虛線 旁邊寫名稱和數字 預設黑色 想換顏色就填 `color`',
+        en: '`target` draws a dashed line with its name and number beside it, in ink unless you give a `color`',
+        ja: '`target` で破線を引き、横に名前と数字を書く　色は `color` で変えられる',
+        ko: '`target`은 점선을 긋고 옆에 이름과 숫자를 씁니다. 색은 `color`로 바꿉니다',
+      },
+    },
+    'line-names': {
+      title: {
+        'zh-Hant': '名字直接標在線旁邊',
+        en: 'Names beside the lines',
+        ja: '線の横に名前を書く',
+        ko: '선 옆에 이름 쓰기',
+      },
+      note: {
+        'zh-Hant': '`names="end"` 就不用回頭對圖例 名字太近會自己錯開',
+        en: 'With `names="end"` there is no legend to look back at; names that would touch move apart',
+        ja: '`names="end"` なら凡例を見返さなくてよい　近すぎる名前は自動でずれる',
+        ko: '`names="end"`이면 범례를 다시 볼 필요가 없습니다. 이름이 겹치면 저절로 벌어집니다',
+      },
+    },
     fills: {
       title: {
         'zh-Hant': '四種花紋',

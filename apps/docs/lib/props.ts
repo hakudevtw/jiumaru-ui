@@ -613,6 +613,7 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     barChart('aria-label', 'string'),
+    barChart('target', '{ value, label, color? }'),
     barChart('height', 'number', '240'),
     barChart('format', 'Intl.NumberFormatOptions'),
     barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
@@ -656,6 +657,7 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     lineChart('aria-label', 'string'),
+    lineChart('target', '{ value, label, color? }'),
     lineChart('height', 'number', '240'),
     lineChart('format', 'Intl.NumberFormatOptions'),
     lineChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
@@ -664,6 +666,17 @@ export const PROPS: Record<string, Prop[]> = {
       'number',
       '0',
       d('左邊從多少開始', 'Where the side starts', '縦軸の始まり', '세로축이 시작하는 값'),
+    ),
+    lineChart(
+      'names',
+      "'legend' | 'end'",
+      "'legend'",
+      d(
+        '線的名字放在圖上面 還是每條線的尾巴旁邊',
+        'Names above the chart, or beside the end of each line',
+        '名前をグラフの上に置くか、線の端の横に置くか',
+        '이름을 차트 위에 둘지, 선 끝 옆에 둘지',
+      ),
     ),
   ],
 };
@@ -688,6 +701,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'Which value names each place along the bottom',
     '下に並ぶ名前に使う項目',
     '아래쪽 이름에 쓸 항목',
+  ),
+  target: d(
+    '目標或平均的虛線 旁邊寫名稱和數字',
+    'A dashed line for a goal or an average, named beside it',
+    '目標や平均の破線　横に名前と数字',
+    '목표나 평균을 나타내는 점선, 옆에 이름과 숫자',
   ),
   series: d('要畫的資料', 'What to draw', '描くデータ', '그릴 데이터'),
   'aria-label': d(
