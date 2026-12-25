@@ -16,6 +16,7 @@ import { COMPONENTS } from '../lib/components';
 import { CHANGELOG } from '../lib/changelog';
 import { FRAMEWORKS, GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { findIcons } from '../lib/icon-search';
 import { iconSlug } from '../lib/icon-slug';
 
 type Entry = {
@@ -30,8 +31,12 @@ type Group = { label: string; items: Entry[] };
 
 const ICONS: Entry[] = Object.entries(icons).map(([key, Icon]) => {
   const name = iconSlug(key);
-  return { name, path: `/icons?icon=${name}`, words: name.replaceAll('-', ' '), Icon };
+  return { name, path: `/icons?icon=${name}`, Icon };
 });
+
+/** The icons for what was typed; none before that, there are too many. */
+export const iconEntries = (query: string) =>
+  query.trim() ? findIcons(ICONS, (icon) => icon.name, query) : [];
 
 /** `⌘K` on a Mac, `Ctrl K` elsewhere; known only in the browser. */
 function useShortcutLabel() {
@@ -86,7 +91,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
 
   const groups: Group[] = [
     ...siteGroups(lang),
-    ...(query.trim() ? [{ label: t.icons, items: ICONS }] : []),
+    ...(query.trim() ? [{ label: t.icons, items: iconEntries(query) }] : []),
   ];
 
   return (
@@ -99,6 +104,8 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         autoHighlight
         itemToStringLabel={(entry: Entry) => entry.name}
         filter={(entry: Entry, typed) =>
+          // the icons listed are the ones found already
+          Boolean(entry.Icon) ||
           `${entry.name} ${entry.words ?? ''}`.toLowerCase().includes(typed.trim().toLowerCase())
         }
         onValueChange={(entry: Entry | null) => {
@@ -111,7 +118,7 @@ export function SiteSearch({ lang, onPick }: { lang: Lang; onPick?: () => void }
         <ComboboxInput aria-label={t.siteSearch} placeholder={t.siteSearch} showTrigger={false} />
         <icons.SearchIcon className="site-search__icon" />
         <Kbd className="site-search__key">{key}</Kbd>
-        <ComboboxContent emptyText={t.noResult}>
+        <ComboboxContent emptyText={t.noResult(query.trim())}>
           {(group: Group) => (
             <ComboboxGroup key={group.label} items={group.items}>
               <ComboboxLabel>{group.label}</ComboboxLabel>
