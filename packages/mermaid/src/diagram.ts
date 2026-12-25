@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
 import { place, words, type FlowModel, type Placed, type Size } from './layout';
 
 /** What every kind of diagram turns into: things to measure, and where they go once measured. */
 export type Diagram = {
   title?: string;
+  /** Drawn by this rather than from nodes and lines. */
+  chart?: ReactNode;
   nodes: FlowModel['vertices'];
   place: (sizes: Record<string, Size>, room: number) => Placed;
   /** The diagram in words, for someone who cannot see it. */

@@ -127,6 +127,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
       {diagram && (
         <>
           {diagram.title && <figcaption className="sk-flow__title">{diagram.title}</figcaption>}
+          {diagram.chart}
           <div
             ref={canvas}
             className="sk-flow__canvas"
@@ -196,6 +197,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                     left: box?.x ?? 0,
                     top: box?.y ?? 0,
                     ...(box?.stretch && { width: box.width, maxWidth: box.width }),
+                    ...(box?.fill && { height: box.height }),
                   }}
                 />
               );

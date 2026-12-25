@@ -368,6 +368,9 @@ importers:
       '@dagrejs/dagre':
         specifier: ^3.1.5
         version: 3.1.5
+      '@jiumaru-ui/chart':
+        specifier: workspace:*
+        version: link:../chart
       '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../core
