@@ -32,9 +32,11 @@
   },
   "dependencies": {
     "@jiumaru-ui/core": "workspace:*",
-    "@jiumaru-ui/react": "workspace:*"
+    "@jiumaru-ui/react": "workspace:*",
+    "d3-scale": "^4.0.3"
   },
   "devDependencies": {
+    "@types/d3-scale": "^4.0.9",
     "@types/react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

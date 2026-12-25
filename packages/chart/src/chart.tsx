@@ -13,7 +13,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react';
-import { amount, ticks } from './scale';
+import { amount, scale } from './scale';
 
 export type ChartSeries<Row> = {
   /** Which value of a row to draw. */
@@ -91,12 +91,11 @@ export function Chart<Row, Series extends ChartSeries<Row>>({
 
   const all = data.flatMap((row) => series.flatMap(({ key }) => amount(row[key]) ?? []));
   const lowest = min ?? all.reduce((a, b) => Math.min(a, b), 0);
-  const steps = ticks(
+  const { steps, at } = scale(
     lowest,
     all.reduce((a, b) => Math.max(a, b), min ?? 0),
   );
-  const [bottom, top] = [steps[0], steps[steps.length - 1]];
-  const at = (value: number) => Math.min(100, Math.max(0, ((top - value) / (top - bottom)) * 100));
+  const bottom = steps[0];
   const place = { at, height };
   const floor = Math.max(0, bottom);
 
