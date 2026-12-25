@@ -1339,19 +1339,6 @@ a.scroll-hint {
   left: 34px;
   width: calc(100% - 38px);
 }
-.site-search .site-search__key {
-  position: absolute;
-  /* clear of the line under the box */
-  top: calc(50% - 4px);
-  right: 2px;
-  transform: translateY(-50%) scale(0.85);
-  transform-origin: right center;
-  pointer-events: none;
-}
-/* no keyboard to press it with */
-.sk-sheet .site-search .site-search__key {
-  display: none;
-}
 .site-search__icon {
   position: absolute;
   top: 5px;
