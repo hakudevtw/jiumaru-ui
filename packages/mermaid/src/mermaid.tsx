@@ -15,6 +15,19 @@ export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-lab
   'aria-label': string;
 };
 
+// a small screen shrinks the diagram this far, then it scrolls sideways
+const SMALLEST = 0.6;
+// a diagram across that would have to shrink past this is laid out downwards instead
+const TURN = 0.8;
+
+/** Places the diagram for the width it has, and says how far to shrink it. */
+const fit = (model: FlowModel, sizes: Record<string, Size>, room: number) => {
+  let placed = place(model, sizes);
+  const across = model.direction === 'LR' || model.direction === 'RL';
+  if (across && placed.width * TURN > room) placed = place({ ...model, direction: 'TB' }, sizes);
+  return { ...placed, zoom: Math.max(SMALLEST, Math.min(1, room / placed.width)) };
+};
+
 type Read = { model: FlowModel } | { error: string };
 
 async function read(code: string): Promise<Read> {
@@ -33,7 +46,7 @@ async function read(code: string): Promise<Read> {
 /** A Mermaid diagram with its boxes, lines and arrows drawn by hand. */
 export function Mermaid({ code, className, ...props }: MermaidProps) {
   const [result, setResult] = useState<Read>();
-  const [placed, setPlaced] = useState<Placed>();
+  const [placed, setPlaced] = useState<Placed & { zoom: number }>();
   const canvas = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,6 +63,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
   // the boxes are as big as their words, which only the page knows, and only once its font is in
   useLayoutEffect(() => {
     if (!model || !canvas.current) return;
+    const figure = canvas.current.parentElement!;
     const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
     const layout = () => {
       const sizes: Record<string, Size> = {};
@@ -58,10 +72,10 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
           width: element.offsetWidth,
           height: element.offsetHeight,
         };
-      setPlaced(place(model, sizes));
+      setPlaced(fit(model, sizes, figure.clientWidth));
     };
     const observer = new ResizeObserver(layout);
-    elements.forEach((element) => observer.observe(element));
+    [figure, ...elements].forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, [model]);
 
@@ -89,6 +103,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
               width: placed?.width,
               height: placed?.height,
               visibility: placed ? undefined : 'hidden',
+              zoom: placed?.zoom,
             }}
           >
             {placed?.groups.map((group, i) => (
