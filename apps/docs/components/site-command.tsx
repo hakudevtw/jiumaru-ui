@@ -3,13 +3,15 @@ import { CommandDialog } from '@jiumaru-ui/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
-import { siteGroups } from './site-search';
+import { iconEntries, siteGroups } from './site-search';
 
 /** Go anywhere from the keyboard: `/`, or `⌘K` and `Ctrl K`. */
 export function SiteCommand({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const icons = iconEntries(query);
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
       // the one combination shown, so the rest of the system's shortcuts are left alone
@@ -27,6 +29,8 @@ export function SiteCommand({ lang }: { lang: Lang }) {
       if (event.defaultPrevented || (typing && !(combo && inside))) return;
       event.preventDefault();
       setOpen((now) => !now);
+      // the box starts empty every time
+      setQuery('');
     };
     addEventListener('keydown', press);
     return () => removeEventListener('keydown', press);
@@ -35,15 +39,21 @@ export function SiteCommand({ lang }: { lang: Lang }) {
     <CommandDialog
       open={open}
       onOpenChange={setOpen}
+      onQueryChange={setQuery}
       label={t.siteSearch}
       placeholder={t.siteSearch}
-      emptyText={t.noResult}
-      groups={siteGroups(lang).map((group) => ({
+      emptyText={t.noResult(query.trim())}
+      groups={[
+        ...siteGroups(lang),
+        ...(icons.length ? [{ label: t.icons, items: icons }] : []),
+      ].map((group) => ({
         label: group.label,
         items: group.items.map((entry) => ({
           value: entry.path,
           label: entry.name,
-          keywords: entry.words ? [entry.words] : undefined,
+          icon: entry.Icon && <entry.Icon />,
+          // an icon is listed because it was found, in whatever words were typed
+          keywords: entry.Icon ? [query] : entry.words ? [entry.words] : undefined,
           onSelect: () => router.push(`/${lang}${entry.path}`),
         })),
       }))}

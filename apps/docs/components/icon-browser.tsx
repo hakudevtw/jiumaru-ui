@@ -2,10 +2,12 @@
 import * as regular from '@jiumaru-ui/icons';
 import * as thick from '@jiumaru-ui/icons/thick';
 import * as thin from '@jiumaru-ui/icons/thin';
-import { Button, Input } from '@jiumaru-ui/react';
+import { Button, Empty, Input } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
+import { copyText } from '../lib/copy';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { findIcons } from '../lib/icon-search';
 import { iconSlug as slug } from '../lib/icon-slug';
 import { IconDialog } from './icon-dialog';
 
@@ -14,12 +16,19 @@ type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
 
-/** Opens the icon named in `?icon=`, which is how the site search links to one. */
-function IconFromUrl({ onIcon }: { onIcon: (name: (typeof NAMES)[number]) => void }) {
+/** Opens the icon named in `?icon=`, which is how the site search links to one; an unknown name is searched for. */
+function IconFromUrl({
+  onIcon,
+  onUnknown,
+}: {
+  onIcon: (name: (typeof NAMES)[number]) => void;
+  onUnknown: (wanted: string) => void;
+}) {
   const wanted = useSearchParams().get('icon');
   useEffect(() => {
     const name = NAMES.find((n) => slug(n) === wanted);
     if (name) onIcon(name);
+    else if (wanted) onUnknown(wanted);
     // only a new address opens an icon, not a new callback
   }, [wanted]);
   return null;
@@ -31,18 +40,21 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   const [weight, setWeight] = useState<Weight>('regular');
   const [copied, setCopied] = useState('');
   const icons = WEIGHTS[weight];
-  const needle = query.trim().toLowerCase().replace(/\s+/g, '-');
-  const shown = NAMES.filter((name) => slug(name).includes(needle));
+  const shown = query.trim() ? findIcons(NAMES, slug, query) : NAMES;
 
   const [selected, setSelected] = useState<(typeof NAMES)[number] | null>(null);
 
   const copy = async (text: string, what: string) => {
-    await navigator.clipboard.writeText(text);
+    if (!(await copyText(text, { download: true }))) return;
     setCopied(`${t.copied}: ${what}`);
   };
   const select = (name: (typeof NAMES)[number] | null) => {
     setCopied('');
     setSelected(name);
+  };
+  // so that picking the same icon again is a new address
+  const clearUrl = () => {
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
   };
   const tabs = (
     <div className="tabs">
@@ -62,7 +74,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   return (
     <>
       <Suspense>
-        <IconFromUrl onIcon={select} />
+        <IconFromUrl onIcon={select} onUnknown={setQuery} />
       </Suspense>
       <h1>{t.iconCount(NAMES.length)}</h1>
       <p>{t.iconText}</p>
@@ -77,9 +89,25 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         />
         {tabs}
       </div>
-      <p role="status" className="status">
-        {shown.length ? '' : t.noIcon}
-      </p>
+      <div role="status">
+        {shown.length === 0 && (
+          <Empty
+            className="icons-none"
+            icon={<span className="mini-mascot" />}
+            title={t.noIcon}
+            description={t.noIconText}
+          >
+            <Button
+              onClick={() => {
+                setQuery('');
+                clearUrl();
+              }}
+            >
+              {t.allIcons}
+            </Button>
+          </Empty>
+        )}
+      </div>
       <ul className="icons">
         {shown.map((name) => {
           const Icon = icons[name];
@@ -107,9 +135,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         }
         onClose={() => {
           select(null);
-          // so that picking the same icon again is a new address
-          if (window.location.search)
-            window.history.replaceState(null, '', window.location.pathname);
+          clearUrl();
         }}
         onCopy={copy}
         status={copied}
