@@ -3,26 +3,31 @@ import '@jiumaru-ui/core/sidebar.css';
 import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Fragment } from 'react';
 import { CHANGELOG } from '../lib/changelog';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 
+/** The pages that are read, not looked up. */
+export const guidePages = (lang: Lang) => [
+  ['installation', STRINGS[lang].start],
+  ['performance', GUIDE[lang].performance],
+  ['changelog', CHANGELOG[lang].title],
+];
+
 export function ComponentLinks({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
-  const guides = [
-    ['installation', t.start],
-    ['performance', GUIDE[lang].performance],
-    ['changelog', CHANGELOG[lang].title],
-  ];
+  const guides = guidePages(lang);
   // each section lists its own pages; the header goes between them
-  const lists: [string, Component[]][] = path.startsWith(`/${lang}/charts`)
-    ? [[t.charts, CHARTS]]
+  const charts = path.startsWith(`/${lang}/charts`);
+  const lists: [string, Component[]][] = charts
+    ? [['', CHARTS]]
     : GROUPS.map((group) => [t.groups[group], COMPONENTS.filter((c) => c.group === group)]);
   const components = lists.map(([title, items]) => (
-    <div key={title}>
-      <h2>{title}</h2>
+    <Fragment key={title}>
+      {title && <h3>{title}</h3>}
       {items.map((c) => {
         const href = `/${lang}/${sectionOf(c.slug)}/${c.slug}`;
         return (
@@ -34,7 +39,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
           </span>
         );
       })}
-    </div>
+    </Fragment>
   ));
   return (
     <>
@@ -51,7 +56,10 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
           );
         })}
       </div>
-      {components}
+      <div>
+        <h2>{charts ? t.charts : t.components}</h2>
+        {components}
+      </div>
     </>
   );
 }

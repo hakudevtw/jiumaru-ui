@@ -7,18 +7,22 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuTrigger,
   Separator,
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { GUIDE } from '../lib/guide';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { readStored, store } from '../lib/storage';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
+import { guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
@@ -50,8 +54,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     store('theme', on ? 'dark' : 'light');
     document.documentElement.classList.toggle('dark', on);
   };
+  const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
   const sections = [
-    ['installation', t.start],
     ['components', t.components],
     ['charts', t.charts],
     ['icons', t.icons],
@@ -64,10 +68,27 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         JIUMARU UI
       </Link>
       <NavigationMenu aria-label="main">
+        <NavigationMenuItem>
+          <NavigationMenuTrigger active={guidePages(lang).some(([page]) => isHere(page))}>
+            {GUIDE[lang].guides}
+          </NavigationMenuTrigger>
+          <NavigationMenuContent className="site-header__guides">
+            {guidePages(lang).map(([page, label]) => (
+              <NavigationMenuLink
+                key={page}
+                active={isHere(page)}
+                closeOnClick
+                render={<Link href={`/${lang}/${page}`} />}
+              >
+                {label}
+              </NavigationMenuLink>
+            ))}
+          </NavigationMenuContent>
+        </NavigationMenuItem>
         {sections.map(([section, label]) => (
           <NavigationMenuItem key={section}>
             <NavigationMenuLink
-              active={path.startsWith(`/${lang}/${section}`)}
+              active={isHere(section)}
               render={<Link href={`/${lang}/${section}`} />}
             >
               {label}

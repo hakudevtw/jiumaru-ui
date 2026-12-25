@@ -35,18 +35,16 @@ export function SiteMenu({ lang, sections }: { lang: Lang; sections: string[][] 
             <SiteSearch lang={lang} onPick={() => setOpen(false)} />
           </SheetHeader>
           <nav className="sidebar__body" onClick={() => setOpen(false)}>
-            {sections
-              .filter(([section]) => section !== 'installation')
-              .map(([section, label]) => (
-                <span key={section}>
-                  <Link
-                    href={`/${lang}/${section}`}
-                    aria-current={path === `/${lang}/${section}` ? 'page' : undefined}
-                  >
-                    {label}
-                  </Link>
-                </span>
-              ))}
+            {sections.map(([section, label]) => (
+              <span key={section}>
+                <Link
+                  href={`/${lang}/${section}`}
+                  aria-current={path === `/${lang}/${section}` ? 'page' : undefined}
+                >
+                  {label}
+                </Link>
+              </span>
+            ))}
             <span>
               <a href={REPO_URL} target="_blank" rel="noreferrer">
                 GitHub
