@@ -83,7 +83,12 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
         <div className="doc-head">
           <h1>{component.name}</h1>
           <div className="doc-head__actions">
-            <CopyPage text={await componentMarkdown(slug)} label={t.copyPage} done={t.copied} />
+            <CopyPage
+              text={await componentMarkdown(slug)}
+              label={t.copyPage}
+              hint={t.copyPageHint}
+              done={t.copied}
+            />
             {step(COMPONENTS[index - 1], t.prev, <ArrowLeftIcon />)}
             {step(COMPONENTS[index + 1], t.next, <ArrowRightIcon />)}
           </div>

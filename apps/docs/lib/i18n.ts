@@ -77,6 +77,7 @@ const zh = {
   copyFailed: '沒複製到',
   copySelected: (keys: string) => `幫你選好了 按 ${keys} 啾！`,
   copyPage: '複製整頁給 AI',
+  copyPageHint: '貼給 AI 就會用這個元件',
   theme: '主題編輯器',
   dark: '深色',
   themeText: '顏色、字型、字距和尺寸都是 CSS 變數\n在 `:root` 覆寫即可；深色模式加上 `.dark`',
@@ -181,6 +182,7 @@ const en: Strings = {
   copyFailed: 'Couldn’t copy',
   copySelected: (keys: string) => `Chirp! It’s selected so press ${keys}`,
   copyPage: 'Copy page for AI',
+  copyPageHint: 'Paste it to an AI and it knows how to use this component',
   theme: 'Theme editor',
   dark: 'Dark',
   themeText:
@@ -292,6 +294,7 @@ const ja: Strings = {
   copyFailed: 'コピーできなかったよ',
   copySelected: (keys: string) => `選んでおいたよ ${keys} を押してね ちゅん！`,
   copyPage: 'AI 用にページをコピー',
+  copyPageHint: 'AI に貼ると このコンポーネントの使い方が伝わります',
   theme: 'テーマエディター',
   dark: 'ダーク',
   themeText:
@@ -396,6 +399,7 @@ const ko: Strings = {
   copyFailed: '복사하지 못했어',
   copySelected: (keys: string) => `골라 뒀으니 ${keys} 눌러 줘 쮸!`,
   copyPage: 'AI용으로 페이지 복사',
+  copyPageHint: 'AI에 붙여 넣으면 이 컴포넌트를 쓸 줄 알게 됩니다',
   theme: '테마 편집기',
   dark: '다크',
   themeText:
