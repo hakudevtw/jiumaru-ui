@@ -1,7 +1,7 @@
 """The banners in the Carousel example: the mascot with a word split round its head.
 
     pip install fonttools
-    python apps/docs/scripts/make-carousel-banners.py <folder with the four title fonts (.ttf)>
+    python apps/docs/scripts/make-carousel-banners.py <folder with the fonts below (.ttf)>
 
 The letters are outlines, so the pictures need no font. Writes public/banner/<name>.<lang>.svg.
 """
@@ -17,7 +17,7 @@ fonts = pathlib.Path(sys.argv[1])
 
 W, H = 1200, 500
 BIRD, TOP, HALO = 696, 45, 9  # how wide the mascot is, where its hair starts, and its white edge
-SIDE = 230  # the middle of each half, from its own side
+SIDE = 205  # the middle of each half, from its own side
 EDGE, WIDEST = 25, 440  # a wide one keeps this far from the side and goes behind the mascot
 SQUEEZE = 0.76  # how narrow a wider one may get before it shrinks
 # the mascot is only an outline; this fills it, hairs included (in the units of mascot.svg, same as .parade in globals.css)
@@ -25,10 +25,10 @@ BODY = 'M490 340 500 300H885L880 375 965 435 1040 510 1110 585 1145 660 1205 720
 
 # font, how tall the letters are, the line their middles are on, and the words
 WORDS = {
-    'zh-Hant': ('ChenYuluoyan*', 310, 180, {'cool': '耍帥', 'cute': '可愛', 'bye': '下班'}),
+    'zh-Hant': ('LXGWWenKaiTC-Bold*', 310, 180, {'cool': '耍帥', 'cute': '可愛', 'bye': '下班'}),
     'en': ('ShantellSans*', 210, 150, {'cool': 'CO OL', 'cute': 'CU TE', 'bye': 'BYE BYE'}),
     'ja': ('YuseiMagic*', 250, 155, {'cool': '最高', 'cute': 'かわ いい', 'bye': '退勤'}),
-    'ko': ('GamjaFlower*', 290, 175, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
+    'ko': ('GamjaFlower*', 350, 198, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
 }
 
 
