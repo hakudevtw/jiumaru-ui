@@ -17,6 +17,7 @@ fonts = pathlib.Path(sys.argv[1])
 
 W, H = 1200, 500
 BIRD, TOP, HALO = 696, 45, 9  # how wide the mascot is, where its hair starts, and its white edge
+OPEN = 14  # how far the upper half of the beak moves; the lower one goes three times as far
 SIDE = 205  # the middle of each half, from its own side
 EDGE, WIDEST = 25, 440  # a wide one keeps this far from the side and goes behind the mascot
 SQUEEZE = 0.76  # how narrow a wider one may get before it shrinks
@@ -28,7 +29,7 @@ WORDS = {
     'zh-Hant': ('LXGWWenKaiTC-Bold*', 310, 180, {'cool': '耍帥', 'cute': '可愛', 'bye': '下班'}),
     'en': ('ShantellSans*', 210, 150, {'cool': 'CO OL', 'cute': 'CU TE', 'bye': 'BYE BYE'}),
     'ja': ('YuseiMagic*', 250, 155, {'cool': '最高', 'cute': 'かわ いい', 'bye': '退勤'}),
-    'ko': ('GamjaFlower*', 350, 198, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
+    'ko': ('GowunDodum*', 320, 188, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
 }
 
 
@@ -66,16 +67,32 @@ bird = re.search(r'<g .*</g>', mascot, re.S)[0]
 # a white edge round every hair, so the letters behind do not run into them
 edge = HALO * 2 * w / BIRD * 10  # the drawing is scaled by 0.1
 bird = bird.replace('stroke="none"', f'stroke="#fff" stroke-width="{edge:.0f}" stroke-linejoin="round" paint-order="stroke"')
+# the middle picture has the beak open: the parts of components/mascot.tsx, as on the home page but wider
+source = (public.parent / 'components/mascot.tsx').read_text()
+beak, brows = (re.search(name + r" =\s*'([^']+)'", source)[1] for name in ('BEAK', 'BROWS'))
+mouth = re.search(r'd="(M662 697[^"]+)"', source)[1]
+traced = re.search(r'<g transform="([^"]+)"', bird)[1]
+half = f'<path d="{beak}" transform="{traced}"/>'
+body = re.search(r'<path d="([^"]+)"', (public / 'mascot-body.svg').read_text())[1]
+opened = (
+    re.sub(r'<path d="[^"]+"/>', f'<path d="{body}"/>', bird)
+    + f'<path d="{brows}" transform="translate(0 -30) {traced}"/><path d="{mouth}"/>'
+    + '<clipPath id="u"><path d="M640 640h120v79H640z"/></clipPath><clipPath id="l"><path d="M640 707h120v60H640z"/></clipPath>'
+    + f'<g transform="translate(0 -{OPEN})"><g clip-path="url(#u)">{half}</g></g>'
+    + f'<g transform="translate(0 {OPEN * 3})"><g clip-path="url(#l)">{half}</g></g>'
+)
 (public / 'banner').mkdir(exist_ok=True)
 for lang, (face, tall, line, words) in WORDS.items():
     font = TTFont(next(fonts.glob(face)))
     if 'fvar' in font:
         font = instantiateVariableFont(font, {a.axisTag: 500 if a.axisTag == 'wght' else a.defaultValue for a in font['fvar'].axes})
+    # this face has one weight, and a thin one
+    bold = ' stroke="#111" stroke-width="13" stroke-linejoin="round"' if lang == 'ko' else ''
     for name, word in words.items():
         pair = word.split() if ' ' in word else tuple(word)
         (public / 'banner' / f'{name}.{lang}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" color="#111" fill="#111">'
             f'<rect width="{W}" height="{H}" fill="#fff"/>'
-            f'{letters(font, pair, tall, line)}'
-            f'<svg x="{(W - BIRD) / 2:g}" y="{TOP}" width="{BIRD}" height="{BIRD * h / w:.0f}" viewBox="0 0 {w:g} {h:g}"><path fill="#fff" stroke="#fff" stroke-width="140" stroke-linejoin="round" d="{BODY}"/>{bird}</svg></svg>\n'
+            f'<g{bold}>{letters(font, pair, tall, line)}</g>'
+            f'<svg x="{(W - BIRD) / 2:g}" y="{TOP}" width="{BIRD}" height="{BIRD * h / w:.0f}" viewBox="0 0 {w:g} {h:g}"><path fill="#fff" stroke="#fff" stroke-width="140" stroke-linejoin="round" d="{BODY}"/>{opened if name == "cute" else bird}</svg></svg>\n'
         )
