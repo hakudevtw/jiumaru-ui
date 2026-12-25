@@ -118,7 +118,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           >
             <GlobeIcon />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="center">
             {LANGS.map((other) => (
               // the same page in the other language
               <DropdownMenuLinkItem

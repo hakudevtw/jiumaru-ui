@@ -17,6 +17,7 @@ import { PLAYGROUNDS } from '../lib/playgrounds';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { componentMarkdown } from '../lib/markdown';
 import { Playground } from './playground';
+import { Toc } from './toc';
 import { PropsTable } from './props-table';
 import { exampleSource, importedNames } from '../lib/source';
 import { Heading } from './heading';
@@ -38,12 +39,12 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
     .join('\n');
   const guide = CHART_GUIDES[slug] ?? [];
   const toc = [
-    ['when', t.whenUse],
-    ...guide.map(({ id, title }) => [id, title[lang]]),
-    ['install', t.install],
-    ...(rest.length ? [['examples', t.examples]] : []),
-    ...rest.map((key) => [key, TITLES[key].title[lang]]),
-    ['props', t.api],
+    { id: 'when', label: t.whenUse },
+    ...guide.map(({ id, title }) => ({ id, label: title[lang] })),
+    { id: 'install', label: t.install },
+    ...(rest.length ? [{ id: 'examples', label: t.examples }] : []),
+    ...rest.map((key) => ({ id: key, label: TITLES[key].title[lang], sub: true })),
+    { id: 'props', label: t.api },
   ];
   const neighbour = (other: Component | undefined, label: string) =>
     other ? (
@@ -143,14 +144,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
           {neighbour(list[index + 1], t.next)}
         </nav>
       </article>
-      <aside className="toc">
-        <p>{t.onThisPage}</p>
-        {toc.map(([id, label]) => (
-          <a key={id} href={`#${id}`} data-sub={rest.includes(id) || undefined}>
-            {label}
-          </a>
-        ))}
-      </aside>
+      <Toc lang={lang} items={toc} />
     </div>
   );
 }

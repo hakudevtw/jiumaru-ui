@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps<'/[lang]/changelog'>) {
   return (
     <div className="page">
       <h1>{t.title}</h1>
-      <p>{t.intro}</p>
+      <p className="lead">{t.intro}</p>
       {RELEASES.length === 0 && (
         <div className="changelog-none">
           <MascotSays title={t.empty} text={t.emptyText} />
