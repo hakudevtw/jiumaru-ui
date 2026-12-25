@@ -129,7 +129,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
               slug={slug}
               name={key}
               t={t}
-              lang={TRANSLATED.includes(slug) ? lang : undefined}
+              lang={TRANSLATED.includes(slug) || key === 'banner' ? lang : undefined}
             />
           </section>
         ))}

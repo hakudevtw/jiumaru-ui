@@ -1,4 +1,5 @@
-// Writes examples/<slug>/basic.<lang>.tsx from basic.tsx and lib/demo-words.json, so the
+// Writes examples/<slug>/basic.<lang>.tsx (and the carousel's banner.<lang>.tsx) from the
+// English file and lib/demo-words.json, so the
 // preview and the code shown under it speak the reader's language. Run after editing either:
 //   node apps/docs/scripts/localize-examples.mjs && pnpm exec vp check --fix
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -9,11 +10,12 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const words = JSON.parse(readFileSync(`${root}lib/demo-words.json`, 'utf8'));
 const playgrounds = readFileSync(`${root}lib/playgrounds.ts`, 'utf8');
 
-for (const slug of readdirSync(`${root}examples`)) {
+const names = readdirSync(`${root}examples`).map((slug) => [slug, 'basic']);
+for (const [slug, name] of [...names, ['carousel', 'banner']]) {
   // pages with an adjustable preview look the words up as they render
   if (playgrounds.includes(`'${slug}'`)) continue;
-  const source = readFileSync(`${root}examples/${slug}/basic.tsx`, 'utf8');
-  const file = ts.createSourceFile('basic.tsx', source, ts.ScriptTarget.Latest, true);
+  const source = readFileSync(`${root}examples/${slug}/${name}.tsx`, 'utf8');
+  const file = ts.createSourceFile(name, source, ts.ScriptTarget.Latest, true);
   const found = [];
   const visit = (node) => {
     if (ts.isImportDeclaration(node)) return;
@@ -35,6 +37,6 @@ for (const slug of readdirSync(`${root}examples`)) {
       const start = ts.isJsxText(node) ? node.pos : node.end - raw.length;
       out = out.slice(0, start) + next + out.slice(node.end);
     }
-    writeFileSync(`${root}examples/${slug}/basic.${lang}.tsx`, out);
+    writeFileSync(`${root}examples/${slug}/${name}.${lang}.tsx`, out);
   }
 }
