@@ -1,12 +1,33 @@
 import { journey, kanban, timeline } from './boards';
 import { flow, type Diagram } from './diagram';
+import type { FlowModel } from './layout';
 import { classes, er, mindmap, state } from './graphs';
+import {
+  architecture,
+  block,
+  c4,
+  cynefin,
+  data,
+  eventModeling,
+  gantt,
+  git,
+  ishikawa,
+  railroad,
+  requirement,
+  treeView,
+  useCase,
+  wardley,
+} from './more';
 import { packet, pie, quadrant, radar, sankey, treemap, venn, xy } from './numbers';
 import { sequence } from './sequence';
 
 // by what Mermaid calls the diagram's type, matched from its start
 const KINDS: [RegExp, (model: never) => Diagram][] = [
-  [/^flowchart/, flow],
+  // agentflow and swimlanes carry a flowchart's own model
+  [
+    /^(flowchart|agentflow|swimlane)/,
+    (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [] }),
+  ],
   [/^state/, state],
   [/^er(Diagram)?$/, er],
   [/^class/, classes],
@@ -23,6 +44,20 @@ const KINDS: [RegExp, (model: never) => Diagram][] = [
   [/^sankey/, sankey],
   [/^radar/, radar],
   [/^venn/, venn],
+  [/^gantt/, gantt],
+  [/^git/, git],
+  [/^block/, block],
+  [/^c4/, c4],
+  [/^requirement/, requirement],
+  [/^architecture/, architecture],
+  [/^use[cC]ase/, useCase],
+  [/^treeView/, treeView],
+  [/^ishikawa/, ishikawa],
+  [/^(json|yaml)/, data],
+  [/^railroad/, railroad],
+  [/^wardley/, wardley],
+  [/^cynefin/, cynefin],
+  [/^eventmodeling/, eventModeling],
 ];
 
 /** How to draw a type of diagram, or nothing when there is no hand-drawn version of it. */

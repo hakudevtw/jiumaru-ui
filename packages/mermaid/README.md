@@ -1,7 +1,7 @@
 # @jiumaru-ui/mermaid
 
-Mermaid diagrams drawn by hand, for React. A draft: flowchart, sequence, state, entity relationship,
-class, mindmap, timeline, user journey and kanban. Not on npm yet.
+Mermaid diagrams drawn by hand, for React. A draft: every Mermaid diagram
+type except ZenUML has a version, covering its common syntax. Not on npm yet.
 
 ```tsx
 import { Mermaid } from '@jiumaru-ui/mermaid';
