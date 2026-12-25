@@ -18,6 +18,8 @@ export async function generateMetadata({
   return pageMetadata(lang, '/mermaid', MERMAID_PAGE[lang].title, MERMAID_PAGE[lang].intro);
 }
 
+const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
+
 const COMPONENT = `import { Mermaid } from '@jiumaru-ui/mermaid';
 
 <Mermaid
@@ -46,6 +48,12 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         <Demo code={DIAGRAMS[lang].down} label="mermaid" lang={lang} t={STRINGS[lang]}>
           <Mermaid code={DIAGRAMS[lang].down} aria-label={t.down} />
         </Demo>
+
+        <p>
+          <a href={SYNTAX_URL} target="_blank" rel="noreferrer">
+            {t.syntax}
+          </a>
+        </p>
 
         <Heading id="when">{t.when}</Heading>
         <ul>

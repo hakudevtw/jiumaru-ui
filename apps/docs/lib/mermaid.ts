@@ -25,6 +25,7 @@ const zh = {
     '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 其他圖種照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
   later: '之後才加進畫面的區塊 再呼叫一次 `drawMermaid()`',
   examples: '範例',
+  syntax: 'Mermaid 官方的流程圖語法',
   down: '由上往下',
   across: '由左往右和分組',
 };
@@ -54,6 +55,7 @@ const en: typeof zh = {
     'Add one import and the `.mermaid` blocks on the page are drawn by hand. Other kinds of diagram keep Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
   later: 'For blocks added later, call `drawMermaid()` again',
   examples: 'Examples',
+  syntax: 'Mermaid’s official flowchart syntax',
   down: 'Top to bottom',
   across: 'Left to right, with a group',
 };
@@ -83,6 +85,7 @@ const ja: typeof zh = {
     'import を一行足すと ページの `.mermaid` が手描きになります ほかの図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
   later: 'あとから追加した図には `drawMermaid()` をもう一度呼びます',
   examples: '例',
+  syntax: 'Mermaid 公式のフローチャート構文',
   down: '上から下',
   across: '左から右とグループ',
 };
@@ -112,6 +115,7 @@ const ko: typeof zh = {
     'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다 다른 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',
   later: '나중에 추가한 블록은 `drawMermaid()`를 다시 호출하세요',
   examples: '예시',
+  syntax: 'Mermaid 공식 순서도 문법',
   down: '위에서 아래로',
   across: '왼쪽에서 오른쪽, 그룹 포함',
 };
