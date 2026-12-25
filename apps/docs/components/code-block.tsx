@@ -1,8 +1,9 @@
 'use client';
 import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import { Button } from '@jiumaru-ui/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { highlight } from 'sugar-high';
+import { copyText } from '../lib/copy';
 
 export function CodeBlock({
   code,
@@ -16,6 +17,7 @@ export function CodeBlock({
   /** Shown in the bar above the code; `bash` is left uncoloured. */
   label?: string;
 }) {
+  const shown = useRef<HTMLElement>(null);
   const [done, setDone] = useState(false);
   return (
     <div className="source">
@@ -26,7 +28,7 @@ export function CodeBlock({
           size="sm"
           aria-label={done ? copied : `${copy} ${label}`}
           onClick={async () => {
-            await navigator.clipboard.writeText(code);
+            if (!(await copyText(code, { source: shown.current }))) return;
             setDone(true);
             setTimeout(() => setDone(false), 1500);
           }}
@@ -36,10 +38,10 @@ export function CodeBlock({
       </div>
       <pre lang="en" tabIndex={0}>
         {label === 'bash' ? (
-          <code>{code}</code>
+          <code ref={shown}>{code}</code>
         ) : (
           // sugar-high escapes the source it is given
-          <code dangerouslySetInnerHTML={{ __html: highlight(code) }} />
+          <code ref={shown} dangerouslySetInnerHTML={{ __html: highlight(code) }} />
         )}
       </pre>
     </div>

@@ -2,6 +2,7 @@
 import { CheckIcon, CopyIcon } from '@jiumaru-ui/icons';
 import { Button } from '@jiumaru-ui/react';
 import { useState } from 'react';
+import { copyText } from '../lib/copy';
 
 /** Copies the page as Markdown, to hand to an AI assistant. */
 export function CopyPage({ text, label, done }: { text: string; label: string; done: string }) {
@@ -10,7 +11,7 @@ export function CopyPage({ text, label, done }: { text: string; label: string; d
     <Button
       size="sm"
       onClick={async () => {
-        await navigator.clipboard.writeText(text);
+        if (!(await copyText(text))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}

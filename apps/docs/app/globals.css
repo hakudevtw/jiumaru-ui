@@ -2469,3 +2469,16 @@ strong code {
     display: block;
   }
 }
+
+/* the mascot's upper half, where a list has nothing to show */
+.mini-mascot {
+  display: block;
+  width: 96px;
+  height: 61px;
+  background: var(--sk-ink);
+  mask: url('/mascot.svg') center top / 100% auto no-repeat;
+}
+/* the second line says what to do */
+.sk-combobox__empty {
+  white-space: pre-line;
+}

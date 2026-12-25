@@ -1,15 +1,13 @@
-import '@jiumaru-ui/core/tokens.css';
-import '@jiumaru-ui/core/tooltip.css';
-import { Separator } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../../components/button-link';
+import { Lost } from '../../../components/lost';
 import { isLang, STRINGS } from '../../../lib/i18n';
 
 export async function generateMetadata({ params }: PageProps<'/[lang]/404'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return { title: STRINGS[lang].lostTitle, robots: { index: false } };
+  return { title: STRINGS[lang].lost, robots: { index: false } };
 }
 
 /**
@@ -21,21 +19,10 @@ export default async function Page({ params }: PageProps<'/[lang]/404'>) {
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
   return (
-    <main className="lost">
-      <div className="lost__stage">
-        <div className="sk-tooltip hero__hello lost__says" data-rough="2">
-          <h1>{t.lost}</h1>
-          <p>{t.lostText}</p>
-          {/* turned by the CSS: it points down on a narrow screen, where the bubble is above */}
-          <span className="sk-tooltip__arrow lost__tail" data-side="left" aria-hidden="true" />
-          <span className="sk-tooltip__arrow lost__tail" data-side="top" aria-hidden="true" />
-        </div>
-        <span className="lost__mascot" aria-hidden="true" />
-        <Separator className="lost__edge" />
-      </div>
+    <Lost title={t.lost} text={t.lostText}>
       <ButtonLink variant="outline" href={`/${lang}`}>
         {t.backHome}
       </ButtonLink>
-    </main>
+    </Lost>
   );
 }
