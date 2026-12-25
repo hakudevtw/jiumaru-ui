@@ -9,9 +9,9 @@ import {
   TabsList,
   TabsTrigger,
 } from '@jiumaru-ui/react';
-import { useRef, type FunctionComponent, type ReactNode } from 'react';
+import { useRef, useState, type FunctionComponent, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { copyText, toastDone } from '../lib/copy';
+import { copyText } from '../lib/copy';
 import type { Strings } from '../lib/i18n';
 import { CodeBlock } from './code-block';
 
@@ -39,6 +39,8 @@ type Props = {
 
 export function IconDialog({ icon, onClose, weights, t }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
+  // the icon whose SVG was just copied, so the button can say it
+  const [copied, setCopied] = useState('');
   const code = (label: string, text: string) => (
     <CodeBlock code={text} label={label} copy={t.copy} copied={t.copied} />
   );
@@ -59,19 +61,16 @@ export function IconDialog({ icon, onClose, weights, t }: Props) {
               <div className="main">
                 <div className="row">
                   <Button
-                    onClick={() =>
-                      title.current &&
-                      copyText(svgOf(icon.Icon), title.current, [t.copied, `${icon.name} SVG`])
-                    }
-                  >
-                    Copy SVG
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      download(icon.name, svgOf(icon.Icon));
-                      toastDone(t.downloaded, `${icon.name}.svg`);
+                    onClick={async () => {
+                      if (!title.current || !(await copyText(svgOf(icon.Icon), title.current)))
+                        return;
+                      setCopied(icon.name);
+                      setTimeout(() => setCopied(''), 1500);
                     }}
                   >
+                    {copied === icon.name ? t.copied : 'Copy SVG'}
+                  </Button>
+                  <Button onClick={() => download(icon.name, svgOf(icon.Icon))}>
                     {t.download}
                   </Button>
                 </div>

@@ -7,31 +7,33 @@ hand-drawn artwork in it, including the mascot, the icons, everything under
 packages/core/assets and every file generated from them.
 
 1. Permission. You may use, copy and modify the library, free of charge, for
-   noncommercial purposes only, such as personal sites, portfolios, study,
-   coursework and nonprofit organizations. A personal site that shows ads
-   still counts as noncommercial.
+   any purpose, commercial use included, as long as you show the credit line
+   (term 3).
 
 2. Not permitted:
-   - Commercial use, including use by or for a business (its internal tools
-     too), in a paid product or service, or in work done for a client, and
-     selling the library.
+   - Selling the library itself.
    - Using the drawings apart from the components and icons of the library,
      for example in an asset pack, stickers, merchandise, a font, an icon set
      or another component library.
    - Using the mascot as your own character, logo or brand.
    - Using the drawings to train machine learning models.
 
-3. Credit. Show this line somewhere visible on your site or in your project's
-   README: "JIUMARU UI, drawings by jiumaru, code by maomaru".
+3. Credit. Show this line where the people who use your site or app can see
+   it, for example in the footer or on an about page:
+   "JIUMARU UI, drawings by jiumaru, code by maomaru".
+   A public project with no site may show it in its README instead.
 
-4. Sharing. Copies and modified versions must keep this license and the
-   credit line.
+4. Using it without the credit line. This takes a separate permission, bought
+   with a one-time payment. Write to kiarao13945@gmail.com. It lifts term 3
+   only; every other term still applies.
 
-5. No warranty. The library is provided "as is", without warranty of any
+5. Sharing. Copies and modified versions of the library must keep this license
+   and the credit line.
+
+6. No warranty. The library is provided "as is", without warranty of any
    kind. The authors are not liable for any damage from its use.
 
-6. These permissions end if you break any of the terms above. For commercial
-   use, ask the authors first.
+7. These permissions end if you break any of the terms above.
 
 Third party work: most of the icons are built on the shapes of Lucide, which
 stays under its own license. See THIRD-PARTY-NOTICES.txt.

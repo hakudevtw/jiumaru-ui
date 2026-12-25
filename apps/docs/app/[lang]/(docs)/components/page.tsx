@@ -2,7 +2,7 @@ import { Heading } from '../../../../components/heading';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ComponentGrid } from '../../../../components/component-grid';
-import { GROUPS } from '../../../../lib/components';
+import { COMPONENTS, GROUPS } from '../../../../lib/components';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 
@@ -25,7 +25,7 @@ export default async function Page({ params }: PageProps<'/[lang]/components'>) 
       {GROUPS.map((group) => (
         <section key={group}>
           <h2 className="group-title">{t.groups[group]}</h2>
-          <ComponentGrid lang={lang} group={group} />
+          <ComponentGrid lang={lang} items={COMPONENTS.filter((c) => c.group === group)} />
         </section>
       ))}
       <Heading id="limits">{t.limits}</Heading>

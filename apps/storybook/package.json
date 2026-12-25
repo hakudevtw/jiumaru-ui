@@ -8,6 +8,7 @@
     "test": "vp test --run"
   },
   "dependencies": {
+    "@jiumaru-ui/chart": "workspace:*",
     "@jiumaru-ui/icons": "workspace:*",
     "@jiumaru-ui/react": "workspace:*",
     "react": "catalog:",

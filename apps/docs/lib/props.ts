@@ -1,3 +1,4 @@
+import type { BarChartProps, LineChartProps } from '@jiumaru-ui/chart';
 import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
@@ -53,6 +54,14 @@ const sidebar = of<P<'Sidebar'>>('Sidebar');
 const sidebarProvider = of<P<'SidebarProvider'>>('SidebarProvider');
 const sidebarTrigger = of<P<'SidebarTrigger'>>('SidebarTrigger');
 const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
+const barChart = of<BarChartProps<any>>('BarChart');
+const lineChart = of<LineChartProps<any>>('LineChart');
+const chartLocale = d(
+  '數字用哪種語言寫',
+  'Language the numbers are written in',
+  '数字を書く言語',
+  '숫자를 쓰는 언어',
+);
 const panelGroup = of<P<'ResizablePanelGroup'>>('ResizablePanelGroup');
 const panel = of<P<'ResizablePanel'>>('ResizablePanel');
 const handle = of<P<'ResizableHandle'>>('ResizableHandle');
@@ -589,6 +598,87 @@ export const PROPS: Record<string, Prop[]> = {
     handle('withHandle', 'boolean', 'true'),
     handle('disabled', 'boolean', 'false'),
   ],
+  'bar-chart': [
+    barChart('data', 'Row[]'),
+    barChart('x', 'keyof Row'),
+    barChart(
+      'series',
+      '{ key, label, color?, look? }[]',
+      undefined,
+      d(
+        '每一組資料 look 可以是 plain、solid、dots、grid',
+        'The sets of data. `look` is plain, solid, dots or grid',
+        'データの組　look は plain、solid、dots、grid',
+        '데이터 묶음. look은 plain, solid, dots, grid',
+      ),
+    ),
+    barChart('aria-label', 'string'),
+    barChart('target', '{ value, label, color? }'),
+    barChart('height', 'number', '240'),
+    barChart('format', 'Intl.NumberFormatOptions'),
+    barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+    barChart('barWidth', 'number', '40'),
+    barChart(
+      'stacked',
+      'boolean',
+      'false',
+      d(
+        '同一個位置的各組往上疊',
+        'Puts the series of one place on top of each other',
+        '同じ場所の系列を積み上げる',
+        '같은 자리의 계열을 쌓습니다',
+      ),
+    ),
+    barChart(
+      'horizontal',
+      'boolean',
+      'false',
+      d(
+        '長條躺下來 名稱長或類別多時用',
+        'Lies the bars down, for long names or many of them',
+        '棒を横向きにする　名前が長いときや項目が多いとき',
+        '막대를 눕힙니다. 이름이 길거나 항목이 많을 때 씁니다',
+      ),
+    ),
+    barChart('rough', '1 | 2 | 3', '3'),
+  ],
+  'line-chart': [
+    lineChart('data', 'Row[]'),
+    lineChart('x', 'keyof Row'),
+    lineChart(
+      'series',
+      '{ key, label, color?, look? }[]',
+      undefined,
+      d(
+        '每一條線 look 可以是 solid、dashed、dotted',
+        'The lines. `look` is solid, dashed or dotted',
+        '線ごとのデータ　look は solid、dashed、dotted',
+        '선마다의 데이터. look은 solid, dashed, dotted',
+      ),
+    ),
+    lineChart('aria-label', 'string'),
+    lineChart('target', '{ value, label, color? }'),
+    lineChart('height', 'number', '240'),
+    lineChart('format', 'Intl.NumberFormatOptions'),
+    lineChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+    lineChart(
+      'min',
+      'number',
+      '0',
+      d('左邊從多少開始', 'Where the side starts', '縦軸の始まり', '세로축이 시작하는 값'),
+    ),
+    lineChart(
+      'names',
+      "'legend' | 'end'",
+      "'legend'",
+      d(
+        '線的名字放在圖上面 還是每條線的尾巴旁邊',
+        'Names above the chart, or beside the end of each line',
+        '名前をグラフの上に置くか、線の端の横に置くか',
+        '이름을 차트 위에 둘지, 선 끝 옆에 둘지',
+      ),
+    ),
+  ],
 };
 
 const BASE_PAGES: Record<string, string> = {
@@ -606,6 +696,43 @@ export const baseUiUrl = (slug: string) =>
   BASE_PAGES[slug] && `https://base-ui.com/react/components/${BASE_PAGES[slug]}`;
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  x: d(
+    '下面的名稱用哪個欄位',
+    'Which value names each place along the bottom',
+    '下に並ぶ名前に使う項目',
+    '아래쪽 이름에 쓸 항목',
+  ),
+  target: d(
+    '目標或平均的線 旁邊寫名稱和數字',
+    'A line for a goal or an average, named beside it',
+    '目標や平均の線　横に名前と数字',
+    '목표나 평균을 나타내는 선, 옆에 이름과 숫자',
+  ),
+  series: d('要畫的資料', 'What to draw', '描くデータ', '그릴 데이터'),
+  'aria-label': d(
+    '這張圖在講什麼 給螢幕閱讀器',
+    'What the chart shows, for screen readers',
+    '何のグラフか（読み上げ用）',
+    '무엇을 보여 주는 차트인지(스크린 리더용)',
+  ),
+  barWidth: d(
+    '長條最寬幾 px 位子不夠會自己變窄',
+    'The widest a bar gets, in px; they narrow when there is less room',
+    '棒の最大の幅（px）　狭いときは細くなります',
+    '막대의 최대 너비(px). 자리가 좁으면 가늘어집니다',
+  ),
+  height: d(
+    '圖的高度 不含下面的名稱',
+    'Height of the drawing in px, without the names under it',
+    'グラフの高さ（下の名前は含まない）',
+    '차트 높이(아래 이름 제외)',
+  ),
+  format: d(
+    '數字怎麼寫 例如加上錢的符號',
+    'How numbers are written, such as with a currency sign',
+    '数字の書き方　通貨記号など',
+    '숫자 표기 방식. 통화 기호 등',
+  ),
   defaultOpen: {
     'zh-Hant': '一開始是否展開',
     en: 'Open at first',

@@ -2,6 +2,7 @@
 export const PLAYGROUNDS = [
   'button',
   'badge',
+  'bar-chart',
   'card',
   'sticky-note',
   'tape',
