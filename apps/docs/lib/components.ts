@@ -29,6 +29,72 @@ export const CHARTS: Component[] = [
       ko: '꺾은선그래프. 시간에 따른 변화를 보여 줍니다',
     },
   },
+  {
+    slug: 'area-chart',
+    name: 'Area Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '面積圖 看一段時間裡的總量',
+      en: 'Shows an amount building up over time',
+      ja: '面グラフ　時間による総量の変化を見る',
+      ko: '영역 차트. 시간에 따른 총량을 보여 줍니다',
+    },
+  },
+  {
+    slug: 'scatter-chart',
+    name: 'Scatter Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '散佈圖 看兩個數字有沒有關係',
+      en: 'Shows whether two numbers go together',
+      ja: '散布図　2 つの数字の関係を見る',
+      ko: '산점도. 두 숫자의 관계를 보여 줍니다',
+    },
+  },
+  {
+    slug: 'pie-chart',
+    name: 'Pie Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '圓餅圖 看一塊大約佔多少',
+      en: 'Shows roughly how much of the whole a part is',
+      ja: '円グラフ　全体に占めるおおよその割合を見る',
+      ko: '원그래프. 한 부분이 전체에서 차지하는 비율을 대략 보여 줍니다',
+    },
+  },
+  {
+    slug: 'donut-chart',
+    name: 'Donut Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '甜甜圈圖 中間可以放總數',
+      en: 'A pie with room for the total in the middle',
+      ja: 'ドーナツグラフ　真ん中に合計を置ける',
+      ko: '도넛 차트. 가운데에 합계를 넣을 수 있습니다',
+    },
+  },
+  {
+    slug: 'radial-chart',
+    name: 'Radial Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '環形進度 看一個目標完成多少',
+      en: 'Shows how much of one goal is done',
+      ja: '円形の進み具合　1 つの目標がどこまで進んだかを見る',
+      ko: '원형 진행률. 한 가지 목표를 얼마나 이뤘는지 보여 줍니다',
+    },
+  },
+  {
+    slug: 'sparkline',
+    name: 'Sparkline',
+    group: 'display',
+    text: {
+      'zh-Hant': '迷你折線 放在數字旁邊的小趨勢',
+      en: 'A small trend beside a number',
+      ja: '数字の横に置く小さな折れ線',
+      ko: '숫자 옆에 두는 작은 추세선',
+    },
+  },
 ];
 
 /** The part of the site a page is in. */

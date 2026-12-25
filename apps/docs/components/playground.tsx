@@ -9,7 +9,7 @@ import {
   Trash2Icon,
   UserIcon,
 } from '@jiumaru-ui/icons';
-import { BarChart } from '@jiumaru-ui/chart';
+import { AreaChart, BarChart, RadialChart } from '@jiumaru-ui/chart';
 import * as ui from '@jiumaru-ui/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
@@ -46,6 +46,14 @@ const beside = { display: 'flex', alignItems: 'center', gap: 8 } as const;
 const BESIDE = "style={{ display: 'flex', alignItems: 'center', gap: 8 }}";
 const end = { display: 'flex', justifyContent: 'flex-end' } as const;
 const END = "style={{ display: 'flex', justifyContent: 'flex-end' }}";
+const MONTHS: [month: string, tea: number][] = [
+  ['Jan', 120],
+  ['Feb', 180],
+  ['Mar', 160],
+  ['Apr', 230],
+  ['May', 260],
+  ['Jun', 310],
+];
 const PLANS = [
   ['free', 'Free'],
   ['plus', 'Plus'],
@@ -182,6 +190,34 @@ const DEMOS: Record<string, Demo> = {
     controls: [pick('variant', 'primary', 'secondary', 'outline', 'destructive'), rough],
     render: (v, t) => <ui.Badge {...v}>{t('badge:New')}</ui.Badge>,
     code: (p, t) => `<Badge${p}>${t('badge:New')}</Badge>`,
+  },
+  'area-chart': {
+    controls: [rough],
+    render: (v, t) => (
+      <AreaChart
+        {...v}
+        aria-label={t('Cups sold each month')}
+        data={MONTHS.map(([month, tea]) => ({ month: t(month), tea }))}
+        x="month"
+        series={[{ key: 'tea', label: t('Tea') }]}
+      />
+    ),
+    code: (p, t) => `const data = [
+${MONTHS.map(([month, tea]) => `  { month: '${t(month)}', tea: ${tea} },`).join('\n')}
+];
+
+<AreaChart
+  aria-label="${t('Cups sold each month')}"
+  data={data}
+  x="month"
+  series={[{ key: 'tea', label: '${t('Tea')}' }]}${p && `\n ${p}`}
+/>`,
+  },
+  'radial-chart': {
+    controls: [{ name: 'value', options: [0, 25, 72, 100], initial: 72 }, rough],
+    render: (v, t) => <RadialChart value={v.value} rough={v.rough} label={t('Savings goal')} />,
+    code: (_, t, only) =>
+      `<RadialChart${only('value') || ' value={72}'} label="${t('Savings goal')}"${only('rough')} />`,
   },
   'bar-chart': {
     controls: [{ name: 'barWidth', options: [24, 40, 56], initial: 40 }, rough],
