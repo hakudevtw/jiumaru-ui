@@ -162,11 +162,18 @@ flowchart TD
         if (right - left > 24) {
           const inside = (x) => x > left + 12 && x < right - 12;
           const x = inside(to.x) ? to.x : inside(from.x) ? from.x : (left + right) / 2;
-          return [{ x, y: a.y + a.h }, { x, y: b.y }];
+          return [
+            { x, y: a.y + a.h },
+            { x, y: b.y },
+          ];
         }
         // off to a side: out of the side, then down into the top
         const side = to.x > from.x ? a.x + a.w : a.x;
-        return [{ x: side, y: from.y }, { x: to.x, y: from.y }, { x: to.x, y: b.y }];
+        return [
+          { x: side, y: from.y },
+          { x: to.x, y: from.y },
+          { x: to.x, y: b.y },
+        ];
       };
 
       let drawn = 0;
@@ -247,7 +254,8 @@ flowchart TD
             });
           });
           const words = labels[index]?.textContent.trim();
-          if (words) add('edge-label', { left: px(longest.x), top: px(longest.y) }).textContent = words;
+          if (words)
+            add('edge-label', { left: px(longest.x), top: px(longest.y) }).textContent = words;
           if (!path.getAttribute('marker-end')) return;
           const end = points.at(-1);
           const head = add('head sk-arrow', {
