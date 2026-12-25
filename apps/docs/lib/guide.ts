@@ -109,11 +109,11 @@ const zh = {
   addPackages: '安裝套件',
   config: '加一行設定',
   configText:
-    '這個框架在伺服器端會直接讀套件 讀不了元件引入的 CSS；加上 `ssr.noExternal` 讓它跟著你的程式一起打包',
+    '這個框架在伺服器端會直接讀套件 讀不了元件引入的 CSS\n加上 `ssr.noExternal` 讓它跟著你的程式一起打包',
   addReact: '還沒裝 React 整合的話先執行',
   createLaravel: '還沒有專案的話先建立 安裝時選 React',
   laravelConfig:
-    '只有開啟伺服器端渲染（SSR）才需要；伺服器讀不了元件引入的 CSS 加上 `ssr.noExternal` 就可以',
+    '只有開啟伺服器端渲染（SSR）才需要 伺服器讀不了元件引入的 CSS 加上 `ssr.noExternal` 就可以',
   optimize: '套件優化設定',
   optimizeNext:
     'Next.js 的 `optimizePackageImports`（實驗性）實測打包大小沒有差別 `transpilePackages` 是給沒編譯過的套件用的 兩個都不用設',
@@ -124,14 +124,14 @@ const zh = {
   reference: '參考文件',
   docsUpdated: '文件頁更新於',
   ssrHint:
-    '已經熟悉你的框架的話 照上面裝好就能用；Astro、React Router、TanStack Start 和開 SSR 的 Laravel 要多一行設定',
+    '已經熟悉你的框架的話 照上面裝好就能用\nAstro、React Router、TanStack Start 和開 SSR 的 Laravel 要多一行設定',
   customize: '自訂顏色和字型',
-  customizeText: '在主題編輯器調顏色、字型和尺寸 畫面會馬上跟著變；調好後複製 CSS 貼進你的專案',
+  customizeText: '在主題編輯器調顏色、字型和尺寸 畫面會馬上跟著變\n調好後複製 CSS 貼進你的專案',
   useIt: '使用元件',
-  nextNote: 'Server Component 裡可以直接用；要傳事件處理函式時 那個檔案要加 `use client`',
+  nextNote: 'Server Component 裡可以直接用\n要傳事件處理函式時 那個檔案要加 `use client`',
   astroNote: '需要互動的元件要加 `client:load` 沒加只會輸出靜態 HTML',
   performance: '效能',
-  intro: '手繪線條是圖 所以這套比一般元件庫重一些；下面是實際大小和可以做的事',
+  intro: '手繪線條是圖 所以這套比一般元件庫重一些 下面是實際大小和可以做的事',
   sizes: '實際大小',
   sizesText: '用 Vite 建置、gzip 之後、不含 React 本身',
   what: '引入什麼',
@@ -139,10 +139,10 @@ const zh = {
   oneIcon: '一個 icon',
   everything: '全部元件',
   drawings: '插圖怎麼處理',
-  drawingsText: '手繪線條描成向量後路徑很長 直接拿來用會很重；建置時做了這些事',
+  drawingsText: '手繪線條描成向量後路徑很長 直接拿來用會很重 建置時做了這些事',
   drawingsList: [
     '座標格從每個像素約 160 單位降到 6 單位重畫：全部原圖 2.3 MB（gzip 601 KB） 處理後路徑是 880 KB（gzip 167 KB）',
-    '會伸縮的框切成三塊或九塊 四角固定、只拉中間 所以一套圖可以用在任何寬高；每一塊只留看得到的筆畫',
+    '會伸縮的框切成三塊或九塊 四角固定、只拉中間 所以一套圖可以用在任何寬高\n每一塊只留看得到的筆畫',
     '圖當成 CSS `mask` 用 顏色由 CSS 給 換色和深色模式不用另一套圖',
     '每個元件一個 CSS 檔 只帶自己用到的圖',
     '畫線不用 SVG 濾鏡 也不靠 JavaScript 逐格重畫',
@@ -163,9 +163,9 @@ const zh = {
   ],
   art: '圖和樣式',
   artText:
-    '圖直接包在各元件的 CSS 裡 不用另外上傳圖檔；只有用到的元件會進到你的網站；把建置出來的 CSS、JS 開啟壓縮和長效快取就好 放不放 CDN 看你的網站',
+    '圖直接包在各元件的 CSS 裡 不用另外上傳圖檔\n只有用到的元件會進到你的網站\n把建置出來的 CSS、JS 開啟壓縮和長效快取就好 放不放 CDN 看你的網站',
   fonts: '字型',
-  fontsText: '套件不載入任何字型 由你決定；中日韓字型通常比整套元件還大',
+  fontsText: '套件不載入任何字型 由你決定 中日韓字型通常比整套元件還大',
   fontsList: [
     '只載會用到的語言和字重',
     '用 `font-display: swap` 字型到之前先用系統字顯示',
