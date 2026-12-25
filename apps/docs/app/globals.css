@@ -2111,7 +2111,7 @@ strong code {
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
 .magic {
   /* as the swing passes the middle: all of this goes with the times in magic.tsx */
-  --blow-at: 0.92s;
+  --blow-at: 1.13s;
   /* less far on a narrow screen */
   --reach: clamp(0.42px, 0.0625vw, 0.8px);
   --magic-yellow: var(--sk-highlight-opacity);
@@ -2185,7 +2185,7 @@ strong code {
   transform-origin: 50% 90%;
   animation:
     magic-in 0.2s 0.1s ease-out backwards,
-    magic-swing 0.95s 0.66s backwards;
+    magic-swing 0.95s 0.87s backwards;
 }
 .magic__inside {
   fill: var(--sk-bg);
@@ -2220,7 +2220,7 @@ strong code {
   left: calc(50% - 94px);
   font-size: 11px;
   line-height: 0;
-  animation: magic-gather 0.3s calc(0.25s + var(--i) * 0.014s) ease-in both;
+  animation: magic-gather 0.38s calc(0.25s + var(--i) * 0.025s) ease-in both;
 }
 @keyframes magic-gather {
   from {
