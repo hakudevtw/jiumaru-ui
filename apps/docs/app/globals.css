@@ -2081,16 +2081,9 @@ strong code {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.site-header__github {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  font-size: 22px;
-}
 @media (max-width: 760px) {
   /* the menu carries it instead */
-  .site-header__github {
+  .site-header__github.sk-btn {
     display: none;
   }
 }
