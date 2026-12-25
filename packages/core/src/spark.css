@@ -1,6 +1,7 @@
 /*
  * The three strokes that pop up over a hovered button. Mouse only.
  * DOM: span.sk-spark > i + i + i, inside a positioned .sk-btn, .sk-close or .sk-number__step
+ * On a button that points left, data-spark="left" puts them over its left corner.
  */
 .sk-spark {
   position: absolute;
@@ -24,6 +25,11 @@
 .sk-spark > i:nth-child(3) {
   mask-image: var(--sk-spark-3);
   animation-delay: 0.16s;
+}
+[data-spark='left'] > .sk-spark {
+  right: auto;
+  left: -13px;
+  scale: -1 1;
 }
 /* mirrored on the left of a ×, clear of the dialog's pin */
 .sk-close > .sk-spark {
