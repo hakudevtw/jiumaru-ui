@@ -247,5 +247,12 @@
   "Toggle sidebar": ["開關側邊欄", "サイドバーの開閉", "사이드바 열기/닫기"],
   "Chapters": ["章節", "章", "목차"],
   "Contents": ["內容", "本文", "내용"],
-  "Resize": ["調整大小", "大きさを変える", "크기 조절"]
+  "Resize": ["調整大小", "大きさを変える", "크기 조절"],
+  "/banner/cool.en.svg": ["/banner/cool.zh-Hant.svg", "/banner/cool.ja.svg", "/banner/cool.ko.svg"],
+  "/banner/cute.en.svg": ["/banner/cute.zh-Hant.svg", "/banner/cute.ja.svg", "/banner/cute.ko.svg"],
+  "/banner/bye.en.svg": ["/banner/bye.zh-Hant.svg", "/banner/bye.ja.svg", "/banner/bye.ko.svg"],
+  "Cool": ["耍帥", "最高", "최고"],
+  "Cute": ["可愛", "かわいい", "귀욤"],
+  "Bye bye": ["下班", "退勤", "퇴근"],
+  "Jiumaru": ["啾丸", "じゅまる", "쮸마루"]
 }

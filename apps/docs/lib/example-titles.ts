@@ -332,6 +332,15 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '처음으로 되돌아가기',
       },
     },
+    banner: {
+      title: { 'zh-Hant': '放圖片', en: 'Pictures', ja: '画像を入れる', ko: '이미지 넣기' },
+      note: {
+        'zh-Hant': '圖片外面包一層 `Card` 就有手繪框',
+        en: 'A `Card` round each picture gives it a hand-drawn frame',
+        ja: '画像を `Card` で包むと、手描きの枠がつきます',
+        ko: '이미지를 `Card`로 감싸면 손그림 테두리가 생깁니다',
+      },
+    },
     several: {
       title: {
         'zh-Hant': '一次看好幾張',
