@@ -1117,9 +1117,47 @@ a.scroll-hint {
     translate: -50% 0;
   }
 }
+.to-top__screen {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100vh;
+  pointer-events: none;
+}
+/* under the header, the dialogs and the toasts */
+.sk-btn.to-top {
+  position: fixed;
+  z-index: 30;
+  right: 24px;
+  bottom: 24px;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+.sk-btn.to-top[data-shown] {
+  visibility: visible;
+  opacity: 1;
+}
+/* the page passes underneath */
+.sk-btn.to-top::before {
+  content: '';
+  background: var(--sk-bg);
+}
+/* its panels scroll by themselves */
+body:has(.theme-page) .to-top {
+  display: none;
+}
+@media (max-width: 720px) {
+  .sk-btn.to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}
 .machine-note {
   margin: 0;
-  padding: 24px 16px;
+  padding: 24px 92px; /* clear of the button to the top */
   font-size: 13px;
   text-align: center;
   opacity: 0.65;
