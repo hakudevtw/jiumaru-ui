@@ -11,7 +11,7 @@ import {
 } from '@jiumaru-ui/icons';
 import { BarChart } from '@jiumaru-ui/chart';
 import * as ui from '@jiumaru-ui/react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Lang } from '../lib/i18n';
 import { say, type Say } from '../lib/demo-words';
 import { PROP_TEXT } from '../lib/props';
@@ -58,6 +58,31 @@ const PRODUCTS: [id: string, name: string, stock: number, price: number][] = [
   ['a4', 'Tote bag', 9, 12],
   ['a5', 'Enamel pin', 34, 5],
 ];
+function LongList({ t, ...props }: Partial<ui.BackToTopProps> & { t: Say }) {
+  const list = useRef<HTMLDivElement>(null);
+  // a little way down already, so there is a button to look at
+  useEffect(() => {
+    list.current!.scrollTop = 200;
+  }, []);
+  return (
+    <div style={{ position: 'relative', width: 280, maxWidth: '100%' }}>
+      <div
+        ref={list}
+        tabIndex={0}
+        role="region"
+        aria-label={t('Orders')}
+        style={{ height: 220, overflow: 'auto' }}
+      >
+        {Array.from({ length: 30 }, (_, i) => (
+          <p key={i}>
+            {t('Order no.')} {i + 1}
+          </p>
+        ))}
+      </div>
+      <ui.BackToTop target={list} after={80} label={t('Back to top')} {...props} />
+    </div>
+  );
+}
 function PickDay(props: Partial<ui.CalendarProps>) {
   const [day, setDay] = useState<Date>();
   return <ui.Calendar {...props} mode="single" selected={day} onSelect={setDay} />;
@@ -785,6 +810,11 @@ ${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}
     </div>
   </HoverCardContent>
 </HoverCard>`,
+  },
+  'back-to-top': {
+    controls: [rough],
+    render: (v, t) => <LongList t={t} {...v} />,
+    code: (p, t) => `<BackToTop label="${t('Back to top')}"${p} />`,
   },
   kbd: {
     controls: [rough],
