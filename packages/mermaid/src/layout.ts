@@ -4,7 +4,16 @@ import dagre from '@dagrejs/dagre';
 export type FlowModel = {
   direction?: string;
   title?: string;
-  vertices: { id: string; text?: string; labelType?: string; type?: string }[];
+  vertices: {
+    id: string;
+    text?: string;
+    labelType?: string;
+    type?: string;
+    /** Lines under the name, for a table or a class. */
+    rows?: string[];
+    /** How it is drawn. A box without one. */
+    kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
+  }[];
   edges: {
     start: string;
     end: string;
@@ -17,8 +26,9 @@ export type FlowModel = {
 };
 
 export type Size = { width: number; height: number };
-type Point = { x: number; y: number };
-type Box = Point & Size;
+export type Point = { x: number; y: number };
+/** `stretch` gives the box its width rather than leaving it as wide as its words. */
+export type Box = Point & Size & { stretch?: boolean };
 
 export type Line = Point & { length: number; angle: number; stroke: string };
 export type Head = Point & { angle: number };
@@ -73,7 +83,8 @@ const route = (a: Box, b: Box): Point[] => {
   // one above the other: straight down
   const left = Math.max(a.x, b.x);
   const right = Math.min(a.x + a.width, b.x + b.width);
-  if (right - left > 24) {
+  // a dot is narrower than the overlap asked of two boxes: its own width is enough
+  if (right - left > 0 && right - left >= Math.min(24, a.width, b.width)) {
     const inside = (x: number) => x > left + 12 && x < right - 12;
     const x = inside(to.x) ? to.x : inside(from.x) ? from.x : (left + right) / 2;
     return [
@@ -265,8 +276,10 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
       });
     }
     const type = edge.type ?? '';
-    if (type !== 'arrow_open') heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle });
-    if (type.startsWith('double_')) heads.push({ ...points[0], angle: pieces[0].angle + Math.PI });
+    if (type !== 'arrow_open' && type !== 'arrow_back')
+      heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle });
+    if (type.startsWith('double_') || type === 'arrow_back')
+      heads.push({ ...points[0], angle: pieces[0].angle + Math.PI });
   }
 
   // lines that go round the outside can reach past what dagre measured

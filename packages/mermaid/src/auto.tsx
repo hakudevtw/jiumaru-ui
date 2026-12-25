@@ -2,6 +2,7 @@
 
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
+import { drawer } from './kinds';
 import { Mermaid } from './mermaid';
 
 /** The source as Mermaid itself would read it from an element: `<br>` kept, entities decoded. */
@@ -12,8 +13,8 @@ const source = (element: Element) => {
 };
 
 /**
- * Draws every matching Mermaid block on the page. Flowcharts get the hand-drawn look; other kinds
- * are left to Mermaid's own renderer. Call it again after adding blocks.
+ * Draws every matching Mermaid block on the page. The kinds there is a hand-drawn version of get it; the
+ * rest are left to Mermaid's own renderer. Call it again after adding blocks.
  */
 export async function drawMermaid(selector = '.mermaid') {
   const { default: mermaid } = await import('mermaid');
@@ -29,7 +30,7 @@ export async function drawMermaid(selector = '.mermaid') {
     } catch {
       // not a diagram Mermaid knows: it says so itself below
     }
-    if (!type.startsWith('flowchart')) {
+    if (!drawer(type)) {
       others.push(element);
       continue;
     }
