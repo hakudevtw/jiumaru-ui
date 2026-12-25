@@ -1728,15 +1728,18 @@ strong code {
   max-width: none;
   padding: 0;
 }
+.theme,
+.theme__main {
+  background: var(--sk-bg);
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
 .theme {
   display: grid;
   /* the settings widen for a long title */
   grid-template-columns: minmax(340px, max-content) minmax(0, 1fr);
   min-height: calc(100vh - 60px);
-  background: var(--sk-bg);
-  color: var(--sk-ink);
-  font-family: var(--sk-font);
-  letter-spacing: var(--sk-letter-spacing);
   /* a very light grey: sets the fixed bar off from the settings */
   --theme-bar: color-mix(in oklab, var(--sk-bg) 95%, var(--sk-ink));
 }
@@ -2023,11 +2026,13 @@ strong code {
     /* over the inline style: the page scrolls here, not the panel */
     overflow: visible !important;
   }
-  /* room for the bar, so the end of the page can scroll clear of it */
   .theme {
     /* a switched-on knob is a full-width layer moved right, past the edge of the screen */
     overflow-x: clip;
-    padding-bottom: 132px;
+  }
+  /* room for the bar, so the end of the page can scroll clear of it */
+  .theme__main {
+    padding-bottom: 156px;
   }
   .theme .theme__dock {
     position: fixed;
@@ -2477,6 +2482,15 @@ strong code {
   flex-direction: column;
   align-items: center;
   padding: 48px 0;
+}
+.icons-none > .icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 0 28px;
+}
+.icons-none > .icons > li {
+  width: 112px;
 }
 /* the second line says what to do */
 .sk-combobox__empty {

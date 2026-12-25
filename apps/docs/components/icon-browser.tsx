@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { copyText } from '../lib/copy';
 import { STRINGS, type Lang } from '../lib/i18n';
-import { findIcons } from '../lib/icon-search';
+import { findIcons, guessIcons } from '../lib/icon-search';
 import { iconSlug as slug } from '../lib/icon-slug';
 import { IconDialog } from './icon-dialog';
 import { MascotSays } from './lost';
@@ -16,6 +16,10 @@ const WEIGHTS = { thin, regular, thick };
 type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
+/** Shown when there is no guessing what was meant. */
+const FAVOURITES = NAMES.filter((name) =>
+  ['heart', 'star', 'smile', 'pig', 'rabbit'].includes(slug(name)),
+);
 
 /** Opens the icon named in `?icon=`, which is how the site search links to one; an unknown name is searched for. */
 function IconFromUrl({
@@ -48,6 +52,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   const [copied, setCopied] = useState('');
   const icons = WEIGHTS[weight];
   const shown = query.trim() ? findIcons(NAMES, slug, query) : NAMES;
+  const guesses = shown.length ? [] : guessIcons(NAMES, slug, query).slice(0, 5);
 
   const [selected, setSelected] = useState<(typeof NAMES)[number] | null>(null);
 
@@ -74,6 +79,19 @@ export function IconBrowser({ lang }: { lang: Lang }) {
     waiting.current = window.setTimeout(() => keep(typed), 300);
   };
   useEffect(() => () => window.clearTimeout(waiting.current), []);
+  const tile = (name: (typeof NAMES)[number]) => {
+    const Icon = icons[name];
+    return (
+      <li key={name}>
+        <button type="button" onClick={() => select(name)}>
+          <span className="sk-card tile">
+            <Icon />
+          </span>
+          {slug(name)}
+        </button>
+      </li>
+    );
+  };
   const tabs = (
     <div className="tabs">
       {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
@@ -107,29 +125,16 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         />
         {tabs}
       </div>
-      <div role="status">
-        {shown.length === 0 && (
-          <div className="icons-none">
-            <MascotSays title={t.noIcon} text={t.noIconText} />
-            <Button onClick={() => search('')}>{t.allIcons}</Button>
+      {shown.length === 0 && (
+        <div className="icons-none">
+          <div role="status">
+            <MascotSays title={t.noIcon} text={guesses.length ? t.iconGuess : t.iconSuggest} />
           </div>
-        )}
-      </div>
-      <ul className="icons">
-        {shown.map((name) => {
-          const Icon = icons[name];
-          return (
-            <li key={name}>
-              <button type="button" onClick={() => select(name)}>
-                <span className="sk-card tile">
-                  <Icon />
-                </span>
-                {slug(name)}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+          <ul className="icons">{(guesses.length ? guesses : FAVOURITES).map(tile)}</ul>
+          <Button onClick={() => search('')}>{t.allIcons}</Button>
+        </div>
+      )}
+      <ul className="icons">{shown.map(tile)}</ul>
       <IconDialog
         t={t}
         icon={
