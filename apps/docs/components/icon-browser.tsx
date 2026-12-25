@@ -2,7 +2,7 @@
 import * as regular from '@jiumaru-ui/icons';
 import * as thick from '@jiumaru-ui/icons/thick';
 import * as thin from '@jiumaru-ui/icons/thin';
-import { Button, Input } from '@jiumaru-ui/react';
+import { Button, Input, Toggle, ToggleGroup } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -15,8 +15,8 @@ const WEIGHTS = { thin, regular, thick };
 type Weight = keyof typeof WEIGHTS;
 
 const NAMES = Object.keys(regular) as (keyof typeof regular)[];
-/** Shown when there is no guessing what was meant. */
-const FAVOURITES = NAMES.filter((name) => ['heart', 'pig', 'rabbit'].includes(slug(name)));
+/** Shown when nothing typed is anywhere near an icon: what most people come for. */
+const COMMON = NAMES.filter((name) => ['search', 'settings', 'user'].includes(slug(name)));
 
 /** Opens the icon named in `?icon=`, which is how the site search links to one; an unknown name is searched for. */
 function IconFromUrl({
@@ -81,18 +81,18 @@ export function IconBrowser({ lang }: { lang: Lang }) {
     );
   };
   const tabs = (
-    <div className="tabs">
+    <ToggleGroup
+      aria-label={t.weight}
+      value={[weight]}
+      // pressing the one that is on again must not leave none
+      onValueChange={([next]) => next && setWeight(next as Weight)}
+    >
       {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
-        <Button
-          key={key}
-          variant={key === weight ? 'secondary' : 'ghost'}
-          aria-pressed={key === weight}
-          onClick={() => setWeight(key)}
-        >
+        <Toggle key={key} value={key}>
           {t.weights[key]}
-        </Button>
+        </Toggle>
       ))}
-    </div>
+    </ToggleGroup>
   );
 
   return (
@@ -101,7 +101,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         <IconFromUrl onIcon={setSelected} onSearch={search} />
       </Suspense>
       <h1>{t.iconCount(NAMES.length)}</h1>
-      <p>{t.iconText}</p>
+      <p className="lead">{t.iconText}</p>
       <div className="row">
         <div className="site-search search">
           <Input
@@ -120,9 +120,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           <div role="status">
             <MascotSays title={t.noIcon} text={guesses.length ? t.iconGuess : t.iconSuggest} />
           </div>
-          <ul className="icons">
-            {[...new Set([...guesses, ...FAVOURITES])].slice(0, 3).map(tile)}
-          </ul>
+          <ul className="icons">{[...new Set([...guesses, ...COMMON])].slice(0, 3).map(tile)}</ul>
           <Button onClick={() => search('')}>{t.allIcons}</Button>
         </div>
       )}
