@@ -24,6 +24,7 @@ Hand-drawn React components built on Base UI. Not released. Free with credit, co
     ['Installation', 'installation'],
     ['Performance', 'performance'],
     ['License', 'license'],
+    ['Mermaid flowcharts', 'mermaid'],
     ['Components', 'components'],
     ['Charts', 'charts'],
     ...all.map(({ slug, name }) => [name, `${sectionOf(slug)}/${slug}`]),

@@ -597,6 +597,7 @@ for (const name of [
   'date-picker',
   'data-table',
   'command',
+  'mermaid',
 ]) {
   const source = readFileSync(new URL(`src/${name}.css`, root));
   writeFileSync(new URL(`dist/${name}.css`, root), source);

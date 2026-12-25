@@ -1,0 +1,52 @@
+{
+  "name": "@jiumaru-ui/mermaid",
+  "version": "0.1.0",
+  "description": "Mermaid diagrams drawn by hand, for React",
+  "keywords": [
+    "diagram",
+    "doodle",
+    "flowchart",
+    "hand-drawn",
+    "mermaid",
+    "react",
+    "sketch"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/auto.mjs"
+  ],
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./*": "./dist/*.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack src/index.ts src/*.tsx --dts --unbundle",
+    "prepack": "cp ../../LICENSE ../../THIRD-PARTY-NOTICES.txt ."
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@jiumaru-ui/core": "workspace:*",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "^19",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

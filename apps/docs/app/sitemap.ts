@@ -17,6 +17,7 @@ const PATHS = [
   '/performance',
   '/changelog',
   '/license',
+  '/mermaid',
 ];
 
 export const dynamic = 'force-static';
