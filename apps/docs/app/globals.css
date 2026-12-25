@@ -2406,7 +2406,7 @@ strong code {
 .lost__mascot {
   display: block;
   width: 220px;
-  height: 172px;
+  height: 140px;
   background: var(--sk-ink);
   mask: url('/mascot.svg') center top / 100% auto no-repeat;
 }
@@ -2420,10 +2420,10 @@ strong code {
   --corner: 20px;
   --middle: calc(100% - 37px);
   position: absolute;
-  top: 24px;
+  top: 6px;
   right: calc(100% + 14px);
   width: max-content;
-  max-width: 250px;
+  max-width: 310px;
   padding: 20px 26px 22px;
   font-size: 15px;
   text-wrap: balance;
@@ -2434,6 +2434,7 @@ strong code {
   letter-spacing: inherit;
 }
 .lost__says h1 {
+  margin-bottom: 4px;
   font-size: 18px;
 }
 .lost__tail {
@@ -2448,13 +2449,14 @@ strong code {
   top: calc(100% - 9px);
   left: calc(50% - var(--tw) / 2);
 }
-@media (max-width: 759px) {
+@media (max-width: 919px) {
   .lost__stage {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .sk-tooltip.lost__says[data-rough] {
+    max-width: min(330px, 100vw - 32px);
     position: relative;
     top: 0;
     right: 0;
