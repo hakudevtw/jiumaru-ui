@@ -7,20 +7,26 @@ export function ButtonLink({
   variant,
   size,
   label,
+  newTab,
+  className,
   children,
 }: {
   href: string;
-  variant: 'primary' | 'outline';
+  variant: 'primary' | 'outline' | 'ghost';
   size?: 'sm' | 'lg';
   /** The name of a link that shows only an icon. */
   label?: string;
+  /** For another site. */
+  newTab?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <Link
-      className={`sk-btn sk-btn--${variant}${size ? ` sk-btn--${size}` : ''}`}
+      className={`sk-btn sk-btn--${variant}${size ? ` sk-btn--${size}` : ''}${className ? ` ${className}` : ''}`}
       href={href}
       aria-label={label}
+      {...(newTab && { target: '_blank', rel: 'noreferrer' })}
     >
       <span className="sk-btn__ring" aria-hidden="true" />
       <span className="sk-spark" aria-hidden="true">

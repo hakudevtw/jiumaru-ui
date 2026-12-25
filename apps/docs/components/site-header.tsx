@@ -20,6 +20,7 @@ import { GUIDE } from '../lib/guide';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { readStored, store } from '../lib/storage';
+import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
 import { guidePages } from './sidebar';
@@ -99,15 +100,16 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         <SiteSearch lang={lang} showKey />
         <SiteCommand lang={lang} />
         <Separator orientation="vertical" />
-        <a
+        <ButtonLink
           className="site-header__github"
+          variant="ghost"
+          size="sm"
           href={REPO_URL}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="GitHub"
+          label="GitHub"
+          newTab
         >
           <GitHubMark />
-        </a>
+        </ButtonLink>
         <Separator orientation="vertical" />
         <DropdownMenu onOpenChange={(open) => open && setHere(currentPlace())}>
           <DropdownMenuTrigger
