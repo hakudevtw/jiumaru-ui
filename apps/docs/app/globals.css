@@ -2433,7 +2433,7 @@ strong code {
   font: inherit;
   letter-spacing: inherit;
 }
-.lost__says h1 {
+.lost__says .lost__title {
   margin-bottom: 4px;
   font-size: 18px;
 }
@@ -2470,13 +2470,28 @@ strong code {
   }
 }
 
-/* the mascot's upper half, where a list has nothing to show */
+/* the changelog before the first release */
+.changelog-none {
+  display: flex;
+  justify-content: center;
+  padding: 64px 0;
+}
+/* a small one, where a list has nothing to show: with its line, as everywhere */
 .mini-mascot {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mini-mascot::before {
+  content: '';
   width: 96px;
   height: 61px;
   background: var(--sk-ink);
   mask: url('/mascot.svg') center top / 100% auto no-repeat;
+}
+.mini-mascot > .sk-sep {
+  width: 114px;
+  margin: -3px 0 0;
 }
 /* the second line says what to do */
 .sk-combobox__empty {
