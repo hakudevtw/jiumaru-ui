@@ -1,3 +1,4 @@
+import { Empty } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -24,7 +25,9 @@ export default async function Page({ params }: PageProps<'/[lang]/changelog'>) {
     <div className="page">
       <h1>{t.title}</h1>
       <p>{t.intro}</p>
-      {RELEASES.length === 0 && <p>{t.empty}</p>}
+      {RELEASES.length === 0 && (
+        <Empty icon={<span className="mini-mascot" />} title={t.empty} description={t.emptyText} />
+      )}
       {RELEASES.map(({ version, date, notes }) => {
         const added = COMPONENTS.filter((c) => c.since === version);
         return (

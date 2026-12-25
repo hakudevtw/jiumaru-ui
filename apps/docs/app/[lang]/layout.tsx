@@ -4,6 +4,7 @@ import '../title-font.css';
 import { notFound } from 'next/navigation';
 import { Magic } from '../../components/magic';
 import { SiteHeader } from '../../components/site-header';
+import { SiteToaster } from '../../components/site-toaster';
 import { fontSheet } from '../../lib/fonts';
 import { isLang, LANGS } from '../../lib/i18n';
 import { SITE_URL } from '../../lib/site';
@@ -43,6 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <SiteHeader lang={lang} />
         {children}
         <Magic lang={lang} />
+        <SiteToaster />
         {/* nobody who reads Korean natively has seen it yet */}
         {lang === 'ko' && (
           <p className="machine-note">
