@@ -2,14 +2,15 @@
 import * as regular from '@jiumaru-ui/icons';
 import * as thick from '@jiumaru-ui/icons/thick';
 import * as thin from '@jiumaru-ui/icons/thin';
-import { Button, Empty, Input, Separator } from '@jiumaru-ui/react';
+import { Button, Input } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { copyText } from '../lib/copy';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { findIcons } from '../lib/icon-search';
 import { iconSlug as slug } from '../lib/icon-slug';
 import { IconDialog } from './icon-dialog';
+import { MascotSays } from './lost';
 
 const WEIGHTS = { thin, regular, thick };
 type Weight = keyof typeof WEIGHTS;
@@ -19,18 +20,24 @@ const NAMES = Object.keys(regular) as (keyof typeof regular)[];
 /** Opens the icon named in `?icon=`, which is how the site search links to one; an unknown name is searched for. */
 function IconFromUrl({
   onIcon,
-  onUnknown,
+  onSearch,
 }: {
   onIcon: (name: (typeof NAMES)[number]) => void;
-  onUnknown: (wanted: string) => void;
+  onSearch: (typed: string) => void;
 }) {
-  const wanted = useSearchParams().get('icon');
+  const params = useSearchParams();
+  const wanted = params.get('icon');
+  const typed = params.get('q');
   useEffect(() => {
     const name = NAMES.find((n) => slug(n) === wanted);
     if (name) onIcon(name);
-    else if (wanted) onUnknown(wanted);
+    else if (wanted) onSearch(wanted);
     // only a new address opens an icon, not a new callback
   }, [wanted]);
+  useEffect(() => {
+    if (typed) onSearch(typed);
+    // once: from then on the address follows the box
+  }, []);
   return null;
 }
 
@@ -44,18 +51,29 @@ export function IconBrowser({ lang }: { lang: Lang }) {
 
   const [selected, setSelected] = useState<(typeof NAMES)[number] | null>(null);
 
-  const copy = async (text: string, what: string) => {
-    if (!(await copyText(text, { download: true }))) return;
+  const copy = async (text: string, what: string, source: Element) => {
+    if (!(await copyText(text, source))) return;
     setCopied(`${t.copied}: ${what}`);
   };
   const select = (name: (typeof NAMES)[number] | null) => {
     setCopied('');
     setSelected(name);
   };
-  // so that picking the same icon again is a new address
-  const clearUrl = () => {
-    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  // the search stays in the address, for coming back to it; without `?icon=`, so that picking the
+  // same icon again is a new address
+  const keep = (typed: string) => {
+    const search = typed.trim() ? `?q=${encodeURIComponent(typed.trim())}` : '';
+    if (window.location.search !== search)
+      window.history.replaceState(null, '', window.location.pathname + search);
   };
+  const waiting = useRef<number>(undefined);
+  const search = (typed: string) => {
+    setQuery(typed);
+    window.clearTimeout(waiting.current);
+    // not at every letter: Safari refuses an address changed too often
+    waiting.current = window.setTimeout(() => keep(typed), 300);
+  };
+  useEffect(() => () => window.clearTimeout(waiting.current), []);
   const tabs = (
     <div className="tabs">
       {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
@@ -74,7 +92,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   return (
     <>
       <Suspense>
-        <IconFromUrl onIcon={select} onUnknown={setQuery} />
+        <IconFromUrl onIcon={select} onSearch={search} />
       </Suspense>
       <h1>{t.iconCount(NAMES.length)}</h1>
       <p>{t.iconText}</p>
@@ -85,31 +103,16 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           aria-label={t.searchLabel}
           placeholder={t.search}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => search(e.target.value)}
         />
         {tabs}
       </div>
       <div role="status">
         {shown.length === 0 && (
-          <Empty
-            className="icons-none"
-            icon={
-              <span className="mini-mascot">
-                <Separator />
-              </span>
-            }
-            title={t.noIcon}
-            description={t.noIconText}
-          >
-            <Button
-              onClick={() => {
-                setQuery('');
-                clearUrl();
-              }}
-            >
-              {t.allIcons}
-            </Button>
-          </Empty>
+          <div className="icons-none">
+            <MascotSays title={t.noIcon} text={t.noIconText} />
+            <Button onClick={() => search('')}>{t.allIcons}</Button>
+          </div>
         )}
       </div>
       <ul className="icons">
@@ -139,7 +142,7 @@ export function IconBrowser({ lang }: { lang: Lang }) {
         }
         onClose={() => {
           select(null);
-          clearUrl();
+          keep(query);
         }}
         onCopy={copy}
         status={copied}
