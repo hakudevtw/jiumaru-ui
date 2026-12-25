@@ -26,3 +26,53 @@ export function findIcons<T>(all: T[], slugOf: (icon: T) => string, query: strin
   const named = (icon: T) => slugOf(icon).includes(typed);
   return [...found.filter(named), ...found.filter((icon) => !named(icon))];
 }
+
+/** How many letters to add, drop or change to get from one word to the other. */
+function distance(a: string, b: string) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++)
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** For a search that found nothing: the icons with a word spelled almost like it, closest first. */
+export function guessIcons<T>(all: T[], slugOf: (icon: T) => string, query: string) {
+  const typed = query
+    .normalize('NFKC')
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean);
+  const wrong = (icon: T) => {
+    const slug = slugOf(icon);
+    const words = `${slug.replaceAll('-', ' ')} ${(WORDS as Record<string, string>)[slug] ?? ''}`;
+    let least = Infinity;
+    for (const one of typed) {
+      // a letter says less than a character: `dog` is not a slip for `log`, 爱心 is one for 愛心
+      const latin = /^[\x20-\x7e]+$/.test(one);
+      const allowed = latin
+        ? one.length > 6
+          ? 2
+          : one.length > 3
+            ? 1
+            : 0
+        : one.length > 1
+          ? 1
+          : 0;
+      for (const word of words.toLowerCase().split(' '))
+        if (Math.abs(word.length - one.length) <= allowed) {
+          const off = distance(one, word);
+          if (off <= allowed) least = Math.min(least, off);
+        }
+    }
+    return least;
+  };
+  return all
+    .map((icon) => ({ icon, off: wrong(icon) }))
+    .filter(({ off }) => off < Infinity)
+    .sort((a, b) => a.off - b.off)
+    .map(({ icon }) => icon);
+}
