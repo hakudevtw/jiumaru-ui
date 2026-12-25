@@ -10,8 +10,9 @@ export function CopyPage({ text, label, done }: { text: string; label: string; d
   return (
     <Button
       size="sm"
-      onClick={async () => {
-        if (!(await copyText(text))) return;
+      onClick={async ({ currentTarget }) => {
+        const page = currentTarget.closest('article') ?? document.body;
+        if (!(await copyText(text, page))) return;
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
