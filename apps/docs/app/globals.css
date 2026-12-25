@@ -410,7 +410,8 @@ main {
   position: static;
   display: inline-block;
 }
-:is(.sidebar__body, .toc, .pager) a::before {
+:is(.sidebar__body, .toc, .pager) a::before,
+.example summary::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -423,7 +424,8 @@ main {
   opacity: 0;
 }
 @media (hover: hover) {
-  :is(.sidebar__body, .toc, .pager) a:hover::before {
+  :is(.sidebar__body, .toc, .pager) a:hover::before,
+  .example summary:hover::before {
     opacity: 0.05;
   }
 }
@@ -499,19 +501,23 @@ main {
 .example details {
   margin-top: 6px;
 }
+/* the whole row opens it, as in an Accordion */
 .example summary {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  gap: 6px;
+  justify-content: space-between;
   align-items: center;
-  width: fit-content;
-  padding: 6px 0;
+  min-height: 44px;
+  padding: 0 10px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
 }
 .example summary::-webkit-details-marker {
   display: none;
 }
 .example summary > .sk-arrow {
+  order: 1;
   scale: 0.8;
 }
 .example details[open] .sk-arrow__body {
