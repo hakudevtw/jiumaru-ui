@@ -218,8 +218,6 @@ const TEXT = {
   ko: ['색상', '거칠기', '모두 초기화', '미리보기'],
 };
 
-const ALWAYS_SEEN = { '--sk-bad': LIGHT['--sk-bad'] } as CSSProperties;
-
 const SAVED = 'theme-editor';
 type Palettes = { light: typeof LIGHT; dark: typeof DARK };
 type Settings = {
@@ -418,12 +416,7 @@ export function ThemePanel({
 
   return (
     <ToastProvider>
-      {/* the variables apply to this whole page, controls and focus rings included */}
-      <div
-        className={`theme${isDark ? ' dark' : ''}`}
-        data-rough={rough === 3 ? undefined : rough}
-        style={vars}
-      >
+      <div className="theme">
         {/* the other languages' faces, which the rest of the site leaves out */}
         <link rel="stylesheet" href={allFontsSheet} precedence="default" />
         <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
@@ -453,12 +446,7 @@ export function ThemePanel({
                 </ToggleGroup>
                 <div className="theme__buttons">
                   <AlertDialog>
-                    <AlertDialogTrigger
-                      render={
-                        // always red: the way back when the chosen colours hide everything
-                        <Button variant="destructive" size="sm" style={ALWAYS_SEEN} />
-                      }
-                    >
+                    <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
                       {resetT}
                     </AlertDialogTrigger>
                     <AlertDialogContent>
@@ -498,7 +486,7 @@ export function ThemePanel({
                                 }}
                               >
                                 <SelectTrigger id={`font-${l}`} />
-                                <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                                <SelectContent>
                                   {CHOICES[l].map((face) => (
                                     <SelectItem key={face} value={face}>
                                       {face}
@@ -563,8 +551,7 @@ export function ThemePanel({
                   }}
                 >
                   <SelectTrigger aria-label={fontsT} />
-                  {/* the list opens outside this page's box, so it needs the variables too */}
-                  <SelectContent className={isDark ? 'dark' : ''} style={vars}>
+                  <SelectContent>
                     {CHOICES[lang].map((face) => (
                       <SelectItem key={face} value={face}>
                         {face}
@@ -605,13 +592,18 @@ export function ThemePanel({
             </div>
           </ScrollArea>
         </aside>
-        <div className="theme__main">
+        {/* only what is being looked at changes: the settings stay readable whatever is chosen */}
+        <div
+          className={`theme__main${isDark ? ' dark' : ''}`}
+          data-rough={rough === 3 ? undefined : rough}
+          style={vars}
+        >
           <div className="theme__preview" role="group" aria-label={previewT}>
             <ThemeSamples lang={lang} />
           </div>
         </div>
       </div>
-      <Toaster rich rough={rough} className={isDark ? 'dark' : ''} />
+      <Toaster rich />
     </ToastProvider>
   );
 }
