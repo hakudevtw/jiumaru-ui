@@ -7,8 +7,8 @@ import { cx } from './cx';
 export const TooltipProvider = Base.Provider;
 export const Tooltip = Base.Root;
 
-/** Opens after 200ms; Base UI's 600ms reads as if nothing happened. */
-export function TooltipTrigger({ delay = 200, ...props }: ComponentProps<typeof Base.Trigger>) {
+/** Opens at once; Base UI's 600ms reads as if nothing happened. */
+export function TooltipTrigger({ delay = 0, ...props }: ComponentProps<typeof Base.Trigger>) {
   return <Base.Trigger {...props} delay={delay} />;
 }
 

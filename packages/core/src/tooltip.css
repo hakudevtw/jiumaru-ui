@@ -9,15 +9,15 @@
   color: var(--sk-on-ink);
   font: 400 13px/1.4 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
-  transition: opacity 0.15s ease-out;
   --tw: 9px;
   --th: 16px;
   --line: var(--sk-tail3);
   --fill: var(--sk-tail3-fill);
 }
-.sk-tooltip[data-starting-style],
+/* there at once when pointed at; only leaving fades */
 .sk-tooltip[data-ending-style] {
   opacity: 0;
+  transition: opacity 0.15s ease-out;
 }
 /* opened or closed by keyboard, or swapped with a neighbour: no fade */
 .sk-tooltip[data-instant] {
