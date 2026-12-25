@@ -457,19 +457,61 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     'sparkline-table': {
       title: { 'zh-Hant': '放在表格裡', en: 'In a table', ja: '表の中に', ko: '표 안에 넣기' },
       note: {
-        'zh-Hant': '每一條都用自己的高低 所以只看走勢 不要互相比高度',
-        en: 'Each line has a scale of its own: read its direction, do not compare heights',
-        ja: '線ごとに目盛りが違うので、向きだけを見て高さは比べない',
-        ko: '선마다 눈금이 다르므로 방향만 보고 높이는 비교하지 않습니다',
+        'zh-Hant': '每一條都用自己的高低 所以只看走勢 不要互相比高度 每一條放同一段時間',
+        en: 'Each line has a scale of its own: read its direction, do not compare heights. Give them all the same stretch of time',
+        ja: '線ごとに目盛りが違うので、向きだけを見て高さは比べない　期間はそろえる',
+        ko: '선마다 눈금이 다르므로 방향만 보고 높이는 비교하지 않습니다. 기간은 모두 같게 합니다',
       },
     },
     'scatter-groups': {
       title: { 'zh-Hant': '分組', en: 'Groups', ja: 'グループ分け', ko: '그룹 나누기' },
       note: {
-        'zh-Hant': '`group` 填分組的欄位 圓、方、三角會自動分配 最多三組',
-        en: '`group` names the value to sort by. Circles, squares and triangles are given out for you, up to three groups',
-        ja: '`group` に分ける項目を書くと、丸・四角・三角を自動で割り当てる　3 つまで',
-        ko: '`group`에 나눌 항목을 쓰면 원, 사각형, 삼각형이 자동으로 정해집니다. 세 그룹까지입니다',
+        'zh-Hant': '`group` 填分組的欄位 形狀和深淺會自動分配 最多三組',
+        en: '`group` names the value to sort by. Shapes and shades are given out for you, up to three groups',
+        ja: '`group` に分ける項目を書くと、形と濃さを自動で割り当てる　3 つまで',
+        ko: '`group`에 나눌 항목을 쓰면 모양과 농도가 자동으로 정해집니다. 세 그룹까지입니다',
+      },
+    },
+    'scatter-colors': {
+      title: {
+        'zh-Hant': '分組加顏色',
+        en: 'Groups in colour',
+        ja: '色で分ける',
+        ko: '색으로 나누기',
+      },
+      note: {
+        'zh-Hant': '`colors` 照順序填 CSS 顏色 形狀還是不一樣 分不出顏色的人也看得懂',
+        en: '`colors` takes CSS colours in order. The shapes still differ, for those who cannot tell the colours apart',
+        ja: '`colors` に CSS の色を順番に書く\u3000形も違うので色が見分けにくい人にも伝わる',
+        ko: '`colors`에 CSS 색을 순서대로 씁니다. 모양도 달라서 색을 구별하기 어려운 사람도 알아볼 수 있습니다',
+      },
+    },
+    'pie-inside': {
+      title: {
+        'zh-Hant': '數字寫在裡面',
+        en: 'Numbers inside',
+        ja: '中に数字を書く',
+        ko: '안에 숫자 쓰기',
+      },
+      note: {
+        'zh-Hant': '加上 `inside` 太小塊寫不下 數字會留在名稱旁邊',
+        en: 'Add `inside`. A slice too small for its number keeps it beside the name',
+        ja: '`inside` を付ける\u3000小さすぎるものは名前の横に残る',
+        ko: '`inside`를 붙입니다. 너무 작은 조각의 숫자는 이름 옆에 남습니다',
+      },
+    },
+    'donut-inside': {
+      title: {
+        'zh-Hant': '數字寫在裡面',
+        en: 'Numbers inside',
+        ja: '中に数字を書く',
+        ko: '안에 숫자 쓰기',
+      },
+      note: {
+        'zh-Hant': '加上 `inside` 太小塊寫不下 數字會留在名稱旁邊',
+        en: 'Add `inside`. A slice too small for its number keeps it beside the name',
+        ja: '`inside` を付ける\u3000小さすぎるものは名前の横に残る',
+        ko: '`inside`를 붙입니다. 너무 작은 조각의 숫자는 이름 옆에 남습니다',
       },
     },
     'pie-values': {

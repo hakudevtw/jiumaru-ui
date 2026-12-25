@@ -724,10 +724,10 @@ export const PROPS: Record<string, Prop[]> = {
       '{ key, label, color?, look? }[]',
       undefined,
       d(
-        '每一組資料 兩組以上會疊起來 look 可以是 dots、plain、grid、solid',
-        'The sets of data, stacked when there are several. `look` is dots, plain, grid or solid',
-        'データの組　2 つ以上は積み上げ　look は dots、plain、grid、solid',
-        '데이터 묶음. 둘 이상이면 쌓습니다. look은 dots, plain, grid, solid',
+        '每一組資料 兩組以上會疊起來 look 可以是 inverse、plain、grid、solid、dots',
+        'The sets of data, stacked when there are several. `look` is inverse, plain, grid, solid or dots',
+        'データの組　2 つ以上は積み上げ　look は inverse、plain、grid、solid、dots',
+        '데이터 묶음. 둘 이상이면 쌓습니다. look은 inverse, plain, grid, solid, dots',
       ),
     ),
     areaChart('aria-label', 'string'),
@@ -735,6 +735,17 @@ export const PROPS: Record<string, Prop[]> = {
     areaChart('height', 'number', '240'),
     areaChart('format', 'Intl.NumberFormatOptions'),
     areaChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+    areaChart(
+      'rough',
+      '1 | 2 | 3',
+      '3',
+      d(
+        '只有一組時的花紋 空白、點點、格子',
+        'The filling of one series alone: none, dots or a grid',
+        '1 組だけのときの塗り　なし、ドット、格子',
+        '한 묶음일 때의 무늬. 없음, 점, 격자',
+      ),
+    ),
   ],
   'scatter-chart': [
     scatterChart(
@@ -800,6 +811,17 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     scatterChart(
+      'colors',
+      'string[]',
+      undefined,
+      d(
+        '照順序填每一組的 CSS 顏色',
+        'CSS colours for the groups, in order',
+        'グループの CSS の色を順番に',
+        '그룹의 CSS 색을 순서대로',
+      ),
+    ),
+    scatterChart(
       'name',
       'keyof Row',
       undefined,
@@ -858,6 +880,17 @@ export const PROPS: Record<string, Prop[]> = {
         'What follows each name: its share or its number',
         '名前の後に割合と数字のどちらを書くか',
         '이름 뒤에 비율과 숫자 중 무엇을 쓸지',
+      ),
+    ),
+    pieChart(
+      'inside',
+      'boolean',
+      'false',
+      d(
+        '數字寫在裡面 太小塊的留在名稱旁邊',
+        'Writes the numbers in the slices; those too small keep theirs beside the name',
+        '数字を中に書く　小さすぎるものは名前の横に残る',
+        '숫자를 안에 씁니다. 너무 작으면 이름 옆에 남습니다',
       ),
     ),
     pieChart(
@@ -944,6 +977,17 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     donutChart(
+      'inside',
+      'boolean',
+      'false',
+      d(
+        '數字寫在裡面 太小塊的留在名稱旁邊',
+        'Writes the numbers in the slices; those too small keep theirs beside the name',
+        '数字を中に書く　小さすぎるものは名前の横に残る',
+        '숫자를 안에 씁니다. 너무 작으면 이름 옆에 남습니다',
+      ),
+    ),
+    donutChart(
       'looks',
       "('solid' | 'dots' | 'plain' | 'inverse' | 'grid')[]",
       undefined,
@@ -1005,10 +1049,26 @@ export const PROPS: Record<string, Prop[]> = {
       ),
     ),
     radialChart(
+      'rough',
+      '1 | 2 | 3',
+      '3',
+      d(
+        '花紋 實心、點點、格子',
+        'The filling: solid, dots or a grid',
+        '塗り　黒、ドット、格子',
+        '무늬. 검정, 점, 격자',
+      ),
+    ),
+    radialChart(
       'look',
       "'solid' | 'dots' | 'inverse' | 'grid'",
-      "'solid'",
-      d('花紋', 'The filling', '塗り', '무늬'),
+      undefined,
+      d(
+        '自己選花紋 會蓋過 rough',
+        'A filling of your own choice, instead of the one from `rough`',
+        '塗りを自分で選ぶ　rough より優先',
+        '무늬를 직접 고릅니다. rough보다 우선합니다',
+      ),
     ),
     radialChart(
       'color',
