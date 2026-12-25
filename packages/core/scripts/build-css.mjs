@@ -140,6 +140,8 @@ emit(
     ...Object.entries(inputArt).flatMap(([n, art]) =>
       tile(art).map(([k, svg]) => `--sk-${n}-row-${k}:${uri(svg)};`),
     ),
+    // the × of a dialog, for clearing a search
+    ...art({ clear: ['close-1'] }),
   ],
   [
     `.sk-input{${lines(['in1', 'in2', 'in3'])}}`,
