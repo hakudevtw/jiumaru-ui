@@ -36,7 +36,8 @@
   width: calc(100cqh + 36px);
   height: 10px;
   transform: translate(-50%, -50%) rotate(90deg);
-  background: var(--sk-fill);
+  /* grey whatever --sk-fill is: that one is for what is pressed or chosen */
+  background: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
   mask:
     var(--sk-scroll-l) left / 8px 100% no-repeat,
     var(--sk-scroll-m) center / calc(100% - 14px) 100% no-repeat,

@@ -101,7 +101,8 @@
   width: 102px;
   height: 10px;
   translate: -50%;
-  background: var(--sk-fill);
+  /* the same line as the scrollbar, in the same grey */
+  background: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
   mask: var(--sk-drawer-handle) 0 0 / 100% 100% no-repeat;
 }
 .sk-drawer:not([data-swipe-direction='down']) > .sk-drawer__handle {
