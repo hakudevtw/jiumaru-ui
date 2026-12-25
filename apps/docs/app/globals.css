@@ -2242,8 +2242,15 @@ strong code {
 /* 16px apart so a hover spark does not touch the next button */
 .doc-head__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-block: 8px;
+}
+/* a phone has no hover, and the Japanese label needs the room */
+@media (max-width: 420px) {
+  .doc-head__actions {
+    gap: 8px;
+  }
 }
 
 /* the way in from the home page: components/magic.tsx puts these on the screen and takes them off */
