@@ -12,9 +12,9 @@ import {
 } from '@jiumaru-ui/react';
 
 const days = [
-  { title: '早市', text: '麵包和花，七點開始' },
+  { title: '早市', text: '麵包和花 七點開始' },
   { title: '跳蚤市場', text: '二手書和老相機' },
-  { title: '夜市', text: '小吃和音樂，到十一點' },
+  { title: '夜市', text: '小吃和音樂 到十一點' },
 ];
 
 export default function Example() {

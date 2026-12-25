@@ -18,7 +18,7 @@ export const COMPONENTS: Component[] = [
     name: 'Button',
     group: 'forms',
     text: {
-      'zh-Hant': '按鈕，六種樣式、三種大小、載入中',
+      'zh-Hant': '按鈕 六種樣式、三種大小、載入中',
       en: 'Six looks, three sizes, and a loading state',
       ja: '6 種類の見た目、3 サイズ、読み込み中の状態',
       ko: '여섯 가지 스타일, 세 가지 크기, 로딩 상태',
@@ -51,7 +51,7 @@ export const COMPONENTS: Component[] = [
     name: 'Textarea',
     group: 'forms',
     text: {
-      'zh-Hant': '多行輸入框，隨內容長高',
+      'zh-Hant': '多行輸入框 隨內容長高',
       en: 'Multi-line text that grows as you type',
       ja: '入力に合わせて伸びる複数行の入力欄',
       ko: '내용에 따라 늘어나는 여러 줄 입력란',
@@ -84,7 +84,7 @@ export const COMPONENTS: Component[] = [
     name: 'Checkbox',
     group: 'forms',
     text: {
-      'zh-Hant': '勾選框，含部分勾選',
+      'zh-Hant': '勾選框 含部分勾選',
       en: 'On, off, or partly on',
       ja: 'オン、オフ、一部選択',
       ko: '선택, 해제, 일부 선택',
@@ -227,7 +227,7 @@ export const COMPONENTS: Component[] = [
     name: 'Table',
     group: 'display',
     text: {
-      'zh-Hant': '表格，太寬時在框內捲動',
+      'zh-Hant': '表格 太寬時在框內捲動',
       en: 'Scrolls inside its frame when wide',
       ja: '幅が広いときは枠内でスクロール',
       ko: '넓으면 테두리 안에서 스크롤됩니다',
@@ -238,7 +238,7 @@ export const COMPONENTS: Component[] = [
     name: 'Tabs',
     group: 'navigation',
     text: {
-      'zh-Hant': '頁籤，選中的有灰色圓角底',
+      'zh-Hant': '頁籤 選中的有灰色圓角底',
       en: 'The active tab sits on a grey rounded block',
       ja: '選択中のタブは灰色の角丸の背景で示す',
       ko: '현재 탭은 회색 둥근 배경으로 표시됩니다',
@@ -337,7 +337,7 @@ export const COMPONENTS: Component[] = [
     name: 'Hover Card',
     group: 'overlays',
     text: {
-      'zh-Hant': '滑鼠移上去時的小卡，觸控裝置看不到',
+      'zh-Hant': '滑鼠移上去時的小卡 觸控裝置看不到',
       en: 'Preview on hover. Touch screens have no hover',
       ja: 'ホバーで表示　タッチ端末にはホバーがない',
       ko: '마우스를 올리면 뜨는 미리보기. 터치 기기에는 호버가 없습니다',
@@ -348,7 +348,7 @@ export const COMPONENTS: Component[] = [
     name: 'Tooltip',
     group: 'overlays',
     text: {
-      'zh-Hant': '滑鼠移上去的提示泡泡，觸控裝置看不到',
+      'zh-Hant': '滑鼠移上去的提示泡泡 觸控裝置看不到',
       en: 'A hint on hover. Touch screens have no hover',
       ja: 'ホバーで出るヒント　タッチ端末にはホバーがない',
       ko: '마우스를 올리면 뜨는 도움말. 터치 기기에는 호버가 없습니다',
@@ -359,7 +359,7 @@ export const COMPONENTS: Component[] = [
     name: 'Dropdown Menu',
     group: 'overlays',
     text: {
-      'zh-Hant': '下拉選單，含勾選、單選與子選單',
+      'zh-Hant': '下拉選單 含勾選、單選與子選單',
       en: 'With checkboxes, radios and submenus',
       ja: 'チェック、ラジオ、サブメニューに対応',
       ko: '체크박스, 라디오, 하위 메뉴 지원',
@@ -381,7 +381,7 @@ export const COMPONENTS: Component[] = [
     name: 'Toast',
     group: 'overlays',
     text: {
-      'zh-Hant': '通知，可堆疊、可滑掉',
+      'zh-Hant': '通知 可堆疊、可滑掉',
       en: 'Stacked notices you can swipe away',
       ja: '重なって表示され、スワイプで消せる通知',
       ko: '쌓이는 알림, 밀어서 없앨 수 있습니다',
@@ -425,7 +425,7 @@ export const COMPONENTS: Component[] = [
     name: 'Autocomplete',
     group: 'forms',
     text: {
-      'zh-Hant': '打字時給建議，也能自己輸入',
+      'zh-Hant': '打字時給建議 也能自己輸入',
       en: 'Suggestions while typing; any text is allowed',
       ja: '入力中に候補を表示　自由入力もできる',
       ko: '입력하면 추천이 뜨고, 직접 입력할 수도 있습니다',
@@ -524,7 +524,7 @@ export const COMPONENTS: Component[] = [
     name: 'Navigation Menu',
     group: 'navigation',
     text: {
-      'zh-Hant': '網站主選單，可展開子選單',
+      'zh-Hant': '網站主選單 可展開子選單',
       en: 'A site menu with drop-down panels',
       ja: '展開パネルを持つサイトメニュー',
       ko: '드롭다운 패널이 있는 사이트 메뉴',
@@ -546,7 +546,7 @@ export const COMPONENTS: Component[] = [
     name: 'Toolbar',
     group: 'navigation',
     text: {
-      'zh-Hant': '一排工具按鈕，可用方向鍵移動',
+      'zh-Hant': '一排工具按鈕 可用方向鍵移動',
       en: 'A row of tools moved through with arrow keys',
       ja: '矢印キーで移動できるツールの列',
       ko: '방향키로 이동하는 도구 모음',
@@ -568,7 +568,7 @@ export const COMPONENTS: Component[] = [
     name: 'Calendar',
     group: 'forms',
     text: {
-      'zh-Hant': '月曆，可以選一天、好幾天或一段日期',
+      'zh-Hant': '月曆 可以選一天、好幾天或一段日期',
       en: 'Pick a day, several days, or a range',
       ja: '1日、複数日、期間を選べるカレンダー',
       ko: '하루, 여러 날, 기간을 고르는 달력',
@@ -601,7 +601,7 @@ export const COMPONENTS: Component[] = [
     name: 'Carousel',
     group: 'display',
     text: {
-      'zh-Hant': '左右滑動，一次看一張',
+      'zh-Hant': '左右滑動 一次看一張',
       en: 'Swiped sideways, one at a time',
       ja: '左右にスワイプして1枚ずつ見る',
       ko: '옆으로 넘기며 한 장씩 봅니다',
@@ -612,7 +612,7 @@ export const COMPONENTS: Component[] = [
     name: 'Command',
     group: 'overlays',
     text: {
-      'zh-Hant': '打字找指令，也可以放進視窗',
+      'zh-Hant': '打字找指令 也可以放進視窗',
       en: 'Type to find a command, on the page or in a window',
       ja: '入力してコマンドを探す　ウィンドウにも入れられる',
       ko: '입력해서 명령을 찾습니다. 창에 넣을 수도 있습니다',
@@ -623,7 +623,7 @@ export const COMPONENTS: Component[] = [
     name: 'Sidebar',
     group: 'navigation',
     text: {
-      'zh-Hant': '可以收成圖示的側邊選單，手機上從旁邊滑出',
+      'zh-Hant': '可以收成圖示的側邊選單 手機上從旁邊滑出',
       en: 'A side menu that shrinks to icons, and slides in on phones',
       ja: 'アイコンだけに縮められるサイドメニュー　スマホでは横から出る',
       ko: '아이콘만 남게 접히는 사이드 메뉴. 휴대폰에서는 옆에서 나옵니다',
@@ -634,7 +634,7 @@ export const COMPONENTS: Component[] = [
     name: 'Resizable',
     group: 'display',
     text: {
-      'zh-Hant': '拖中間的線，調整兩邊的大小',
+      'zh-Hant': '拖中間的線 調整兩邊的大小',
       en: 'Drag the line to resize both sides',
       ja: '間の線をドラッグして両側の大きさを変える',
       ko: '가운데 선을 끌어 양쪽 크기를 조절합니다',
