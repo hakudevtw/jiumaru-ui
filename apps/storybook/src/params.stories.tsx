@@ -544,10 +544,10 @@ export const ToastOptions: Story = {
       await live(<Success rich={rich} />, async () => {
         const toast = await found('.sk-toast');
         await expect(toast.classList.contains('sk-toast--rich')).toBe(rich);
-        // only the frame and the icon take a color, never the words
+        // rich colors the frame and the icon, never the words; otherwise it is light on black
         const ink = 'oklch(0.1776 0 0)';
         const title = toast.querySelector('h2')!;
-        await expect(getComputedStyle(title).color).toBe(ink);
+        await expect(getComputedStyle(title).color).toBe(rich ? ink : 'oklch(0.9851 0 0)');
         const frame = getComputedStyle(toast, '::after').backgroundColor;
         await expect(frame === ink).toBe(!rich);
       });

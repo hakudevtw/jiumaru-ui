@@ -100,6 +100,22 @@
   background: var(--sk-bg);
   box-shadow: var(--sk-shadow);
 }
+/* Swapping the inks turns the buttons and the × inside out along with the words.
+   The frame takes the fill's colour, so its rough edge shows but no line does. */
+.sk-toast:not(.sk-toast--rich) {
+  --sk-ink: var(--sk-toast-ink);
+  --sk-on-ink: var(--sk-toast-bg);
+  --sk-bg: var(--sk-toast-bg);
+}
+@media (forced-colors: none) {
+  .sk-card.sk-toast:not(.sk-toast--rich)::after {
+    background: var(--sk-bg);
+  }
+}
+/* the plain red is too dark to see on black */
+.sk-toast:not(.sk-toast--rich)[data-type='error'] .sk-toast__icon {
+  color: color-mix(in oklab, var(--sk-bad) 68%, var(--sk-toast-ink));
+}
 .sk-toast .sk-card__title {
   font-size: 16px;
 }
@@ -116,7 +132,7 @@
   width: 24px;
   height: 24px;
 }
-/* only the frame and icon take the colour: coloured text is too faint in light mode */
+/* `rich`: only the frame and icon take the colour: coloured text is too faint in light mode */
 .sk-toast--rich[data-type='success'] {
   --sk-tone: var(--sk-success);
 }

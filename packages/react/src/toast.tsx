@@ -37,7 +37,7 @@ export type ToasterProps = {
   position?: ToastPosition;
   /** Keeps every toast spread out instead of stacking until hover or focus. */
   expand?: boolean;
-  /** Colours the frame and icon by type; everything is ink otherwise. */
+  /** Page-coloured toasts with the frame and icon coloured by type. Otherwise light words on black, and only an error's icon is red. */
   rich?: boolean;
   /** Adds a × to every toast. */
   closeButton?: boolean;
