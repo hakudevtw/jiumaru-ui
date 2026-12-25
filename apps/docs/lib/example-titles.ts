@@ -392,10 +392,19 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     'bar-target': {
       title: { 'zh-Hant': '目標線', en: 'A target line', ja: '目標線', ko: '목표선' },
       note: {
-        'zh-Hant': '`target` 畫一條虛線 旁邊寫名稱和數字 預設黑色 想換顏色就填 `color`',
-        en: '`target` draws a dashed line with its name and number beside it, in ink unless you give a `color`',
-        ja: '`target` で破線を引き、横に名前と数字を書く　色は `color` で変えられる',
-        ko: '`target`은 점선을 긋고 옆에 이름과 숫자를 씁니다. 색은 `color`로 바꿉니다',
+        'zh-Hant': '`target` 畫一條線 旁邊寫名稱和數字 預設黑色 想換顏色就填 `color`',
+        en: '`target` draws a line with its name and number beside it, in ink unless you give a `color`',
+        ja: '`target` で線を引き、横に名前と数字を書く　色は `color` で変えられる',
+        ko: '`target`은 선을 긋고 옆에 이름과 숫자를 씁니다. 색은 `color`로 바꿉니다',
+      },
+    },
+    'line-target': {
+      title: { 'zh-Hant': '目標線', en: 'A target line', ja: '目標線', ko: '목표선' },
+      note: {
+        'zh-Hant': '一長一短的線只給目標用 不會跟資料的線搞混',
+        en: 'The long and short strokes are only for targets, so it is never taken for a series',
+        ja: '長短の線は目標専用　データの線と間違えない',
+        ko: '길고 짧은 선은 목표에만 써서 데이터 선과 헷갈리지 않습니다',
       },
     },
     'line-names': {

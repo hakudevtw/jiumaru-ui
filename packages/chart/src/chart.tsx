@@ -38,7 +38,7 @@ export type ChartProps<Row> = Omit<ComponentProps<'figure'>, 'children' | 'aria-
   data: Row[];
   /** Which value of a row names it along the bottom. */
   x: keyof Row & string;
-  /** A dashed line across the chart, for a goal or an average. */
+  /** A line across the chart, for a goal or an average. */
   target?: ChartTarget;
   /** Height of the drawing in px, without the names under it. Default 240. */
   height?: number;

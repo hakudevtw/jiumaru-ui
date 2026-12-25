@@ -14,7 +14,7 @@ const names = readdirSync(`${root}examples`).map((slug) => [slug, 'basic']);
 const others = {
   carousel: ['banner'],
   'bar-chart': ['bar-stacked', 'bar-horizontal', 'bar-target', 'fills', 'bar-colors'],
-  'line-chart': ['one-line', 'line-names', 'gap', 'line-colors'],
+  'line-chart': ['one-line', 'line-names', 'line-target', 'gap', 'line-colors'],
 };
 for (const [slug, keys] of Object.entries(others)) names.push(...keys.map((key) => [slug, key]));
 for (const [slug, name] of names) {
