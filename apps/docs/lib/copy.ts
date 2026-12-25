@@ -47,23 +47,22 @@ export const pageStrings = () => {
   return STRINGS[isLang(lang) ? lang : 'en'];
 };
 
-/** Says that a press worked. One at a time, so pressing several in a row does not pile them up. */
-export const toastDone = (title: string, description?: string) =>
-  siteToast.add({ id: 'done', type: 'success', title, description, timeout: 3000 });
-
 /**
- * Copies, says so in a toast, and answers whether it did. When it could not, `source`, the element showing the text or
- * naming it, is left selected and a toast says which keys to press.
+ * Copies, and answers whether it did. A toast says so only for `said`, where nothing on the page shows
+ * it. When it could not, `source`, the element showing the text or naming it, is left selected and a
+ * toast says which keys to press.
  */
-export async function copyText(
-  text: string,
-  source: Element,
-  [title, description]: string[] = [pageStrings().copied],
-) {
+export async function copyText(text: string, source: Element, said?: string[]) {
+  const done = () => {
+    if (!said) return true;
+    const [title, description] = said;
+    // one id, so pressing several in a row does not pile them up
+    siteToast.add({ id: 'done', type: 'success', title, description, timeout: 3000 });
+    return true;
+  };
   try {
     await navigator.clipboard.writeText(text);
-    toastDone(title, description);
-    return true;
+    return done();
   } catch {
     // on to the other ways
   }
@@ -71,8 +70,7 @@ export async function copyText(
   getSelection()?.selectAllChildren(source);
   if (copyByCommand(text)) {
     getSelection()?.removeAllRanges();
-    toastDone(title, description);
-    return true;
+    return done();
   }
   fillNextCopy(text);
   const t = pageStrings();
