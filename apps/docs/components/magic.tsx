@@ -8,7 +8,7 @@ import drawing from '../lib/magic.json';
 /** All in ms from the press. By GO the paper hides the home page, so the next one can go under it. */
 const GO = 500;
 /** The stars are falling; the wand goes, and a heart opens in the paper: two beats, then the whole screen. */
-const OPEN = 2170;
+const OPEN = 2970;
 const BEATS = 480;
 const RUN = 640;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
@@ -28,6 +28,12 @@ function YellowStar() {
   );
 }
 
+/** Drawn into the star of the wand before it is waved: from which way (turns) and how far (px). */
+const GATHER = Array.from({ length: 12 }, (_, i) => ({
+  Icon: i % 3 ? YellowStar : SparklesIcon,
+  angle: ((i * 5) % 12) / 12,
+  far: 60 + (i % 4) * 14,
+}));
 /** All thrown out of the star of the wand at once: how far to the side, up, and down again (px). */
 const BLAST = Array.from({ length: 42 }, (_, i) => {
   // a fan, a little wider than flat; near and far ones mixed, so it is full and not a ring
@@ -114,7 +120,7 @@ function openHeart(pen: CanvasRenderingContext2D, end: () => void) {
 
 /**
  * A big button pressed on the home page starts a little magic: over the words that say what is
- * coming, a small wand is waved and throws out stars, and the next page opens in a heart.
+ * coming, a small wand draws in stars, is waved and throws them out, and the next page opens in a heart.
  * It sits in the layout because it has to outlive the home page. A press or Esc skips it.
  */
 export function Magic({ lang }: { lang: Lang }) {
@@ -213,6 +219,22 @@ export function Magic({ lang }: { lang: Lang }) {
       {href && (
         <div className="magic__stage" aria-hidden="true">
           <div className="magic__wand">
+            {GATHER.map(({ Icon, angle, far }, i) => (
+              <span
+                key={i}
+                className="magic__gather"
+                style={
+                  {
+                    '--i': i,
+                    '--side': `${Math.cos(angle * 2 * Math.PI) * far}px`,
+                    // from below only from near by: the words are there
+                    '--up': `${Math.sin(angle * 2 * Math.PI) * far * (angle < 0.5 ? 0.4 : 1)}px`,
+                  } as CSSProperties
+                }
+              >
+                <Icon />
+              </span>
+            ))}
             {BLAST.map(({ Icon, side, up, down, size, turn }, i) => (
               <span
                 key={i}
