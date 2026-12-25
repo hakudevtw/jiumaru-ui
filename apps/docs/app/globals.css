@@ -827,10 +827,10 @@ main {
 a.scroll-hint {
   position: absolute;
   bottom: 16px;
-  /* right beside the body, where people are looking; smaller when there is less room */
+  /* halfway between the body and the corner; smaller when there is less room */
   --side: calc(50vw - var(--mascot) * 0.49);
   width: clamp(77px, var(--side) - 24px, 96px);
-  right: max(16px, var(--side) - 100px);
+  right: max(16px, var(--side) / 2 - 30px);
 }
 /* no room beside the body: the hint goes below it, still on the first screen */
 @media (max-width: 999px) {
