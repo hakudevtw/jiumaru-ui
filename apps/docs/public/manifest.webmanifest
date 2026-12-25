@@ -1,0 +1,12 @@
+{
+  "name": "JIUMARU UI",
+  "short_name": "JIUMARU UI",
+  "description": "Hand-drawn React UI components and icons, built on Base UI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "/en/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/en/apple-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
