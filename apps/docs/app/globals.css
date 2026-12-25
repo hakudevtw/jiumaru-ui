@@ -1210,36 +1210,21 @@ a.scroll-hint {
     --sk-cap: 21.4px;
   }
 }
-/* the header stays on one row: first the search box gives way, then the menu takes it over */
+/* the header stays on one row: the menu takes over the search box, which would be cut off */
 @media (min-width: 761px) and (max-width: 1199px) {
-  .site-header {
-    column-gap: 16px;
-    flex-wrap: nowrap;
-  }
-  .site-header__brand {
-    white-space: nowrap;
-  }
-  .site-header > nav {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-  .site-header__tools {
-    min-width: 0;
-  }
-  .site-header__tools > .site-search {
-    min-width: 0;
-    flex-shrink: 1;
-  }
-}
-@media (min-width: 761px) and (max-width: 999px) {
   /* the menu has both of these */
   .site-header__tools > :is(.site-search, .site-search + .sk-sep.sk-sep),
   .site-header__tools > :is(.site-header__github, .site-header__github + .sk-sep.sk-sep) {
     display: none;
   }
   .site-header {
-    gap: 8px;
+    flex-wrap: nowrap;
+    gap: 8px 16px;
     padding-inline: 16px;
+  }
+  .site-header > nav {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .site-header__tools {
     gap: 8px;
@@ -1247,9 +1232,15 @@ a.scroll-hint {
   .site-header__brand {
     gap: 6px;
     font-size: 17px;
+    white-space: nowrap;
   }
   .site-header .site-menu {
     display: block;
+  }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .site-header {
+    column-gap: 8px;
   }
 }
 /* wide type strings scroll inside the table's box */
