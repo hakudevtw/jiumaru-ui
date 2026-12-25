@@ -17,6 +17,11 @@ export default async function Page({ params }: PageProps<'/[lang]/icons'>) {
   return (
     <main className="icons-page">
       <IconBrowser lang={lang} />
+      <footer className="icons-note">
+        {STRINGS[lang].iconNote.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
+      </footer>
     </main>
   );
 }

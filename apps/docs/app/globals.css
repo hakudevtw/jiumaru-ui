@@ -306,6 +306,16 @@ main {
   max-width: 1000px;
   margin: 0 auto;
 }
+.icons-note {
+  margin: 56px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  text-wrap: balance;
+}
+.icons-note p {
+  margin: 4px 0;
+}
 .sidebar {
   position: sticky;
   top: 60px;
