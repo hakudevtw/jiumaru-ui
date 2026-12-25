@@ -103,14 +103,16 @@ export function IconBrowser({ lang }: { lang: Lang }) {
       <h1>{t.iconCount(NAMES.length)}</h1>
       <p>{t.iconText}</p>
       <div className="row">
-        <Input
-          className="search"
-          type="search"
-          aria-label={t.searchLabel}
-          placeholder={t.search}
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
+        <div className="site-search search">
+          <Input
+            type="search"
+            aria-label={t.searchLabel}
+            placeholder={t.search}
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+          <icons.SearchIcon className="site-search__icon" />
+        </div>
         {tabs}
       </div>
       {shown.length === 0 && (
