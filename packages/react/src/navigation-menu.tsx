@@ -16,13 +16,18 @@ export function NavigationMenu({
   className,
   children,
   rough,
+  align = 'start',
   ...props
-}: Styled<ComponentProps<typeof Base.Root>> & { rough?: 1 | 2 | 3 }) {
+}: Styled<ComponentProps<typeof Base.Root>> & {
+  rough?: 1 | 2 | 3;
+  /** Where the panel opens, against the item that was pressed. */
+  align?: 'start' | 'center' | 'end';
+}) {
   return (
     <Base.Root {...props} className={cx('sk-nav', className)}>
       <Base.List className="sk-nav__list">{children}</Base.List>
       <Base.Portal>
-        <Base.Positioner align="start" sideOffset={8} className="sk-popup-positioner">
+        <Base.Positioner align={align} sideOffset={8} className="sk-popup-positioner">
           <Base.Popup data-rough={rough} className="sk-card sk-nav__popup">
             <Base.Viewport />
           </Base.Popup>

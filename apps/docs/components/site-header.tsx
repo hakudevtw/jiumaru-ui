@@ -66,7 +66,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         <span className="site-header__mascot" aria-hidden="true" />
         JIUMARU UI
       </Link>
-      <NavigationMenu aria-label="main">
+      <NavigationMenu aria-label="main" align="center">
         <NavigationMenuItem>
           <NavigationMenuTrigger active={guidePages(lang).some(([page]) => isHere(page))}>
             {GUIDE[lang].guides}
