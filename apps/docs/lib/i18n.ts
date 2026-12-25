@@ -58,8 +58,8 @@ const zh = {
     '我是啾丸 身體圓圓的\n工作是站在這裡可愛',
   ],
   lostTitle: '找不到頁面',
-  lost: '404 找不到這一頁',
-  lostText: '可能是網址打錯\n或頁面搬走了',
+  lost: '找不到這一頁',
+  lostText: '網址可能打錯了，或這一頁已經搬走\n檢查一下網址，或回首頁重新找',
   backHome: '回首頁',
   /** On the way in from the home page; three dots follow. */
   magic: '你即將看到的是世界上最可愛的元件庫',
@@ -156,8 +156,9 @@ const en: Strings = {
     'I’m jiumaru and I’m round\nMy job is looking cute',
   ],
   lostTitle: 'Page not found',
-  lost: '404 Page not found',
-  lostText: 'The address may be wrong, or the page has moved',
+  lost: 'Can’t find this page',
+  lostText:
+    'The address may be wrong, or the page has moved\nCheck the address, or start again from the home page',
   backHome: 'Back to home',
   magic: 'You’re about to see the cutest UI library in the world',
   status: 'Not released yet. Free for personal and nonprofit use with credit, no commercial use',
@@ -253,8 +254,9 @@ const ja: Strings = {
     'じゅまるだよ まんまるでしょ\nお仕事は かわいく立つこと',
   ],
   lostTitle: 'ページが見つかりません',
-  lost: '404 ページが見つからないよ',
-  lostText: 'アドレスが違うか\nページが引っ越したのかも',
+  lost: 'ページが見つからないよ',
+  lostText:
+    'アドレスが違うか、ページが移動したのかも\nアドレスを確かめるか、ホームから探してみてね',
   backHome: 'ホームへ戻る',
   magic: 'これからお見せするのは、世界でいちばんかわいい UI ライブラリ',
   status:
@@ -355,8 +357,8 @@ const ko: Strings = {
     '난 쮸마루, 몸이 동글동글해\n여기 서서 귀여움을 담당하고 있어',
   ],
   lostTitle: '페이지를 찾을 수 없습니다',
-  lost: '404 페이지를 찾을 수 없어',
-  lostText: '주소가 틀렸거나\n페이지가 옮겨졌을지도 몰라',
+  lost: '이 페이지를 찾을 수 없어',
+  lostText: '주소가 틀렸거나 페이지가 옮겨졌을 수 있어\n주소를 확인하거나 홈에서 다시 찾아봐',
   backHome: '홈으로 돌아가기',
   magic: '이제 곧 만나게 될 건 세상에서 제일 귀여운 UI 라이브러리',
   status:
