@@ -58,6 +58,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
   const sections = [
     ['components', t.components],
+    ['charts', t.charts],
     ['icons', t.icons],
     ['theme', t.theme],
   ];

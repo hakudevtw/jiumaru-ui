@@ -1,0 +1,601 @@
+/*
+ * Needs separator.css, focus.css and tooltip.css, and JavaScript that turns numbers into places
+ * (the React package does). DOM:
+ *   figure.sk-chart[data-rough] > div.sk-chart__legend > span.sk-chart__key > mark + text
+ *     + div.sk-chart__ticks > span
+ *     + div.sk-chart__plot > div.sk-chart__grid + div.sk-chart__axis + div.sk-chart__line
+ *       + div.sk-chart__target > i
+ *       + div.sk-chart__band.sk-framed > div.sk-chart__slot > div.sk-bar[data-look] > i
+ *           (in a stack, data-under has a bar above it and data-over has one below)
+ *                                      + div.sk-point[data-shape]
+ *     + div.sk-chart__ends > span
+ *     + div.sk-chart__labels > span
+ * Colours: --sk-chart-1 to --sk-chart-5, one for each series in order; unset, they are the ink.
+ */
+.sk-chart {
+  --sk-mark: var(--sk-ink);
+  --sk-mark-paper: var(--sk-bg);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  width: 100%;
+  margin: 0;
+  color: var(--sk-ink);
+  font: 400 13px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-chart__legend {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin-bottom: 18px;
+}
+.sk-chart__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* the numbers sit on their lines, so they are laid over each other and moved by height only */
+.sk-chart__ticks {
+  display: grid;
+  height: var(--sk-chart-height);
+  font-variant-numeric: tabular-nums;
+}
+.sk-chart__ticks > span {
+  grid-area: 1 / 1;
+  position: relative;
+  top: var(--y);
+  height: 0;
+  line-height: 0;
+  text-align: end;
+}
+.sk-chart__plot {
+  position: relative;
+  display: flex;
+  height: var(--sk-chart-height);
+  container-type: inline-size;
+}
+.sk-chart__grid,
+.sk-chart__axis {
+  position: absolute;
+  top: calc(var(--y) - 4px);
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) left / 100% 8px no-repeat;
+  pointer-events: none;
+}
+.sk-chart__grid {
+  mask: var(--sk-sep2) left / auto 8px round no-repeat;
+  opacity: 0.3;
+}
+.sk-chart:has(> .sk-chart__ends) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+/* a goal: over the bars, with a little paper round it so it can be seen on a black one */
+.sk-chart__target {
+  position: absolute;
+  top: calc(var(--y) - 4px);
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  filter: drop-shadow(0 1.5px 0 var(--sk-bg)) drop-shadow(0 -1.5px 0 var(--sk-bg))
+    drop-shadow(2px 0 0 var(--sk-bg)) drop-shadow(-2px 0 0 var(--sk-bg));
+}
+.sk-chart__target > i {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-series, var(--sk-mark));
+  mask: var(--sk-chart-target) 0 0 / auto 8px repeat-x;
+}
+/* names beside the chart, level with what they name */
+.sk-chart__ends {
+  display: grid;
+  height: var(--sk-chart-height);
+}
+.sk-chart__ends > span {
+  grid-area: 1 / 1;
+  position: relative;
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 0;
+  white-space: nowrap;
+}
+.sk-chart__ends .sk-point {
+  position: relative;
+  flex: none;
+  inset: auto;
+  margin: 0;
+}
+.sk-chart__labels {
+  grid-column: 2;
+  display: flex;
+  margin-top: 10px;
+  text-align: center;
+}
+.sk-chart__labels > span {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 2px;
+  overflow-wrap: anywhere;
+}
+/* along a line some may be skipped, so the rest can be wider than their place */
+.sk-chart__labels[data-thinned] > span {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* one place along the bottom: what is pointed at, and what the arrow keys move between */
+.sk-chart__band {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(3px, 8%, 10px);
+}
+/* room between the groups, as a share of one place */
+.sk-chart__band:has(> .sk-chart__slot) {
+  padding-inline: calc(12cqw / var(--places));
+}
+.sk-chart__band::before {
+  content: '';
+  position: absolute;
+  inset: -4px 2px 0;
+  background: var(--sk-ink);
+  opacity: 0;
+  mask-image:
+    var(--sk-chart-block-tl), var(--sk-chart-block-tc), var(--sk-chart-block-tr),
+    var(--sk-chart-block-ml), var(--sk-chart-block-mc), var(--sk-chart-block-mr),
+    var(--sk-chart-block-bl), var(--sk-chart-block-bc), var(--sk-chart-block-br);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom;
+  --cap: min(20px, 50%);
+  --rest: calc(100% - 2 * var(--cap) + 2px);
+  mask-size:
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap),
+    var(--cap) var(--rest),
+    var(--rest) var(--rest),
+    var(--cap) var(--rest),
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap);
+  mask-repeat: no-repeat;
+}
+.sk-chart__band[data-active]::before {
+  opacity: 0.06;
+}
+.sk-chart__band.sk-framed::after {
+  inset: -8px -2px -4px;
+  z-index: 1;
+}
+.sk-chart__slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: var(--sk-bar-width, 40px);
+}
+/* The box is the value exactly; the drawing reaches a little past it, for its line and shadow.
+   Below 23px wide the corners of the drawing shrink with it, and so does all that is lined up
+   with them (--s). */
+/* the lines are over the filling */
+.sk-bar {
+  isolation: isolate;
+  position: absolute;
+  inset-inline: 0;
+  top: var(--y);
+  height: var(--h);
+}
+.sk-bar[data-below] {
+  transform: scaleY(-1);
+}
+.sk-bar::before {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  inset: -3px -3px -4px -2px;
+  background: var(--sk-series, var(--sk-mark));
+  mask-image:
+    var(--sk-bar1-tl), var(--sk-bar1-tc), var(--sk-bar1-tr), var(--sk-bar1-ml), var(--sk-bar1-mr),
+    var(--sk-bar1-bl), var(--sk-bar1-bc), var(--sk-bar1-br), var(--b-tl, var(--sk-bar2-tl)),
+    var(--b-tc, var(--sk-bar2-tc)), var(--b-tr, var(--sk-bar2-tr)), var(--b-ml, var(--sk-bar2-ml)),
+    var(--b-mr, var(--sk-bar2-mr)), var(--b-bl, var(--sk-bar2-bl)), var(--b-bc, var(--sk-bar2-bc)),
+    var(--b-br, var(--sk-bar2-br));
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom;
+  --cap: min(14px, 50%);
+  --rest: calc(100% - 2 * var(--cap) + 2px);
+  mask-size:
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap),
+    var(--cap) var(--rest),
+    var(--cap) var(--rest),
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap);
+  mask-repeat: no-repeat;
+}
+/* the short strokes in the shadow are repeated, not stretched, or they would lean less when tall */
+.sk-bar::after {
+  content: '';
+  z-index: 1;
+  position: absolute;
+  top: min(4px, 50%);
+  right: -3px;
+  bottom: 1px;
+  width: min(14px, (100% + 5px) / 2);
+  background: var(--sk-series, var(--sk-mark));
+  mask: var(--sk-bar-hatch) right top / 100% auto repeat-y;
+}
+.sk-bar > i {
+  --s: min(1px, (100% + 5px) / 28);
+  position: absolute;
+  inset: 0 calc(8 * var(--s) - 3px) 0 calc(3 * var(--s) - 2px);
+  background: var(--sk-mark-paper);
+}
+.sk-bar[data-look='solid'] > i {
+  background: var(--sk-series, var(--sk-mark));
+}
+.sk-bar > i::before {
+  position: absolute;
+  inset: 0;
+  background: var(--sk-series, var(--sk-mark));
+}
+.sk-bar[data-look='dots'] > i::before {
+  content: '';
+  mask: var(--sk-bar-dots) 0 0 / 25px 25px;
+}
+.sk-bar[data-look='grid'] > i::before {
+  content: '';
+  mask: var(--sk-bar-grid) 0 0 / 43px 43px;
+}
+.sk-bar[data-shine] > i::before {
+  content: '';
+  inset: 9px auto auto min(7px, 20%);
+  width: min(7px, 30%);
+  height: 38px;
+  background: var(--sk-mark-paper);
+  mask: var(--sk-bar-shine) 0 0 / 100% 100% no-repeat;
+}
+
+/* the stroke alone, without the dot under it */
+.sk-bar[data-shine='short'] > i::before {
+  height: 18px;
+  mask-size: 100% 25px;
+}
+/* A stretch of line between two points. It is cut from the drawing, or repeats it, and is never
+   pulled longer, so the line is as thick everywhere. --dx is a share of the width, --dy is px. */
+.sk-chart__line {
+  position: absolute;
+  top: calc(var(--y) - 4px);
+  left: var(--x);
+  width: hypot(var(--dx) * 100cqw, var(--dy));
+  height: 8px;
+  transform-origin: 0 50%;
+  rotate: atan2(var(--dy), var(--dx) * 100cqw);
+  pointer-events: none;
+}
+.sk-chart__line,
+.sk-chart__swatch::before {
+  background: var(--sk-series, var(--sk-mark));
+  mask: var(--sk-chart-line-1) var(--from, 0px) 0 / auto 8px repeat-x;
+}
+.sk-chart__line[data-look='dashed'],
+.sk-chart__swatch[data-look='dashed']::before {
+  mask-image: var(--sk-chart-line-2);
+}
+.sk-chart__line[data-look='dotted'],
+.sk-chart__swatch[data-look='dotted']::before {
+  mask-image: var(--sk-chart-line-3);
+}
+.sk-point {
+  position: absolute;
+  top: var(--y);
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  --line: var(--sk-point-circle);
+  --fill: var(--sk-point-circle-fill);
+  --big: var(--sk-point-circle-lg);
+  --big-fill: var(--sk-point-circle-lg-fill);
+}
+.sk-point[data-shape='square'] {
+  --line: var(--sk-point-square);
+  --fill: var(--sk-point-square-fill);
+  --big: var(--sk-point-square-lg);
+  --big-fill: var(--sk-point-square-lg-fill);
+}
+.sk-point[data-shape='triangle'] {
+  --line: var(--sk-point-triangle);
+  --fill: var(--sk-point-triangle-fill);
+  --big: var(--sk-point-triangle-lg);
+  --big-fill: var(--sk-point-triangle-lg-fill);
+}
+.sk-point::before,
+.sk-point::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sk-mark-paper);
+  mask: var(--fill) 0 0 / 100% 100% no-repeat;
+}
+.sk-point::after {
+  background: var(--sk-series, var(--sk-mark));
+  mask-image: var(--line);
+}
+/* drawn larger rather than scaled, so its line stays as thick as the others */
+[data-active] > .sk-point::before {
+  mask-image: var(--big-fill);
+}
+[data-active] > .sk-point::after {
+  mask-image: var(--big);
+}
+
+/* the same marks, small, in the legend and the tooltip */
+.sk-chart__swatch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 16px;
+}
+.sk-chart__swatch::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+}
+.sk-chart__swatch > .sk-point {
+  top: 50%;
+}
+.sk-chart__swatch--bar {
+  width: 26px;
+  height: 13px;
+}
+.sk-chart__swatch--bar::before {
+  content: none;
+}
+.sk-chart__swatch--bar > .sk-bar {
+  top: 0;
+  height: 100%;
+}
+
+/* light marks on the dark tooltip, told apart by how they are drawn and not by colour */
+.sk-chart__tooltip {
+  --sk-mark: var(--sk-on-ink);
+  --sk-mark-paper: var(--sk-ink);
+}
+.sk-chart__rows {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 4px;
+}
+.sk-chart__rows > b {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* stacked, the bars of one place stand on the same spot */
+.sk-chart[data-stacked] .sk-chart__slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(var(--sk-bar-width, 40px), 70%);
+  translate: -50%;
+}
+
+/* The outline and the shadow run on through a stack: the sides go right up to where two bars meet,
+   and the line between them is the bottom of the upper one, from side to side. */
+.sk-bar[data-under]::before {
+  top: 0;
+  --sk-bar1-tl: none;
+  --sk-bar1-tc: none;
+  --sk-bar1-tr: none;
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+}
+.sk-bar[data-over]::before {
+  --sk-bar1-bl: none;
+  --sk-bar1-br: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+}
+.sk-bar:is([data-under], [data-over])::before {
+  --side: calc(100% - var(--cap) + 1px);
+  --across: var(--rest);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left var(--from, top),
+    right var(--from, top),
+    left bottom,
+    var(--line-from, center) bottom,
+    right bottom;
+  mask-size:
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap),
+    var(--cap) var(--side),
+    var(--cap) var(--side),
+    var(--cap) var(--cap),
+    var(--across) var(--cap),
+    var(--cap) var(--cap);
+}
+.sk-bar[data-over]::before {
+  --from: bottom;
+  --line-from: 2px;
+  --across: calc(100% - 9px);
+}
+.sk-bar[data-under][data-over]::before {
+  --side: 100%;
+}
+.sk-bar[data-under]::after {
+  top: 0;
+}
+.sk-bar[data-over]::after {
+  bottom: 0;
+}
+/* lying down: names at the side, one under another, and the numbers underneath */
+.sk-chart[data-horizontal] {
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  padding-inline-end: 1.5em;
+}
+.sk-chart[data-horizontal] .sk-chart__labels {
+  grid-area: 2 / 1;
+  flex-direction: column;
+  height: var(--sk-chart-height);
+  margin: 0;
+  text-align: end;
+}
+.sk-chart[data-horizontal] .sk-chart__labels > span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.sk-chart[data-horizontal] .sk-chart__plot {
+  grid-area: 2 / 2;
+  flex-direction: column;
+}
+.sk-chart[data-horizontal] .sk-chart__ticks {
+  grid-area: 3 / 2;
+  position: relative;
+  height: 1.4em;
+  margin-top: 8px;
+}
+.sk-chart[data-horizontal] .sk-chart__ticks > span {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  height: auto;
+  line-height: inherit;
+  translate: -50%;
+}
+/* the name of the goal is over the top end of its line */
+.sk-chart[data-horizontal][data-target] :is(.sk-chart__plot, .sk-chart__labels) {
+  margin-top: 26px;
+}
+.sk-chart[data-horizontal] .sk-chart__target {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  left: var(--x);
+  width: 0;
+  height: auto;
+}
+.sk-chart[data-horizontal] .sk-chart__target > span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  white-space: nowrap;
+  /* centred on its line, but never out at the side */
+  translate: calc(-1 * var(--x));
+}
+/* the same strokes, turned to stand up */
+.sk-chart[data-horizontal] .sk-chart__target > i {
+  inset: 0 auto auto 4px;
+  width: var(--sk-chart-height);
+  height: 8px;
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
+.sk-chart[data-horizontal] :is(.sk-chart__grid, .sk-chart__axis) {
+  top: 0;
+  right: auto;
+  left: calc(var(--x) + 4px);
+  width: var(--sk-chart-height);
+  transform-origin: 0 0;
+  rotate: 90deg;
+}
+.sk-chart[data-horizontal] .sk-chart__band {
+  flex-direction: column;
+  min-height: 0;
+  padding: 5px 0;
+  gap: 3px;
+}
+.sk-chart[data-horizontal] .sk-chart__band::before {
+  inset: 2px -4px 2px 0;
+}
+.sk-chart[data-horizontal] .sk-chart__slot {
+  min-height: 0;
+  max-width: none;
+  max-height: var(--sk-bar-width, 40px);
+}
+.sk-chart[data-horizontal] .sk-chart__plot .sk-bar {
+  top: 0;
+  bottom: 0;
+  right: auto;
+  left: var(--x);
+  width: var(--w);
+  height: auto;
+}
+.sk-chart[data-horizontal][data-stacked] .sk-chart__slot {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: min(var(--sk-bar-width, 40px), 70%);
+  translate: 0 -50%;
+}
+
+[data-rough='1'] .sk-chart,
+[data-rough='1'] .sk-chart__tooltip,
+.sk-chart[data-rough='1'],
+.sk-chart__tooltip[data-rough='1'] {
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+  --b-ml: none;
+  --b-mr: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+}
+:is([data-rough='1'], [data-rough='2']) :is(.sk-chart, .sk-chart__tooltip) .sk-bar::after,
+:is(.sk-chart, .sk-chart__tooltip):is([data-rough='1'], [data-rough='2']) .sk-bar::after {
+  content: none;
+}
+@media (forced-colors: active) {
+  .sk-chart,
+  .sk-chart__tooltip {
+    --sk-mark: CanvasText;
+    --sk-mark-paper: Canvas;
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+  .sk-chart__grid,
+  .sk-chart__axis,
+  .sk-chart__target > i {
+    background: CanvasText;
+  }
+}

@@ -52,12 +52,13 @@ const FALLBACKS = [
   [/^--sk-badge[23](?!-inner)/, '--sk-badge1'],
   [/^--sk-avatar-(line|mask)[23]/, '--sk-avatar-$11'],
   [/^--sk-calendar[23]/, '--sk-calendar1'],
+  [/^--sk-bar2/, '--sk-bar1'],
   [/^--sk-note2/, '--sk-note1'],
   [/^--sk-(dialog|toast|collapsible)-1[23]/, '--sk-$1-11'],
   [/^--sk-(arrow(-up)?)-[23]/, '--sk-$1'],
 ];
 // these have no rough 1 counterpart
-const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23]|to-top-[23])/;
+const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23]|bar-hatch|to-top-[23])/;
 const plain = (declaration) => {
   const name = declaration.slice(0, declaration.indexOf(':'));
   if (NOTHING.test(name)) return `${name}:linear-gradient(#0000 0 0);`;
@@ -529,6 +530,34 @@ emit(
 emit('sidebar', block, []);
 // the checkbox's outline, wider: something to take hold of
 emit('resizable', vars({ grip: [read('checkbox-1')] }, 17), []);
+
+// Bars grow both ways, like a card. The strokes in the shadow come from one edge of their drawing.
+const POINTS = ['circle', 'square', 'triangle'].flatMap((shape) =>
+  ['', '-lg'].flatMap((size) => ['', '-fill'].map((kind) => `${shape}${size}${kind}`)),
+);
+emit(
+  'chart',
+  [
+    ...['bar-1', 'bar-1-rough-1'].flatMap((name, i) =>
+      nine(read(name), 14).map(([k, svg]) => `--sk-bar${i + 1}-${k}:${uri(svg)};`),
+    ),
+    ...nine(read('bar-1-rough-2'), 14)
+      .filter(([k]) => k === 'mr')
+      .map(([, svg]) => `--sk-bar-hatch:${uri(svg)};`),
+    ...nine(read('sidebar-1'), 20, true).map(([k, svg]) => `--sk-chart-block-${k}:${uri(svg)};`),
+    ...art({
+      'bar-dots': ['bar-1-dots'],
+      'bar-grid': ['bar-1-grid'],
+      'bar-shine': ['bar-1-shine'],
+      'chart-line-1': ['chart-line-1'],
+      'chart-line-2': ['chart-line-2'],
+      'chart-line-3': ['chart-line-3'],
+      'chart-target': ['chart-target-1'],
+      ...Object.fromEntries(POINTS.map((name) => [`point-${name}`, [`chart-point-${name}`]])),
+    }),
+  ],
+  [],
+);
 
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
 // the drawer's handle again, with fixed ends because a thumb can be any length

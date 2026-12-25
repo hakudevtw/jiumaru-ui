@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { COMPONENTS } from '../lib/components';
+import { CHARTS, COMPONENTS } from '../lib/components';
 import { FRAMEWORKS } from '../lib/guide';
 import { LANGS } from '../lib/i18n';
 import { SITE_URL } from '../lib/site';
@@ -10,10 +10,13 @@ const PATHS = [
   ...FRAMEWORKS.map(({ slug }) => `/installation/${slug}`),
   '/components',
   ...COMPONENTS.map(({ slug }) => `/components/${slug}`),
+  '/charts',
+  ...CHARTS.map(({ slug }) => `/charts/${slug}`),
   '/icons',
   '/theme',
   '/performance',
   '/changelog',
+  '/license',
 ];
 
 export const dynamic = 'force-static';

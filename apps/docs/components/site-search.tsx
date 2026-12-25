@@ -11,7 +11,7 @@ import {
 } from '@jiumaru-ui/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FunctionComponent } from 'react';
-import { COMPONENTS } from '../lib/components';
+import { CHARTS, COMPONENTS, sectionOf, type Component } from '../lib/components';
 import { CHANGELOG } from '../lib/changelog';
 import { FRAMEWORKS, GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -49,6 +49,12 @@ function useShortcutLabel() {
 /** The pages and components there are to go to. */
 export function siteGroups(lang: Lang): Group[] {
   const t = STRINGS[lang];
+  const entry = (c: Component): Entry => ({
+    name: c.name,
+    path: `/${sectionOf(c.slug)}/${c.slug}`,
+    // the slug covers the English name; the summary lets people search in their language
+    words: `${c.slug} ${c.text[lang]}`,
+  });
   return [
     {
       label: t.pages,
@@ -62,6 +68,7 @@ export function siteGroups(lang: Lang): Group[] {
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
         { name: t.components, path: '/components', words: 'components' },
+        { name: t.charts, path: '/charts', words: 'charts' },
         { name: t.icons, path: '/icons', words: 'icons' },
         { name: t.fonts, path: '/installation/next#fonts', words: `${t.fontsText} fonts` },
         { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
@@ -69,15 +76,8 @@ export function siteGroups(lang: Lang): Group[] {
         { name: t.limits, path: '/components#limits', words: t.limitList.join(' ') },
       ],
     },
-    {
-      label: t.components,
-      items: COMPONENTS.map((c) => ({
-        name: c.name,
-        path: `/components/${c.slug}`,
-        // the slug covers the English name; the summary lets people search in their language
-        words: `${c.slug} ${c.text[lang]}`,
-      })),
-    },
+    { label: t.components, items: COMPONENTS.map(entry) },
+    { label: t.charts, items: CHARTS.map(entry) },
   ];
 }
 

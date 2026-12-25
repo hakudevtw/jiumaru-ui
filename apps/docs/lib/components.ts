@@ -3,7 +3,39 @@ import type { Lang } from './i18n';
 export const GROUPS = ['forms', 'display', 'navigation', 'overlays'] as const;
 export type Group = (typeof GROUPS)[number];
 
-type Component = {
+/**
+ * A package of their own, so a section of their own, under /charts.
+ */
+export const CHARTS: Component[] = [
+  {
+    slug: 'bar-chart',
+    name: 'Bar Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '長條圖 比較幾樣東西誰多誰少',
+      en: 'Compares a few things by height',
+      ja: '棒グラフ　いくつかの量を高さで比べる',
+      ko: '막대그래프. 몇 가지의 크기를 높이로 비교합니다',
+    },
+  },
+  {
+    slug: 'line-chart',
+    name: 'Line Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '折線圖 看一段時間裡的變化',
+      en: 'Shows how something changes over time',
+      ja: '折れ線グラフ　時間による変化を見る',
+      ko: '꺾은선그래프. 시간에 따른 변화를 보여 줍니다',
+    },
+  },
+];
+
+/** The part of the site a page is in. */
+export const sectionOf = (slug: string) =>
+  CHARTS.some((c) => c.slug === slug) ? 'charts' : 'components';
+
+export type Component = {
   slug: string;
   name: string;
   group: Group;

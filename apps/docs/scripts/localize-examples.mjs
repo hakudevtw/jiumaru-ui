@@ -1,4 +1,4 @@
-// Writes examples/<slug>/basic.<lang>.tsx (and the carousel's banner.<lang>.tsx) from the
+// Writes examples/<slug>/basic.<lang>.tsx (and all of the charts' and the carousel's banner) from the
 // English file and lib/demo-words.json, so the
 // preview and the code shown under it speak the reader's language. Run after editing either:
 //   node apps/docs/scripts/localize-examples.mjs && pnpm exec vp check --fix
@@ -11,9 +11,15 @@ const words = JSON.parse(readFileSync(`${root}lib/demo-words.json`, 'utf8'));
 const playgrounds = readFileSync(`${root}lib/playgrounds.ts`, 'utf8');
 
 const names = readdirSync(`${root}examples`).map((slug) => [slug, 'basic']);
-for (const [slug, name] of [...names, ['carousel', 'banner']]) {
+const others = {
+  carousel: ['banner'],
+  'bar-chart': ['bar-stacked', 'bar-horizontal', 'bar-target', 'fills', 'bar-colors'],
+  'line-chart': ['one-line', 'line-names', 'line-target', 'gap', 'line-colors'],
+};
+for (const [slug, keys] of Object.entries(others)) names.push(...keys.map((key) => [slug, key]));
+for (const [slug, name] of names) {
   // pages with an adjustable preview look the words up as they render
-  if (playgrounds.includes(`'${slug}'`)) continue;
+  if (name === 'basic' && playgrounds.includes(`'${slug}'`)) continue;
   const source = readFileSync(`${root}examples/${slug}/${name}.tsx`, 'utf8');
   const file = ts.createSourceFile(`${name}.tsx`, source, ts.ScriptTarget.Latest, true);
   const found = [];

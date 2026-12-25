@@ -802,6 +802,34 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '휴대폰에서는 끌기 어려우니 위아래로 배치합니다',
     },
   },
+  'bar-chart': {
+    use: {
+      'zh-Hant': '比較幾樣東西 每一類最多放四組 名稱長或超過八類用 `horizontal`',
+      en: 'Comparing things, with at most four series; add `horizontal` for long names or more than eight',
+      ja: '項目の比較　系列は 4 つまで　名前が長いか 8 個を超えるなら `horizontal`',
+      ko: '항목을 비교할 때. 계열은 네 개까지, 이름이 길거나 여덟 개가 넘으면 `horizontal`',
+    },
+    avoid: {
+      'zh-Hant': '類別幾十個就改用 Table 看時間的變化用 Line Chart',
+      en: 'With dozens of things, use Table. For change over time, use Line Chart',
+      ja: '何十個もあるなら Table　時間の変化は Line Chart',
+      ko: '수십 개면 Table, 시간에 따른 변화는 Line Chart를 사용합니다',
+    },
+  },
+  'line-chart': {
+    use: {
+      'zh-Hant': '一段時間裡的變化 最多五條線',
+      en: 'Change over time, with up to five lines',
+      ja: '時間による変化　線は 5 本まで',
+      ko: '시간에 따른 변화. 선은 다섯 개까지',
+    },
+    avoid: {
+      'zh-Hant': '沒有先後順序的類別用 Bar Chart 要看精確數字就附上 Table',
+      en: 'Use Bar Chart for things with no order. Add a Table when the exact numbers matter',
+      ja: '順番のないものは Bar Chart　正確な数字が要るなら Table も添える',
+      ko: '순서가 없는 항목은 Bar Chart를 사용합니다. 정확한 숫자가 필요하면 Table도 함께 둡니다',
+    },
+  },
   'back-to-top': {
     use: {
       'zh-Hant': '要滑好幾個畫面的長頁面、長清單',

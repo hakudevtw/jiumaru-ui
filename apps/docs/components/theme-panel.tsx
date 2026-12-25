@@ -29,7 +29,7 @@ import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
 import { ModeSwitch } from './mode-switch';
 import { ThemeSamples } from './theme-samples';
-import { copyText, toastDone } from '../lib/copy';
+import { copyText } from '../lib/copy';
 import { isLang, type Lang } from '../lib/i18n';
 import { readStored, store } from '../lib/storage';
 import { CodeBlock } from './code-block';
@@ -199,25 +199,14 @@ const OUTPUT = {
 };
 const GROUPS = ['rough', 'fonts', 'colors'];
 const RESET = {
-  'zh-Hant': ['要全部重設嗎？', '粗糙度、語言、字型和顏色都會回到預設', '取消', '已經重設'],
+  'zh-Hant': ['要全部重設嗎？', '粗糙度、語言、字型和顏色都會回到預設', '取消'],
   en: [
     'Reset everything?',
     'Roughness, languages, fonts and colours go back to the defaults',
     'Cancel',
-    'Everything is reset',
   ],
-  ja: [
-    'すべてリセットしますか？',
-    'ラフさ、言語、フォント、色が初期設定に戻ります',
-    'キャンセル',
-    'リセットしました',
-  ],
-  ko: [
-    '모두 초기화할까요?',
-    '거칠기, 언어, 글꼴, 색상이 기본값으로 돌아갑니다',
-    '취소',
-    '초기화했습니다',
-  ],
+  ja: ['すべてリセットしますか？', 'ラフさ、言語、フォント、色が初期設定に戻ります', 'キャンセル'],
+  ko: ['모두 초기화할까요?', '거칠기, 언어, 글꼴, 색상이 기본값으로 돌아갑니다', '취소'],
 };
 const TEXT = {
   'zh-Hant': ['顏色', '粗糙度', '全部重設', '預覽'],
@@ -285,7 +274,7 @@ function load(lang: Lang): Settings {
   };
 }
 
-/** Copies one colour, and says in a toast what was copied. */
+/** Copies one colour. */
 function CopyColor({
   name,
   value,
@@ -302,11 +291,10 @@ function CopyColor({
     <Button
       variant="ghost"
       size="sm"
-      aria-label={`${copy} ${name} ${value}`}
+      aria-label={done ? `${copied} ${name}` : `${copy} ${name} ${value}`}
       title={value}
       onClick={async ({ currentTarget }) => {
-        const said = [copied, `${name} ${value}`];
-        if (!(await copyText(value, currentTarget.previousElementSibling!, said))) return;
+        if (!(await copyText(value, currentTarget.previousElementSibling!))) return;
         setDone(true);
         setTimeout(() => setDone(false), 1500);
       }}
@@ -367,7 +355,7 @@ export function ThemePanel({
     if (loaded) save({ palettes, langs, fonts, rough }, lang);
   }, [loaded, palettes, langs, fonts, rough, lang]);
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
-  const [resetTitleT, resetTextT, cancelT, resetDoneT] = RESET[lang];
+  const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
   const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT, unusedT] = OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
@@ -385,7 +373,6 @@ export function ThemePanel({
     setLangs([lang]);
     setFonts({});
     setRough(3);
-    toastDone(resetDoneT);
   };
   const block = (selector: string, values: object) =>
     `${selector} {\n${Object.entries(values)
