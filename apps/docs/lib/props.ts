@@ -588,7 +588,7 @@ export const PROPS: Record<string, Prop[]> = {
     barChart('aria-label', 'string'),
     barChart('height', 'number', '240'),
     barChart('format', 'Intl.NumberFormatOptions'),
-    barChart('locale', 'Intl.LocalesArgument', undefined, chartLocale),
+    barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
     barChart('rough', '1 | 2 | 3', '3'),
   ],
   'line-chart': [
@@ -608,7 +608,7 @@ export const PROPS: Record<string, Prop[]> = {
     lineChart('aria-label', 'string'),
     lineChart('height', 'number', '240'),
     lineChart('format', 'Intl.NumberFormatOptions'),
-    lineChart('locale', 'Intl.LocalesArgument', undefined, chartLocale),
+    lineChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
     lineChart(
       'min',
       'number',
