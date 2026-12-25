@@ -42,7 +42,7 @@ function fillNextCopy(text: string) {
 }
 
 /** The site's words in the language of the page. */
-export const pageStrings = () => {
+const pageStrings = () => {
   const { lang } = document.documentElement;
   return STRINGS[isLang(lang) ? lang : 'en'];
 };
