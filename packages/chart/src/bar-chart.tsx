@@ -12,17 +12,20 @@ export type BarSeries<Row> = ChartSeries<Row> & {
 export type BarChartProps<Row> = ChartProps<Row> & {
   /** One bar for each, side by side. Up to four can be told apart. */
   series: BarSeries<Row>[];
+  /** The widest a bar gets, in px; they narrow when there is less room. Default 40. */
+  barWidth?: number;
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
 };
 
 /** Compares a few things by height. The bars always start from 0. */
-export function BarChart<Row>(props: BarChartProps<Row>) {
+export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>) {
   const look = (series: BarSeries<Row>, index: number) =>
     series.look ?? LOOKS[index % LOOKS.length];
   return (
     <Chart
       {...props}
+      style={{ ...vars({ '--sk-bar-width': barWidth && `${barWidth}px` }), ...style }}
       swatch={(series, index) => (
         <span className="sk-chart__swatch sk-chart__swatch--bar">
           <span className="sk-bar" data-look={look(series, index)}>

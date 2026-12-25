@@ -148,7 +148,7 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  max-width: 56px;
+  max-width: var(--sk-bar-width, 40px);
 }
 /* The box is the value exactly; the drawing reaches a little past it, for its line and shadow.
    Below 23px wide the corners of the drawing shrink with it, and so does all that is lined up
@@ -327,7 +327,7 @@
 }
 .sk-chart__swatch--bar {
   width: 26px;
-  height: 18px;
+  height: 13px;
 }
 .sk-chart__swatch--bar::before {
   content: none;
