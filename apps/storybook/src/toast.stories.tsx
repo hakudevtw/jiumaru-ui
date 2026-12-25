@@ -6,7 +6,6 @@ type Args = {
   rough: 1 | 2 | 3;
   position: ToastPosition;
   expand: boolean;
-  rich: boolean;
   type: 'none' | 'success' | 'error' | 'warning' | 'info';
   timeout: number;
   limit: number;
@@ -45,7 +44,6 @@ const meta = {
       ],
     },
     expand: { control: 'boolean' },
-    rich: { control: 'boolean' },
     type: { control: 'inline-radio', options: ['none', 'success', 'error', 'warning', 'info'] },
     timeout: { control: 'number' },
     limit: { control: 'number' },
@@ -54,17 +52,16 @@ const meta = {
     rough: 3,
     position: 'top-center',
     expand: false,
-    rich: false,
     type: 'success',
     timeout: 5000,
     limit: 3,
   },
-  render: ({ rough, position, expand, rich, type, timeout, limit }) => (
+  render: ({ rough, position, expand, type, timeout, limit }) => (
     <ToastProvider timeout={timeout} limit={limit}>
       <div style={{ paddingTop: 200 }}>
         <Trigger type={type} />
       </div>
-      <Toaster rough={rough} position={position} expand={expand} rich={rich} />
+      <Toaster rough={rough} position={position} expand={expand} />
     </ToastProvider>
   ),
 } satisfies Meta<Args>;
@@ -73,18 +70,18 @@ export default meta;
 type Story = StoryObj<Args>;
 
 export const ShowsAndExpires: Story = {
-  args: { rich: true, timeout: 800 },
+  args: { timeout: 800 },
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: '顯示通知' }));
     const title = await screen.findByText('已儲存', { selector: 'h2' });
     const toast = title.closest<HTMLElement>('.sk-toast')!;
     await expect(toast).toHaveAttribute('data-type', 'success');
     await expect(getComputedStyle(toast, '::after').maskImage).toContain('url(');
-    // the frame takes the type's color, the words stay black
+    // light words, and the frame disappears into the dark fill
     await expect(getComputedStyle(toast, '::after').backgroundColor).toBe(
-      'oklch(0.6492 0.0958 160.3)',
+      getComputedStyle(toast, '::before').backgroundColor,
     );
-    await expect(getComputedStyle(title).color).toBe('oklch(0.1776 0 0)');
+    await expect(getComputedStyle(title).color).toBe('oklch(0.9851 0 0)');
     await userEvent.unhover(toast);
     await waitFor(
       () => expect(screen.queryByText('便利貼放好了。', { selector: 'p' })).toBeNull(),
