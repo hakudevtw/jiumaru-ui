@@ -156,6 +156,7 @@ export function DataTable<Row>({
           </InputAddon>
           <Input
             type="search"
+            autoComplete="off"
             aria-label={t.search}
             placeholder={t.search}
             value={query}
