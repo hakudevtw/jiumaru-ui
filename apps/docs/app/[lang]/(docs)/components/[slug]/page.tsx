@@ -2,7 +2,6 @@ import { ArrowLeftIcon, ArrowRightIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
 import { ButtonLink } from '../../../../../components/button-link';
 import { Callout } from '../../../../../components/callout';
 import { CodeBlock } from '../../../../../components/code-block';
@@ -67,15 +66,16 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
     ) : (
       <span />
     );
-  const step = (other: (typeof COMPONENTS)[number] | undefined, label: string, icon: ReactNode) =>
+  const step = (other: (typeof COMPONENTS)[number] | undefined, label: string, back = false) =>
     other && (
       <ButtonLink
         href={`/${lang}/components/${other.slug}`}
         variant="outline"
         size="sm"
         label={`${label}: ${other.name}`}
+        sparkLeft={back}
       >
-        {icon}
+        {back ? <ArrowLeftIcon /> : <ArrowRightIcon />}
       </ButtonLink>
     );
   return (
@@ -90,8 +90,8 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
               hint={t.copyPageHint}
               done={t.copied}
             />
-            {step(COMPONENTS[index - 1], t.prev, <ArrowLeftIcon />)}
-            {step(COMPONENTS[index + 1], t.next, <ArrowRightIcon />)}
+            {step(COMPONENTS[index - 1], t.prev, true)}
+            {step(COMPONENTS[index + 1], t.next)}
           </div>
         </div>
         <p className="lead">{component.text[lang]}</p>
