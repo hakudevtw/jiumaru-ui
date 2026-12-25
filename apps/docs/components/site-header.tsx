@@ -115,8 +115,13 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <Separator orientation="vertical" />
-        <ModeSwitch dark={dark} onChange={change} label={t.dark} />
+        {/* the theme editor has its own, for its preview: two in sight would leave people guessing */}
+        {path !== `/${lang}/theme` && (
+          <>
+            <Separator orientation="vertical" />
+            <ModeSwitch dark={dark} onChange={change} label={t.dark} />
+          </>
+        )}
         <SiteMenu lang={lang} sections={sections} />
       </div>
     </header>
