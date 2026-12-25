@@ -498,6 +498,22 @@ main {
 .toc a[data-sub] {
   padding-inline-start: 12px;
 }
+/* opens and closes like the Accordion; a browser without ::details-content just jumps */
+.example details::details-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.2s ease-out,
+    content-visibility 0.2s allow-discrete;
+}
+.example details[open]::details-content {
+  grid-template-rows: 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .example details::details-content {
+    transition: none;
+  }
+}
 /* the row and the code are one box */
 .example details {
   margin: 8px 0 14px;
@@ -517,6 +533,7 @@ main {
 }
 .example .source {
   position: relative;
+  min-height: 0;
   margin: 0;
   border: 0;
   border-radius: 0;
