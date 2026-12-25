@@ -24,12 +24,15 @@ SQUEEZE = 0.76  # how narrow a wider one may get before it shrinks
 # the mascot is only an outline; this fills it, hairs included (in the units of mascot.svg, same as .parade in globals.css)
 BODY = 'M490 340 500 300H885L880 375 965 435 1040 510 1110 585 1145 660 1205 720V1000H90V880L125 790 165 700 235 590 290 500 355 420 430 370z'
 
+NATURAL = 0.45  # the scale of letters left as they are; their line is the baseline
+
 # font, how tall the letters are, the line their middles are on, and the words
 WORDS = {
     'zh-Hant': ('LXGWWenKaiTC-Bold*', 310, 180, {'cool': '耍帥', 'cute': '可愛', 'bye': '下班'}),
     'en': ('ShantellSans*', 210, 150, {'cool': 'CO OL', 'cute': 'CU TE', 'bye': 'BYE BYE'}),
     'ja': ('YuseiMagic*', 250, 155, {'cool': '最高', 'cute': 'かわ いい', 'bye': '退勤'}),
-    'ko': ('GowunDodum*', 320, 188, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
+    # these letters are of different heights by design: 0 leaves them as the font has them
+    'ko': ('GamjaFlower*', 0, 355, {'cool': '최강', 'cute': '귀욤', 'bye': '퇴근'}),
 }
 
 
@@ -48,15 +51,16 @@ def letters(font, pair, tall, line):
         box = BoundsPen(font.getGlyphSet())
         write(font, box, text, 1, 1, 0, 0)
         boxes.append(box.bounds)
-    tall = min([tall] + [WIDEST / SQUEEZE * (y1 - y0) / (x1 - x0) for x0, y0, x1, y1 in boxes])
+    if tall:
+        tall = min([tall] + [WIDEST / SQUEEZE * (y1 - y0) / (x1 - x0) for x0, y0, x1, y1 in boxes])
     out = ''
     for text, (x0, y0, x1, y1), right in zip(pair, boxes, (False, True)):
-        sy = tall / (y1 - y0)
+        sy = tall / (y1 - y0) if tall else NATURAL
         sx = min(sy, WIDEST / (x1 - x0))
         x = max(SIDE, EDGE + (x1 - x0) * sx / 2)
         x = W - x if right else x
         pen = SVGPathPen(font.getGlyphSet(), ntos=lambda n: f'{n:.1f}'.rstrip('0').rstrip('.'))
-        write(font, pen, text, sx, sy, x - (x0 + x1) / 2 * sx, line - (y0 + y1) / 2 * sy)
+        write(font, pen, text, sx, sy, x - (x0 + x1) / 2 * sx, line - ((y0 + y1) / 2 * sy if tall else 0))
         out += f'<path d="{pen.getCommands()}"/>'
     return out
 
@@ -86,13 +90,11 @@ for lang, (face, tall, line, words) in WORDS.items():
     font = TTFont(next(fonts.glob(face)))
     if 'fvar' in font:
         font = instantiateVariableFont(font, {a.axisTag: 500 if a.axisTag == 'wght' else a.defaultValue for a in font['fvar'].axes})
-    # this face has one weight, and a thin one
-    bold = ' stroke="#111" stroke-width="13" stroke-linejoin="round"' if lang == 'ko' else ''
     for name, word in words.items():
         pair = word.split() if ' ' in word else tuple(word)
         (public / 'banner' / f'{name}.{lang}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" color="#111" fill="#111">'
             f'<rect width="{W}" height="{H}" fill="#fff"/>'
-            f'<g{bold}>{letters(font, pair, tall, line)}</g>'
+            f'{letters(font, pair, tall, line)}'
             f'<svg x="{(W - BIRD) / 2:g}" y="{TOP}" width="{BIRD}" height="{BIRD * h / w:.0f}" viewBox="0 0 {w:g} {h:g}"><path fill="#fff" stroke="#fff" stroke-width="140" stroke-linejoin="round" d="{BODY}"/>{opened if name == "cute" else bird}</svg></svg>\n'
         )
