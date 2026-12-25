@@ -7,8 +7,10 @@ import {
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
+  NavigationMenuTrigger,
   Separator,
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
@@ -52,8 +54,8 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     store('theme', on ? 'dark' : 'light');
     document.documentElement.classList.toggle('dark', on);
   };
+  const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
   const sections = [
-    ['installation', GUIDE[lang].guides],
     ['components', t.components],
     ['icons', t.icons],
     ['theme', t.theme],
@@ -65,13 +67,27 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         JIUMARU UI
       </Link>
       <NavigationMenu aria-label="main">
+        <NavigationMenuItem>
+          <NavigationMenuTrigger active={guidePages(lang).some(([page]) => isHere(page))}>
+            {GUIDE[lang].guides}
+          </NavigationMenuTrigger>
+          <NavigationMenuContent className="site-header__guides">
+            {guidePages(lang).map(([page, label]) => (
+              <NavigationMenuLink
+                key={page}
+                active={isHere(page)}
+                closeOnClick
+                render={<Link href={`/${lang}/${page}`} />}
+              >
+                {label}
+              </NavigationMenuLink>
+            ))}
+          </NavigationMenuContent>
+        </NavigationMenuItem>
         {sections.map(([section, label]) => (
           <NavigationMenuItem key={section}>
             <NavigationMenuLink
-              active={(section === 'installation'
-                ? guidePages(lang).map(([page]) => page)
-                : [section]
-              ).some((page) => path.startsWith(`/${lang}/${page}`))}
+              active={isHere(section)}
               render={<Link href={`/${lang}/${section}`} />}
             >
               {label}
