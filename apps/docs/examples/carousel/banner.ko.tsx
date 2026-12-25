@@ -10,7 +10,7 @@ import {
 } from '@jiumaru-ui/react';
 
 const banners = [
-  { src: '/banner/cool.ko.svg', alt: '최고' },
+  { src: '/banner/cool.ko.svg', alt: '최강' },
   { src: '/banner/cute.ko.svg', alt: '귀욤' },
   { src: '/banner/bye.ko.svg', alt: '퇴근' },
 ];
