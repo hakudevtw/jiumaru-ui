@@ -76,7 +76,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'input-group': {
     use: {
-      'zh-Hant': '輸入內容需要前後文，例如網址開頭或幣別',
+      'zh-Hant': '輸入內容需要前後文 例如網址開頭或幣別',
       en: 'The value needs context, such as a currency',
       ja: '通貨など、入力値に補足が必要なとき',
       ko: '통화 단위처럼 입력값에 부가 정보가 필요할 때',
@@ -104,7 +104,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   collapsible: {
     use: {
-      'zh-Hant': '次要細節，想看的人再打開',
+      'zh-Hant': '次要細節 想看的人再打開',
       en: 'Details only some people want',
       ja: '必要な人だけが見る詳細',
       ko: '일부 사람에게만 필요한 자세한 내용',
@@ -180,7 +180,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '사이트의 최상위 내비게이션',
     },
     avoid: {
-      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu；另外，黃色螢光筆建議一個畫面只用在一處',
+      'zh-Hant': '操作指令用 Menubar 或 Dropdown Menu；另外 黃色螢光筆建議一個畫面只用在一處',
       en: 'Use Menubar or Dropdown Menu for commands, and keep the yellow highlighter to one place on a screen',
       ja: 'コマンドには Menubar か Dropdown Menu を使う　黄色の蛍光ペンは1画面に1か所がおすすめ',
       ko: '명령에는 Menubar나 Dropdown Menu를 사용하고, 노란 형광펜 표시는 한 화면에 한 곳에만 쓰는 것이 좋습니다',
@@ -208,7 +208,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '화면에서 자주 쓰는 도구 모음',
     },
     avoid: {
-      'zh-Hant': '只有一組開關時用 Toggle Group，只有一組動作時用 Button Group',
+      'zh-Hant': '只有一組開關時用 Toggle Group 只有一組動作時用 Button Group',
       en: 'Use Toggle Group for one set of toggles, Button Group for one set of actions',
       ja: 'オン／オフが 1 組だけなら Toggle Group、操作が 1 組だけなら Button Group',
       ko: '토글 한 묶음에는 Toggle Group, 작업 한 묶음에는 Button Group을 사용합니다',
@@ -236,7 +236,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '제출, 확인, 열기 같은 작업',
     },
     avoid: {
-      'zh-Hant': '要換頁時用連結，不要用按鈕',
+      'zh-Hant': '要換頁時用連結 不要用按鈕',
       en: 'To go to another page, use a link',
       ja: 'ページ移動にはリンクを使う',
       ko: '다른 페이지로 이동할 때는 링크를 사용합니다',
@@ -250,7 +250,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '입력 요소에 레이블, 도움말, 오류가 필요할 때',
     },
     avoid: {
-      'zh-Hant': '只有一個搜尋框這種情況，直接用 Input',
+      'zh-Hant': '只有一個搜尋框這種情況 直接用 Input',
       en: 'A lone search box only needs Input',
       ja: '検索欄だけなら Input で十分',
       ko: '검색창 하나만 있으면 Input으로 충분합니다',
@@ -286,7 +286,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   select: {
     use: {
-      'zh-Hant': '從固定清單選一個，選項大約五個以上',
+      'zh-Hant': '從固定清單選一個 選項大約五個以上',
       en: 'Pick one from a fixed list of about five or more',
       ja: 'およそ 5 個以上の決まった項目から 1 つ選ぶ',
       ko: '대략 다섯 개 이상의 정해진 목록에서 하나를 고를 때',
@@ -300,7 +300,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   combobox: {
     use: {
-      'zh-Hant': '清單很長，使用者打字比較快時',
+      'zh-Hant': '清單很長 使用者打字比較快時',
       en: 'The list is long and typing is faster',
       ja: '項目が多く、入力した方が早いとき',
       ko: '목록이 길어서 입력하는 편이 빠를 때',
@@ -314,7 +314,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   checkbox: {
     use: {
-      'zh-Hant': '可以同時選多個，或同意某件事',
+      'zh-Hant': '可以同時選多個 或同意某件事',
       en: 'Several choices at once, or agreeing to something',
       ja: '複数選択や同意の確認',
       ko: '여러 개를 고르거나 어떤 항목에 동의할 때',
@@ -328,7 +328,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   radio: {
     use: {
-      'zh-Hant': '少數幾個選項只能選一個，而且想全部看到',
+      'zh-Hant': '少數幾個選項只能選一個 而且想全部看到',
       en: 'One of a few options, all visible',
       ja: '少数の選択肢を全部見せて 1 つ選ぶ',
       ko: '적은 선택지를 모두 보여 주고 하나를 고를 때',
@@ -342,7 +342,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   switch: {
     use: {
-      'zh-Hant': '開或關一個設定，切了立刻生效',
+      'zh-Hant': '開或關一個設定 切了立刻生效',
       en: 'Turn a setting on or off, effective at once',
       ja: '設定のオン／オフ　すぐに反映',
       ko: '설정을 켜거나 끄면 바로 적용될 때',
@@ -356,7 +356,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   slider: {
     use: {
-      'zh-Hant': '大概的數值就好，例如音量、價格範圍',
+      'zh-Hant': '大概的數值就好 例如音量、價格範圍',
       en: 'A rough value is fine, like volume or a price range',
       ja: '音量や価格帯など、おおよその値',
       ko: '음량이나 가격대처럼 대략적인 값이면 충분할 때',
@@ -370,7 +370,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   toggle: {
     use: {
-      'zh-Hant': '工具列上按下後保持按住的選項，例如粗體、對齊',
+      'zh-Hant': '工具列上按下後保持按住的選項 例如粗體、對齊',
       en: 'Toolbar options that stay pressed, like bold or alignment',
       ja: '太字や文字揃えなど、押した状態が続く操作',
       ko: '굵게, 정렬처럼 눌린 상태가 유지되는 도구 모음 옵션',
@@ -412,7 +412,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   tape: {
     use: {
-      'zh-Hant': '裝飾，讓某個東西像貼上去的',
+      'zh-Hant': '裝飾 讓某個東西像貼上去的',
       en: 'Decoration that makes something look stuck on',
       ja: '貼り付けたように見せる飾り',
       ko: '무언가를 붙여 놓은 듯 보이게 하는 장식',
@@ -446,7 +446,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '사람을 나타낼 때. `src`에 사진을 넣고, 없으면 이름 첫 글자가 보입니다',
     },
     avoid: {
-      'zh-Hant': '風景、商品等其他圖片，直接用 `img`',
+      'zh-Hant': '風景、商品等其他圖片 直接用 `img`',
       en: 'For scenery, products and other pictures, use `img`',
       ja: '風景や商品などの画像は `img` を使う',
       ko: '풍경, 상품 등 다른 이미지는 `img`를 사용합니다',
@@ -468,7 +468,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   skeleton: {
     use: {
-      'zh-Hant': '內容還沒載入，但已經知道版面長相',
+      'zh-Hant': '內容還沒載入 但已經知道版面長相',
       en: 'Content is loading and you know its shape',
       ja: '読み込み前でレイアウトが分かるとき',
       ko: '콘텐츠를 불러오는 중이고 모양을 알 때',
@@ -496,7 +496,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   table: {
     use: {
-      'zh-Hant': '多筆資料、每筆欄位相同，需要比較',
+      'zh-Hant': '多筆資料、每筆欄位相同 需要比較',
       en: 'Rows with the same columns that people compare',
       ja: '同じ項目を持つ複数の行を比べる',
       ko: '같은 열을 가진 행을 비교할 때',
@@ -538,7 +538,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   breadcrumb: {
     use: {
-      'zh-Hant': '層級很深，使用者需要知道自己在哪',
+      'zh-Hant': '層級很深 使用者需要知道自己在哪',
       en: 'Deep hierarchies where people need their bearings',
       ja: '階層が深く、現在地を示したいとき',
       ko: '계층이 깊어 현재 위치를 알아야 할 때',
@@ -552,7 +552,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   pagination: {
     use: {
-      'zh-Hant': '清單太長，要分頁而且能跳到某一頁',
+      'zh-Hant': '清單太長 要分頁而且能跳到某一頁',
       en: 'Long lists split into pages you can jump between',
       ja: '長い一覧をページに分け、好きなページに移動できるようにする',
       ko: '긴 목록을 페이지로 나눠 원하는 곳으로 이동할 때',
@@ -622,7 +622,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   popover: {
     use: {
-      'zh-Hant': '點一下顯示補充內容，裡面可以操作',
+      'zh-Hant': '點一下顯示補充內容 裡面可以操作',
       en: 'Extra content on press that can be interacted with',
       ja: '押して表示し、中を操作できる補足',
       ko: '눌러서 보고 조작할 수 있는 추가 내용',
@@ -656,7 +656,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '아이콘만 있는 버튼을 설명할 때',
     },
     avoid: {
-      'zh-Hant': '不能放可以按的內容，也別放必要資訊',
+      'zh-Hant': '不能放可以按的內容 也別放必要資訊',
       en: 'No controls and nothing essential inside',
       ja: '操作要素や必須情報は入れない',
       ko: '조작 요소나 꼭 필요한 내용은 넣지 마세요',
@@ -678,7 +678,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'context-menu': {
     use: {
-      'zh-Hant': '右鍵選單，給熟手的捷徑',
+      'zh-Hant': '右鍵選單 給熟手的捷徑',
       en: 'Right-click shortcuts for frequent users',
       ja: '慣れた人向けの右クリック操作',
       ko: '자주 쓰는 사람을 위한 오른쪽 클릭 단축 메뉴',
@@ -734,7 +734,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'data-table': {
     use: {
-      'zh-Hant': '資料很多列，要自己找和整理',
+      'zh-Hant': '資料很多列 要自己找和整理',
       en: 'Many rows to look through and sort',
       ja: '行が多く、探したり並べ替えたりするとき',
       ko: '행이 많아 찾고 정리해야 할 때',
@@ -748,7 +748,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   carousel: {
     use: {
-      'zh-Hant': '一組同類的圖片或卡片，不必全部看完',
+      'zh-Hant': '一組同類的圖片或卡片 不必全部看完',
       en: 'A set of pictures or cards nobody has to see all of',
       ja: '同じ種類の画像やカードで、全部見なくてもよいとき',
       ko: '모두 볼 필요는 없는 같은 종류의 이미지나 카드',
@@ -762,13 +762,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   command: {
     use: {
-      'zh-Hant': '功能和頁面很多，讓熟悉的人打幾個字就能跳過去',
+      'zh-Hant': '功能和頁面很多 讓熟悉的人打幾個字就能跳過去',
       en: 'Many pages and actions, for people who know what they want',
       ja: '機能やページが多く、慣れた人が入力で直接移動するとき',
       ko: '기능과 페이지가 많아 익숙한 사용자가 바로 찾아갈 때',
     },
     avoid: {
-      'zh-Hant': '不要是唯一的入口，選單裡也要找得到',
+      'zh-Hant': '不要是唯一的入口 選單裡也要找得到',
       en: 'Never the only way in: keep the same things in a menu',
       ja: '唯一の入口にせず、メニューにも置く',
       ko: '유일한 입구로 쓰지 말고 메뉴에도 넣으세요',
@@ -790,13 +790,13 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   resizable: {
     use: {
-      'zh-Hant': '兩塊內容並排，想看哪邊多一點由使用者決定',
+      'zh-Hant': '兩塊內容並排 想看哪邊多一點由使用者決定',
       en: 'Two things side by side, and the reader decides which gets more room',
       ja: '並べた2つのどちらを広く見るか、使う人が決めるとき',
       ko: '나란히 놓인 두 내용 중 어느 쪽을 넓게 볼지 사용자가 정할 때',
     },
     avoid: {
-      'zh-Hant': '手機上不好拖，改成上下排列',
+      'zh-Hant': '手機上不好拖 改成上下排列',
       en: 'Hard to drag on a phone: stack the parts instead',
       ja: 'スマホではドラッグしにくいので縦に並べる',
       ko: '휴대폰에서는 끌기 어려우니 위아래로 배치합니다',

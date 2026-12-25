@@ -152,7 +152,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '오류 메시지',
       },
       note: {
-        'zh-Hant': '沒選就按送出，看訊息出現',
+        'zh-Hant': '沒選就按送出 看訊息出現',
         en: 'Submit with nothing selected to see the error',
         ja: '選ばずに送信するとメッセージが出ます',
         ko: '선택하지 않고 제출하면 메시지가 나타납니다',
@@ -170,7 +170,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     invalid: {
       title: { 'zh-Hant': '標示錯誤', en: 'Invalid', ja: 'エラー表示', ko: '오류 표시' },
       note: {
-        'zh-Hant': '要連同錯誤訊息一起顯示時，改用 Field',
+        'zh-Hant': '要連同錯誤訊息一起顯示時 改用 Field',
         en: 'To show a message with it, use Field',
         ja: 'メッセージも出すときは Field を使います',
         ko: '메시지를 함께 보여 주려면 Field를 사용합니다',
@@ -264,7 +264,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '머리글과 바닥글',
       },
       note: {
-        'zh-Hant': '`SheetHeader` 和 `SheetFooter` 固定在上下，只有中間捲動',
+        'zh-Hant': '`SheetHeader` 和 `SheetFooter` 固定在上下 只有中間捲動',
         en: '`SheetHeader` and `SheetFooter` stay put; only the middle scrolls',
         ja: '`SheetHeader` と `SheetFooter` は固定され、中央だけがスクロールします',
         ko: '`SheetHeader`와 `SheetFooter`는 고정되고 가운데만 스크롤됩니다',
@@ -273,7 +273,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     parts: {
       title: { 'zh-Hant': '卡片的分區', en: 'Card parts', ja: 'カードの構成', ko: '카드의 구성' },
       note: {
-        'zh-Hant': '`CardHeader`、`CardContent`、`CardFooter`，右上角放 `CardAction`',
+        'zh-Hant': '`CardHeader`、`CardContent`、`CardFooter` 右上角放 `CardAction`',
         en: '`CardHeader`, `CardContent` and `CardFooter`, with `CardAction` in the corner',
         ja: '`CardHeader`、`CardContent`、`CardFooter` と右上の `CardAction`',
         ko: '`CardHeader`, `CardContent`, `CardFooter`와 오른쪽 위의 `CardAction`',
@@ -287,7 +287,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '머리글과 바닥글',
       },
       note: {
-        'zh-Hant': '`DrawerHeader` 和 `DrawerFooter` 固定在上下，只有中間捲動',
+        'zh-Hant': '`DrawerHeader` 和 `DrawerFooter` 固定在上下 只有中間捲動',
         en: '`DrawerHeader` and `DrawerFooter` stay put; only the middle scrolls',
         ja: '`DrawerHeader` と `DrawerFooter` は固定され、中央だけがスクロールします',
         ko: '`DrawerHeader`와 `DrawerFooter`는 고정되고 가운데만 스크롤됩니다',
@@ -318,7 +318,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '셀 내용 바꾸기',
       },
       note: {
-        'zh-Hant': '`cell` 決定顯示什麼，排序和搜尋仍然看原本的值',
+        'zh-Hant': '`cell` 決定顯示什麼 排序和搜尋仍然看原本的值',
         en: '`cell` changes what is shown; sorting and searching still use the value',
         ja: '`cell` は表示だけを変え、並べ替えと検索は元の値を使います',
         ko: '`cell`은 표시만 바꾸고, 정렬과 검색은 원래 값을 사용합니다',
@@ -340,7 +340,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '한 번에 여러 장',
       },
       note: {
-        'zh-Hant': '在 `CarouselContent` 設 `--sk-carousel-size`，手機上會變回一張',
+        'zh-Hant': '在 `CarouselContent` 設 `--sk-carousel-size` 手機上會變回一張',
         en: 'Set `--sk-carousel-size` on `CarouselContent`; a phone still shows one',
         ja: '`CarouselContent` に `--sk-carousel-size` を設定　スマホでは1枚',
         ko: '`CarouselContent`에 `--sk-carousel-size`를 설정합니다. 모바일에서는 한 장씩 보입니다',
@@ -348,7 +348,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
     },
     dialog: {
       title: {
-        'zh-Hant': '放進視窗，用快捷鍵打開',
+        'zh-Hant': '放進視窗 用快捷鍵打開',
         en: 'In a window, with a shortcut',
         ja: 'ウィンドウに入れてショートカットで開く',
         ko: '창에 넣고 단축키로 열기',
