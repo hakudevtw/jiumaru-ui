@@ -5,6 +5,7 @@
  *     + div.sk-chart__ticks > span
  *     + div.sk-chart__plot > div.sk-chart__grid + div.sk-chart__axis + div.sk-chart__line
  *       + div.sk-chart__band.sk-framed > div.sk-chart__slot > div.sk-bar[data-look] > i
+ *           (in a stack, data-under has a bar above it and data-over has one below)
  *                                      + div.sk-point[data-shape]
  *     + div.sk-chart__labels > span
  * Colours: --sk-chart-1 to --sk-chart-5, one for each series in order; unset, they are the ink.
@@ -241,6 +242,11 @@
   mask: var(--sk-bar-shine) 0 0 / 100% 100% no-repeat;
 }
 
+/* the stroke alone, without the dot under it */
+.sk-bar[data-shine='short'] > i::before {
+  height: 18px;
+  mask-size: 100% 25px;
+}
 /* A stretch of line between two points. It is cut from the drawing, or repeats it, and is never
    pulled longer, so the line is as thick everywhere. --dx is a share of the width, --dy is px. */
 .sk-chart__line {
@@ -364,6 +370,60 @@
   translate: -50%;
 }
 
+/* The outline and the shadow run on through a stack: the sides go right up to where two bars meet,
+   and the line between them is the bottom of the upper one, from side to side. */
+.sk-bar[data-under]::before {
+  top: 0;
+  --sk-bar1-tl: none;
+  --sk-bar1-tc: none;
+  --sk-bar1-tr: none;
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+}
+.sk-bar[data-over]::before {
+  --sk-bar1-bl: none;
+  --sk-bar1-br: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+}
+.sk-bar:is([data-under], [data-over])::before {
+  --side: calc(100% - var(--cap) + 1px);
+  --across: var(--rest);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left var(--from, top),
+    right var(--from, top),
+    left bottom,
+    var(--line-from, center) bottom,
+    right bottom;
+  mask-size:
+    var(--cap) var(--cap),
+    var(--rest) var(--cap),
+    var(--cap) var(--cap),
+    var(--cap) var(--side),
+    var(--cap) var(--side),
+    var(--cap) var(--cap),
+    var(--across) var(--cap),
+    var(--cap) var(--cap);
+}
+.sk-bar[data-over]::before {
+  --from: bottom;
+  --line-from: 2px;
+  --across: calc(100% - 9px);
+}
+.sk-bar[data-under][data-over]::before {
+  --side: 100%;
+}
+.sk-bar[data-under]::after {
+  top: 0;
+}
+.sk-bar[data-over]::after {
+  bottom: 0;
+}
 /* lying down: names at the side, one under another, and the numbers underneath */
 .sk-chart[data-horizontal] {
   grid-template-columns: fit-content(40%) minmax(0, 1fr);

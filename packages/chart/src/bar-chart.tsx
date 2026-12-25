@@ -2,8 +2,9 @@
 import { Chart, seriesColor, vars, type ChartProps, type ChartSeries } from './chart';
 
 const LOOKS = ['plain', 'solid', 'dots', 'grid'] as const;
-/** The highlight needs room above it and below it. */
+/** The highlight needs room above it and below it; a shorter bar takes a shorter one. */
 const SHINE_FROM = 60;
+const SHORT_SHINE_FROM = 34;
 
 export type BarSeries<Row> = ChartSeries<Row> & {
   /** How its bars are filled. Without one, each series takes the next. */
@@ -51,8 +52,19 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
         const end = base + (value ?? 0);
         const [top, bottom] = [at(Math.max(base, end)), at(Math.min(base, end))];
         // the highlight is drawn for a standing bar
-        const tall = !props.horizontal && ((bottom - top) / 100) * height > SHINE_FROM;
+        const tall = ((bottom - top) / 100) * height;
         const drawn = look(series, index);
+        const shine =
+          drawn === 'solid' && !props.horizontal && tall > SHORT_SHINE_FROM
+            ? tall > SHINE_FROM
+              ? 'long'
+              : 'short'
+            : undefined;
+        // standing on each other, bars are drawn as one: no corners where they meet
+        const joins = props.stacked && !props.horizontal;
+        const above = values
+          .slice(index + 1)
+          .some((other) => !!other && Math.sign(other) === Math.sign(value ?? 0));
         return (
           <div
             className="sk-chart__slot"
@@ -62,7 +74,9 @@ export function BarChart<Row>({ barWidth, style, ...props }: BarChartProps<Row>)
               <div
                 className="sk-bar"
                 data-look={drawn}
-                data-shine={(drawn === 'solid' && tall) || undefined}
+                data-shine={shine}
+                data-under={(joins && above) || undefined}
+                data-over={(joins && base !== 0) || undefined}
                 data-below={(!props.horizontal && value < 0) || undefined}
                 style={vars(
                   props.horizontal
