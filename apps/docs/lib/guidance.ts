@@ -698,10 +698,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '작업 후의 짧은 알림',
     },
     avoid: {
-      'zh-Hant': '需要使用者回應的事用 Dialog',
-      en: 'If a reply is needed, use Dialog',
-      ja: '返答が必要なら Dialog',
-      ko: '답이 필요하면 Dialog를 사용합니다',
+      'zh-Hant': '一般錯誤寫在出錯的地方 需要回應的事用 Dialog',
+      en: 'Show errors where they happen. If a reply is needed, use Dialog',
+      ja: 'エラーは起きた場所に表示し、返答が必要なら Dialog',
+      ko: '오류는 문제가 생긴 곳에 표시하고, 답이 필요하면 Dialog를 사용합니다',
     },
   },
   calendar: {

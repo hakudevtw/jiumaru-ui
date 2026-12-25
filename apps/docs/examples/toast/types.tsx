@@ -12,7 +12,7 @@ export default function Example() {
   return (
     <ToastProvider>
       <Show />
-      <Toaster closeLabel="Close" rich />
+      <Toaster closeLabel="Close" />
     </ToastProvider>
   );
 }
