@@ -589,6 +589,7 @@ export const PROPS: Record<string, Prop[]> = {
     barChart('height', 'number', '240'),
     barChart('format', 'Intl.NumberFormatOptions'),
     barChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+    barChart('barWidth', 'number', '40'),
     barChart('rough', '1 | 2 | 3', '3'),
   ],
   'line-chart': [
@@ -645,6 +646,12 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
     'What the chart shows, for screen readers',
     '何のグラフか（読み上げ用）',
     '무엇을 보여 주는 차트인지(스크린 리더용)',
+  ),
+  barWidth: d(
+    '長條最寬幾 px 位子不夠會自己變窄',
+    'The widest a bar gets, in px; they narrow when there is less room',
+    '棒の最大の幅（px）　狭いときは細くなります',
+    '막대의 최대 너비(px). 자리가 좁으면 가늘어집니다',
   ),
   height: d(
     '圖的高度 不含下面的名稱',

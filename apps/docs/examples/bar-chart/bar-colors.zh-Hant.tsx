@@ -15,8 +15,8 @@ export default function Example() {
       data={data}
       x="season"
       series={[
-        { key: 'tea', label: '紅茶', color: '#ea580c' },
-        { key: 'coffee', label: '咖啡', color: '#3b82f6' },
+        { key: 'tea', label: '紅茶', color: 'var(--sk-warning)' },
+        { key: 'coffee', label: '咖啡', color: 'var(--sk-info)' },
       ]}
     />
   );
