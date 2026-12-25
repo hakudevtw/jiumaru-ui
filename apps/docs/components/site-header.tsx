@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
+import { readStored, store } from '../lib/storage';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
 import { SiteCommand } from './site-command';
@@ -29,14 +30,14 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
     // nothing stored until the switch is used: the system's setting until then
-    const stored = localStorage.getItem('theme');
+    const stored = readStored('theme');
     const on = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     setDark(on);
     document.documentElement.classList.toggle('dark', on);
   }, [lang]);
   const change = (on: boolean) => {
     setDark(on);
-    localStorage.setItem('theme', on ? 'dark' : 'light');
+    store('theme', on ? 'dark' : 'light');
     document.documentElement.classList.toggle('dark', on);
   };
   const sections = [
@@ -90,7 +91,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 key={other}
                 closeOnClick
                 // public/index.html reads it: a choice made here beats the browser's language
-                onClick={() => localStorage.setItem('lang', other)}
+                onClick={() => store('lang', other)}
                 className="sk-menu__choice"
                 aria-current={other === lang ? 'true' : undefined}
                 render={<Link href={path.replace(`/${lang}`, `/${other}`)} hrefLang={other} />}
