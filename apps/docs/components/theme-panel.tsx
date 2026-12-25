@@ -218,6 +218,8 @@ const TEXT = {
   ko: ['색상', '거칠기', '모두 초기화', '미리보기'],
 };
 
+const ALWAYS_SEEN = { '--sk-bad': LIGHT['--sk-bad'] } as CSSProperties;
+
 const SAVED = 'theme-editor';
 type Palettes = { light: typeof LIGHT; dark: typeof DARK };
 type Settings = {
@@ -297,8 +299,8 @@ function CopyColor({
       size="sm"
       aria-label={`${copy} ${name} ${value}`}
       title={value}
-      onClick={async () => {
-        if (!(await copyText(value))) return;
+      onClick={async ({ currentTarget }) => {
+        if (!(await copyText(value, currentTarget.previousElementSibling!))) return;
         // one id, so pressing several in a row changes the toast instead of piling them up
         toast.add({
           id: 'copy',
@@ -451,7 +453,12 @@ export function ThemePanel({
                 </ToggleGroup>
                 <div className="theme__buttons">
                   <AlertDialog>
-                    <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+                    <AlertDialogTrigger
+                      render={
+                        // always red: the way back when the chosen colours hide everything
+                        <Button variant="destructive" size="sm" style={ALWAYS_SEEN} />
+                      }
+                    >
                       {resetT}
                     </AlertDialogTrigger>
                     <AlertDialogContent>
@@ -604,7 +611,7 @@ export function ThemePanel({
           </div>
         </div>
       </div>
-      <Toaster rough={rough} className={isDark ? 'dark' : ''} />
+      <Toaster rich rough={rough} className={isDark ? 'dark' : ''} />
     </ToastProvider>
   );
 }

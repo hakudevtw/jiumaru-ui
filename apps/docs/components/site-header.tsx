@@ -23,10 +23,20 @@ import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
+/** The search and the section being read, for the same place in another language. */
+function currentPlace() {
+  const past = [...document.querySelectorAll(':is(h2, h3)[id]')].filter(
+    (heading) => heading.getBoundingClientRect().top < 120,
+  );
+  const section = past.at(-1);
+  return window.location.search + (section ? `#${section.id}` : '');
+}
+
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
   const [dark, setDark] = useState(false);
+  const [here, setHere] = useState('');
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
     // nothing stored until the switch is used: the system's setting until then
@@ -78,7 +88,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <GitHubMark />
         </a>
         <Separator orientation="vertical" />
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={(open) => open && setHere(currentPlace())}>
           <DropdownMenuTrigger
             render={<Button variant="ghost" size="sm" aria-label={t.language} />}
           >
@@ -94,7 +104,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                 onClick={() => store('lang', other)}
                 className="sk-menu__choice"
                 aria-current={other === lang ? 'true' : undefined}
-                render={<Link href={path.replace(`/${lang}`, `/${other}`)} hrefLang={other} />}
+                render={
+                  <Link href={path.replace(`/${lang}`, `/${other}`) + here} hrefLang={other} />
+                }
               >
                 <span lang={other}>{LANG_NAMES[other]}</span>
                 {/* the tick of the menu's own choice items, on what stays a link */}
