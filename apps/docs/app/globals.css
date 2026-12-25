@@ -516,6 +516,7 @@ main {
 }
 /* the row and the code are one box */
 .example details {
+  position: relative;
   margin: 8px 0 14px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
@@ -532,27 +533,24 @@ main {
   outline-offset: -3px;
 }
 .example .source {
-  position: relative;
   min-height: 0;
   margin: 0;
   border: 0;
   border-radius: 0;
   background: none;
 }
-/* only the copy button is left of the bar: the row above already says what this is */
+/* only the copy button is left of the bar, and it sits in the row, beside the arrow. It stays out
+   of the summary itself, which may not hold a button */
 .example .source__bar {
   position: absolute;
   z-index: 1;
-  top: 8px;
-  right: 10px;
+  top: 6px;
+  right: 40px;
   padding: 0;
   border: 0;
 }
 .example .source__bar > span {
   display: none;
-}
-.example .source pre {
-  padding-inline-end: 56px;
 }
 /* the whole row opens it, as in an Accordion */
 .example summary {
