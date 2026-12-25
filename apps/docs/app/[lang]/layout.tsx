@@ -3,6 +3,7 @@ import '../globals.css';
 import '../title-font.css';
 import { notFound } from 'next/navigation';
 import { Magic } from '../../components/magic';
+import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
 import { SiteToaster } from '../../components/site-toaster';
 import { BackToTop } from '@jiumaru-ui/react';
@@ -44,6 +45,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <SiteHeader lang={lang} />
         {children}
+        <SiteFooter lang={lang} />
         <Magic lang={lang} />
         <BackToTop className="to-top" label={STRINGS[lang].toTop} />
         <SiteToaster />

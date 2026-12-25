@@ -2552,3 +2552,14 @@ strong code {
   gap: 0.5rem;
   padding-top: 0.75rem;
 }
+
+.site-footer {
+  padding: 0 32px 24px;
+  font-size: 14px;
+}
+.site-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
