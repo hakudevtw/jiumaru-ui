@@ -49,7 +49,11 @@ export default async function Page({ params }: PageProps<'/[lang]/components/[sl
   const t = STRINGS[lang];
   const [main, ...rest] = EXAMPLES[slug];
   const sources = await Promise.all(EXAMPLES[slug].map((key) => exampleSource(slug, key)));
-  const imports = `import { ${importedNames(sources).join(', ')} } from '@jiumaru-ui/react';`;
+  const imports = (['chart', 'react'] as const)
+    .map((pkg) => [pkg, importedNames(sources, pkg).join(', ')])
+    .filter(([, names]) => names)
+    .map(([pkg, names]) => `import { ${names} } from '@jiumaru-ui/${pkg}';`)
+    .join('\n');
   const toc = [
     ['when', t.whenUse],
     ['install', t.install],

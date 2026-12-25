@@ -1,3 +1,4 @@
+import type { BarChartProps, LineChartProps } from '@jiumaru-ui/chart';
 import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
 import type { Lang } from './i18n';
@@ -53,6 +54,14 @@ const sidebar = of<P<'Sidebar'>>('Sidebar');
 const sidebarProvider = of<P<'SidebarProvider'>>('SidebarProvider');
 const sidebarTrigger = of<P<'SidebarTrigger'>>('SidebarTrigger');
 const sidebarItem = of<P<'SidebarItem'>>('SidebarItem');
+const barChart = of<BarChartProps<any>>('BarChart');
+const lineChart = of<LineChartProps<any>>('LineChart');
+const chartLocale = d(
+  '數字用哪種語言寫',
+  'Language the numbers are written in',
+  '数字を書く言語',
+  '숫자를 쓰는 언어',
+);
 const panelGroup = of<P<'ResizablePanelGroup'>>('ResizablePanelGroup');
 const panel = of<P<'ResizablePanel'>>('ResizablePanel');
 const handle = of<P<'ResizableHandle'>>('ResizableHandle');
@@ -562,6 +571,51 @@ export const PROPS: Record<string, Prop[]> = {
     handle('withHandle', 'boolean', 'true'),
     handle('disabled', 'boolean', 'false'),
   ],
+  'bar-chart': [
+    barChart('data', 'Row[]'),
+    barChart('x', 'keyof Row'),
+    barChart(
+      'series',
+      '{ key, label, color?, look? }[]',
+      undefined,
+      d(
+        '每一組資料 look 可以是 plain、solid、dots、grid',
+        'The sets of data. `look` is plain, solid, dots or grid',
+        'データの組　look は plain、solid、dots、grid',
+        '데이터 묶음. look은 plain, solid, dots, grid',
+      ),
+    ),
+    barChart('aria-label', 'string'),
+    barChart('height', 'number', '240'),
+    barChart('format', 'Intl.NumberFormatOptions'),
+    barChart('locale', 'Intl.LocalesArgument', undefined, chartLocale),
+    barChart('rough', '1 | 2 | 3', '3'),
+  ],
+  'line-chart': [
+    lineChart('data', 'Row[]'),
+    lineChart('x', 'keyof Row'),
+    lineChart(
+      'series',
+      '{ key, label, color?, look? }[]',
+      undefined,
+      d(
+        '每一條線 look 可以是 solid、dashed、dotted',
+        'The lines. `look` is solid, dashed or dotted',
+        '線ごとのデータ　look は solid、dashed、dotted',
+        '선마다의 데이터. look은 solid, dashed, dotted',
+      ),
+    ),
+    lineChart('aria-label', 'string'),
+    lineChart('height', 'number', '240'),
+    lineChart('format', 'Intl.NumberFormatOptions'),
+    lineChart('locale', 'Intl.LocalesArgument', undefined, chartLocale),
+    lineChart(
+      'min',
+      'number',
+      '0',
+      d('左邊從多少開始', 'Where the side starts', '縦軸の始まり', '세로축이 시작하는 값'),
+    ),
+  ],
 };
 
 const BASE_PAGES: Record<string, string> = {
@@ -579,6 +633,31 @@ export const baseUiUrl = (slug: string) =>
   BASE_PAGES[slug] && `https://base-ui.com/react/components/${BASE_PAGES[slug]}`;
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  x: d(
+    '下面的名稱用哪個欄位',
+    'Which value names each place along the bottom',
+    '下に並ぶ名前に使う項目',
+    '아래쪽 이름에 쓸 항목',
+  ),
+  series: d('要畫的資料', 'What to draw', '描くデータ', '그릴 데이터'),
+  'aria-label': d(
+    '這張圖在講什麼 給螢幕閱讀器',
+    'What the chart shows, for screen readers',
+    '何のグラフか（読み上げ用）',
+    '무엇을 보여 주는 차트인지(스크린 리더용)',
+  ),
+  height: d(
+    '圖的高度 不含下面的名稱',
+    'Height of the drawing in px, without the names under it',
+    'グラフの高さ（下の名前は含まない）',
+    '차트 높이(아래 이름 제외)',
+  ),
+  format: d(
+    '數字怎麼寫 例如加上錢的符號',
+    'How numbers are written, such as with a currency sign',
+    '数字の書き方　通貨記号など',
+    '숫자 표기 방식. 통화 기호 등',
+  ),
   defaultOpen: {
     'zh-Hant': '一開始是否展開',
     en: 'Open at first',
