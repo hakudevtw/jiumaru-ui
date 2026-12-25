@@ -2645,10 +2645,10 @@ strong code {
   gap: 1rem;
 }
 
-.diagram-draft {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+/* the line round it is drawn in the ink too */
+.sk-btn.diagram-draft {
+  --sk-ink: var(--sk-warning);
+  color: var(--sk-warning);
 }
 .sk-card.sk-dialog.diagram-dialog {
   width: min(760px, calc(100vw - 24px));

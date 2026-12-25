@@ -10,7 +10,7 @@ import { InlineCode } from '../../../../components/inline-code';
 import { Toc } from '../../../../components/toc';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { DIAGRAMS, MERMAID_PAGE, mermaidMarkdown, SYNTAX_URL } from '../../../../lib/mermaid';
-import { samples } from '../../../../lib/mermaid-samples';
+import { FINISHED, samples } from '../../../../lib/mermaid-samples';
 import { pageMetadata } from '../../../../lib/seo';
 
 export async function generateMetadata({
@@ -83,6 +83,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
                       <DiagramDialog
                         name={kind}
                         code={drawn[kind]}
+                        done={FINISHED.has(kind)}
                         draft={t.draft}
                         see={t.see}
                         close={t.close}

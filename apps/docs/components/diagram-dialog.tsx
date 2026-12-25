@@ -1,19 +1,13 @@
 'use client';
 import { Mermaid } from '@jiumaru-ui/mermaid';
-import {
-  Badge,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from '@jiumaru-ui/react';
+import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from '@jiumaru-ui/react';
 import { CodeBlock } from './code-block';
 
-/** A draft diagram kind: its sample drawn, with the code, without lengthening the page. */
+/** A diagram kind's sample, drawn with its code, without lengthening the page. Yellow while a draft. */
 export function DiagramDialog({
   name,
   code,
+  done,
   draft,
   see,
   close,
@@ -22,6 +16,7 @@ export function DiagramDialog({
 }: {
   name: string;
   code: string;
+  done: boolean;
   draft: string;
   see: string;
   close: string;
@@ -29,20 +24,24 @@ export function DiagramDialog({
   copied: string;
 }) {
   return (
-    <span className="diagram-draft">
-      <Badge variant="outline">{draft}</Badge>
-      <Dialog>
-        <DialogTrigger
-          render={<Button variant="outline" size="sm" aria-label={`${see}: ${name}`} />}
-        >
-          {see}
-        </DialogTrigger>
-        <DialogContent closeLabel={close} className="diagram-dialog">
-          <DialogTitle>{name}</DialogTitle>
-          <Mermaid code={code} aria-label={name} />
-          <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
-        </DialogContent>
-      </Dialog>
-    </span>
+    <Dialog>
+      <DialogTrigger
+        render={
+          <Button
+            variant="outline"
+            size="sm"
+            className={done ? undefined : 'diagram-draft'}
+            aria-label={`${done ? see : draft}: ${name}`}
+          />
+        }
+      >
+        {done ? see : draft}
+      </DialogTrigger>
+      <DialogContent closeLabel={close} className="diagram-dialog">
+        <DialogTitle>{name}</DialogTitle>
+        <Mermaid code={code} aria-label={name} />
+        <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
+      </DialogContent>
+    </Dialog>
   );
 }
