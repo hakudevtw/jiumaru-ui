@@ -37,8 +37,6 @@ export type ToasterProps = {
   position?: ToastPosition;
   /** Keeps every toast spread out instead of stacking until hover or focus. */
   expand?: boolean;
-  /** Page-coloured toasts with the frame and icon coloured by type. Otherwise light words on black, and only an error's icon is red. */
-  rich?: boolean;
   /** Adds a × to every toast. */
   closeButton?: boolean;
   closeLabel?: string;
@@ -50,7 +48,6 @@ export function Toaster({
   rough,
   position = 'top-center',
   expand,
-  rich,
   closeButton,
   closeLabel = 'Close',
   className,
@@ -78,7 +75,6 @@ export function Toaster({
                 'sk-card',
                 'sk-toast',
                 Icon && 'sk-toast--icon',
-                rich && 'sk-toast--rich',
                 closeButton && 'sk-toast--closable',
               )}
             >

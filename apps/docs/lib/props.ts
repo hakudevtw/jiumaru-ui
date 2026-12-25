@@ -384,7 +384,6 @@ export const PROPS: Record<string, Prop[]> = {
       "'top-center'",
     ),
     toaster('expand', 'boolean', 'false'),
-    toaster('rich', 'boolean', 'false'),
     toaster('closeButton', 'boolean', 'false'),
     toaster('closeLabel', 'string', "'Close'"),
     toaster('rough', ROUGH),
