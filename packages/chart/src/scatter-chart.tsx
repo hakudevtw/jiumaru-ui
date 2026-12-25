@@ -1,10 +1,16 @@
 'use client';
 import { Tooltip, TooltipContent } from '@jiumaru-ui/react';
 import { useState, type KeyboardEvent } from 'react';
-import { seriesColor, vars, type ChartProps } from './chart';
+import { vars, type ChartProps } from './chart';
 import { amount, scale } from './scale';
 
 const SHAPES = ['circle', 'square', 'triangle'] as const;
+/** Black, white and grey, so groups are told apart from afar too, until they are given colours. */
+const FILLS = [
+  'var(--sk-mark)',
+  'var(--sk-mark-paper)',
+  'color-mix(in oklab, var(--sk-mark) 40%, var(--sk-mark-paper))',
+];
 
 export type ScatterChartProps<Row> = Omit<ChartProps<Row>, 'x' | 'target'> & {
   /** Which value of a row is how far across it is. */
@@ -19,6 +25,9 @@ export type ScatterChartProps<Row> = Omit<ChartProps<Row>, 'x' | 'target'> & {
   name?: keyof Row & string;
   /** Which value of a row sorts it into a group. Up to three can be told apart. */
   group?: keyof Row & string;
+  /** Any CSS colours for the groups, in order of appearance. Without them they are `--sk-chart-1`
+   * (2, 3…), and then black, white and grey. */
+  colors?: string[];
 };
 
 /** Shows whether two numbers go together. Neither side has to start from 0. */
@@ -30,6 +39,7 @@ export function ScatterChart<Row>({
   yLabel,
   name,
   group,
+  colors,
   height = 280,
   format,
   locale = 'en-US',
@@ -68,7 +78,15 @@ export function ScatterChart<Row>({
     all[Math.min(last, Math.max(0, to))].focus();
   };
   const mark = (kind: number) => (
-    <span className="sk-point" data-shape={SHAPES[kind % SHAPES.length]} />
+    <span
+      className="sk-point"
+      data-shape={SHAPES[kind % SHAPES.length]}
+      style={vars({
+        '--sk-fill':
+          colors?.[kind] ??
+          `var(--sk-chart-${kind + 1}, ${FILLS[groups.length > 1 ? kind % FILLS.length : 1]})`,
+      })}
+    />
   );
   const current = active && points[active.index];
 
@@ -81,11 +99,7 @@ export function ScatterChart<Row>({
       {groups.length > 1 && (
         <div className="sk-chart__legend">
           {groups.map((label, i) => (
-            <span
-              key={label}
-              className="sk-chart__key"
-              style={vars({ '--sk-series': seriesColor(undefined, i) })}
-            >
+            <span key={label} className="sk-chart__key">
               <span className="sk-chart__swatch sk-chart__swatch--point">{mark(i)}</span>
               {label}
             </span>
@@ -127,7 +141,6 @@ export function ScatterChart<Row>({
             style={vars({
               '--x': left(point.across),
               '--y': `${side.at(point.up)}%`,
-              '--sk-series': seriesColor(undefined, point.kind),
             })}
             onPointerEnter={(event) => setActive({ index, anchor: event.currentTarget })}
             onFocus={(event) => {

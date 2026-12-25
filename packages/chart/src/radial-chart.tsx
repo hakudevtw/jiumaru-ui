@@ -3,6 +3,9 @@ import '@jiumaru-ui/core/chart.css';
 import type { ComponentProps, ReactNode } from 'react';
 import { Disc, Slice, type SliceLook } from './slice';
 
+/** How it is filled, from roughness 1 to 3. */
+const ROUGH = ['solid', 'inverse', 'grid'] as const;
+
 export type RadialChartProps = Omit<ComponentProps<'div'>, 'children'> & {
   /** How far along it is. */
   value: number;
@@ -12,6 +15,9 @@ export type RadialChartProps = Omit<ComponentProps<'div'>, 'children'> & {
   label: string;
   /** Written in the ring instead of the percentage. */
   children?: ReactNode;
+  /** How it is filled: black, white dots on black, or a grid. Default 3. */
+  rough?: 1 | 2 | 3;
+  /** A filling of your own choice, instead of the one that goes with `rough`. */
   look?: SliceLook;
   /** Any CSS colour. The ink without one. */
   color?: string;
@@ -27,7 +33,8 @@ export function RadialChart({
   max = 100,
   label,
   children,
-  look = 'solid',
+  rough,
+  look = rough && ROUGH[rough - 1],
   color,
   size,
   locale = 'en-US',
@@ -53,7 +60,7 @@ export function RadialChart({
       <Disc kind="radial" size={size} middle={children ?? <b>{percent}</b>}>
         {/* the empty ring, and what is done over it */}
         <Slice from={0} to={1} look="plain" />
-        {share > 0 && <Slice from={0} to={share} look={look} color={color} />}
+        {share > 0 && <Slice from={0} to={share} look={look ?? 'rough'} color={color} />}
       </Disc>
       <span className="sk-radial__label">{label}</span>
     </div>

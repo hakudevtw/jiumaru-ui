@@ -19,6 +19,8 @@ export type PieChartProps<Row> = Omit<ComponentProps<'figure'>, 'children' | 'ar
   value: keyof Row & string;
   /** What is written after each name: its share of the whole, or its own number. */
   show?: 'percent' | 'value';
+  /** Writes the numbers in the slices. One that is too small keeps its number beside its name. */
+  inside?: boolean;
   /** How the slices are filled, in order. */
   looks?: SliceLook[];
   /** Any CSS colours, in order. Without them they are `--sk-chart-1` (2, 3…), and then the ink. */
@@ -30,6 +32,16 @@ export type PieChartProps<Row> = Omit<ComponentProps<'figure'>, 'children' | 'ar
   /** The language numbers are written in. Default `en-US`, so a server and a browser agree. */
   locale?: Intl.LocalesArgument;
 };
+/** Where numbers are written, in % of half the box: a pie has room far out, a donut in its ring. */
+const OUT = { pie: 64, donut: 74 };
+/** Whether a number has room in its slice, in the px of a circle as wide as it is shown. */
+function fits(text: string, share: number, kind: 'pie' | 'donut', size: number) {
+  const width = text.length * 7 + 8;
+  const across = share >= 0.5 ? size : size * (OUT[kind] / 100) * Math.sin(share * Math.PI);
+  const ring = kind === 'donut' ? size * 0.2 : size;
+  return width <= across && width <= ring;
+}
+
 export type DonutChartProps<Row> = PieChartProps<Row> & {
   /** Written in the hole, such as the total. */
   children?: ReactNode;
@@ -41,9 +53,10 @@ function Round<Row>({
   name,
   value,
   show = 'percent',
+  inside,
   looks = LOOKS,
   colors,
-  size,
+  size = 216,
   format,
   locale = 'en-US',
   className,
@@ -63,12 +76,26 @@ function Round<Row>({
   const slices = data.map((row, index) => {
     const from = total ? sum / total : 0;
     sum += amounts[index];
+    const text = number.format(
+      show === 'value' ? amounts[index] : total ? amounts[index] / total : 0,
+    );
+    const look = looks[index % looks.length];
+    const share = total ? amounts[index] / total : 0;
     return {
       from,
       to: total ? sum / total : 0,
       label: String(row[name]),
-      text: number.format(show === 'value' ? amounts[index] : total ? amounts[index] / total : 0),
-      look: looks[index % looks.length],
+      text,
+      look,
+      number:
+        inside && share > 0 && fits(text, share, kind, size)
+          ? // a filling that is one colour needs no paper under the number
+            {
+              text,
+              out: OUT[kind],
+              bare: look === 'plain' || (look === 'solid' && !colors?.[index]),
+            }
+          : undefined,
       color: colors?.[index] ?? seriesColor(undefined, index),
     };
   });
@@ -83,7 +110,7 @@ function Round<Row>({
       <Disc kind={kind} size={size} middle={children} onLeave={() => setActive(undefined)}>
         {total === 0 && <Slice from={0} to={1} look="plain" />}
         {slices.map(
-          ({ from, to, look, color }, index) =>
+          ({ from, to, look, color, number }, index) =>
             to > from && (
               <Slice
                 key={index}
@@ -91,6 +118,7 @@ function Round<Row>({
                 to={to}
                 look={look}
                 color={color}
+                number={number}
                 active={active === index}
                 onPoint={() => setActive(index)}
               />
@@ -99,7 +127,7 @@ function Round<Row>({
       </Disc>
       {/* every number is here to be read, so nothing waits in a tooltip */}
       <ul className="sk-pie__names">
-        {slices.map(({ label, text, look, color }, index) => (
+        {slices.map(({ label, text, look, color, number }, index) => (
           <li
             key={index}
             data-active={active === index || undefined}
@@ -112,7 +140,7 @@ function Round<Row>({
               </span>
             </span>
             <span>{label}</span>
-            <b>{text}</b>
+            <b data-inside={number && ''}>{text}</b>
           </li>
         ))}
       </ul>

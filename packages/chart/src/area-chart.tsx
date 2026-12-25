@@ -4,20 +4,31 @@ import { Chart, seriesColor, vars, type ChartProps, type ChartSeries } from './c
 import { Line, type Spot } from './line';
 import { amount } from './scale';
 
-const LOOKS = ['dots', 'plain', 'grid', 'solid'] as const;
+const LOOKS = ['inverse', 'plain', 'grid', 'solid'] as const;
+/** How one series alone is filled, from roughness 1 to 3. */
+const ROUGH = ['plain', 'inverse', 'grid'] as const;
 
 export type AreaSeries<Row> = ChartSeries<Row> & {
-  /** How it is filled. Without one, each series takes the next. */
-  look?: (typeof LOOKS)[number];
+  /** How it is filled. Without one, each of several takes the next and one alone goes by `rough`.
+   * `inverse` is white dots on black. */
+  look?: (typeof LOOKS)[number] | 'dots';
 };
 export type AreaChartProps<Row> = ChartProps<Row> & {
   /** Several are stacked, the first at the bottom. A row that misses a number leaves a gap. */
   series: AreaSeries<Row>[];
+  /** How one series is filled: not at all, with dots, or with a grid. Default 3. Several are told
+   * apart by their fillings, so there it changes nothing. */
+  rough?: 1 | 2 | 3;
 };
 
 /** Shows how much there is in all, over time. It always starts from 0. */
 export function AreaChart<Row>({ data, series, ...props }: AreaChartProps<Row>) {
-  const look = (area: AreaSeries<Row>, index: number) => area.look ?? LOOKS[index % LOOKS.length];
+  const look = (area: AreaSeries<Row>, index: number) => {
+    if (area.look) return area.look;
+    if (series.length > 1) return LOOKS[index % LOOKS.length];
+    // without a number of its own, the stylesheet looks at what it is in
+    return props.rough ? ROUGH[props.rough - 1] : 'rough';
+  };
   // the top of every series in a row, each on top of those before it
   const tops = data.map((row) => {
     let sum = 0;
