@@ -70,6 +70,9 @@ const zh = {
   magic: '你即將看到的是世界上最可愛的元件庫',
   status: '還沒有發布；個人和非營利可以免費使用 要署名 不可商用',
   components: '元件',
+  charts: '圖表',
+  seoCharts: '手繪風格 React 圖表',
+  seoChartsText: '手繪風格的 React 長條圖和折線圖 附範例、參數和安裝方式',
   icons: 'Icon',
   groups: { forms: '表單', display: '顯示', navigation: '導覽', overlays: '彈出' },
   copy: '複製',
@@ -177,6 +180,9 @@ const en: Strings = {
   magic: 'You’re about to see the cutest UI library in the world',
   status: 'Not released yet. Free for personal and nonprofit use with credit, no commercial use',
   components: 'Components',
+  charts: 'Charts',
+  seoCharts: 'Hand-drawn React charts',
+  seoChartsText: 'Hand-drawn React bar and line charts, with examples and props',
   icons: 'Icons',
   groups: {
     forms: 'Forms',
@@ -291,6 +297,9 @@ const ja: Strings = {
   status:
     'まだ公開していません　個人と非営利目的なら、クレジットを表記すれば無料で使えます　商用利用はできません',
   components: 'コンポーネント',
+  charts: 'グラフ',
+  seoCharts: '手描き風の React グラフ',
+  seoChartsText: '手描き風の React 棒グラフと折れ線グラフ　サンプルと props 付き',
   icons: 'アイコン',
   groups: {
     forms: 'フォーム',
@@ -403,6 +412,9 @@ const ko: Strings = {
   status:
     '아직 출시하지 않았습니다. 개인과 비영리 목적은 출처를 밝히면 무료이며, 상업적 이용은 할 수 없습니다',
   components: '컴포넌트',
+  charts: '차트',
+  seoCharts: '손그림 스타일 React 차트',
+  seoChartsText: '손그림 스타일 React 막대그래프와 꺾은선그래프. 예제와 props 포함',
   icons: '아이콘',
   groups: {
     forms: '입력',

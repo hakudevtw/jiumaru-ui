@@ -4,8 +4,7 @@ export const GROUPS = ['forms', 'display', 'navigation', 'overlays'] as const;
 export type Group = (typeof GROUPS)[number];
 
 /**
- * A package of their own, for a page of their own. Until there is one they are only at their address,
- * /components/bar-chart and /components/line-chart: no list, search or sitemap names them.
+ * A package of their own, so a section of their own, under /charts.
  */
 export const CHARTS: Component[] = [
   {
@@ -32,7 +31,11 @@ export const CHARTS: Component[] = [
   },
 ];
 
-type Component = {
+/** The part of the site a page is in. */
+export const sectionOf = (slug: string) =>
+  CHARTS.some((c) => c.slug === slug) ? 'charts' : 'components';
+
+export type Component = {
   slug: string;
   name: string;
   group: Group;

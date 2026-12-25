@@ -4,7 +4,7 @@ import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CHANGELOG } from '../lib/changelog';
-import { COMPONENTS, GROUPS, isNew } from '../lib/components';
+import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 
@@ -16,11 +16,15 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
     ['performance', GUIDE[lang].performance],
     ['changelog', CHANGELOG[lang].title],
   ];
-  const components = GROUPS.map((group) => (
-    <div key={group}>
-      <h2>{t.groups[group]}</h2>
-      {COMPONENTS.filter((c) => c.group === group).map((c) => {
-        const href = `/${lang}/components/${c.slug}`;
+  // each section lists its own pages; the header goes between them
+  const lists: [string, Component[]][] = path.startsWith(`/${lang}/charts`)
+    ? [[t.charts, CHARTS]]
+    : GROUPS.map((group) => [t.groups[group], COMPONENTS.filter((c) => c.group === group)]);
+  const components = lists.map(([title, items]) => (
+    <div key={title}>
+      <h2>{title}</h2>
+      {items.map((c) => {
+        const href = `/${lang}/${sectionOf(c.slug)}/${c.slug}`;
         return (
           <span key={c.slug}>
             <Link href={href} aria-current={path === href ? 'page' : undefined}>
