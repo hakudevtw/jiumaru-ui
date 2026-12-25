@@ -17,9 +17,9 @@ export default function Example() {
       data={data}
       x="month"
       series={[
-        { key: 'tea', label: '홍차', color: '#ea580c' },
-        { key: 'coffee', label: '커피', color: '#3b82f6' },
-        { key: 'juice', label: '주스', color: '#16a34a' },
+        { key: 'tea', label: '홍차', color: 'var(--sk-warning)' },
+        { key: 'coffee', label: '커피', color: 'var(--sk-info)' },
+        { key: 'juice', label: '주스', color: 'var(--sk-success)' },
       ]}
     />
   );

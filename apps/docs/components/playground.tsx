@@ -159,7 +159,7 @@ const DEMOS: Record<string, Demo> = {
     code: (p, t) => `<Badge${p}>${t('badge:New')}</Badge>`,
   },
   'bar-chart': {
-    controls: [rough],
+    controls: [{ name: 'barWidth', options: [24, 40, 56], initial: 40 }, rough],
     render: (v, t) => (
       <BarChart
         {...v}
