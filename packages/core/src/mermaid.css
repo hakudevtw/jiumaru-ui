@@ -19,6 +19,10 @@
   font: 400 16px/1.4 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
 }
+.sk-flow__title {
+  margin-bottom: 8px;
+  text-align: center;
+}
 .sk-flow__canvas {
   position: relative;
   margin-inline: auto;
@@ -44,7 +48,7 @@
 }
 .sk-flow__group > span {
   display: block;
-  padding: 6px 12px;
+  padding: 10px 16px;
   font-size: 13px;
   /* not centred: a line coming down into the frame would run through it */
   text-align: start;
