@@ -8,6 +8,7 @@ export function ButtonLink({
   size,
   label,
   newTab,
+  sparkLeft,
   className,
   children,
 }: {
@@ -18,6 +19,8 @@ export function ButtonLink({
   label?: string;
   /** For another site. */
   newTab?: boolean;
+  /** For a link that points left. */
+  sparkLeft?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -26,6 +29,7 @@ export function ButtonLink({
       className={`sk-btn sk-btn--${variant}${size ? ` sk-btn--${size}` : ''}${className ? ` ${className}` : ''}`}
       href={href}
       aria-label={label}
+      data-spark={sparkLeft ? 'left' : undefined}
       {...(newTab && { target: '_blank', rel: 'noreferrer' })}
     >
       <span className="sk-btn__ring" aria-hidden="true" />
