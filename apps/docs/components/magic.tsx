@@ -8,7 +8,7 @@ import drawing from '../lib/magic.json';
 /** All in ms from the press. By GO the paper hides the home page, so the next one can go under it. */
 const GO = 500;
 /** The stars are falling; the wand goes, and a heart opens in the paper: two beats, then the whole screen. */
-const OPEN = 2480;
+const OPEN = 2690;
 const BEATS = 480;
 const RUN = 640;
 /** After a skip the rest only fades, as `.magic--skipped` in globals.css. */
