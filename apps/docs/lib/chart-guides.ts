@@ -316,4 +316,180 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
       },
     },
   ],
+  'area-chart': [
+    {
+      id: 'data',
+      title: DATA,
+      items: {
+        'zh-Hant': [
+          '一列是一個時間點 照時間先後排',
+          '缺的值寫 `null` 那一段會空下來',
+          '不能放負數 有負數用 Line Chart',
+        ],
+        en: [
+          'One row is one moment, in order of time',
+          'Write a missing value as `null` and that part stays empty',
+          'Values below 0 do not work here: use Line Chart',
+        ],
+        ja: [
+          '1 行が 1 つの時点　時間順に並べる',
+          '欠けた値は `null`　その部分は空く',
+          'マイナスの値は使えない　Line Chart にする',
+        ],
+        ko: [
+          '한 행은 한 시점입니다. 시간 순서대로 둡니다',
+          '없는 값은 `null`로 쓰면 그 부분이 비워집니다',
+          '음수는 쓸 수 없습니다. Line Chart를 사용합니다',
+        ],
+      },
+    },
+    {
+      id: 'mistakes',
+      title: MISTAKES,
+      items: {
+        'zh-Hant': ['疊起來時上面那組看起來在漲 可能只是底下的在漲', '最多疊四組 再多就看不出來'],
+        en: [
+          'In a stack an upper part can seem to rise only because those under it do',
+          'Stack four at most; with more nothing can be read',
+        ],
+        ja: ['積み上げでは、下が増えただけで上も増えて見える', '積み上げは 4 つまで'],
+        ko: ['쌓으면 아래쪽이 늘었을 뿐인데 위쪽도 늘어난 것처럼 보입니다', '네 개까지만 쌓습니다'],
+      },
+    },
+  ],
+  'scatter-chart': [
+    {
+      id: 'data',
+      title: DATA,
+      items: {
+        'zh-Hant': [
+          '一列是一個點 兩個數字缺一個就不會畫',
+          '兩邊都不一定從 0 開始 看的是形狀不是高度',
+        ],
+        en: [
+          'One row is one point; it is left out when either number is missing',
+          'Neither side has to start from 0: the shape matters here, not the height',
+        ],
+        ja: [
+          '1 行が 1 つの点　数字が片方でも欠けると描かない',
+          'どちらの軸も 0 から始まるとは限らない　高さではなく形を見る',
+        ],
+        ko: [
+          '한 행이 점 하나입니다. 숫자가 하나라도 없으면 그리지 않습니다',
+          '두 축 모두 0에서 시작하지 않을 수 있습니다. 높이가 아니라 모양을 봅니다',
+        ],
+      },
+    },
+    {
+      id: 'mistakes',
+      title: MISTAKES,
+      items: {
+        'zh-Hant': ['兩個數字一起變 不代表是一個造成另一個', '標題寫出看到什麼 例如越熱賣越多'],
+        en: [
+          'Two numbers that move together do not prove that one causes the other',
+          'Say what there is to see in the title, such as "The hotter, the more we sell"',
+        ],
+        ja: [
+          '一緒に変わっても、原因とは限らない',
+          'タイトルに見えたことを書く　「暑いほど売れる」など',
+        ],
+        ko: [
+          '함께 변한다고 해서 한쪽이 원인이라는 뜻은 아닙니다',
+          '제목에 보이는 것을 씁니다. 「더울수록 많이 팔린다」 등',
+        ],
+      },
+    },
+  ],
+  'pie-chart': [
+    {
+      id: 'data',
+      title: DATA,
+      items: {
+        'zh-Hant': ['由大到小排 「其他」放最後', '加起來要是一個完整的整體 不能重複算', '最多五塊'],
+        en: [
+          'Sort from big to small, with "Other" last',
+          'The parts have to add up to one whole, with nothing counted twice',
+          'Five slices at most',
+        ],
+        ja: [
+          '大きい順に並べ、「その他」は最後',
+          '合わせて 1 つの全体になること　重複は数えない',
+          '5 つまで',
+        ],
+        ko: [
+          '큰 것부터 정렬하고 「기타」는 마지막에 둡니다',
+          '모두 합쳐 하나의 전체가 되어야 하며 겹쳐 세지 않습니다',
+          '다섯 조각까지입니다',
+        ],
+      },
+    },
+    {
+      id: 'mistakes',
+      title: MISTAKES,
+      items: {
+        'zh-Hant': [
+          '可以複選的問卷不能用圓餅 加起來會超過 100%',
+          '兩個圓餅並排很難比 改用堆疊的 Bar Chart',
+        ],
+        en: [
+          'Not for surveys with several answers: they add up to more than 100%',
+          'Two pies side by side are hard to compare: use a stacked Bar Chart',
+        ],
+        ja: [
+          '複数回答のアンケートには使わない　合計が 100% を超える',
+          '円グラフを 2 つ並べても比べにくい　積み上げの Bar Chart にする',
+        ],
+        ko: [
+          '복수 응답 설문에는 쓰지 않습니다. 합이 100%를 넘습니다',
+          '원그래프 두 개는 비교하기 어렵습니다. 누적 Bar Chart를 사용합니다',
+        ],
+      },
+    },
+  ],
+  'donut-chart': [
+    {
+      id: 'data',
+      title: DATA,
+      items: {
+        'zh-Hant': ['由大到小排 「其他」放最後', '加起來要是一個完整的整體 不能重複算', '最多五塊'],
+        en: [
+          'Sort from big to small, with "Other" last',
+          'The parts have to add up to one whole, with nothing counted twice',
+          'Five slices at most',
+        ],
+        ja: [
+          '大きい順に並べ、「その他」は最後',
+          '合わせて 1 つの全体になること　重複は数えない',
+          '5 つまで',
+        ],
+        ko: [
+          '큰 것부터 정렬하고 「기타」는 마지막에 둡니다',
+          '모두 합쳐 하나의 전체가 되어야 하며 겹쳐 세지 않습니다',
+          '다섯 조각까지입니다',
+        ],
+      },
+    },
+    {
+      id: 'mistakes',
+      title: MISTAKES,
+      items: {
+        'zh-Hant': [
+          '可以複選的問卷不能用圓餅 加起來會超過 100%',
+          '兩個圓餅並排很難比 改用堆疊的 Bar Chart',
+        ],
+        en: [
+          'Not for surveys with several answers: they add up to more than 100%',
+          'Two pies side by side are hard to compare: use a stacked Bar Chart',
+        ],
+        ja: [
+          '複数回答のアンケートには使わない　合計が 100% を超える',
+          '円グラフを 2 つ並べても比べにくい　積み上げの Bar Chart にする',
+        ],
+        ko: [
+          '복수 응답 설문에는 쓰지 않습니다. 합이 100%를 넘습니다',
+          '원그래프 두 개는 비교하기 어렵습니다. 누적 Bar Chart를 사용합니다',
+        ],
+      },
+    },
+  ],
 };

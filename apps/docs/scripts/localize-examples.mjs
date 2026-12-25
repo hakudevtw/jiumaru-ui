@@ -13,8 +13,22 @@ const playgrounds = readFileSync(`${root}lib/playgrounds.ts`, 'utf8');
 const names = readdirSync(`${root}examples`).map((slug) => [slug, 'basic']);
 const others = {
   carousel: ['banner'],
-  'bar-chart': ['bar-stacked', 'bar-horizontal', 'bar-target', 'fills', 'bar-colors'],
+  'bar-chart': [
+    'bar-stacked',
+    'bar-horizontal',
+    'bar-target',
+    'bar-values',
+    'bar-highlight',
+    'fills',
+    'bar-colors',
+  ],
   'line-chart': ['one-line', 'line-names', 'line-target', 'gap', 'line-colors'],
+  'area-chart': ['area-stacked', 'area-target'],
+  sparkline: ['sparkline-table'],
+  'scatter-chart': ['scatter-groups'],
+  'pie-chart': ['pie-values', 'pie-one'],
+  'donut-chart': ['donut-colors'],
+  'radial-chart': ['radial-text', 'radial-several'],
 };
 for (const [slug, keys] of Object.entries(others)) names.push(...keys.map((key) => [slug, key]));
 for (const [slug, name] of names) {
