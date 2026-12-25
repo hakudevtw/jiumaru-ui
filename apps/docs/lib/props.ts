@@ -360,7 +360,7 @@ export const PROPS: Record<string, Prop[]> = {
     hoverContent('rough', ROUGH),
   ],
   tooltip: [
-    tooltipTrigger('delay', 'number', '200'),
+    tooltipTrigger('delay', 'number', '0'),
     tooltipContent('side', SIDE, "'top'"),
     tooltipContent('align', ALIGN, "'center'"),
     tooltipContent('sideOffset', 'number'),
