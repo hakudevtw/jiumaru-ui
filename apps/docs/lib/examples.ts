@@ -25,6 +25,7 @@ export const EXAMPLES: Record<string, string[]> = {
   resizable: ['basic', 'vertical'],
   'bar-chart': ['basic', 'bar-stacked', 'bar-horizontal', 'fills', 'bar-colors'],
   'line-chart': ['basic', 'one-line', 'gap', 'line-colors'],
+  'back-to-top': ['basic'],
   button: ['basic', 'variants', 'sizes', 'icon', 'loading'],
   field: ['basic', 'validation', 'horizontal', 'fieldset'],
   input: ['basic', 'button', 'invalid'],

@@ -672,6 +672,17 @@ export const COMPONENTS: Component[] = [
       ko: '가운데 선을 끌어 양쪽 크기를 조절합니다',
     },
   },
+  {
+    slug: 'back-to-top',
+    name: 'Back to Top',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '長頁面往下滑才出現 按了回到最上面',
+      en: 'Appears down a long page and goes back up',
+      ja: '長いページで下に進むと現れ、一番上に戻る',
+      ko: '긴 페이지를 내리면 나타나고 맨 위로 돌아갑니다',
+    },
+  },
 ];
 
 // the newest release that added components, so a patch release keeps the marks

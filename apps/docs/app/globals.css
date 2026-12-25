@@ -1117,59 +1117,9 @@ a.scroll-hint {
     translate: -50% 0;
   }
 }
-.to-top__screen {
-  position: absolute;
-  top: 0;
-  width: 1px;
-  height: 100vh;
-  pointer-events: none;
-}
-/* under the header, the dialogs and the toasts */
-.sk-btn.to-top {
-  position: fixed;
-  z-index: 30;
-  right: 24px;
-  bottom: 24px;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity 0.2s,
-    visibility 0.2s;
-}
-.sk-btn.to-top[data-shown] {
-  visibility: visible;
-  opacity: 1;
-}
-/* round: the avatar's circle, and the shaky one over it, which goes while it is pressed */
-.sk-btn.to-top::before,
-.sk-btn.to-top::after {
-  mask: var(--sk-avatar-line1) center / 100% 100% no-repeat;
-}
-.sk-btn.to-top:not(:active)::after {
-  mask-image: var(--sk-avatar-line1), var(--sk-avatar-line2);
-}
-/* the page passes underneath */
-.sk-btn.to-top::before {
-  content: '';
-  background: var(--sk-bg);
-  mask-image: var(--sk-avatar-mask1);
-}
-.to-top .sk-spark {
-  top: -8px;
-  right: -9px;
-}
 /* its panels scroll by themselves */
 body:has(.theme-page) .to-top {
   display: none;
-}
-@media (max-width: 720px) {
-  .sk-btn.to-top {
-    right: 16px;
-    bottom: 16px;
-  }
 }
 .machine-note {
   margin: 0;
