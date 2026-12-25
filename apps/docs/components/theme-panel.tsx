@@ -32,7 +32,9 @@ import { oklch } from '../lib/oklch';
 import { InlineCode } from './inline-code';
 import { ModeSwitch } from './mode-switch';
 import { ThemeSamples } from './theme-samples';
-import type { Lang } from '../lib/i18n';
+import { copyText } from '../lib/copy';
+import { isLang, type Lang } from '../lib/i18n';
+import { readStored, store } from '../lib/storage';
 import { CodeBlock } from './code-block';
 
 const LIGHT = {
@@ -216,22 +218,72 @@ const TEXT = {
   ko: ['색상', '거칠기', '모두 초기화', '미리보기'],
 };
 
-const COPY_FAILED = {
-  'zh-Hant': '沒有複製成功',
-  en: 'Could not copy',
-  ja: 'コピーできませんでした',
-  ko: '복사하지 못했습니다',
+const SAVED = 'theme-editor';
+type Palettes = { light: typeof LIGHT; dark: typeof DARK };
+type Settings = {
+  palettes: Palettes;
+  langs: Lang[];
+  fonts: Partial<Record<Lang, Font>>;
+  rough: 1 | 2 | 3;
 };
+
+/** Only what differs from the defaults, so a default changed later still reaches everyone. */
+function save({ palettes, langs, fonts, rough }: Settings, lang: Lang) {
+  const changed = (now: typeof LIGHT, before: typeof LIGHT) =>
+    Object.fromEntries(
+      Object.entries(now).filter(([name, value]) => value !== before[name as keyof typeof LIGHT]),
+    );
+  const light = changed(palettes.light, LIGHT);
+  const dark = changed(palettes.dark, DARK);
+  const kept = {
+    ...(Object.keys(light).length && { light }),
+    ...(Object.keys(dark).length && { dark }),
+    ...((langs.length !== 1 || langs[0] !== lang) && { langs }),
+    ...(Object.keys(fonts).length && { fonts }),
+    ...(rough !== 3 && { rough }),
+  };
+  store(SAVED, Object.keys(kept).length ? JSON.stringify(kept) : null);
+}
+
+/** What was saved, leaving out anything this version of the page does not know. */
+function load(lang: Lang): Settings {
+  let saved: Record<string, unknown> = {};
+  try {
+    saved = Object(JSON.parse(readStored(SAVED) ?? '{}'));
+  } catch {
+    // not ours: start from the defaults
+  }
+  const colours = (before: typeof LIGHT, own: unknown) => ({
+    ...before,
+    ...Object.fromEntries(
+      Object.entries(Object(own)).filter(
+        ([name, value]) => name in before && /^#[\da-f]{6}$/i.test(String(value)),
+      ),
+    ),
+  });
+  const langs = Array.isArray(saved.langs)
+    ? saved.langs.filter((l): l is Lang => isLang(String(l)))
+    : [];
+  const fonts = Object.fromEntries(
+    Object.entries(Object(saved.fonts)).filter(
+      ([l, face]) => isLang(l) && CHOICES[l].includes(face as Font),
+    ),
+  );
+  return {
+    palettes: { light: colours(LIGHT, saved.light), dark: colours(DARK, saved.dark) },
+    langs: langs.length ? langs : [lang],
+    fonts,
+    rough: saved.rough === 1 || saved.rough === 2 ? saved.rough : 3,
+  };
+}
 
 /** Copies one colour, and says in a toast what was copied. */
 function CopyColor({
-  lang,
   name,
   value,
   copy,
   copied,
 }: {
-  lang: Lang;
   name: string;
   value: string;
   copy: string;
@@ -239,9 +291,6 @@ function CopyColor({
 }) {
   const toast = useToast();
   const [done, setDone] = useState(false);
-  // one id, so pressing several in a row changes the toast instead of piling them up
-  const say = (type: string, title: string) =>
-    toast.add({ id: 'copy', type, title, description: `${name} ${value}`, timeout: 3000 });
   return (
     <Button
       variant="ghost"
@@ -249,13 +298,15 @@ function CopyColor({
       aria-label={`${copy} ${name} ${value}`}
       title={value}
       onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(value);
-        } catch {
-          say('error', COPY_FAILED[lang]);
-          return;
-        }
-        say('success', copied);
+        if (!(await copyText(value))) return;
+        // one id, so pressing several in a row changes the toast instead of piling them up
+        toast.add({
+          id: 'copy',
+          type: 'success',
+          title: copied,
+          description: `${name} ${value}`,
+          timeout: 3000,
+        });
         setDone(true);
         setTimeout(() => setDone(false), 1500);
       }}
@@ -302,6 +353,19 @@ export function ThemePanel({
   // only the languages given another face than tokens.css gives them
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});
   const [rough, setRough] = useState<1 | 2 | 3>(3);
+  // what was set here last time; known only in the browser, so after the first render
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const last = load(lang);
+    setPalettes(last.palettes);
+    setLangs(last.langs);
+    setFonts(last.fonts);
+    setRough(last.rough);
+    setLoaded(true);
+  }, [lang]);
+  useEffect(() => {
+    if (loaded) save({ palettes, langs, fonts, rough }, lang);
+  }, [loaded, palettes, langs, fonts, rough, lang]);
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
   const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
@@ -522,7 +586,6 @@ export function ThemePanel({
                         <code>{k}</code>
                       </label>
                       <CopyColor
-                        lang={lang}
                         name={COLOR_USE[k as keyof typeof LIGHT][lang]}
                         value={tokens[k]}
                         copy={copy}
