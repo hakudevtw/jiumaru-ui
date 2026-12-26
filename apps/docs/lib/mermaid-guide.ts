@@ -242,6 +242,12 @@ const zh: Record<string, Note> = {
     '`bar` `line`、類別名稱、標題（用本庫的圖表）',
     'y 軸範圍和軸名、`horizontal`　長條和折線會分成兩張',
   ],
+  ZenUML: [
+    '用像程式碼的寫法寫呼叫順序 例如方法裡面再呼叫別人',
+    '讀者不寫程式 或只是幾個角色對話 用 Sequence',
+    '`@Actor`、`A->B: 文字`、`B.method()` 巢狀呼叫、`return`、`new`、`if` `while` 框',
+    '執行中的長條不畫　註解不顯示',
+  ],
 };
 
 const en: Record<string, Note> = {
@@ -442,6 +448,12 @@ const en: Record<string, Note> = {
     'Shares of a whole: use Pie',
     '`bar` `line`, category names, title (with this library’s charts)',
     'y-axis range and titles, `horizontal`. Bars and lines become two charts',
+  ],
+  ZenUML: [
+    'Writing a call order the way code reads, with calls inside calls',
+    'Readers who do not code, or a few people talking: use Sequence',
+    '`@Actor`, `A->B: text`, nested `B.method()` calls, `return`, `new`, `if` `while` frames',
+    'No activation bars, and comments are not shown',
   ],
 };
 
@@ -644,6 +656,12 @@ const ja: Record<string, Note> = {
     '`bar` `line`、項目名、タイトル（このライブラリのグラフ）',
     'y 軸の範囲と軸名、`horizontal`　棒と折れ線は別々のグラフになります',
   ],
+  ZenUML: [
+    'コードのような書き方で呼び出し順を書くとき 呼び出しの中の呼び出しも',
+    'コードを書かない読者や 数人のやり取りだけなら Sequence',
+    '`@Actor`、`A->B: テキスト`、入れ子の `B.method()`、`return`、`new`、`if` `while` の枠',
+    '実行中の帯は描かず コメントも表示しません',
+  ],
 };
 
 const ko: Record<string, Note> = {
@@ -844,6 +862,12 @@ const ko: Record<string, Note> = {
     '비율은 Pie',
     '`bar` `line`, 항목 이름, 제목(이 라이브러리의 차트)',
     'y축 범위와 이름, `horizontal`. 막대와 선은 차트 두 개가 됩니다',
+  ],
+  ZenUML: [
+    '코드처럼 호출 순서를 쓸 때. 호출 안의 호출까지',
+    '코드를 모르는 독자이거나 몇 명의 대화라면 Sequence',
+    '`@Actor`, `A->B: 텍스트`, 중첩된 `B.method()`, `return`, `new`, `if` `while` 틀',
+    '실행 막대는 그리지 않고 주석은 표시하지 않습니다',
   ],
 };
 

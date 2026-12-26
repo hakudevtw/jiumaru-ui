@@ -1,5 +1,6 @@
 import { Mermaid } from '@jiumaru-ui/mermaid';
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../components/code-block';
 import { CopyPage } from '../../../../components/copy-page';
@@ -8,8 +9,14 @@ import { Demo } from '../../../../components/example';
 import { Heading } from '../../../../components/heading';
 import { InlineCode } from '../../../../components/inline-code';
 import { Toc } from '../../../../components/toc';
-import { isLang, STRINGS, type Lang } from '../../../../lib/i18n';
-import { DIAGRAMS, MERMAID_PAGE, mermaidMarkdown, SYNTAX_URL } from '../../../../lib/mermaid';
+import { isLang, STRINGS } from '../../../../lib/i18n';
+import {
+  DIAGRAMS,
+  GROUPS,
+  MERMAID_PAGE,
+  mermaidMarkdown,
+  SYNTAX_URL,
+} from '../../../../lib/mermaid';
 import { docsUrl, GUIDE, GUIDE_LABELS } from '../../../../lib/mermaid-guide';
 import { FINISHED, samples } from '../../../../lib/mermaid-samples';
 import { pageMetadata } from '../../../../lib/seo';
@@ -36,14 +43,6 @@ const AUTO = `import '@jiumaru-ui/mermaid/auto';
 //   flowchart TD
 //     A --> B
 // </pre>`;
-
-function Official({ lang, kind }: { lang: Lang; kind: string }) {
-  return (
-    <a href={docsUrl(kind)} target="_blank" rel="noreferrer">
-      {GUIDE_LABELS[lang].official}
-    </a>
-  );
-}
 
 export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
   const { lang } = await params;
@@ -92,52 +91,47 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         </p>
 
         <Heading id="choose">{t.choose}</Heading>
-        <div className="props" tabIndex={0}>
-          <table>
-            <thead>
-              <tr>
-                <th>{t.want}</th>
-                <th>{t.kind}</th>
-                <th>{t.status}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.chooseRows
-                .filter(([, kind]) => kind in drawn)
-                .map(([want, kind]) => (
-                  <tr key={kind}>
-                    <td>{want}</td>
-                    <td>{kind}</td>
-                    <td data-label={t.status}>
-                      <DiagramDialog
-                        name={kind}
-                        code={drawn[kind]}
-                        done={FINISHED.has(kind)}
-                        draft={t.draft}
-                        see={t.see}
-                        close={t.close}
-                        copy={copy}
-                        copied={copied}
-                        note={GUIDE[lang][kind]}
-                        labels={labels}
-                        url={docsUrl(kind)}
-                      />
-                    </td>
+        {GROUPS.map((kinds, group) => (
+          <Fragment key={t.groups[group]}>
+            <h3>{t.groups[group]}</h3>
+            <div className="props kinds" tabIndex={0}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t.want}</th>
+                    <th>{t.kind}</th>
+                    <th>{t.status}</th>
                   </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          {t.notYet}：
-          {t.chooseRows
-            .filter(([, kind]) => !(kind in drawn))
-            .map(([, kind]) => (
-              <span key={kind}>
-                {kind}（<Official lang={lang} kind={kind} />）
-              </span>
-            ))}
-        </p>
+                </thead>
+                <tbody>
+                  {t.chooseRows
+                    .filter(([, kind]) => kinds.includes(kind))
+                    .map(([want, kind]) => (
+                      <tr key={kind}>
+                        <td>{want}</td>
+                        <td>{kind}</td>
+                        <td data-label={t.status}>
+                          <DiagramDialog
+                            name={kind}
+                            code={drawn[kind]}
+                            done={FINISHED.has(kind)}
+                            draft={t.draft}
+                            see={t.see}
+                            close={t.close}
+                            copy={copy}
+                            copied={copied}
+                            note={GUIDE[lang][kind]}
+                            labels={labels}
+                            url={docsUrl(kind)}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+          </Fragment>
+        ))}
         <ul>
           {t.chooseNotes.map((item) => (
             <li key={item}>{item}</li>

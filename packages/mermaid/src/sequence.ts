@@ -66,7 +66,15 @@ export const sequence = (model: Sequence): Diagram => {
         (_, i) => pad + heads[0].width / 2 + gaps.slice(0, i).reduce((sum, gap) => sum + gap, 0),
       );
       const last = xs.length - 1;
-      const width = xs[last] + heads[last].width / 2 + pad + 32;
+      // a call to oneself is written to the right of its line, past the last one if need be
+      const width = Math.max(
+        xs[last] + heads[last].width / 2 + pad + 32,
+        ...all.map((s) =>
+          s.kind === 'message' && s.from === s.to
+            ? xs[column(s.from)] + 56 + wide(words(s.text))
+            : 0,
+        ),
+      );
       const tall = Math.max(...heads.map((size) => size.height));
 
       const placed: Placed = {
@@ -158,4 +166,57 @@ export const sequence = (model: Sequence): Diagram => {
       return placed;
     },
   };
+};
+
+type Zen = {
+  kind: string;
+  from?: string;
+  to?: string;
+  label?: string;
+  method?: string;
+  args?: string;
+  assignee?: string;
+  fragment?: string;
+  statements?: Zen[];
+  sections?: { label?: string; statements: Zen[] }[];
+};
+
+// who calls when the text names nobody: ZenUML shows a figure for it
+const STARTER = '_STARTER_';
+
+/** ZenUML nests its calls; told one after another, it is a sequence diagram. */
+export const zenuml = (model: {
+  title?: string;
+  participants: Sequence['participants'];
+  statements: Zen[];
+}): Diagram => {
+  let started = false;
+  const turn = (s: Zen): Statement[] => {
+    if (s.kind === 'fragment')
+      return [
+        {
+          kind: 'fragment',
+          fragment: s.fragment!,
+          sections: s.sections!.map(({ label, statements }) => ({
+            label,
+            statements: statements.flatMap(turn),
+          })),
+        },
+      ];
+    const inside = (s.statements ?? []).flatMap(turn);
+    if (!s.from || !s.to) return inside;
+    started ||= s.from === STARTER || s.to === STARTER;
+    const call = s.method ? `${s.method}(${s.args ?? ''})` : s.kind === 'create' ? '«new»' : '';
+    const text = s.label ?? (s.assignee ? `${s.assignee} = ${call}` : call);
+    const back = s.kind === 'return' || s.kind === 'create';
+    const arrow = back ? 'dotted' : 'solid';
+    return [{ kind: 'message', from: s.from, to: s.to, text, arrow }, ...inside];
+  };
+  const statements = model.statements.flatMap(turn);
+  const starter = { id: STARTER, label: '', kind: 'actor' };
+  return sequence({
+    title: model.title,
+    participants: started ? [starter, ...model.participants] : model.participants,
+    statements,
+  });
 };

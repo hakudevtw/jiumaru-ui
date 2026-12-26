@@ -328,14 +328,16 @@ export const block = (model: {
             tall = 48;
           }
           const x = left + column * step;
-          const width = cell.span * step - 40;
+          let width = cell.span * step - 40;
           if (cell.children.length) {
             const inner = grid(cell.children, cell.columns ?? -1, x + 12, y + 24);
             const height = inner.bottom - y + 12;
+            // a frame can end up wider than the columns it was given
+            width = Math.max(width, inner.right - x + 12);
             placed.groups.push({
               x,
               y,
-              width: Math.max(width, inner.right - x + 12),
+              width,
               height,
               title: '',
             });

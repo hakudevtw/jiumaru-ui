@@ -1439,6 +1439,13 @@ h2.group-title {
   text-align: start;
   vertical-align: top;
 }
+/* one table a group: the same columns in each */
+.kinds th:nth-child(2) {
+  width: 11em;
+}
+.kinds th:nth-child(3) {
+  width: 7em;
+}
 .props th {
   font-weight: 400;
   opacity: 0.65;
