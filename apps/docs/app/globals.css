@@ -1604,8 +1604,7 @@ html[lang='zh-Hant'] body {
   margin-top: 2px;
   font-size: 26px;
 }
-.doc .callout p,
-.diagram-dialog .callout p {
+.doc .callout p {
   margin: 0;
 }
 /* the same height on every tab, so the centred dialog does not jump. The inner box scrolls,
