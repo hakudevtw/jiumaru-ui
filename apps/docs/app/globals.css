@@ -2696,6 +2696,22 @@ strong code {
 .diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
   padding-inline-end: 12px;
 }
+/* more below: her mouse, in the empty corner beside the link */
+.diagram-dialog__foot {
+  position: relative;
+}
+.diagram-dialog__foot button.scroll-hint {
+  position: absolute;
+  z-index: 1;
+  bottom: -4px;
+  left: 0;
+  width: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
 /* the name and the link stay put; what is between them scrolls, so the frame fits the screen */
 .diagram-dialog__body > .sk-scroll__viewport {
   height: auto;
