@@ -1,1 +1,1 @@
-export { Mermaid, type MermaidProps } from './mermaid';
+export { Mermaid, preloadMermaid, type MermaidProps } from './mermaid';

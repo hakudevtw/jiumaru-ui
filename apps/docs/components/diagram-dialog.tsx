@@ -1,5 +1,5 @@
 'use client';
-import { Mermaid } from '@jiumaru-ui/mermaid';
+import { Mermaid, preloadMermaid } from '@jiumaru-ui/mermaid';
 import {
   Button,
   Dialog,
@@ -63,6 +63,8 @@ export function DiagramDialog({
             size="sm"
             className={done ? undefined : 'diagram-draft'}
             aria-label={`${done ? see : draft}: ${name}`}
+            onPointerEnter={() => preloadMermaid(code)}
+            onFocus={() => preloadMermaid(code)}
           />
         }
       >
