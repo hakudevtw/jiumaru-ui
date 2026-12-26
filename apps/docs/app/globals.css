@@ -1471,6 +1471,14 @@ h2.group-title {
 .kinds th:nth-child(3) {
   width: 7em;
 }
+/* the button and its heading: one centred column at the right edge */
+.kinds :is(th, td):nth-child(3) {
+  padding-inline-end: 0;
+  text-align: center;
+}
+.kinds td {
+  vertical-align: middle;
+}
 .props th {
   font-weight: 400;
   opacity: 0.65;
