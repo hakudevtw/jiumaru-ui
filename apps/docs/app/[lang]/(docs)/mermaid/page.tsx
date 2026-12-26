@@ -51,7 +51,8 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
   const t = MERMAID_PAGE[lang];
   const { copy, copied, copyPage, copyPageHint } = STRINGS[lang];
   const drawn = samples(lang, DIAGRAMS[lang].across);
-  const labels = GUIDE_LABELS[lang];
+  const { goodFor, badFor } = STRINGS[lang];
+  const labels = { ...GUIDE_LABELS[lang], goodFor, badFor };
   return (
     <div className="doc">
       <article className="page">
