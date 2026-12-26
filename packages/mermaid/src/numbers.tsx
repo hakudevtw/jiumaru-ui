@@ -144,7 +144,7 @@ export const treemap = (model: { title?: string; roots: Leaf[] }): Diagram => {
       at += part;
       if (leaf.children?.length) {
         frames.push({ ...box, title: leaf.name });
-        cut(leaf.children, box.x + 8, box.y + 32, box.width - 10, box.height - 38);
+        cut(leaf.children, box.x + 14, box.y + 36, box.width - 22, box.height - 44);
       } else {
         const id = `t${nodes.length}`;
         nodes.push({ id, text: `${leaf.name}\n${total(leaf)}` });
