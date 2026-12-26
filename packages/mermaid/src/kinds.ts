@@ -25,7 +25,11 @@ import { sequence, zenuml } from './sequence';
 const KINDS: [RegExp, (model: never) => Diagram][] = [
   // agentflow and swimlanes carry a flowchart's own model
   [
-    /^(flowchart|agentflow|swimlane)/,
+    /^swimlane/,
+    (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [], lanes: true }),
+  ],
+  [
+    /^(flowchart|agentflow)/,
     (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [] }),
   ],
   [/^state/, state],

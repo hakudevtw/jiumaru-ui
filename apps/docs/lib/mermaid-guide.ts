@@ -198,7 +198,7 @@ const zh: Record<string, Note> = {
     '流程跨好幾個部門 要看誰負責哪步',
     '只有一個負責人 用 Flowchart',
     '`subgraph` 當泳道、方框和箭頭',
-    '泳道是獨立的框 不會對齊成整排',
+    '泳道裡再包的 `subgraph` 不另外畫框',
   ],
   Treemap: [
     '有階層又要比大小 例如各分類的營收',
@@ -405,7 +405,7 @@ const en: Record<string, Note> = {
     'A process across teams, where who does each step matters',
     'One owner: use Flowchart',
     '`subgraph` as a lane, boxes and arrows',
-    'Lanes are separate frames and do not line up as rows',
+    'A `subgraph` inside a lane gets no frame of its own',
   ],
   Treemap: [
     'A hierarchy compared by size, such as revenue by category',
@@ -612,7 +612,7 @@ const ja: Record<string, Note> = {
     '部署をまたぐ手順で 担当を示したいとき',
     '担当がひとつなら Flowchart',
     '`subgraph` をレーンに、四角と矢印',
-    'レーンは別々の枠で 列はそろいません',
+    'レーンの中の `subgraph` には枠を描きません',
   ],
   Treemap: [
     '階層があり大きさも比べるとき 例 分類別の売上',
@@ -819,7 +819,7 @@ const ko: Record<string, Note> = {
     '여러 팀을 거치는 절차에서 담당을 보여 줄 때',
     '담당이 하나면 Flowchart',
     '`subgraph`를 레인으로, 네모와 화살표',
-    '레인은 따로 된 틀이라 줄이 맞지 않습니다',
+    '레인 안의 `subgraph`는 틀을 따로 그리지 않습니다',
   ],
   Treemap: [
     '계층이 있고 크기도 비교할 때 (예: 분류별 매출)',
