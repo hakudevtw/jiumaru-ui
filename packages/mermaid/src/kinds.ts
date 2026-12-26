@@ -19,7 +19,7 @@ import {
   wardley,
 } from './more';
 import { packet, pie, quadrant, radar, sankey, treemap, venn, xy } from './numbers';
-import { sequence } from './sequence';
+import { sequence, zenuml } from './sequence';
 
 // by what Mermaid calls the diagram's type, matched from its start
 const KINDS: [RegExp, (model: never) => Diagram][] = [
@@ -33,6 +33,7 @@ const KINDS: [RegExp, (model: never) => Diagram][] = [
   [/^class/, classes],
   [/^mindmap/, mindmap],
   [/^sequence/, sequence],
+  [/^zenuml/, zenuml],
   [/^journey/, journey],
   [/^timeline/, timeline],
   [/^kanban/, kanban],

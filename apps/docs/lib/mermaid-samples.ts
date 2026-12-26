@@ -169,93 +169,170 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
     publish,
     menu,
   ] = WORDS[lang];
+  // Mermaid reads a bare name only without spaces
+  const id = (word: string) => word.replaceAll(' ', '_');
   return {
     Flowchart: flowchart,
     Sequence: `sequenceDiagram
   actor A as ${guest}
   participant B as ${shop}
+  participant C as ${staff}
   A->>B: ${order}
   B-->>A: ${got}
+  Note over B,C: ${daily}
+  B->C: ${ticket}
   loop ${daily}
-    B->>B: ${daily}
+    C->>C: ${daily}
   end
   alt ${inStock}
-    B->>A: ${ship}
+    C->>A: ${ship}
   else ${soldOut}
-    B->>A: ${sorry}
+    C->>A: ${sorry}
+  end
+  opt ${pay}
+    A->>B: ${pay}
   end`,
+    ZenUML: `zenuml
+  title ${order}
+  @Actor A as "${guest}"
+  B as "${shop}"
+  A->B: ${order}
+  B.check() {
+    ok = Stock.query()
+    return ok
+  }
+  if(ok) {
+    B->A: ${ship}
+  } else {
+    B->A: ${sorry}
+  }
+  new Receipt()`,
     State: `stateDiagram-v2
-  [*] --> ${unpaid.replaceAll(' ', '_')}
-  ${unpaid.replaceAll(' ', '_')} --> ${paid.replaceAll(' ', '_')}: ${pay}
-  ${paid.replaceAll(' ', '_')} --> [*]`,
+  [*] --> ${id(unpaid)}
+  ${id(unpaid)} --> ${id(paid)}: ${pay}
+  state ${id(paid)} {
+    [*] --> ${id(queue)}
+    ${id(queue)} --> ${id(ship)}
+  }
+  ${id(paid)} --> ${id(done)}
+  ${id(done)} --> [*]
+  note right of ${id(unpaid)}: ${daily}`,
     'Entity Relationship': `erDiagram
   CUSTOMER ||--o{ ORDER : "${order}"
+  ORDER ||--|{ ITEM : "${ticket}"
+  PRODUCT ||..o{ ITEM : "${menu}"
   CUSTOMER {
     int id PK
     string name
   }
   ORDER {
     int id PK
+    int customer_id FK
     date created
+  }
+  ITEM {
+    int order_id FK
+    int product_id FK
+    int count
+  }
+  PRODUCT {
+    int id PK
+    string name
+    int price
   }`,
     Class: `classDiagram
-  Item <|-- Drink
-  Order *-- Item : ${ticket}
+  class Payable {
+    <<interface>>
+    +pay()
+  }
   class Item {
-    +int price
-    +total()
-  }`,
+    +string name
+    #int price
+    -int stock
+    +total() int
+  }
+  Payable <|.. Order
+  Item <|-- Drink
+  Item <|-- Sweet
+  Order *-- Item : ${ticket}
+  Shop o-- Order
+  Order ..> Receipt`,
     Mindmap: `mindmap
   ${menu}
     ${sweets}
       ${cake}
+        ${inStock}
+        ${soldOut}
     ${drinks}
-      ${tea}`,
+      ${tea}
+      ${coffee}
+    ${order}
+      ${pay}
+      ${ship}`,
     Timeline: `timeline
   title ${shop}
   section ${early}
-    2024 : ${opened}
-    2025 : ${grew} : ${menu}`,
+    2022 : ${draft}
+    2023 : ${opened} : ${menu}
+  section ${grew}
+    2024 : ${publish}
+    2025 : ${grew} : ${cake}`,
     'User Journey': `journey
   title ${coffee}
   section ${out}
     ${queue}: 2: ${guest}
     ${choose}: 4: ${guest}, ${staff}
-    ${pay}: 5: ${guest}`,
+  section ${pay}
+    ${pay}: 3: ${guest}
+    ${got}: 5: ${guest}, ${staff}`,
     Pie: `pie title ${shop}
   "${tea}" : 45
   "${cake}" : 30
-  "${menu}" : 25`,
+  "${coffee}" : 15
+  "${menu}" : 10`,
     'XY Chart': `xychart-beta
   title "${shop}"
-  x-axis ["${tea}", "${cake}", "${menu}"]
-  bar [45, 30, 25]`,
+  x-axis ["${tea}", "${cake}", "${coffee}", "${menu}"]
+  bar [45, 30, 15, 10]
+  line [30, 35, 25, 20]`,
     Quadrant: `quadrantChart
   x-axis "${todo}" --> "${done}"
   y-axis "${early}" --> "${grew}"
   quadrant-1 "${publish}"
   quadrant-2 "${draft}"
+  quadrant-3 "${queue}"
+  quadrant-4 "${ship}"
   "${tea}": [0.3, 0.7]
-  "${cake}": [0.75, 0.35]`,
+  "${cake}": [0.75, 0.35]
+  "${coffee}": [0.8, 0.8]
+  "${menu}": [0.2, 0.25]`,
     Treemap: `treemap-beta
 "${menu}"
   "${drinks}"
     "${tea}": 40
+    "${coffee}": 25
   "${sweets}"
-    "${cake}": 30`,
+    "${cake}": 30
+    "${order}": 15`,
     Packet: `packet-beta
   0-15: "${order}"
-  16-31: "${paid}"
-  32-63: "${menu}"`,
+  16-31: "${ticket}"
+  32-63: "${menu}"
+  +8: "${pay}"
+  +8: "${paid}"
+  +16: "${ship}"`,
     // Mermaid takes only Latin letters and numbers here
     Sankey: `sankey-beta
 Menu,Drinks,60
 Menu,Sweets,40
-Drinks,Tea,60`,
+Drinks,Tea,35
+Drinks,Coffee,25
+Sweets,Cake,30
+Sweets,Cookie,10`,
     Radar: `radar-beta
-  axis a["${tea}"], b["${cake}"], c["${queue}"], d["${staff}"], e["${menu}"]
-  curve x{5, 3, 2, 4, 4}
-  curve y{3, 4, 4, 2, 3}
+  axis a["${tea}"], b["${cake}"], c["${queue}"], d["${staff}"], e["${menu}"], f["${pay}"]
+  curve x{5, 3, 2, 4, 4, 3}
+  curve y{3, 4, 4, 2, 3, 5}
   max 5`,
     Venn: `venn-beta
   set A["${drinks}"]
@@ -265,9 +342,12 @@ Drinks,Tea,60`,
   title ${shop}
   dateFormat YYYY-MM-DD
   section ${early}
-  ${draft} :a, 2026-01-01, 3d
-  ${menu} :after a, 4d
-  ${publish} :milestone, 2026-01-10, 0d`,
+  ${draft} :a, 2026-01-01, 4d
+  ${menu} :b, after a, 5d
+  section ${opened}
+  ${choose} :c, after a, 3d
+  ${order} :d, after b, 1w
+  ${publish} :milestone, after d, 0d`,
     GitGraph: `gitGraph
   commit id: "init"
   branch develop
@@ -291,82 +371,148 @@ Drinks,Tea,60`,
   columns 3
   a["${guest}"] b["${shop}"]:2
   c["${order}"] d["${pay}"] e["${ship}"]
-  c-->d`,
+  space f["${done}"] space
+  block:g:3
+    h["${tea}"] i["${cake}"] j["${coffee}"]
+  end
+  c-->d
+  d-->e
+  d-->f`,
     C4: `C4Context
   Person(u, "${guest}")
+  Person(w, "${staff}")
   System_Boundary(b, "${shop}") {
     System(s, "${order}", "${menu}")
-    System(p, "${pay}")
+    System(p, "${ticket}", "${queue}")
   }
+  System_Ext(m, "${pay}")
   Rel(u, s, "${order}")
-  Rel(s, p, "${pay}")`,
+  Rel(s, p, "${ticket}")
+  Rel(w, p, "${ship}")
+  Rel(s, m, "${pay}")`,
     Requirement: `requirementDiagram
   requirement order {
     id: 1
     text: "${order}"
   }
+  functionalRequirement payment {
+    id: 2
+    text: "${pay}"
+  }
   element app {
     type: "${shop}"
   }
-  app - satisfies -> order`,
+  element check {
+    type: "test"
+  }
+  app - satisfies -> order
+  order - contains -> payment
+  check - verifies -> payment`,
     Architecture: `architecture-beta
-  group g(cloud)[Cloud]
-  service web(server)[Web] in g
-  service db(database)[DB] in g
-  web:R --> L:db`,
+  group front(cloud)[Front]
+  group back(cloud)[Back]
+  service user(internet)[User]
+  service web(server)[Web] in front
+  service api(server)[API] in back
+  service db(database)[DB] in back
+  service files(disk)[Files] in back
+  user:R --> L:web
+  web:R --> L:api
+  api:R --> L:db
+  api:B --> T:files`,
     'Use Case': `usecase-beta
   actor "${guest}"
-  "${guest}" --> o["${order}"]
-  "${guest}" --> p["${pay}"]`,
+  "${guest}" --> a["${order}"]
+  "${guest}" --> b["${pay}"]
+  a --> c["${ship}"]
+  b --> d["${got}"]`,
     TreeView: `treeView-beta
-  "src"
-    "app.ts"
-    "menu.ts"
-  "README.md"`,
+  "shop"
+    "src"
+      "app.ts"
+      "menu"
+        "tea.ts"
+        "cake.ts"
+    "public"
+      "logo.svg"
+    "README.md"`,
     Ishikawa: `ishikawa-beta
   ${soldOut}
     ${staff}
       ${queue}
+      ${daily}
     ${menu}
-      ${cake}`,
+      ${cake}
+      ${tea}
+    ${ship}
+      ${order}`,
     'JSON & YAML': `json-beta
-  {"menu": {"tea": 40, "cake": 30}, "open": true}`,
+  {"shop": "JIUMARU", "open": true,
+   "menu": [{"name": "tea", "price": 40}, {"name": "cake", "price": 90}],
+   "pay": {"cash": true, "card": false}}`,
     Railroad: `railroad-ebnf-beta
-  order = "tea" | "cake" ;`,
+  order = drink , [ sweet ] ;
+  drink = "tea" | "coffee" ;
+  sweet = "cake" | "cookie" ;`,
     Wardley: `wardley-beta
-  component Guest [0.9, 0.6]
-  component Menu [0.6, 0.4]
-  component Payment [0.3, 0.8]
+  component Guest [0.95, 0.6]
+  component Menu [0.75, 0.45]
+  component Order [0.6, 0.55]
+  component Payment [0.4, 0.8]
+  component Kitchen [0.3, 0.3]
   Guest -> Menu
-  Menu -> Payment`,
+  Menu -> Order
+  Order -> Payment
+  Order -> Kitchen`,
     Cynefin: `cynefin-beta
   complex
     "${menu}"
+    "${grew}"
   complicated
     "${pay}"
+    "${ticket}"
   chaotic
     "${soldOut}"
   clear
-    "${order}"`,
+    "${order}"
+    "${ship}"`,
     'Event Modeling': `eventmodeling
   tf 01 ui Menu
-  tf 02 cmd Order
-  tf 03 evt Ordered`,
+  tf 02 cmd PlaceOrder
+  tf 03 evt Ordered
+  tf 04 rmo Orders
+  tf 05 ui Counter
+  tf 06 cmd Pay
+  tf 07 evt Paid`,
     Agentflow: `agentflow-beta
-  a["${order}"] --> b["${pay}"] --> c["${ship}"]`,
+  a["${order}"] --> b["${ticket}"]
+  a --> c["${pay}"]
+  b --> d["${ship}"]
+  c --> d
+  d --> e["${done}"]`,
     Swimlanes: `swimlane-beta LR
   subgraph A [${guest}]
     a["${order}"]
+    d["${got}"]
   end
   subgraph B [${shop}]
-    b["${ship}"]
+    b["${pay}"]
   end
-  a --> b`,
+  subgraph C [${staff}]
+    c["${ship}"]
+  end
+  a --> b
+  b --> c
+  c --> d`,
     Kanban: `kanban
   todo[${todo}]
     a[${draft}]
     b[${menu}]
+  doing[${queue}]
+    d[${order}]
+    e[${pay}]
   done[${done}]
-    c[${publish}]`,
+    c[${publish}]
+    f[${opened}]`,
   };
 };

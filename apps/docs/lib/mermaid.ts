@@ -2,6 +2,35 @@ import type { Lang } from './i18n';
 import { docsUrl, GUIDE, GUIDE_LABELS } from './mermaid-guide';
 import { samples } from './mermaid-samples';
 
+/** Which kinds go under each of `groups`, in the same order. */
+export const GROUPS = [
+  [
+    'Flowchart',
+    'Sequence',
+    'ZenUML',
+    'State',
+    'Swimlanes',
+    'User Journey',
+    'Use Case',
+    'Agentflow',
+  ],
+  [
+    'Entity Relationship',
+    'Class',
+    'Architecture',
+    'C4',
+    'Block',
+    'Packet',
+    'Requirement',
+    'Event Modeling',
+    'JSON & YAML',
+    'Railroad',
+  ],
+  ['Gantt', 'Timeline', 'Kanban', 'GitGraph'],
+  ['Pie', 'XY Chart', 'Radar', 'Quadrant', 'Sankey', 'Treemap'],
+  ['Mindmap', 'Ishikawa', 'TreeView', 'Venn', 'Cynefin', 'Wardley'],
+];
+
 const zh = {
   title: 'Mermaid',
   intro: '用 Mermaid 語法寫圖 畫出來是手繪的',
@@ -36,7 +65,7 @@ const zh = {
   close: '關閉',
   status: '手繪版',
   supported: '草稿',
-  notYet: '還沒做',
+  groups: ['流程與互動', '資料與系統', '時間與工作', '數字', '整理想法'],
   chooseRows: [
     ['做事的步驟 中間有判斷', 'Flowchart'],
     ['誰和誰依序傳什麼', 'Sequence'],
@@ -71,7 +100,7 @@ const zh = {
     ['集合的重疊', 'Venn'],
     ['策略地圖', 'Wardley'],
     ['長條和折線', 'XY Chart'],
-    ['另一種時序圖寫法（要另外安裝）', 'ZenUML'],
+    ['用程式碼的寫法寫呼叫順序', 'ZenUML'],
   ],
   chooseNotes: [
     '三到五步又沒有分支 寫成編號清單就好',
@@ -131,7 +160,13 @@ const en: typeof zh = {
   close: 'Close',
   status: 'Drawn by hand',
   supported: 'Draft',
-  notYet: 'Not yet',
+  groups: [
+    'Processes and interaction',
+    'Data and systems',
+    'Time and work',
+    'Numbers',
+    'Sorting out ideas',
+  ],
   chooseRows: [
     ['Steps of a task, with decisions', 'Flowchart'],
     ['Who sends what to whom, in order', 'Sequence'],
@@ -166,7 +201,7 @@ const en: typeof zh = {
     ['Where sets overlap', 'Venn'],
     ['A strategy map', 'Wardley'],
     ['Bars and lines', 'XY Chart'],
-    ['Sequence diagrams in another syntax (installed separately)', 'ZenUML'],
+    ['Call order, written like code', 'ZenUML'],
   ],
   chooseNotes: [
     'Three to five steps with no branch: a numbered list is enough',
@@ -226,7 +261,7 @@ const ja: typeof zh = {
   close: '閉じる',
   status: '手描き',
   supported: '下書き',
-  notYet: '未対応',
+  groups: ['流れとやり取り', 'データとシステム', '時間と作業', '数値', '考えの整理'],
   chooseRows: [
     ['判断を含む作業の手順', 'Flowchart'],
     ['誰が誰に何を順に送るか', 'Sequence'],
@@ -261,7 +296,7 @@ const ja: typeof zh = {
     ['集合の重なり', 'Venn'],
     ['戦略マップ', 'Wardley'],
     ['棒と折れ線', 'XY Chart'],
-    ['別の書き方のシーケンス図（別途導入）', 'ZenUML'],
+    ['コードのように書く呼び出し順', 'ZenUML'],
   ],
   chooseNotes: [
     '分岐のない三〜五手順なら番号付きリストで十分',
@@ -321,7 +356,7 @@ const ko: typeof zh = {
   close: '닫기',
   status: '손그림',
   supported: '초안',
-  notYet: '아직',
+  groups: ['흐름과 상호작용', '데이터와 시스템', '시간과 작업', '숫자', '생각 정리'],
   chooseRows: [
     ['판단이 있는 작업 절차', 'Flowchart'],
     ['누가 누구에게 무엇을 차례로 보내는지', 'Sequence'],
@@ -356,7 +391,7 @@ const ko: typeof zh = {
     ['집합의 겹침', 'Venn'],
     ['전략 지도', 'Wardley'],
     ['막대와 꺾은선', 'XY Chart'],
-    ['다른 문법의 시퀀스 다이어그램(별도 설치)', 'ZenUML'],
+    ['코드처럼 쓰는 호출 순서', 'ZenUML'],
   ],
   chooseNotes: [
     '갈림길 없는 3~5단계라면 번호 목록으로 충분합니다',
@@ -455,7 +490,7 @@ export function mermaidMarkdown() {
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
   const drawn = samples('en', DIAGRAMS.en.across);
   const rows = en.chooseRows
-    .map(([want, kind]) => `| ${want} | ${kind} | ${kind in drawn ? en.supported : en.notYet} |`)
+    .map(([want, kind]) => `| ${want} | ${kind} | ${en.supported} |`)
     .join('\n');
   const labels = GUIDE_LABELS.en;
   const kinds = en.chooseRows
