@@ -17,6 +17,8 @@ import { FRAMEWORKS, GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { findIcons } from '../lib/icon-search';
 import { iconSlug } from '../lib/icon-slug';
+import { LICENSE_PAGE } from '../lib/license';
+import { GROUPS } from '../lib/mermaid-kinds';
 
 type Entry = {
   name: string;
@@ -65,6 +67,13 @@ export function siteGroups(lang: Lang): Group[] {
           path: `/installation/${slug}`,
           words: `${t.install} install framework`,
         })),
+        {
+          name: 'Mermaid',
+          path: '/mermaid',
+          // every kind of diagram, so that "sequence" or "gantt" finds the page too
+          words: `${STRINGS[lang].seoMermaid} ${STRINGS[lang].seoMermaidText} ${GROUPS.flat().join(' ')}`,
+        },
+        { name: LICENSE_PAGE[lang].title, path: '/license', words: 'license credit commercial' },
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
         { name: t.components, path: '/components', words: 'components' },
