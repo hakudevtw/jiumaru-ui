@@ -2653,6 +2653,24 @@ strong code {
 .sk-card.sk-dialog.diagram-dialog {
   width: min(760px, calc(100vw - 24px));
   max-width: none;
-  max-height: 85dvh;
+}
+.diagram-dialog__body {
+  max-height: calc(85dvh - 110px);
   overflow-y: auto;
+}
+/* the diagram and its code are two things: air between them */
+.diagram-dialog .sk-flow {
+  margin-bottom: 20px;
+}
+.diagram-notes {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+.diagram-notes dt {
+  font-weight: 700;
+}
+.diagram-notes dd {
+  margin: 0;
 }
