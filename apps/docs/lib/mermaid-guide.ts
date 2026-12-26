@@ -113,7 +113,7 @@ const zh: Record<string, Note> = {
   C4: [
     '向不同讀者分層說明系統：人、系統、容器、元件',
     '只要畫幾個服務互連 用 Architecture',
-    '`Person`（小人）、`System` 等元素和描述、`Boundary` 外框、`Rel` 文字',
+    '`Person`（小人）、`System` 等元素和描述、`Boundary` 外框、`Rel` 文字（`Person` 的描述不顯示）',
     '技術欄位和 `Ext` 的灰色區別',
   ],
   Cynefin: [
@@ -160,7 +160,7 @@ const zh: Record<string, Note> = {
   ],
   Pie: [
     '少數幾類佔整體的比例',
-    '超過五六類或要比細微差距 用 XY Chart 長條',
+    '超過五類或要比細微差距 用 XY Chart 長條',
     '標題、名稱和數值（用本庫的 `PieChart`）',
     '`showData` 不另外處理',
   ],
@@ -180,7 +180,7 @@ const zh: Record<string, Note> = {
     '把語法規則畫給人看',
     '一般流程 用 Flowchart',
     'EBNF 規則 畫成往右長的樹',
-    '鐵道圖的軌道造型 重複和選填看不出差別',
+    '鐵道圖的軌道造型　順序、擇一、重複、選填改用寫著 `sequence` `choice` `repetition` `optional` 的框表示',
   ],
   Requirement: [
     '追蹤需求和哪個元件滿足或驗證它',
@@ -192,7 +192,7 @@ const zh: Record<string, Note> = {
     '量怎麼分流 例如預算或流量',
     '只有比例沒有流向 用 Pie',
     '`來源,目標,數值`　由左往右',
-    '線的粗細不代表數值（數值寫在線上）　Mermaid 本身只收英數字',
+    '線的粗細不代表數值（數值寫在線上）　Mermaid 本身只收英文、數字和半形符號',
   ],
   Swimlanes: [
     '流程跨好幾個部門 要看誰負責哪步',
@@ -320,7 +320,7 @@ const en: Record<string, Note> = {
   C4: [
     'A system explained in levels: people, systems, containers, components',
     'Only a few services connected: use Architecture',
-    '`Person` (drawn as a person), `System` and other elements with descriptions, `Boundary` frames, `Rel` text',
+    '`Person` (drawn as a person), `System` and other elements with descriptions, `Boundary` frames, `Rel` text (descriptions of `Person` are not shown)',
     'The technology field and the grey of `Ext` elements',
   ],
   Cynefin: [
@@ -367,7 +367,7 @@ const en: Record<string, Note> = {
   ],
   Pie: [
     'How a few categories share a whole',
-    'More than five or six, or small differences: use XY Chart bars',
+    'More than five, or small differences: use XY Chart bars',
     'Title, names and values (with this library’s `PieChart`)',
     '`showData` makes no difference',
   ],
@@ -387,7 +387,7 @@ const en: Record<string, Note> = {
     'Showing grammar rules to people',
     'An ordinary process: use Flowchart',
     'EBNF rules as a tree growing to the right',
-    'The railroad tracks, so repeats and optional parts look alike',
+    'The railroad tracks: sequence, choice, repetition and optional are boxes that say so',
   ],
   Requirement: [
     'Tracing requirements to what satisfies or verifies them',
@@ -399,7 +399,7 @@ const en: Record<string, Note> = {
     'How an amount splits, such as a budget or traffic',
     'Shares with no flow: use Pie',
     '`source,target,value`, left to right',
-    'Line width does not show the value, which is written on the line. Mermaid itself takes Latin text only',
+    'Line width does not show the value, which is written on the line. Mermaid itself takes plain ASCII only',
   ],
   Swimlanes: [
     'A process across teams, where who does each step matters',
@@ -460,7 +460,7 @@ const en: Record<string, Note> = {
 const ja: Record<string, Note> = {
   Flowchart: [
     '手順の順番と 各分岐の行き先を見せたいとき',
-    '相手とのやり取りが中心なら Sequence　分岐のない三〜五手順は箇条書きで十分',
+    '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
     '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `==>` `<-->`、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
     '形はすべて四角　`--o` `--x` の線端は矢印になります',
   ],
@@ -489,7 +489,7 @@ const ja: Record<string, Note> = {
     '多重度（`"1"` `"many"`）、ジェネリクス `~T~`、`note`、`namespace` の枠',
   ],
   Gantt: [
-    '作業の開始、期間、待ち関係を見せたいとき',
+    '作業の開始、期間、依存関係を見せたいとき',
     '期間のない出来事なら Timeline',
     '`section`、`after a`、期間 `d` `w` `M` `y` `h`、`milestone`',
     '日付は `YYYY-MM-DD` のみ　`done` `crit` `active`、`excludes`、今日の線は描きません',
@@ -527,7 +527,7 @@ const ja: Record<string, Note> = {
   C4: [
     '人、システム、コンテナ、部品の段階で説明するとき',
     '数個のサービスをつなぐだけなら Architecture',
-    '`Person`（人の絵）、`System` などと説明、`Boundary` の枠、`Rel` の文字',
+    '`Person`（人の絵）、`System` などと説明、`Boundary` の枠、`Rel` の文字（`Person` の説明は表示しません）',
     '技術の欄と `Ext` の灰色表示',
   ],
   Cynefin: [
@@ -574,7 +574,7 @@ const ja: Record<string, Note> = {
   ],
   Pie: [
     '少数の項目が全体に占める割合',
-    '五、六項目を超えるか差が小さいなら XY Chart の棒',
+    '5 項目を超えるか差が小さいなら XY Chart の棒',
     'タイトル、名前、値（このライブラリの `PieChart`）',
     '`showData` は効果がありません',
   ],
@@ -594,7 +594,7 @@ const ja: Record<string, Note> = {
     '文法規則を人に見せるとき',
     '普通の手順なら Flowchart',
     'EBNF 規則を右へ伸びる木で表示',
-    '線路の形がないため 繰り返しや省略可の区別がつきません',
+    '線路の形は描かず　順番、選択、繰り返し、省略可は `sequence` `choice` `repetition` `optional` と書いた枠で表します',
   ],
   Requirement: [
     '要件と それを満たす・検証する要素を追うとき',
@@ -606,7 +606,7 @@ const ja: Record<string, Note> = {
     '予算やアクセスなど 量の分かれ方',
     '流れのない割合なら Pie',
     '`元,先,値`　左から右',
-    '線の太さは値を表しません（値は線上の文字）　Mermaid 自体が英数字のみ対応',
+    '線の太さは値を表しません（値は線上の文字）　Mermaid 自体が半角の英数字と記号のみ対応',
   ],
   Swimlanes: [
     '部署をまたぐ手順で 担当を示したいとき',
@@ -734,11 +734,11 @@ const ko: Record<string, Note> = {
   C4: [
     '사람, 시스템, 컨테이너, 구성 요소 단계로 설명할 때',
     '서비스 몇 개만 잇는다면 Architecture',
-    '`Person`(사람 그림), `System` 등과 설명, `Boundary` 틀, `Rel` 글',
+    '`Person`(사람 그림), `System` 등과 설명, `Boundary` 틀, `Rel` 글 (`Person`의 설명은 표시하지 않음)',
     '기술 항목과 `Ext`의 회색 표시',
   ],
   Cynefin: [
-    '회의에서 문제를 분류해 분석, 실험, 즉시 대응을 정할 때',
+    '회의에서 문제를 분류해 분석할지, 실험할지, 바로 대응할지 정할 때',
     '다른 분류는 Mindmap이나 Quadrant',
     '다섯 영역의 틀과 항목',
     '영역 사이의 `-->`',
@@ -781,7 +781,7 @@ const ko: Record<string, Note> = {
   ],
   Pie: [
     '몇 개 항목이 전체에서 차지하는 비율',
-    '5~6개를 넘거나 차이가 작으면 XY Chart 막대',
+    '5개를 넘거나 차이가 작으면 XY Chart 막대',
     '제목, 이름, 값(이 라이브러리의 `PieChart`)',
     '`showData`는 효과가 없습니다',
   ],
@@ -801,7 +801,7 @@ const ko: Record<string, Note> = {
     '문법 규칙을 사람에게 보여 줄 때',
     '일반 절차는 Flowchart',
     'EBNF 규칙을 오른쪽으로 뻗는 트리로 표시',
-    '선로 모양이 없어 반복과 선택 부분이 구분되지 않습니다',
+    '선로 모양은 그리지 않고 순서, 선택, 반복, 생략 가능은 `sequence` `choice` `repetition` `optional`이라고 쓴 상자로 나타냅니다',
   ],
   Requirement: [
     '요구 사항과 그것을 충족하거나 검증하는 것을 추적할 때',
@@ -813,7 +813,7 @@ const ko: Record<string, Note> = {
     '예산이나 트래픽처럼 양이 나뉘는 모습',
     '흐름 없는 비율은 Pie',
     '`출발,도착,값`, 왼쪽에서 오른쪽',
-    '선 굵기는 값을 나타내지 않습니다(값은 선 위의 글). Mermaid 자체가 영문과 숫자만 받습니다',
+    '선 굵기는 값을 나타내지 않습니다(값은 선 위의 글). Mermaid 자체가 영문, 숫자, 반각 기호만 받습니다',
   ],
   Swimlanes: [
     '여러 팀을 거치는 절차에서 담당을 보여 줄 때',
@@ -825,7 +825,7 @@ const ko: Record<string, Note> = {
     '계층이 있고 크기도 비교할 때 (예: 분류별 매출)',
     '계층이 없으면 Pie나 막대',
     '들여쓰기와 `"이름": 값`, 면적은 값에 비례',
-    '색 구분. 작은 값은 글이 비좁습니다',
+    '색 구분. 값이 작은 칸은 글자가 비좁습니다',
   ],
   TreeView: [
     '폴더 구조를 설명할 때',
@@ -834,7 +834,7 @@ const ko: Record<string, Note> = {
     '폴더와 파일 아이콘, 주석',
   ],
   'Use Case': [
-    '초기에 누가 시스템으로 무엇을 하는지 정리할 때',
+    '초기에 누가 시스템에서 무엇을 할 수 있는지 정리할 때',
     '작업의 세부 절차는 Flowchart',
     '`actor`(사람 그림), 유스케이스, 선과 글',
     '시스템 경계 틀. 유스케이스는 타원이 아닙니다',
@@ -901,8 +901,8 @@ export const GUIDE_LABELS: Record<
   ko: {
     when: '이럴 때',
     avoid: '맞지 않을 때',
-    draws: '손그림이 그리는 것',
-    missing: '없거나 다른 것',
+    draws: '손그림에서 지원하는 것',
+    missing: '지원하지 않거나 다른 점',
     official: 'Mermaid 공식 문법',
   },
 };

@@ -91,8 +91,11 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
 
   useEffect(() => {
     let stale = false;
-    setPlaced(undefined);
-    void read(code).then((next) => stale || setResult(next));
+    void read(code).then((next) => {
+      if (stale) return;
+      setPlaced(undefined);
+      setResult(next);
+    });
     return () => void (stale = true);
   }, [code]);
 

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { RELEASES } from '../lib/changelog';
 import { CHARTS, COMPONENTS } from '../lib/components';
 import { FRAMEWORKS } from '../lib/guide';
 import { LANGS } from '../lib/i18n';
@@ -15,7 +16,8 @@ const PATHS = [
   '/icons',
   '/theme',
   '/performance',
-  '/changelog',
+  // an empty page until something is released
+  ...(RELEASES.length ? ['/changelog'] : []),
   '/license',
   '/mermaid',
 ];
