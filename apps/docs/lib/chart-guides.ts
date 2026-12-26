@@ -1,7 +1,13 @@
 import type { Lang } from './i18n';
 
 /** The longer reading on a chart's page; the whole of it is in docs/圖表指南.md. */
-export type ChartGuide = { id: string; title: Record<Lang, string>; items: Record<Lang, string[]> };
+export type ChartGuide = {
+  id: string;
+  title: Record<Lang, string>;
+  items: Record<Lang, string[]>;
+  /** Where the advice comes from: a name and an address. */
+  links?: [string, string][];
+};
 
 const DATA = { 'zh-Hant': '資料怎麼放', en: 'The data', ja: 'データの入れ方', ko: '데이터' };
 const LABELS = {

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { ArrowLeftIcon, ArrowRightIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -5,6 +6,7 @@ import { ButtonLink } from './button-link';
 import { Callout } from './callout';
 import { CodeBlock } from './code-block';
 import { CHART_GUIDES } from '../lib/chart-guides';
+import { OVERLAY_GUIDES } from '../lib/overlay-guides';
 import { CopyPage } from './copy-page';
 import { InlineCode } from './inline-code';
 import { Example } from './example';
@@ -36,7 +38,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
     .filter(([, names]) => names)
     .map(([pkg, names]) => `import { ${names} } from '@jiumaru-ui/${pkg}';`)
     .join('\n');
-  const guide = CHART_GUIDES[slug] ?? [];
+  const guide = CHART_GUIDES[slug] ?? OVERLAY_GUIDES[slug] ?? [];
   const toc = [
     { id: 'when', label: t.whenUse },
     ...guide.map(({ id, title }) => ({ id, label: title[lang] })),
@@ -99,7 +101,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
           </Callout>
         </div>
 
-        {guide.map(({ id, title, items }) => (
+        {guide.map(({ id, title, items, links }) => (
           <section key={id}>
             <Heading id={id}>{title[lang]}</Heading>
             <ul>
@@ -109,6 +111,17 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
                 </li>
               ))}
             </ul>
+            {links && (
+              <p className="credit-text">
+                {links.map(([name, url]) => (
+                  <Fragment key={url}>
+                    <a href={url} target="_blank" rel="noreferrer">
+                      {name}
+                    </a>{' '}
+                  </Fragment>
+                ))}
+              </p>
+            )}
           </section>
         ))}
 
