@@ -4,6 +4,9 @@ import { words, type Line, type Placed } from './layout';
 type Statement =
   | { kind: 'message'; from: string; to: string; text: string; arrow: string }
   | { kind: 'note'; participants: string[]; text: string }
+  // drawn as if they were not there: an activation, a number, a coloured background
+  | { kind: 'activation' | 'autonumber' }
+  | { kind: 'rect'; statements: Statement[] }
   | {
       kind: 'fragment';
       fragment: string;
@@ -21,9 +24,11 @@ const wide = (text: string) =>
   text.split('').reduce((sum, letter) => sum + (letter.charCodeAt(0) > 0x2e7f ? 15 : 8), 0);
 
 const flat = (statements: Statement[]): Statement[] =>
-  statements.flatMap((s) =>
-    s.kind === 'fragment' ? [s, ...s.sections.flatMap((section) => flat(section.statements))] : [s],
-  );
+  statements.flatMap((s) => {
+    if (s.kind === 'rect') return flat(s.statements);
+    if (s.kind !== 'fragment') return [s];
+    return [s, ...s.sections.flatMap((section) => flat(section.statements))];
+  });
 
 export const sequence = (model: Sequence): Diagram => {
   const all = flat(model.statements);
@@ -121,7 +126,9 @@ export const sequence = (model: Sequence): Diagram => {
             const middle = (Math.min(...over) + Math.max(...over)) / 2;
             placed.nodes[id] = { ...size, x: Math.max(0, middle - size.width / 2), y };
             y += size.height + 16;
-          } else {
+          } else if (s.kind === 'rect') {
+            walk(s.statements, depth);
+          } else if (s.kind === 'fragment') {
             const top = y;
             const inset = 8 + depth * 8;
             const frame = { x: inset, y: top, width: width - inset * 2, height: 0 };

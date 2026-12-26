@@ -115,6 +115,8 @@ type Class = {
     line: string;
     label?: string;
   }[];
+  /** The names at the end of a `()--` line: not classes, but lines still go to them. */
+  interfaces?: { id: string; label: string }[];
 };
 
 // no drawing of their own yet, so the ends of these two are written
@@ -125,14 +127,19 @@ export const classes = (model: Class): Diagram =>
   flow({
     direction: model.direction,
     title: model.title,
-    vertices: model.classes.map((c) => ({
-      id: c.id,
-      text: [...c.annotations.map((a) => `«${a}»`), c.label].join('\n'),
-      rows: [
-        ...c.attributes.map((m) => `${m.visibility}${m.name}`),
-        ...c.methods.map((m) => `${m.visibility}${m.name}(${m.parameters}) ${m.returnType}`.trim()),
-      ],
-    })),
+    vertices: [
+      ...model.classes.map((c) => ({
+        id: c.id,
+        text: [...c.annotations.map((a) => `«${a}»`), c.label].join('\n'),
+        rows: [
+          ...c.attributes.map((m) => `${m.visibility}${m.name}`),
+          ...c.methods.map((m) =>
+            `${m.visibility}${m.name}(${m.parameters}) ${m.returnType}`.trim(),
+          ),
+        ],
+      })),
+      ...(model.interfaces ?? []).map((i) => ({ id: i.id, text: i.label, kind: 'bare' as const })),
+    ],
     edges: model.relations.map((r) => ({
       start: r.start.id,
       end: r.end.id,
