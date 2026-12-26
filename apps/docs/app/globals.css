@@ -2654,6 +2654,11 @@ strong code {
   width: min(760px, calc(100vw - 24px));
   max-width: none;
 }
+/* the name and the link stay put; what is between them scrolls, so the frame fits the screen */
+.diagram-dialog__body > .sk-scroll__viewport {
+  height: auto;
+  max-height: max(200px, calc(100dvh - 240px));
+}
 /* the diagram and its code are two things: air between them */
 /* holds the diagram's place while it is read, so what follows moves less */
 .diagram-dialog .sk-flow[aria-busy] {
@@ -2675,6 +2680,6 @@ strong code {
 .diagram-notes dd {
   margin: 0;
 }
-.diagram-dialog > .sk-sep {
+.diagram-dialog__body .sk-scroll__content > .sk-sep {
   margin-block: 4px 16px;
 }

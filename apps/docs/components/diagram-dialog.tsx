@@ -8,6 +8,7 @@ import {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
+  ScrollArea,
   Separator,
 } from '@jiumaru-ui/react';
 import { CodeBlock } from './code-block';
@@ -73,14 +74,16 @@ export function DiagramDialog({
       <DialogContent closeLabel={close} className="diagram-dialog">
         <DialogTitle>{name}</DialogTitle>
         <DialogDescription>{when}</DialogDescription>
-        <Mermaid code={code} aria-label={name} />
-        <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
-        <Separator />
-        <dl className="diagram-notes">
-          {row(labels.badFor, avoid)}
-          {row(labels.draws, draws)}
-          {row(labels.missing, missing)}
-        </dl>
+        <ScrollArea className="diagram-dialog__body">
+          <Mermaid code={code} aria-label={name} />
+          <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
+          <Separator />
+          <dl className="diagram-notes">
+            {row(labels.badFor, avoid)}
+            {row(labels.draws, draws)}
+            {row(labels.missing, missing)}
+          </dl>
+        </ScrollArea>
         <DialogFooter>
           <Button
             variant="outline"

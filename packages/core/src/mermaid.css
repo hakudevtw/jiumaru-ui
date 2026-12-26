@@ -103,6 +103,7 @@
 }
 .sk-flow__fill {
   --sk-mark-paper: var(--sk-ink);
+  --sk-fill: var(--sk-ink);
 }
 .sk-flow__ring {
   scale: 1.6;

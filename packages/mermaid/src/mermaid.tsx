@@ -166,13 +166,16 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                 key={i}
                 className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}`}
                 data-stroke={line.stroke}
-                style={{
-                  // a little past each end, so corners cross and lines reach into the boxes
-                  left: line.x - Math.cos(line.angle) * 3,
-                  top: line.y - (line.stroke === 'thick' ? 6 : 4) - Math.sin(line.angle) * 3,
-                  width: line.length + 6,
-                  transform: `rotate(${line.angle}rad)`,
-                }}
+                style={
+                  {
+                    '--sk-ink': line.color,
+                    // a little past each end, so corners cross and lines reach into the boxes
+                    left: line.x - Math.cos(line.angle) * 3,
+                    top: line.y - (line.stroke === 'thick' ? 6 : 4) - Math.sin(line.angle) * 3,
+                    width: line.length + 6,
+                    transform: `rotate(${line.angle}rad)`,
+                  } as CSSProperties
+                }
               />
             ))}
             {placed?.heads.map((head, i) => (
@@ -206,6 +209,11 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                     top: box?.y ?? 0,
                     ...(box?.stretch && { width: box.width, maxWidth: box.width }),
                     ...(box?.fill && { height: box.height }),
+                    // the frame or the mark takes the colour; words in a frame stay in the ink
+                    ...(box?.color && {
+                      '--sk-ink': box.color,
+                      color: node.kind === 'bare' ? box.color : 'inherit',
+                    }),
                   }}
                 />
               );

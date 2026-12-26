@@ -109,60 +109,94 @@ export const railroad = (model: {
 
 type Git = {
   title?: string;
-  branches: { name: string }[];
-  commits: { id: string; customId: boolean; branch: string; parents: string[]; tags: string[] }[];
+  branches: { name: string; order?: number }[];
+  commits: {
+    id: string;
+    customId: boolean;
+    type: string;
+    branch: string;
+    parents: string[];
+    tags: string[];
+  }[];
 };
+// one colour a branch, the theme's chart colours if it has them
+const HUES = [
+  'currentColor',
+  ...['info', 'warning', 'success', 'bad'].map((n) => `var(--sk-${n})`),
+];
+const hue = (lane: number) => `var(--sk-chart-${(lane % 5) + 1}, ${HUES[lane % 5]})`;
+// the other types are her dot, ringed for a merge
+const MARKS: Record<string, string> = { HIGHLIGHT: '■', REVERSE: '✕', CHERRY_PICK: '○' };
+
 export const git = (model: Git): Diagram => {
-  const lane = (name: string) => model.branches.findIndex((b) => b.name === name);
+  const branches = [...model.branches].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const lane = (name: string) => branches.findIndex((b) => b.name === name);
+  const notes = model.commits.map((c) => [...c.tags, c.customId ? c.id : ''].join(' ').trim());
   return {
     title: model.title,
     nodes: [
-      ...model.branches.map((b, i) => ({ id: `b${i}`, text: b.name, kind: 'bare' as const })),
+      ...branches.map((b, i) => ({ id: `b${i}`, text: b.name, kind: 'note' as const })),
       ...model.commits.map((c, i) => ({
         id: `c${i}`,
-        text: [...c.tags, c.customId ? c.id : ''].filter(Boolean).join(' ') || '●',
-        kind: c.tags.length || c.customId ? ('note' as const) : ('bare' as const),
+        text: MARKS[c.type] ?? '',
+        kind: MARKS[c.type]
+          ? ('bare' as const)
+          : c.type === 'MERGE'
+            ? ('end' as const)
+            : ('start' as const),
       })),
+      // a tag is framed, an id only written
+      ...notes.flatMap((text, i) => {
+        const kind = model.commits[i].tags.length ? ('note' as const) : ('bare' as const);
+        return text ? [{ id: `t${i}`, text, kind }] : [];
+      }),
     ],
-    text: model.commits.map((c) => `${c.branch}: ${c.customId ? c.id : 'commit'}`),
+    text: model.commits.map((c, i) => `${c.branch}: ${notes[i] || 'commit'}`),
     place: (sizes) => {
       const placed = empty();
-      const left = Math.max(...model.branches.map((_, i) => sizes[`b${i}`].width)) + 24;
-      const at = model.commits.map((c, i) => ({
-        x: left + 30 + i * 90,
-        y: 30 + lane(c.branch) * 70,
-      }));
-      model.branches.forEach((b, i) => {
-        const size = sizes[`b${i}`];
-        placed.nodes[`b${i}`] = { ...size, x: 0, y: 30 + i * 70 - size.height / 2 };
-      });
+      const left = Math.max(...branches.map((_, i) => sizes[`b${i}`].width)) + 24;
+      // a column a commit, pushed along only where two names on one branch would run together
+      const half = (i: number) => (notes[i] ? sizes[`t${i}`].width / 2 : 0);
+      const at: { x: number; y: number }[] = [];
       model.commits.forEach((c, i) => {
-        const size = sizes[`c${i}`];
-        placed.nodes[`c${i}`] = {
-          ...size,
-          x: at[i].x - size.width / 2,
-          y: at[i].y - size.height / 2,
-        };
-        for (const parent of c.parents) {
-          const from = at[model.commits.findIndex((other) => other.id === parent)];
+        const clear = model.commits
+          .slice(0, i)
+          .map((other, j) => (other.branch === c.branch ? at[j].x + half(j) + half(i) + 10 : 0));
+        const next = i ? at[i - 1].x + 56 : left + Math.max(20, half(0));
+        at.push({ x: Math.max(next, ...clear), y: 30 + lane(c.branch) * 70 });
+      });
+      const put = (id: string, x: number, y: number, color: string) => {
+        const size = sizes[id];
+        placed.nodes[id] = { ...size, x: x - size.width / 2, y: y - size.height / 2, color };
+      };
+      branches.forEach((_, i) => put(`b${i}`, sizes[`b${i}`].width / 2, 30 + i * 70, hue(i)));
+      model.commits.forEach((c, i) => {
+        const own = hue(lane(c.branch));
+        put(`c${i}`, at[i].x, at[i].y, own);
+        if (notes[i]) put(`t${i}`, at[i].x, at[i].y + 28, c.tags.length ? own : 'currentColor');
+        // a cherry-pick's second parent is where the change was copied from, not a line
+        const parents = c.type === 'CHERRY_PICK' ? c.parents.slice(0, 1) : c.parents;
+        for (const parent of parents) {
+          const j = model.commits.findIndex((other) => other.id === parent);
+          const from = at[j];
           if (!from) continue;
-          const half = sizes[`c${i}`].width / 2;
-          if (from.y === at[i].y) placed.lines.push(across(from.x + 10, from.y, at[i].x - half));
-          else {
-            // a new branch leaves downwards first, a merge arrives from below
-            const out = from.y < at[i].y;
-            const corner = out ? { x: from.x, y: at[i].y } : { x: at[i].x, y: from.y };
-            placed.lines.push(
-              out ? down(from.x, from.y + 10, corner.y) : across(from.x + 10, from.y, corner.x),
-              out
-                ? across(corner.x, corner.y, at[i].x - half)
-                : down(corner.x, at[i].y + 12, corner.y),
-            );
+          if (from.y === at[i].y) {
+            placed.lines.push({ ...across(from.x + 8, from.y, at[i].x - 8), color: own });
+            continue;
           }
+          // a new branch leaves downwards first, a merge arrives from below in its own colour
+          const out = from.y < at[i].y;
+          const color = out ? own : hue(lane(model.commits[j].branch));
+          const corner = out ? { x: from.x, y: at[i].y } : { x: at[i].x, y: from.y };
+          const lines = out
+            ? [down(from.x, from.y + 10, corner.y), across(corner.x, corner.y, at[i].x - 8)]
+            : [across(from.x + 8, from.y, corner.x), down(corner.x, at[i].y + 10, corner.y)];
+          placed.lines.push(...lines.map((line) => ({ ...line, color })));
         }
       });
-      placed.width = left + 30 + model.commits.length * 90;
-      placed.height = 30 + model.branches.length * 70;
+      const last = model.commits.length - 1;
+      placed.width = at[last].x + Math.max(20, half(last)) + 12;
+      placed.height = 36 + branches.length * 70;
       return placed;
     },
   };
