@@ -43,6 +43,9 @@ async function read(code: string): Promise<Read> {
   }
 }
 
+/** Loads and reads a diagram before it is on screen, e.g. when the button that shows it is hovered. */
+export const preloadMermaid = (code: string) => void read(code);
+
 function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
   const { id, kind, rows, type, labelType } = node;
   const text = words(node.text ?? id, labelType);
@@ -118,7 +121,12 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
 
   // calm lines by default: a diagram has many boxes, and the rougher drawings crowd it
   return (
-    <figure data-rough="1" className={className ? `sk-flow ${className}` : 'sk-flow'} {...props}>
+    <figure
+      data-rough="1"
+      aria-busy={!result || (diagram && !placed) || undefined}
+      className={className ? `sk-flow ${className}` : 'sk-flow'}
+      {...props}
+    >
       {result && 'error' in result && (
         <pre className="sk-flow__error" role="alert">
           {result.error}

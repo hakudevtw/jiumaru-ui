@@ -2655,6 +2655,11 @@ strong code {
   max-width: none;
 }
 /* the diagram and its code are two things: air between them */
+/* holds the diagram's place while it is read, so what follows moves less */
+.diagram-dialog .sk-flow[aria-busy] {
+  min-height: 240px;
+}
+
 .diagram-dialog .sk-flow {
   margin-bottom: 20px;
 }
