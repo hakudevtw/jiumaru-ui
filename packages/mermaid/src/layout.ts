@@ -23,6 +23,8 @@ export type FlowModel = {
     labelType?: string;
   }[];
   subgraphs: { id: string; title?: string; nodes: string[] }[];
+  /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
+  lanes?: boolean;
 };
 
 export type Size = { width: number; height: number };
@@ -164,7 +166,8 @@ const TITLE = 32;
 // room round the drawing for the lines that go back up
 const MARGIN = 40;
 
-export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
+/** Where dagre puts the boxes, and a frame round what is in each subgraph. */
+const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
   const sideways = model.direction === 'LR' || model.direction === 'RL';
   const reversed = model.direction === 'BT' || model.direction === 'RL';
   const graph = new dagre.graphlib.Graph({ compound: true, multigraph: true });
@@ -199,10 +202,9 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     const { width, height } = sizes[id];
     boxes[id] = { x: x - width / 2, y: y - height / 2, width, height };
   }
-  const nodes = { ...boxes };
-
   // inner subgraphs come first in Mermaid's list, so their frames exist when the outer one needs them
   const groups: Placed['groups'] = [];
+  const nodes = { ...boxes };
   for (const group of model.subgraphs) {
     const inside = group.nodes.flatMap((id) => (boxes[id] ? [boxes[id]] : []));
     if (!inside.length) continue;
@@ -217,6 +219,124 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     boxes[group.id] = frame;
     groups.push({ ...frame, title: words(group.title) });
   }
+  const { width = 0, height = 0 } = graph.graph();
+  return { nodes, boxes, groups, width, height };
+};
+
+/** Each node one step after the furthest node that leads to it; a line back does not count. */
+const steps = (model: FlowModel, ids: string[]) => {
+  const step: Record<string, number> = {};
+  const order: string[] = [];
+  const seen = new Set<string>();
+  const forward: [string, string][] = [];
+  const walk = (id: string, path: Set<string>) => {
+    seen.add(id);
+    path.add(id);
+    for (const { start, end } of model.edges) {
+      if (start !== id || !ids.includes(end) || path.has(end)) continue;
+      forward.push([start, end]);
+      if (!seen.has(end)) walk(end, path);
+    }
+    path.delete(id);
+    order.unshift(id);
+  };
+  for (const id of ids) if (!seen.has(id)) walk(id, new Set());
+  for (const id of order) {
+    step[id] ??= 0;
+    for (const [start, end] of forward)
+      if (start === id) step[end] = Math.max(step[end] ?? 0, step[id] + 1);
+  }
+  return step;
+};
+
+/** Swimlanes: rows for a chart that reads across, columns for one that reads downwards. */
+const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
+  const sideways = model.direction === 'LR' || model.direction === 'RL';
+  const reversed = model.direction === 'BT' || model.direction === 'RL';
+  const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  const ids = model.vertices.map((vertex) => vertex.id).filter((id) => !groupIds.has(id));
+  // a subgraph inside another is part of that lane, not a lane of its own
+  const members = (id: string): string[] => {
+    const group = model.subgraphs.find((other) => other.id === id);
+    return group ? group.nodes.flatMap(members) : [id];
+  };
+  const lanes = model.subgraphs
+    .filter((group) => !model.subgraphs.some((other) => other.nodes.includes(group.id)))
+    .map((group) => ({
+      id: group.id,
+      title: words(group.title),
+      nodes: members(group.id).filter((id) => ids.includes(id)),
+    }));
+  const loose = ids.filter((id) => !lanes.some((lane) => lane.nodes.includes(id)));
+  if (loose.length) lanes.push({ id: '', title: '', nodes: loose });
+
+  const step = steps(model, ids);
+  const count = Math.max(0, ...ids.map((id) => step[id])) + 1;
+  const along = (id: string) => (sideways ? sizes[id].width : sizes[id].height);
+  const beside = (id: string) => (sideways ? sizes[id].height : sizes[id].width);
+  const length = Array.from({ length: count }, (_, i) =>
+    Math.max(0, ...ids.filter((id) => step[id] === i).map(along)),
+  );
+  // room between two steps for the arrow, and for the words on it
+  const gap = Math.max(
+    64,
+    ...model.edges.map((edge) => (sideways && edge.text ? words(edge.text).length * 14 + 40 : 0)),
+  );
+  const head = sideways ? 0 : TITLE;
+  const starts: number[] = [];
+  let end = MARGIN + head + PAD;
+  for (const size of length) {
+    starts.push(end);
+    end += size + gap;
+  }
+  const full = end - gap + PAD - MARGIN;
+
+  const boxes: Record<string, Box> = {};
+  const groups: Placed['groups'] = [];
+  let across = MARGIN;
+  for (const lane of lanes) {
+    const rows = starts.map((_, i) => lane.nodes.filter((id) => step[id] === i));
+    const needs = rows.map((row) => row.reduce((sum, id) => sum + beside(id) + 24, -24));
+    const title = sideways ? TITLE : 0;
+    // wide enough for its name, too
+    const least = sideways ? 0 : lane.title.length * 16 + 32;
+    const thick = Math.max(least, Math.max(0, ...needs) + PAD * 2 + title);
+    rows.forEach((row, i) => {
+      let at = across + title + (thick - title - needs[i]) / 2;
+      for (const id of row) {
+        const { width, height } = sizes[id];
+        let from = starts[i] + (length[i] - along(id)) / 2;
+        if (reversed) from = MARGIN * 2 + full - from - along(id);
+        boxes[id] = sideways
+          ? { x: from, y: at, width, height }
+          : { x: at, y: from, width, height };
+        at += beside(id) + 24;
+      }
+    });
+    const frame = sideways
+      ? { x: MARGIN, y: across, width: full, height: thick }
+      : { x: across, y: MARGIN, width: thick, height: full };
+    if (lane.id) boxes[lane.id] = frame;
+    groups.push({ ...frame, title: lane.title });
+    across += thick;
+  }
+  const nodes = Object.fromEntries(Object.entries(boxes).filter(([id]) => !groupIds.has(id)));
+  const long = full + MARGIN * 2;
+  const wide = across + MARGIN;
+  return {
+    nodes,
+    boxes,
+    groups,
+    width: sideways ? long : wide,
+    height: sideways ? wide : long,
+  };
+};
+
+export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
+  const sideways = model.direction === 'LR' || model.direction === 'RL';
+  const reversed = model.direction === 'BT' || model.direction === 'RL';
+  const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  const { nodes, boxes, groups, width, height } = (model.lanes ? inLanes : arrange)(model, sizes);
 
   // route as if the chart read downwards, then turn the result back
   const turnBox = ({ x, y, width, height }: Box): Box => {
@@ -283,7 +403,6 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
   }
 
   // lines that go round the outside can reach past what dagre measured
-  const size = graph.graph();
   const ends = lines.flatMap((line) => [
     line,
     {
@@ -297,8 +416,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     const full = Number.isFinite(dagreSize) ? dagreSize : 0;
     return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
   };
-  const across = room('x', size.width);
-  const down = room('y', size.height);
+  const across = room('x', width);
+  const down = room('y', height);
   const move = <T extends Point>(item: T): T => ({
     ...item,
     x: item.x + across.shift,

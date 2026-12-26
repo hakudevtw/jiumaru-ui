@@ -2703,7 +2703,8 @@ strong code {
 .diagram-dialog__foot button.scroll-hint {
   position: absolute;
   z-index: 1;
-  bottom: -4px;
+  /* down into the frame's padding, clear of what scrolls above */
+  bottom: -20px;
   left: 0;
   width: 56px;
   padding: 0;
