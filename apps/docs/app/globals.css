@@ -159,6 +159,13 @@ a:not([class*='sk-']):focus-visible::after {
   --sk-sweep: 360deg;
   transition: --sk-sweep 0.25s ease-out;
 }
+@media (prefers-reduced-motion: reduce) {
+  a:not([class*='sk-']):focus-visible::after,
+  .icons li button:focus-visible .tile::before,
+  .swatch input:focus-visible + i {
+    transition: none;
+  }
+}
 .sk-card.sk-dialog.icon-dialog {
   max-width: 760px;
 }
@@ -870,17 +877,31 @@ main {
   transform: scaleY(0);
   transform-origin: 700px 712px;
 }
-.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__mouth {
+.hero__stage:has(.hero__words[data-popup-open]) .mascot__mouth {
   transform: scaleY(0.5);
 }
-.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__brows {
+.hero__stage:has(.hero__words[data-popup-open]) .mascot__brows {
   transform: translateY(-30px);
 }
-.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__upper {
+.hero__stage:has(.hero__words[data-popup-open]) .mascot__upper {
   transform: translateY(-7px);
 }
-.hero__stage:has(.hero__words:is(:hover, [data-popup-open])) .mascot__lower {
+.hero__stage:has(.hero__words[data-popup-open]) .mascot__lower {
   transform: translateY(22px);
+}
+@media (hover: hover) {
+  .hero__stage:has(.hero__words:hover) .mascot__mouth {
+    transform: scaleY(0.5);
+  }
+  .hero__stage:has(.hero__words:hover) .mascot__brows {
+    transform: translateY(-30px);
+  }
+  .hero__stage:has(.hero__words:hover) .mascot__upper {
+    transform: translateY(-7px);
+  }
+  .hero__stage:has(.hero__words:hover) .mascot__lower {
+    transform: translateY(22px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__mascot svg :is(path, g) {
@@ -1183,14 +1204,18 @@ a.scroll-hint {
   .home__icon-window:nth-of-type(2) .home__icon-row {
     animation-direction: reverse;
   }
-  .home__icons:hover .home__icon-row {
-    animation-play-state: paused;
+  @media (hover: hover) {
+    .home__icons:hover .home__icon-row {
+      animation-play-state: paused;
+    }
   }
   .home__icon-row svg {
     transition: rotate 0.15s ease-out;
   }
-  .home__icon-row > span:hover svg {
-    rotate: -10deg;
+  @media (hover: hover) {
+    .home__icon-row > span:hover svg {
+      rotate: -10deg;
+    }
   }
 }
 @keyframes home-icons {
@@ -1438,6 +1463,13 @@ h2.group-title {
   border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
   text-align: start;
   vertical-align: top;
+}
+/* one table a group: the same columns in each */
+.kinds th:nth-child(2) {
+  width: 11em;
+}
+.kinds th:nth-child(3) {
+  width: 7em;
 }
 .props th {
   font-weight: 400;
@@ -2643,4 +2675,70 @@ strong code {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+}
+
+/* the line round it is drawn in the ink too */
+.sk-btn.diagram-draft {
+  --sk-ink: var(--sk-warning);
+  color: var(--sk-warning);
+}
+.sk-card.sk-dialog.diagram-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-width: none;
+}
+/* a phone has no width to spare on the frame's padding */
+@media (max-width: 480px) {
+  .sk-card.sk-dialog.diagram-dialog {
+    padding-inline: 18px;
+  }
+}
+/* room for the scroll bar, which would lie over the drawing and the code */
+.diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
+  padding-inline-end: 12px;
+}
+/* more below: her mouse, in the empty corner beside the link */
+.diagram-dialog__foot {
+  position: relative;
+}
+.diagram-dialog__foot button.scroll-hint {
+  position: absolute;
+  z-index: 1;
+  /* down into the frame's padding, clear of what scrolls above */
+  bottom: -20px;
+  left: 0;
+  width: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+/* the name and the link stay put; what is between them scrolls, so the frame fits the screen */
+.diagram-dialog__body > .sk-scroll__viewport {
+  height: auto;
+  max-height: max(200px, calc(100dvh - 240px));
+}
+/* the diagram and its code are two things: air between them */
+/* holds the diagram's place while it is read, so what follows moves less */
+.diagram-dialog .sk-flow[aria-busy] {
+  min-height: 240px;
+}
+
+.diagram-dialog .sk-flow {
+  margin-bottom: 20px;
+}
+.diagram-notes {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+.diagram-notes dt {
+  font-weight: 700;
+}
+.diagram-notes dd {
+  margin: 0;
+}
+.diagram-dialog__body .sk-scroll__content > .sk-sep {
+  margin-block: 4px 16px;
 }

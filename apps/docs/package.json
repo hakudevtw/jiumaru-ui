@@ -10,6 +10,7 @@
     "@jiumaru-ui/chart": "workspace:*",
     "@jiumaru-ui/core": "workspace:*",
     "@jiumaru-ui/icons": "workspace:*",
+    "@jiumaru-ui/mermaid": "workspace:*",
     "@jiumaru-ui/react": "workspace:*",
     "next": "^16.5.3",
     "react": "catalog:",

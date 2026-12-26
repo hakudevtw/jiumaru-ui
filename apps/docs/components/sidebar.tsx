@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
 import { CHANGELOG } from '../lib/changelog';
+import { MERMAID_PAGE } from '../lib/mermaid';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -13,6 +14,7 @@ import { LICENSE_PAGE } from '../lib/license';
 /** The pages that are read, not looked up. */
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
+  ['mermaid', MERMAID_PAGE[lang].title],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
   ['license', LICENSE_PAGE[lang].title],

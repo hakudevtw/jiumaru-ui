@@ -1,0 +1,175 @@
+/** The diagrams that are boxes joined by lines: each is turned into a flowchart's model. */
+import { flow, type Diagram } from './diagram';
+
+type State = {
+  direction?: string;
+  title?: string;
+  states: { id: string; kind: string; descriptions?: string[]; parent?: string }[];
+  transitions: { from: string; to: string; label?: string }[];
+  notes: { target: string; text: string }[];
+};
+
+export const state = (model: State): Diagram => {
+  const composite = model.states.filter((s) => s.kind === 'composite');
+  const depth = (id?: string): number =>
+    id ? 1 + depth(model.states.find((s) => s.id === id)?.parent) : 0;
+  return flow({
+    direction: model.direction,
+    title: model.title,
+    vertices: [
+      ...model.states
+        .filter((s) => s.kind !== 'composite')
+        .map((s) => ({
+          id: s.id,
+          text: s.kind === 'plain' ? s.descriptions?.join('\n') || s.id : ' ',
+          kind: s.kind === 'start' || s.kind === 'end' ? (s.kind as 'start' | 'end') : undefined,
+        })),
+      ...model.notes.map((note, i) => ({
+        id: `note:${i}`,
+        text: note.text,
+        kind: 'note' as const,
+      })),
+    ],
+    edges: [
+      ...model.transitions.map((t) => ({ start: t.from, end: t.to, text: t.label })),
+      ...model.notes.map((note, i) => ({
+        start: note.target,
+        end: `note:${i}`,
+        stroke: 'dotted',
+        type: 'arrow_open',
+      })),
+    ],
+    // inner frames first, so that an outer one can be drawn round them
+    subgraphs: composite
+      .sort((a, b) => depth(b.id) - depth(a.id))
+      .map((group) => ({
+        id: group.id,
+        title: group.descriptions?.[0] ?? group.id,
+        nodes: model.states.filter((s) => s.parent === group.id).map((s) => s.id),
+      })),
+  });
+};
+
+type Er = {
+  direction?: string;
+  title?: string;
+  entities: {
+    name: string;
+    alias?: string;
+    attributes: { type: string; name: string; keys: string[] }[];
+  }[];
+  relationships: {
+    from: { name: string; cardinality: string };
+    to: { name: string; cardinality: string };
+    identifying: boolean;
+    label?: string;
+  }[];
+};
+
+const MANY: Record<string, string> = {
+  onlyOne: '1',
+  zeroOrOne: '0..1',
+  oneOrMore: '1..*',
+  zeroOrMore: '0..*',
+};
+
+export const er = (model: Er): Diagram =>
+  flow({
+    direction: model.direction,
+    title: model.title,
+    vertices: model.entities.map((entity) => ({
+      id: entity.name,
+      text: entity.alias || entity.name,
+      rows: entity.attributes.map((a) => `${a.type} ${a.name} ${a.keys.join(', ')}`.trim()),
+    })),
+    edges: model.relationships.map((r) => ({
+      start: r.from.name,
+      end: r.to.name,
+      type: 'arrow_open',
+      stroke: r.identifying ? 'normal' : 'dotted',
+      text: [MANY[r.from.cardinality], r.label, MANY[r.to.cardinality]].filter(Boolean).join('  '),
+    })),
+    subgraphs: [],
+  });
+
+type Member = {
+  visibility: string;
+  name: string;
+  parameters: string;
+  returnType: string;
+};
+
+type Class = {
+  direction?: string;
+  title?: string;
+  classes: {
+    id: string;
+    label: string;
+    annotations: string[];
+    attributes: Member[];
+    methods: Member[];
+  }[];
+  relations: {
+    start: { id: string; type: string };
+    end: { id: string; type: string };
+    line: string;
+    label?: string;
+  }[];
+  /** The names at the end of a `()--` line: not classes, but lines still go to them. */
+  interfaces?: { id: string; label: string }[];
+};
+
+// no drawing of their own yet, so the ends of these two are written
+const DIAMONDS: Record<string, string> = { composition: '◆', aggregation: '◇' };
+const ARROWS = new Set(['extension', 'dependency', 'association']);
+
+export const classes = (model: Class): Diagram =>
+  flow({
+    direction: model.direction,
+    title: model.title,
+    vertices: [
+      ...model.classes.map((c) => ({
+        id: c.id,
+        text: [...c.annotations.map((a) => `«${a}»`), c.label].join('\n'),
+        rows: [
+          ...c.attributes.map((m) => `${m.visibility}${m.name}`),
+          ...c.methods.map((m) =>
+            `${m.visibility}${m.name}(${m.parameters}) ${m.returnType}`.trim(),
+          ),
+        ],
+      })),
+      ...(model.interfaces ?? []).map((i) => ({ id: i.id, text: i.label, kind: 'bare' as const })),
+    ],
+    edges: model.relations.map((r) => ({
+      start: r.start.id,
+      end: r.end.id,
+      stroke: r.line === 'dotted' ? 'dotted' : 'normal',
+      type: ARROWS.has(r.start.type)
+        ? 'arrow_back'
+        : ARROWS.has(r.end.type)
+          ? 'arrow_point'
+          : 'arrow_open',
+      text: [DIAMONDS[r.start.type], r.label, DIAMONDS[r.end.type]].filter(Boolean).join(' '),
+    })),
+    subgraphs: [],
+  });
+
+type Mindmap = { title?: string; nodes: { label: string; children: number[] }[] };
+
+export const mindmap = (model: Mindmap): Diagram =>
+  flow(
+    {
+      direction: 'LR',
+      title: model.title,
+      vertices: model.nodes.map((node, i) => ({ id: String(i), text: node.label })),
+      edges: model.nodes.flatMap((node, i) =>
+        node.children.map((child) => ({
+          start: String(i),
+          end: String(child),
+          type: 'arrow_open',
+        })),
+      ),
+      subgraphs: [],
+    },
+    false,
+  );

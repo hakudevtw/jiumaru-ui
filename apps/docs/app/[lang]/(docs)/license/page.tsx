@@ -16,7 +16,7 @@ export async function generateMetadata({
 }: PageProps<'/[lang]/license'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return pageMetadata(lang, '/license', LICENSE_PAGE[lang].title, LICENSE_PAGE[lang].intro);
+  return pageMetadata(lang, '/license', STRINGS[lang].seoLicense, LICENSE_PAGE[lang].intro);
 }
 
 const FOOTER = `<footer>

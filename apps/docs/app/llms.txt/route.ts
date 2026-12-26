@@ -1,5 +1,6 @@
 import { CHARTS, COMPONENTS, sectionOf } from '../../lib/components';
 import { componentMarkdown } from '../../lib/markdown';
+import { mermaidMarkdown } from '../../lib/mermaid';
 import { SITE_URL } from '../../lib/site';
 
 export const dynamic = 'force-static';
@@ -14,6 +15,7 @@ Hand-drawn React components built on Base UI. Not released. Free with credit, co
 
 - Import components from @jiumaru-ui/react and icons from @jiumaru-ui/icons (also /thin and /thick).
 - The charts are a package of their own, @jiumaru-ui/chart.
+- Diagrams in Mermaid syntax are a package too, @jiumaru-ui/mermaid: see "Mermaid" at the end.
 - CSS comes with each component; there are no stylesheets to import. Only the components you use are bundled.
 - React Router, TanStack Start and Laravel with SSR need ssr.noExternal: [/^@jiumaru-ui\\//] in the Vite config; Astro needs vite.resolve.noExternal with the same value.
 - Theme with CSS variables (--sk-ink, --sk-bg, --sk-font, --sk-control-height, ...); add .dark for dark mode.
@@ -24,12 +26,18 @@ Hand-drawn React components built on Base UI. Not released. Free with credit, co
     ['Installation', 'installation'],
     ['Performance', 'performance'],
     ['License', 'license'],
+    ['Mermaid diagrams', 'mermaid'],
+    ['Icons', 'icons'],
+    ['Theme editor', 'theme'],
     ['Components', 'components'],
     ['Charts', 'charts'],
     ...all.map(({ slug, name }) => [name, `${sectionOf(slug)}/${slug}`]),
   ];
   const links = pages.map(([title, path]) => `- [${title}](${SITE_URL}/en/${path})`).join('\n');
-  return new Response(`${intro}\n## Pages\n\n${links}\n\n${sections.join('\n')}`, {
-    headers: { 'content-type': 'text/plain; charset=utf-8' },
-  });
+  return new Response(
+    `${intro}\n## Pages\n\n${links}\n\n${sections.join('\n')}\n${mermaidMarkdown()}`,
+    {
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    },
+  );
 }

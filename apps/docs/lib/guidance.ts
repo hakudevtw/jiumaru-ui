@@ -737,7 +737,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '資料很多列 要自己找和整理',
       en: 'Many rows to look through and sort',
       ja: '行が多く、探したり並べ替えたりするとき',
-      ko: '행이 많아 찾고 정리해야 할 때',
+      ko: '행이 많아 찾고 정렬해야 할 때',
     },
     avoid: {
       'zh-Hant': '只是列出幾筆資料用 Table',
@@ -805,7 +805,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   'bar-chart': {
     use: {
       'zh-Hant': '比較幾樣東西 每一類最多放四組 名稱長或超過八類用 `horizontal`',
-      en: 'Comparing things, with at most four series; add `horizontal` for long names or more than eight',
+      en: 'Comparing things, with at most four series; add `horizontal` for long names or more than eight categories',
       ja: '項目の比較　系列は 4 つまで　名前が長いか 8 個を超えるなら `horizontal`',
       ko: '항목을 비교할 때. 계열은 네 개까지, 이름이 길거나 여덟 개가 넘으면 `horizontal`',
     },
@@ -832,7 +832,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'area-chart': {
     use: {
-      'zh-Hant': '總量怎麼累積 或幾個部分加起來多少',
+      'zh-Hant': '總量隨時間怎麼變 或幾個部分加起來多少',
       en: 'An amount over time, or parts that add up to one',
       ja: '総量の変化や、足し合わせた合計',
       ko: '시간에 따른 총량이나 여러 부분을 더한 합계',
@@ -897,7 +897,7 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       'zh-Hant': '超過五塊就合併成「其他」 或改用 Bar Chart',
       en: 'With more than five parts, put the rest in "Other" or use Bar Chart',
       ja: '5 個を超えたら「その他」にまとめるか Bar Chart',
-      ko: '다섯 개가 넘으면 「기타」로 묶거나 Bar Chart를 사용합니다',
+      ko: '다섯 개가 넘으면 ‘기타’로 묶거나 Bar Chart를 사용합니다',
     },
   },
   'radial-chart': {
