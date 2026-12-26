@@ -2654,23 +2654,24 @@ strong code {
   width: min(760px, calc(100vw - 24px));
   max-width: none;
 }
-.diagram-dialog__body {
-  max-height: calc(85dvh - 110px);
-  overflow-y: auto;
-}
 /* the diagram and its code are two things: air between them */
 .diagram-dialog .sk-flow {
   margin-bottom: 20px;
 }
 .diagram-notes {
   display: grid;
-  gap: 8px;
-  margin: 0 0 16px;
+  gap: 12px;
+  margin: 0 0 20px;
   font-size: 14px;
 }
-.diagram-notes dt {
-  font-weight: 700;
+.diagram-notes > div {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
 }
 .diagram-notes dd {
   margin: 0;
+}
+.diagram-dialog > .sk-sep {
+  margin-block: 4px 16px;
 }
