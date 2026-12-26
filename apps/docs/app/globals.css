@@ -2664,10 +2664,8 @@ strong code {
   margin: 0 0 20px;
   font-size: 14px;
 }
-.diagram-notes > div {
-  display: grid;
-  gap: 4px;
-  justify-items: start;
+.diagram-notes dt {
+  font-weight: 700;
 }
 .diagram-notes dd {
   margin: 0;
