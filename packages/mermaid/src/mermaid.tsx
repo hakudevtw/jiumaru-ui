@@ -1,0 +1,234 @@
+'use client';
+
+import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/card.css';
+import '@jiumaru-ui/core/separator.css';
+import '@jiumaru-ui/core/arrow.css';
+import '@jiumaru-ui/core/chart.css';
+import '@jiumaru-ui/core/mermaid.css';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+} from 'react';
+import type { Diagram } from './diagram';
+import { drawer } from './kinds';
+import { words, type FlowModel, type Placed, type Size } from './layout';
+
+export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-label'> & {
+  /** The diagram in Mermaid's syntax. See the docs for which kinds are drawn. */
+  code: string;
+  /** Says what the diagram shows, to someone who cannot see it. */
+  'aria-label': string;
+};
+
+// a small screen shrinks the diagram this far, then it scrolls sideways
+const SMALLEST = 0.6;
+
+type Read = { diagram: Diagram } | { error: string };
+
+async function read(code: string): Promise<Read> {
+  try {
+    // loaded when a diagram is first drawn: it is large, and it needs a browser
+    const { default: mermaid } = await import('mermaid');
+    const { diagramType, parse } = await mermaid.prepare(code);
+    const draw = drawer(diagramType);
+    if (!draw) return { error: `There is no hand-drawn "${diagramType}" diagram yet` };
+    return { diagram: draw((parse as unknown as { model: never }).model) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+/** Loads and reads a diagram before it is on screen, e.g. when the button that shows it is hovered. */
+export const preloadMermaid = (code: string) => void read(code);
+
+function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
+  const { id, kind, rows, type, labelType } = node;
+  const text = words(node.text ?? id, labelType);
+  const shared = { 'data-node': id, 'data-shape': type, style };
+  if (kind === 'start' || kind === 'end')
+    return (
+      <div {...shared} className={`sk-flow__dot sk-flow__dot--${kind}`}>
+        {kind === 'end' && <span className="sk-point sk-flow__ring" />}
+        <span className="sk-point sk-flow__fill" />
+      </div>
+    );
+  if (kind === 'actor')
+    return (
+      <div {...shared} className="sk-flow__actor">
+        <i />
+        {text}
+      </div>
+    );
+  if (kind === 'bare')
+    return (
+      <div {...shared} className="sk-flow__bare">
+        {text}
+      </div>
+    );
+  return (
+    <div {...shared} className={`sk-card sk-flow__node${kind ? ` sk-flow__node--${kind}` : ''}`}>
+      {text}
+      {rows && rows.length > 0 && (
+        <>
+          <span className="sk-sep" />
+          <span className="sk-flow__rows">{rows.join('\n')}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A Mermaid diagram with its boxes, lines and arrows drawn by hand. */
+export function Mermaid({ code, className, ...props }: MermaidProps) {
+  const [result, setResult] = useState<Read>();
+  const [placed, setPlaced] = useState<Placed & { zoom: number }>();
+  const canvas = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let stale = false;
+    void read(code).then((next) => {
+      if (stale) return;
+      setPlaced(undefined);
+      setResult(next);
+    });
+    return () => void (stale = true);
+  }, [code]);
+
+  const diagram = result && 'diagram' in result ? result.diagram : undefined;
+
+  // the boxes are as big as their words, which only the page knows, and only once its font is in
+  useLayoutEffect(() => {
+    if (!diagram || !canvas.current) return;
+    const figure = canvas.current.parentElement!;
+    const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
+    const layout = () => {
+      const sizes: Record<string, Size> = {};
+      for (const element of elements)
+        sizes[element.dataset.node!] = {
+          width: element.offsetWidth,
+          height: element.offsetHeight,
+        };
+      const next = diagram.place(sizes, figure.clientWidth);
+      const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
+      setPlaced({ ...next, zoom });
+    };
+    const observer = new ResizeObserver(layout);
+    [figure, ...elements].forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [diagram]);
+
+  // calm lines by default: a diagram has many boxes, and the rougher drawings crowd it
+  return (
+    <figure
+      data-rough="1"
+      aria-busy={!result || (diagram && !placed) || undefined}
+      className={className ? `sk-flow ${className}` : 'sk-flow'}
+      {...props}
+    >
+      {result && 'error' in result && (
+        <pre className="sk-flow__error" role="alert">
+          {result.error}
+        </pre>
+      )}
+      {diagram && (
+        <>
+          {diagram.title && <figcaption className="sk-flow__title">{diagram.title}</figcaption>}
+          {diagram.chart}
+          <div
+            ref={canvas}
+            className="sk-flow__canvas"
+            aria-hidden="true"
+            style={{
+              width: placed?.width,
+              height: placed?.height,
+              visibility: placed ? undefined : 'hidden',
+              zoom: placed?.zoom,
+            }}
+          >
+            {placed?.groups.map((group, i) => (
+              <div
+                key={i}
+                className="sk-flow__group sk-card"
+                style={{
+                  left: group.x,
+                  top: group.y,
+                  width: group.width,
+                  height: group.height,
+                }}
+              >
+                <span>{group.title}</span>
+              </div>
+            ))}
+            {placed?.lines.map((line, i) => (
+              <div
+                key={i}
+                className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}`}
+                data-stroke={line.stroke}
+                style={
+                  {
+                    '--sk-ink': line.color,
+                    // a little past each end, so corners cross and lines reach into the boxes
+                    left: line.x - Math.cos(line.angle) * 3,
+                    top: line.y - (line.stroke === 'thick' ? 6 : 4) - Math.sin(line.angle) * 3,
+                    width: line.length + 6,
+                    transform: `rotate(${line.angle}rad)`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+            {placed?.heads.map((head, i) => (
+              <span
+                key={i}
+                className="sk-arrow sk-flow__head"
+                style={{
+                  left: head.x - 8 - Math.cos(head.angle) * 7,
+                  top: head.y - 7 - Math.sin(head.angle) * 7,
+                  // the drawing points down
+                  transform: `rotate(${head.angle - Math.PI / 2}rad)`,
+                }}
+              >
+                <i className="sk-arrow__body" />
+                <i className="sk-arrow__shade" />
+              </span>
+            ))}
+            {placed?.labels.map((label, i) => (
+              <span key={i} className="sk-flow__label" style={{ left: label.x, top: label.y }}>
+                {label.text}
+              </span>
+            ))}
+            {diagram.nodes.map((node) => {
+              const box = placed?.nodes[node.id];
+              return (
+                <Node
+                  key={node.id}
+                  node={node}
+                  style={{
+                    left: box?.x ?? 0,
+                    top: box?.y ?? 0,
+                    ...(box?.stretch && { width: box.width, maxWidth: box.width }),
+                    ...(box?.fill && { height: box.height }),
+                    // the frame or the mark takes the colour; words in a frame stay in the ink
+                    ...(box?.color && {
+                      '--sk-ink': box.color,
+                      color: node.kind === 'bare' ? box.color : 'inherit',
+                    }),
+                  }}
+                />
+              );
+            })}
+          </div>
+          <ul className="sk-flow__text">
+            {diagram.text.map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </figure>
+  );
+}

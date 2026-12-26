@@ -1,0 +1,435 @@
+import dagre from '@dagrejs/dagre';
+
+/** What this package reads of Mermaid's flowchart model. */
+export type FlowModel = {
+  direction?: string;
+  title?: string;
+  vertices: {
+    id: string;
+    text?: string;
+    labelType?: string;
+    type?: string;
+    /** Lines under the name, for a table or a class. */
+    rows?: string[];
+    /** How it is drawn. A box without one. */
+    kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
+  }[];
+  edges: {
+    start: string;
+    end: string;
+    type?: string;
+    stroke?: string;
+    text?: string;
+    labelType?: string;
+  }[];
+  subgraphs: { id: string; title?: string; nodes: string[] }[];
+  /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
+  lanes?: boolean;
+};
+
+export type Size = { width: number; height: number };
+export type Point = { x: number; y: number };
+/** `stretch` gives the box its width rather than leaving it as wide as its words. */
+export type Box = Point & Size & { stretch?: boolean; fill?: boolean; color?: string };
+
+export type Line = Point & { length: number; angle: number; stroke: string; color?: string };
+export type Head = Point & { angle: number };
+export type Placed = {
+  width: number;
+  height: number;
+  nodes: Record<string, Box>;
+  groups: (Box & { title: string })[];
+  lines: Line[];
+  heads: Head[];
+  labels: (Point & { text: string })[];
+};
+
+const ENTITIES: Record<string, string> = {
+  quot: '"',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  apos: "'",
+  nbsp: ' ',
+};
+
+/** A label as plain text: what would be formatting or an icon in Mermaid is left out. */
+export const words = (text = '', type?: string) => {
+  const plain = text
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?(b|i|u|em|strong|small|sub|sup|code)>/gi, '')
+    .replace(/\bfa[a-z]?:fa-[\w-]+/g, '')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&(\w+);/g, (all, name) => ENTITIES[name] ?? all);
+  return (type === 'markdown' ? plain.replace(/\*\*|__|[*`]/g, '') : plain).trim();
+};
+
+const center = (box: Box) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
+
+/** Right angles from one box to another, for a chart that reads downwards. */
+const route = (a: Box, b: Box): Point[] => {
+  const from = center(a);
+  const to = center(b);
+  // back up the chart: round the outside, clear of the lines going down
+  if (to.y < from.y) {
+    const right = from.x >= to.x;
+    const edge = (box: Box) => (right ? box.x + box.width : box.x);
+    const lane = (right ? Math.max : Math.min)(edge(a), edge(b)) + (right ? 32 : -32);
+    return [
+      { x: edge(a), y: from.y },
+      { x: lane, y: from.y },
+      { x: lane, y: to.y },
+      { x: edge(b), y: to.y },
+    ];
+  }
+  // one above the other: straight down
+  const left = Math.max(a.x, b.x);
+  const right = Math.min(a.x + a.width, b.x + b.width);
+  // a dot is narrower than the overlap asked of two boxes: its own width is enough
+  if (right - left > 0 && right - left >= Math.min(24, a.width, b.width)) {
+    const inside = (x: number) => x > left + 12 && x < right - 12;
+    const x = inside(to.x) ? to.x : inside(from.x) ? from.x : (left + right) / 2;
+    return [
+      { x, y: a.y + a.height },
+      { x, y: b.y },
+    ];
+  }
+  // off to a side: out of the side, then down into the top
+  const side = to.x > from.x ? a.x + a.width : a.x;
+  return [
+    { x: side, y: from.y },
+    { x: to.x, y: from.y },
+    { x: to.x, y: b.y },
+  ];
+};
+
+/** A small loop out of the side, for a line from a box to itself. */
+const loop = (box: Box): Point[] => {
+  const right = box.x + box.width;
+  const top = box.y + box.height * 0.25;
+  const bottom = box.y + box.height * 0.75;
+  return [
+    { x: right, y: top },
+    { x: right + 28, y: top },
+    { x: right + 28, y: bottom },
+    { x: right, y: bottom },
+  ];
+};
+
+const within = (box: Box, frame: Box) =>
+  box.x >= frame.x &&
+  box.y >= frame.y &&
+  box.x + box.width <= frame.x + frame.width &&
+  box.y + box.height <= frame.y + frame.height;
+
+/** Whether any straight piece of the line runs through one of the boxes. */
+const crosses = (points: Point[], boxes: Box[]) =>
+  points.slice(1).some((to, i) => {
+    const from = points[i];
+    return boxes.some(
+      (box) =>
+        Math.max(from.x, to.x) > box.x + 2 &&
+        Math.min(from.x, to.x) < box.x + box.width - 2 &&
+        Math.max(from.y, to.y) > box.y + 2 &&
+        Math.min(from.y, to.y) < box.y + box.height - 2,
+    );
+  });
+
+/** Round the outside of everything between the two boxes, leaving and arriving through the gaps. */
+const around = (a: Box, b: Box, boxes: Box[], taken: { left: number; right: number }): Point[] => {
+  const from = center(a);
+  const to = center(b);
+  const top = Math.min(a.y, b.y);
+  const bottom = Math.max(a.y + a.height, b.y + b.height);
+  const between = boxes.filter((box) => box.y < bottom && box.y + box.height > top);
+  const left = Math.min(...between.map((box) => box.x));
+  const right = Math.max(...between.map((box) => box.x + box.width));
+  const side = right - from.x + (right - to.x) <= from.x - left + (to.x - left) ? 'right' : 'left';
+  const lane = side === 'right' ? right + 24 + taken.right * 12 : left - 24 - taken.left * 12;
+  taken[side]++;
+  const down = to.y >= from.y;
+  const out = down ? a.y + a.height : a.y;
+  const into = down ? b.y : b.y + b.height;
+  const step = down ? 18 : -18;
+  return [
+    { x: from.x, y: out },
+    { x: from.x, y: out + step },
+    { x: lane, y: out + step },
+    { x: lane, y: into - step },
+    { x: to.x, y: into - step },
+    { x: to.x, y: into },
+  ];
+};
+
+const PAD = 28;
+const TITLE = 32;
+// room round the drawing for the lines that go back up
+const MARGIN = 40;
+
+/** Where dagre puts the boxes, and a frame round what is in each subgraph. */
+const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
+  const sideways = model.direction === 'LR' || model.direction === 'RL';
+  const reversed = model.direction === 'BT' || model.direction === 'RL';
+  const graph = new dagre.graphlib.Graph({ compound: true, multigraph: true });
+  graph.setGraph({
+    rankdir: sideways ? (reversed ? 'RL' : 'LR') : reversed ? 'BT' : 'TB',
+    nodesep: 40,
+    // a frame reaches into the gap on both sides of it
+    ranksep: model.subgraphs.length ? 80 : 56,
+    marginx: MARGIN,
+    marginy: MARGIN,
+  });
+  graph.setDefaultEdgeLabel(() => ({}));
+  const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  for (const { id } of model.vertices) if (!groupIds.has(id)) graph.setNode(id, { ...sizes[id] });
+  for (const group of model.subgraphs) graph.setNode(group.id, {});
+  for (const group of model.subgraphs)
+    for (const id of group.nodes) if (graph.hasNode(id)) graph.setParent(id, group.id);
+  model.edges.forEach((edge, i) => {
+    // dagre cannot join a subgraph; such a line is still drawn, to the subgraph's frame
+    if (groupIds.has(edge.start) || groupIds.has(edge.end)) return;
+    const size = edge.text ? { width: words(edge.text).length * 14, height: 20 } : {};
+    // dagre takes a line from a box to itself as a rank of its own; it is drawn here instead
+    if (edge.start === edge.end) return;
+    graph.setEdge(edge.start, edge.end, size, String(i));
+  });
+  dagre.layout(graph);
+
+  const boxes: Record<string, Box> = {};
+  for (const id of graph.nodes()) {
+    if (groupIds.has(id)) continue;
+    const { x, y } = graph.node(id);
+    const { width, height } = sizes[id];
+    boxes[id] = { x: x - width / 2, y: y - height / 2, width, height };
+  }
+  // inner subgraphs come first in Mermaid's list, so their frames exist when the outer one needs them
+  const groups: Placed['groups'] = [];
+  const nodes = { ...boxes };
+  for (const group of model.subgraphs) {
+    const inside = group.nodes.flatMap((id) => (boxes[id] ? [boxes[id]] : []));
+    if (!inside.length) continue;
+    const x = Math.min(...inside.map((box) => box.x)) - PAD;
+    const y = Math.min(...inside.map((box) => box.y)) - PAD - TITLE;
+    const frame = {
+      x,
+      y,
+      width: Math.max(...inside.map((box) => box.x + box.width)) + PAD - x,
+      height: Math.max(...inside.map((box) => box.y + box.height)) + PAD - y,
+    };
+    boxes[group.id] = frame;
+    groups.push({ ...frame, title: words(group.title) });
+  }
+  const { width = 0, height = 0 } = graph.graph();
+  return { nodes, boxes, groups, width, height };
+};
+
+/** Each node one step after the furthest node that leads to it; a line back does not count. */
+const steps = (model: FlowModel, ids: string[]) => {
+  const step: Record<string, number> = {};
+  const order: string[] = [];
+  const seen = new Set<string>();
+  const forward: [string, string][] = [];
+  const walk = (id: string, path: Set<string>) => {
+    seen.add(id);
+    path.add(id);
+    for (const { start, end } of model.edges) {
+      if (start !== id || !ids.includes(end) || path.has(end)) continue;
+      forward.push([start, end]);
+      if (!seen.has(end)) walk(end, path);
+    }
+    path.delete(id);
+    order.unshift(id);
+  };
+  for (const id of ids) if (!seen.has(id)) walk(id, new Set());
+  for (const id of order) {
+    step[id] ??= 0;
+    for (const [start, end] of forward)
+      if (start === id) step[end] = Math.max(step[end] ?? 0, step[id] + 1);
+  }
+  return step;
+};
+
+/** Swimlanes: rows for a chart that reads across, columns for one that reads downwards. */
+const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
+  const sideways = model.direction === 'LR' || model.direction === 'RL';
+  const reversed = model.direction === 'BT' || model.direction === 'RL';
+  const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  const ids = model.vertices.map((vertex) => vertex.id).filter((id) => !groupIds.has(id));
+  // a subgraph inside another is part of that lane, not a lane of its own
+  const members = (id: string): string[] => {
+    const group = model.subgraphs.find((other) => other.id === id);
+    return group ? group.nodes.flatMap(members) : [id];
+  };
+  const lanes = model.subgraphs
+    .filter((group) => !model.subgraphs.some((other) => other.nodes.includes(group.id)))
+    .map((group) => ({
+      id: group.id,
+      title: words(group.title),
+      nodes: members(group.id).filter((id) => ids.includes(id)),
+    }));
+  const loose = ids.filter((id) => !lanes.some((lane) => lane.nodes.includes(id)));
+  if (loose.length) lanes.push({ id: '', title: '', nodes: loose });
+
+  const step = steps(model, ids);
+  const count = Math.max(0, ...ids.map((id) => step[id])) + 1;
+  const along = (id: string) => (sideways ? sizes[id].width : sizes[id].height);
+  const beside = (id: string) => (sideways ? sizes[id].height : sizes[id].width);
+  const length = Array.from({ length: count }, (_, i) =>
+    Math.max(0, ...ids.filter((id) => step[id] === i).map(along)),
+  );
+  // room between two steps for the arrow, and for the words on it
+  const gap = Math.max(
+    64,
+    ...model.edges.map((edge) => (sideways && edge.text ? words(edge.text).length * 14 + 40 : 0)),
+  );
+  const head = sideways ? 0 : TITLE;
+  const starts: number[] = [];
+  let end = MARGIN + head + PAD;
+  for (const size of length) {
+    starts.push(end);
+    end += size + gap;
+  }
+  const full = end - gap + PAD - MARGIN;
+
+  const boxes: Record<string, Box> = {};
+  const groups: Placed['groups'] = [];
+  let across = MARGIN;
+  for (const lane of lanes) {
+    const rows = starts.map((_, i) => lane.nodes.filter((id) => step[id] === i));
+    const needs = rows.map((row) => row.reduce((sum, id) => sum + beside(id) + 24, -24));
+    const title = sideways ? TITLE : 0;
+    // wide enough for its name, too
+    const least = sideways ? 0 : lane.title.length * 16 + 32;
+    const thick = Math.max(least, Math.max(0, ...needs) + PAD * 2 + title);
+    rows.forEach((row, i) => {
+      let at = across + title + (thick - title - needs[i]) / 2;
+      for (const id of row) {
+        const { width, height } = sizes[id];
+        let from = starts[i] + (length[i] - along(id)) / 2;
+        if (reversed) from = MARGIN * 2 + full - from - along(id);
+        boxes[id] = sideways
+          ? { x: from, y: at, width, height }
+          : { x: at, y: from, width, height };
+        at += beside(id) + 24;
+      }
+    });
+    const frame = sideways
+      ? { x: MARGIN, y: across, width: full, height: thick }
+      : { x: across, y: MARGIN, width: thick, height: full };
+    if (lane.id) boxes[lane.id] = frame;
+    groups.push({ ...frame, title: lane.title });
+    across += thick;
+  }
+  const nodes = Object.fromEntries(Object.entries(boxes).filter(([id]) => !groupIds.has(id)));
+  const long = full + MARGIN * 2;
+  const wide = across + MARGIN;
+  return {
+    nodes,
+    boxes,
+    groups,
+    width: sideways ? long : wide,
+    height: sideways ? wide : long,
+  };
+};
+
+export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
+  const sideways = model.direction === 'LR' || model.direction === 'RL';
+  const reversed = model.direction === 'BT' || model.direction === 'RL';
+  const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  const { nodes, boxes, groups, width, height } = (model.lanes ? inLanes : arrange)(model, sizes);
+
+  // route as if the chart read downwards, then turn the result back
+  const turnBox = ({ x, y, width, height }: Box): Box => {
+    const box = sideways ? { x: y, y: x, width: height, height: width } : { x, y, width, height };
+    return reversed ? { ...box, y: -box.y - box.height } : box;
+  };
+  const turnBack = ({ x, y }: Point): Point => {
+    const down = reversed ? -y : y;
+    return sideways ? { x: down, y: x } : { x, y: down };
+  };
+
+  const lines: Line[] = [];
+  const heads: Head[] = [];
+  const labels: Placed['labels'] = [];
+  const taken = { left: 0, right: 0 };
+  const drawn = model.edges.filter(
+    (edge) => boxes[edge.start] && boxes[edge.end] && edge.stroke !== 'invisible',
+  );
+  const pair = (edge: FlowModel['edges'][number]) => `${edge.start}\n${edge.end}`;
+  for (const [index, edge] of drawn.entries()) {
+    const a = turnBox(boxes[edge.start]);
+    const b = turnBox(boxes[edge.end]);
+    // several lines between the same two boxes sit side by side
+    const twins = drawn.filter((other) => pair(other) === pair(edge));
+    const twin = twins.indexOf(drawn[index]);
+    const others = Object.entries(boxes)
+      .filter(([id]) => !groupIds.has(id) && id !== edge.start && id !== edge.end)
+      .map(([, box]) => turnBox(box))
+      // what sits inside a frame the line starts or ends at is not in its way
+      .filter((box) => !within(box, a) && !within(box, b));
+    let path = edge.start === edge.end ? loop(a) : route(a, b);
+    if (edge.start !== edge.end && crosses(path, others))
+      path = around(a, b, [a, b, ...others], taken);
+    else if (path.length === 2 && twins.length > 1) {
+      const shift = (twin - (twins.length - 1) / 2) * 24;
+      path = path.map((p) => ({ x: p.x + shift, y: p.y }));
+    }
+    const points = path.map(turnBack);
+    const stroke = edge.stroke ?? 'normal';
+    const pieces = points.slice(1).map((to, i) => {
+      const from = points[i];
+      return {
+        x: from.x,
+        y: from.y,
+        length: Math.hypot(to.x - from.x, to.y - from.y),
+        angle: Math.atan2(to.y - from.y, to.x - from.x),
+        stroke,
+      };
+    });
+    lines.push(...pieces);
+    if (edge.text) {
+      const long = pieces.reduce((best, piece) => (piece.length > best.length ? piece : best));
+      labels.push({
+        x: long.x + (Math.cos(long.angle) * long.length) / 2,
+        y: long.y + (Math.sin(long.angle) * long.length) / 2 + twin * 20,
+        text: words(edge.text, edge.labelType),
+      });
+    }
+    const type = edge.type ?? '';
+    if (type !== 'arrow_open' && type !== 'arrow_back')
+      heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle });
+    if (type.startsWith('double_') || type === 'arrow_back')
+      heads.push({ ...points[0], angle: pieces[0].angle + Math.PI });
+  }
+
+  // lines that go round the outside can reach past what dagre measured
+  const ends = lines.flatMap((line) => [
+    line,
+    {
+      x: line.x + Math.cos(line.angle) * line.length,
+      y: line.y + Math.sin(line.angle) * line.length,
+    },
+  ]);
+  const room = (side: 'x' | 'y', dagreSize = 0) => {
+    const values = ends.map((point) => point[side]);
+    const shift = Math.max(0, 12 - Math.min(12, ...values));
+    const full = Number.isFinite(dagreSize) ? dagreSize : 0;
+    return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
+  };
+  const across = room('x', width);
+  const down = room('y', height);
+  const move = <T extends Point>(item: T): T => ({
+    ...item,
+    x: item.x + across.shift,
+    y: item.y + down.shift,
+  });
+  return {
+    width: across.length,
+    height: down.length,
+    nodes: Object.fromEntries(Object.entries(nodes).map(([id, box]) => [id, move(box)])),
+    groups: groups.map(move),
+    lines: lines.map(move),
+    heads: heads.map(move),
+    labels: labels.map(move),
+  };
+}

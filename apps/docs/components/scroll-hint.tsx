@@ -4,20 +4,13 @@ import drawing from '../lib/scroll-hint.json';
 // traced with the y axis pointing up
 const FLIP = 'translate(0 1552) scale(1 -1)';
 
-/** "Scroll down", a mouse and a looped arrow in the icons' stroke; the arrow keeps drawing itself. Goes to the next section. */
-export function ScrollHint({ href }: { href: string }) {
-  return (
-    <a
-      className="scroll-hint"
-      href={href}
-      aria-label="Scroll down"
-      lang="en"
-      onClick={(e) => {
-        // scroll without changing the address: iOS Safari ran the jump to the hash twice
-        e.preventDefault();
-        document.querySelector(href)?.scrollIntoView();
-      }}
-    >
+/**
+ * "Scroll down", a mouse and a looped arrow in the icons' stroke; the arrow keeps drawing itself.
+ * A link to the next section with `href`, otherwise a button that calls `onPress`.
+ */
+export function ScrollHint({ href, onPress }: { href?: string; onPress?: () => void }) {
+  const drawn = (
+    <>
       <span className="sk-spark" aria-hidden="true">
         <i />
         <i />
@@ -56,6 +49,33 @@ export function ScrollHint({ href }: { href: string }) {
           <path className="scroll-hint__head" transform={FLIP} d={drawing.head} />
         </g>
       </svg>
+    </>
+  );
+  if (!href)
+    return (
+      <button
+        type="button"
+        className="scroll-hint"
+        aria-label="Scroll down"
+        lang="en"
+        onClick={onPress}
+      >
+        {drawn}
+      </button>
+    );
+  return (
+    <a
+      className="scroll-hint"
+      href={href}
+      aria-label="Scroll down"
+      lang="en"
+      onClick={(e) => {
+        // scroll without changing the address: iOS Safari ran the jump to the hash twice
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView();
+      }}
+    >
+      {drawn}
     </a>
   );
 }
