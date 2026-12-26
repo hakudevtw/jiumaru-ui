@@ -43,8 +43,8 @@ const zh = {
   limits: '目前的限制',
   limitList: [
     '手繪版目前是草稿 各圖種只做了常見寫法',
-    '菱形、圓形等形狀還在畫 目前都是方框',
-    '很大的圖線可能重疊 請拆成幾張',
+    '菱形、圓形等形狀還沒有專屬的圖 目前都是方框',
+    '圖很大時 線可能重疊 請拆成幾張',
     '顏色樣式（`classDef`、`style`、`linkStyle`、主題）和 `click` 連結不會套用',
     '標籤裡的圖示和粗體斜體不會顯示',
     '很多線連到分組時會繞得比較亂',
@@ -55,7 +55,7 @@ const zh = {
   componentNote: '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人',
   auto: '原本就在用 Mermaid',
   autoNote:
-    '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 其他圖種照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
+    '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 沒有手繪版的圖照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
   later: '之後才加進畫面的區塊 再呼叫一次 `drawMermaid()`',
   choose: '該用哪一種圖',
   want: '想讓人看懂什麼',
@@ -105,13 +105,13 @@ const zh = {
   chooseNotes: [
     '三到五步又沒有分支 寫成編號清單就好',
     '兩個以上的角色來回溝通 用 Sequence 不要硬畫成流程圖',
-    '重點是現在是什麼狀態用 State 重點是接下來做什麼用流程圖',
+    '想講現在是什麼狀態 用 State　想講接下來做什麼 用流程圖',
   ],
   write: '流程圖怎麼寫得清楚',
   writeList: [
     '方向固定一種 由上往下 `TD` 或由左往右 `LR`',
     '判斷的每一條出口都寫字 例如 `-->|有|`',
-    '目前所有框長一樣 開始和結束用文字寫明',
+    '目前所有框都長得一樣 開始和結束用文字寫明',
     '一張圖只畫一個層次 超過大約 15 個框就拆開',
     '文字有括號等符號時用引號包起來 `A["付款 (信用卡)"]` 換行用 `<br>`',
   ],
@@ -138,7 +138,7 @@ const en: typeof zh = {
   limits: 'Limits for now',
   limitList: [
     'The hand-drawn versions are drafts that cover the common syntax of each kind',
-    'Diamonds, circles and other shapes are still being drawn, so every node is a box',
+    'Diamonds, circles and other shapes have no drawings yet, so every node is a box',
     'Lines can overlap in very large diagrams, so split them up',
     'Colours and themes (`classDef`, `style`, `linkStyle`) and `click` links are not applied',
     'Icons, bold and italics in labels are not shown',
@@ -150,7 +150,7 @@ const en: typeof zh = {
   componentNote: 'Use `aria-label` to say what the diagram shows to someone who cannot see it',
   auto: 'Already using Mermaid',
   autoNote:
-    'Add one import and the `.mermaid` blocks on the page are drawn by hand. Other kinds of diagram keep Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
+    'Add one import and the `.mermaid` blocks on the page are drawn by hand. Anything with no hand-drawn version keeps Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
   later: 'For blocks added later, call `drawMermaid()` again',
   choose: 'Which diagram to use',
   want: 'To show',
@@ -239,7 +239,7 @@ const ja: typeof zh = {
   limits: '今の制限',
   limitList: [
     '手描き版はまだ下書きで よく使う書き方だけに対応しています',
-    'ひし形や円などは作画中のため すべて四角で表示されます',
+    'ひし形や円などの絵はまだないため すべて四角で表示されます',
     '大きな図では線が重なることがあるので 分けてください',
     '色やテーマ（`classDef`、`style`、`linkStyle`）と `click` のリンクは反映されません',
     'ラベル内のアイコン、太字、斜体は表示されません',
@@ -251,7 +251,7 @@ const ja: typeof zh = {
   componentNote: '`aria-label` には 画面が見えない人のために図の内容を書いてください',
   auto: 'すでに Mermaid を使っている場合',
   autoNote:
-    'import を一行足すと ページの `.mermaid` が手描きになります ほかの図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
+    'import を一行足すと ページの `.mermaid` が手描きになります　手描き版がない図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
   later: 'あとから追加した図には `drawMermaid()` をもう一度呼びます',
   choose: 'どの図を使うか',
   want: '伝えたいこと',
@@ -272,7 +272,7 @@ const ja: typeof zh = {
     ['出来事の起きた順番', 'Timeline'],
     ['ひとつのテーマから広げる発想と分類', 'Mindmap'],
     ['AI エージェント間の作業とデータの流れ', 'Agentflow'],
-    ['クラウドや配備のサービス構成', 'Architecture'],
+    ['クラウドやデプロイ先のサービス構成', 'Architecture'],
     ['位置を自分で決めるブロック図', 'Block'],
     ['ソフトウェア構成を段階ごとに説明', 'C4'],
     ['問題を五つの領域に分ける', 'Cynefin'],
@@ -299,7 +299,7 @@ const ja: typeof zh = {
     ['コードのように書く呼び出し順', 'ZenUML'],
   ],
   chooseNotes: [
-    '分岐のない三〜五手順なら番号付きリストで十分',
+    '分岐のない 3〜5 ステップなら番号付きリストで十分',
     '二者以上がやり取りするなら フローチャートではなく Sequence',
     '今どの状態かが大事なら State　次に何をするかが大事ならフローチャート',
   ],
@@ -324,7 +324,7 @@ const ja: typeof zh = {
 
 const ko: typeof zh = {
   title: 'Mermaid',
-  intro: 'Mermaid 문법으로 그림을 쓰면 손그림으로 그려집니다',
+  intro: 'Mermaid 문법으로 그림을 작성하면 손그림으로 그려집니다',
   when: '언제 쓰나요',
   whenList: [
     '문서나 블로그의 절차, 분기, 시스템 간의 관계',
@@ -334,7 +334,7 @@ const ko: typeof zh = {
   limits: '지금의 제한',
   limitList: [
     '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
-    '마름모, 원 같은 모양은 그리는 중이라 모두 네모로 나옵니다',
+    '마름모, 원 같은 모양은 아직 그림이 없어 모두 네모로 나옵니다',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '색과 테마(`classDef`, `style`, `linkStyle`)와 `click` 링크는 적용되지 않습니다',
     '레이블의 아이콘, 굵게, 기울임은 표시되지 않습니다',
@@ -346,7 +346,7 @@ const ko: typeof zh = {
   componentNote: '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요',
   auto: '이미 Mermaid를 쓰고 있다면',
   autoNote:
-    'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다 다른 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',
+    'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다. 손그림 버전이 없는 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',
   later: '나중에 추가한 블록은 `drawMermaid()`를 다시 호출하세요',
   choose: '어떤 그림을 쓸까',
   want: '보여 주려는 것',
@@ -367,7 +367,7 @@ const ko: typeof zh = {
     ['사건이 일어난 순서', 'Timeline'],
     ['한 주제에서 뻗는 아이디어와 분류', 'Mindmap'],
     ['AI 에이전트 사이의 작업과 데이터 흐름', 'Agentflow'],
-    ['클라우드와 배포 서비스의 연결', 'Architecture'],
+    ['클라우드나 배포 환경의 서비스 연결', 'Architecture'],
     ['위치를 직접 정하는 블록도', 'Block'],
     ['단계별 소프트웨어 구조', 'C4'],
     ['문제를 다섯 영역으로 분류', 'Cynefin'],
@@ -386,7 +386,7 @@ const ko: typeof zh = {
     ['담당자별 레인으로 보는 절차', 'Swimlanes'],
     ['면적으로 크기를 보이는 계층', 'Treemap'],
     ['폴더 같은 계층', 'TreeView'],
-    ['누가 시스템으로 무엇을 하는지', 'Use Case'],
+    ['누가 시스템에서 무엇을 할 수 있는지', 'Use Case'],
     ['사용자가 단계마다 느끼는 것', 'User Journey'],
     ['집합의 겹침', 'Venn'],
     ['전략 지도', 'Wardley'],

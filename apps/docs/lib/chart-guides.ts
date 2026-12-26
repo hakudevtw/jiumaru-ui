@@ -14,7 +14,7 @@ const LABELS = {
   'zh-Hant': '標籤和軸',
   en: 'Labels and axes',
   ja: 'ラベルと軸',
-  ko: '라벨과 축',
+  ko: '레이블과 축',
 };
 const LOOK = {
   'zh-Hant': '怎麼畫得好看',
@@ -72,7 +72,7 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
         ],
         ko: [
           '한 행은 가로축의 한 자리, `series`의 항목 하나는 막대 하나입니다',
-          '순서가 없는 항목은 큰 값부터 정렬합니다. 시간과 나이는 원래 순서대로, 「기타」는 마지막에 둡니다',
+          '순서가 없는 항목은 큰 값부터 정렬합니다. 시간과 나이는 원래 순서대로, ‘기타’는 마지막에 둡니다',
           '없는 값은 0이 아니라 `null`로 씁니다',
         ],
       },
@@ -94,7 +94,7 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
           'Say in `aria-label` what the chart compares',
         ],
         ja: [
-          '下の名前は短く　人が読む言葉で書き　プログラムの値をそのまま出さない',
+          '横軸の名前は短く　人が読む言葉で書き　プログラムの値をそのまま出さない',
           '単位は図のタイトルか説明　または `series` の `label` に書く',
           NUMBERS.ja,
           '`aria-label` には何を比べる図かを書く',
@@ -234,7 +234,7 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
           'Say in `aria-label` what is changing',
         ],
         ja: [
-          '時間の名前が入りきらないと間引いて表示する　斜めにはしない',
+          '時点の名前が入りきらないときは間引いて表示する　斜めにはしない',
           '単位は図のタイトルか説明に書く',
           NUMBERS.ja,
           '`aria-label` には何の変化かを書く',
@@ -284,13 +284,13 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
         ],
         en: [
           'Do not put two units on two y axes: draw two charts',
-          'Do not join things that have no order with a line',
+          'Do not use a line to join things that have no order',
           'A month that is not over looks like a crash: leave it out or say so',
         ],
         ja: [
           '単位の違う 2 つを 2 軸に重ねない　図を 2 つにする',
           '順番のない項目を線でつながない',
-          '途中の月は急落に見える　外すか注記する',
+          'まだ終わっていない月は急落に見える　外すか注記する',
         ],
         ko: [
           '단위가 다른 두 값을 두 개의 y축에 겹치지 않습니다. 차트를 두 개로 나눕니다',
@@ -378,11 +378,11 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
         ],
         ja: [
           '1 行が 1 つの点　数字が片方でも欠けると描かない',
-          'どちらの軸も 0 から始まるとは限らない　高さではなく形を見る',
+          'どちらの軸も 0 から始めなくてよい　高さではなく形を見る',
         ],
         ko: [
           '한 행이 점 하나입니다. 숫자가 하나라도 없으면 그리지 않습니다',
-          '두 축 모두 0에서 시작하지 않을 수 있습니다. 높이가 아니라 모양을 봅니다',
+          '두 축 모두 꼭 0에서 시작할 필요는 없습니다. 높이가 아니라 모양을 봅니다',
         ],
       },
     },
@@ -396,12 +396,12 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
           'Say what there is to see in the title, such as "The hotter, the more we sell"',
         ],
         ja: [
-          '一緒に変わっても、原因とは限らない',
+          '一緒に変わっても、一方がもう一方の原因とは限らない',
           'タイトルに見えたことを書く　「暑いほど売れる」など',
         ],
         ko: [
           '함께 변한다고 해서 한쪽이 원인이라는 뜻은 아닙니다',
-          '제목에 보이는 것을 씁니다. 「더울수록 많이 팔린다」 등',
+          '제목에 보이는 것을 씁니다. ‘더울수록 많이 팔린다’ 등',
         ],
       },
     },
@@ -419,11 +419,11 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
         ],
         ja: [
           '大きい順に並べ、「その他」は最後',
-          '合わせて 1 つの全体になること　重複は数えない',
+          '合わせて 1 つの全体になること　二重に数えない',
           '5 つまで',
         ],
         ko: [
-          '큰 것부터 정렬하고 「기타」는 마지막에 둡니다',
+          '큰 것부터 정렬하고 ‘기타’는 마지막에 둡니다',
           '모두 합쳐 하나의 전체가 되어야 하며 겹쳐 세지 않습니다',
           '다섯 조각까지입니다',
         ],
@@ -465,11 +465,11 @@ export const CHART_GUIDES: Record<string, ChartGuide[]> = {
         ],
         ja: [
           '大きい順に並べ、「その他」は最後',
-          '合わせて 1 つの全体になること　重複は数えない',
+          '合わせて 1 つの全体になること　二重に数えない',
           '5 つまで',
         ],
         ko: [
-          '큰 것부터 정렬하고 「기타」는 마지막에 둡니다',
+          '큰 것부터 정렬하고 ‘기타’는 마지막에 둡니다',
           '모두 합쳐 하나의 전체가 되어야 하며 겹쳐 세지 않습니다',
           '다섯 조각까지입니다',
         ],

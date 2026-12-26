@@ -170,6 +170,14 @@ export function Magic({ lang }: { lang: Lang }) {
     if (home) router.push(href);
   }, [href, stage, home, router]);
 
+  // back home before the curtain went: put it away, or it lies over the page and takes its presses
+  const left = useRef(false);
+  useEffect(() => {
+    if (!href) left.current = false;
+    else if (!home) left.current = true;
+    else if (left.current) setHref(null);
+  }, [href, home]);
+
   useEffect(() => {
     if (!href) return;
     paper.current = layPaper(sheet.current!);

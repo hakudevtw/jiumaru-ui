@@ -128,6 +128,14 @@ const hue = (lane: number) => `var(--sk-chart-${(lane % 5) + 1}, ${HUES[lane % 5
 // the other types are her dot, ringed for a merge
 const MARKS: Record<string, string> = { HIGHLIGHT: '■', REVERSE: '✕', CHERRY_PICK: '○' };
 
+const between = (x: number, y: number, toX: number, toY: number): Line => ({
+  x,
+  y,
+  length: Math.hypot(toX - x, toY - y),
+  angle: Math.atan2(toY - y, toX - x),
+  stroke: 'normal',
+});
+
 export const git = (model: Git): Diagram => {
   const branches = [...model.branches].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const lane = (name: string) => branches.findIndex((b) => b.name === name);
@@ -184,14 +192,17 @@ export const git = (model: Git): Diagram => {
             placed.lines.push({ ...across(from.x + 8, from.y, at[i].x - 8), color: own });
             continue;
           }
-          // a new branch leaves downwards first, a merge arrives from below in its own colour
+          // slanting out to a new branch and back in to a merge: right angles look the same both
+          // ways. A merge keeps the colour of the branch it brings in
           const out = from.y < at[i].y;
           const color = out ? own : hue(lane(model.commits[j].branch));
-          const corner = out ? { x: from.x, y: at[i].y } : { x: at[i].x, y: from.y };
-          const lines = out
-            ? [down(from.x, from.y + 10, corner.y), across(corner.x, corner.y, at[i].x - 8)]
-            : [across(from.x + 8, from.y, corner.x), down(corner.x, at[i].y + 10, corner.y)];
-          placed.lines.push(...lines.map((line) => ({ ...line, color })));
+          const bend = out ? from.x + 36 : at[i].x - 36;
+          const way = at[i].y > from.y ? 8 : -8;
+          const slant = out
+            ? between(from.x + 5, from.y + way, bend, at[i].y)
+            : between(bend, from.y, at[i].x - 5, at[i].y - way);
+          const level = out ? across(bend, at[i].y, at[i].x - 8) : across(from.x + 8, from.y, bend);
+          placed.lines.push({ ...slant, color }, { ...level, color });
         }
       });
       const last = model.commits.length - 1;

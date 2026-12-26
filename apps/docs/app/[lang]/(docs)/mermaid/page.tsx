@@ -26,7 +26,7 @@ export async function generateMetadata({
 }: PageProps<'/[lang]/mermaid'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  return pageMetadata(lang, '/mermaid', MERMAID_PAGE[lang].title, MERMAID_PAGE[lang].intro);
+  return pageMetadata(lang, '/mermaid', STRINGS[lang].seoMermaid, STRINGS[lang].seoMermaidText);
 }
 
 const COMPONENT = `import { Mermaid } from '@jiumaru-ui/mermaid';
@@ -163,7 +163,9 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         <Heading id="limits">{t.limits}</Heading>
         <ul>
           {t.limitList.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <InlineCode text={item} />
+            </li>
           ))}
         </ul>
       </article>

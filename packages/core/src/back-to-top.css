@@ -16,7 +16,7 @@
   visibility: hidden;
   opacity: 0;
   transition:
-    opacity 0.2s,
+    opacity 0.2s ease-out,
     visibility 0.2s;
 }
 .sk-btn.sk-to-top[data-inside] {
@@ -63,10 +63,5 @@
   .sk-btn.sk-to-top {
     right: var(--sk-to-top-inset, 16px);
     bottom: var(--sk-to-top-inset, 16px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sk-btn.sk-to-top {
-    transition: none;
   }
 }

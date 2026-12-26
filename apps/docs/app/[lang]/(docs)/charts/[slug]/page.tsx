@@ -17,7 +17,7 @@ export async function generateMetadata({
   return pageMetadata(
     lang,
     `/charts/${slug}`,
-    `${component.name} – ${STRINGS[lang].seoComponents}`,
+    `${component.name} – ${STRINGS[lang].seoCharts}`,
     STRINGS[lang].seoComponent
       .replace('{name}', component.name)
       .replace('{text}', component.text[lang]),
