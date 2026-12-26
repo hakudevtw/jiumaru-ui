@@ -1,7 +1,6 @@
 'use client';
 import { Mermaid } from '@jiumaru-ui/mermaid';
 import {
-  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -44,11 +43,7 @@ export function DiagramDialog({
 }) {
   const row = (label: string, text: string) => (
     <div>
-      <dt>
-        <Badge variant="outline" rough={1}>
-          {label}
-        </Badge>
-      </dt>
+      <dt>{label}</dt>
       <dd>
         <InlineCode text={text} />
       </dd>
