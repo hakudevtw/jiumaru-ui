@@ -2661,6 +2661,16 @@ strong code {
   width: min(760px, calc(100vw - 24px));
   max-width: none;
 }
+/* a phone has no width to spare on the frame's padding */
+@media (max-width: 480px) {
+  .sk-card.sk-dialog.diagram-dialog {
+    padding-inline: 18px;
+  }
+}
+/* room for the scroll bar, which would lie over the drawing and the code */
+.diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
+  padding-inline-end: 12px;
+}
 /* the name and the link stay put; what is between them scrolls, so the frame fits the screen */
 .diagram-dialog__body > .sk-scroll__viewport {
   height: auto;
