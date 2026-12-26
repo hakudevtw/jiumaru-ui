@@ -1,4 +1,5 @@
 import type { Lang } from './i18n';
+import { docsUrl, GUIDE, GUIDE_LABELS } from './mermaid-guide';
 import { samples } from './mermaid-samples';
 
 const zh = {
@@ -77,7 +78,7 @@ const zh = {
     '兩個以上的角色來回溝通 用 Sequence 不要硬畫成流程圖',
     '重點是現在是什麼狀態用 State 重點是接下來做什麼用流程圖',
   ],
-  write: '怎麼寫得清楚',
+  write: '流程圖怎麼寫得清楚',
   writeList: [
     '方向固定一種 由上往下 `TD` 或由左往右 `LR`',
     '判斷的每一條出口都寫字 例如 `-->|有|`',
@@ -85,17 +86,15 @@ const zh = {
     '一張圖只畫一個層次 超過大約 15 個框就拆開',
     '文字有括號等符號時用引號包起來 `A["付款 (信用卡)"]` 換行用 `<br>`',
   ],
-  mistakes: '常見錯誤',
+  mistakes: '流程圖的常見錯誤',
   mistakeList: [
     '小寫的 `end` 是分組的結尾 框裡要寫就改成 `End`',
     '`A---oB` 和 `A---xB` 會被當成圓點和叉叉的線頭 `---` 後面留一個空格',
     '同一個代號給兩次文字 只有後面那次算數',
     '拿流程圖畫很複雜的程式（例如遞迴）通常看不懂 換別種圖或直接看程式',
   ],
-  examples: '範例',
   syntax: 'Mermaid 官方的流程圖語法',
   down: '由上往下',
-  across: '由左往右和分組',
 };
 
 const en: typeof zh = {
@@ -174,7 +173,7 @@ const en: typeof zh = {
     'Two or more parties going back and forth: use Sequence, not a flowchart',
     'Use State when the point is what it is now, a flowchart when the point is what happens next',
   ],
-  write: 'Writing a clear one',
+  write: 'Writing a clear flowchart',
   writeList: [
     'Keep one direction: top to bottom `TD` or left to right `LR`',
     'Label every exit of a decision, such as `-->|Yes|`',
@@ -182,17 +181,15 @@ const en: typeof zh = {
     'Keep one level of detail, and split past about 15 nodes',
     'Quote text with brackets or symbols: `A["Pay (card)"]`. Break lines with `<br>`',
   ],
-  mistakes: 'Common mistakes',
+  mistakes: 'Common flowchart mistakes',
   mistakeList: [
     'Lowercase `end` closes a subgraph. Write `End` inside a node',
     '`A---oB` and `A---xB` become circle and cross line ends, so leave a space after `---`',
     'When one ID gets two labels, only the last one counts',
     'Flowcharts suit simple processes. For something like recursion, use another diagram or read the code',
   ],
-  examples: 'Examples',
   syntax: 'Mermaid’s official flowchart syntax',
   down: 'Top to bottom',
-  across: 'Left to right, with a group',
 };
 
 const ja: typeof zh = {
@@ -271,7 +268,7 @@ const ja: typeof zh = {
     '二者以上がやり取りするなら フローチャートではなく Sequence',
     '今どの状態かが大事なら State　次に何をするかが大事ならフローチャート',
   ],
-  write: 'わかりやすく書くには',
+  write: 'わかりやすいフローチャートの書き方',
   writeList: [
     '向きはひとつに決める　上から下の `TD` か左から右の `LR`',
     '判断の出口にはすべてラベルを付ける　例 `-->|はい|`',
@@ -279,17 +276,15 @@ const ja: typeof zh = {
     '一枚は同じ細かさにそろえ 15 個ほどを超えたら分ける',
     'かっこや記号を含む文字は引用符で囲む `A["支払い (カード)"]`　改行は `<br>`',
   ],
-  mistakes: 'よくある間違い',
+  mistakes: 'フローチャートのよくある間違い',
   mistakeList: [
     '小文字の `end` はグループの終わり　ノード内では `End` にする',
     '`A---oB` と `A---xB` は丸と×の線端になるので `---` の後に空白を入れる',
     '同じ ID に二回文字を付けると 後のものだけが使われる',
     'フローチャートは単純な流れ向き　再帰などは別の図かコードで',
   ],
-  examples: '例',
   syntax: 'Mermaid 公式のフローチャート構文',
   down: '上から下',
-  across: '左から右とグループ',
 };
 
 const ko: typeof zh = {
@@ -368,7 +363,7 @@ const ko: typeof zh = {
     '둘 이상이 주고받는다면 순서도 말고 Sequence를 쓰세요',
     '지금 어떤 상태인지가 중요하면 State, 다음에 할 일이 중요하면 순서도',
   ],
-  write: '알아보기 쉽게 쓰기',
+  write: '알아보기 쉬운 순서도 쓰기',
   writeList: [
     '방향은 하나로: 위에서 아래 `TD` 또는 왼쪽에서 오른쪽 `LR`',
     '판단에서 나가는 선마다 글자를 붙입니다. 예: `-->|예|`',
@@ -376,17 +371,15 @@ const ko: typeof zh = {
     '한 장은 같은 수준으로, 15개쯤 넘으면 나눕니다',
     '괄호나 기호가 있는 글은 따옴표로: `A["결제 (카드)"]`. 줄바꿈은 `<br>`',
   ],
-  mistakes: '흔한 실수',
+  mistakes: '순서도의 흔한 실수',
   mistakeList: [
     '소문자 `end`는 그룹의 끝입니다. 노드 안에서는 `End`로 쓰세요',
     '`A---oB`와 `A---xB`는 원과 X 모양 선끝이 되므로 `---` 뒤에 공백을 두세요',
     '같은 ID에 글을 두 번 주면 마지막 것만 적용됩니다',
     '순서도는 단순한 흐름에 알맞습니다. 재귀 같은 것은 다른 그림이나 코드를 보세요',
   ],
-  examples: '예시',
   syntax: 'Mermaid 공식 순서도 문법',
   down: '위에서 아래로',
-  across: '왼쪽에서 오른쪽, 그룹 포함',
 };
 
 export const MERMAID_PAGE: Record<Lang, typeof zh> = { 'zh-Hant': zh, en, ja, ko };
@@ -460,10 +453,28 @@ export const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
 /** The page as plain Markdown, for llms.txt and the copy button. In English. */
 export function mermaidMarkdown() {
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
-  const drawn = samples('en', DIAGRAMS.en.down);
+  const drawn = samples('en', DIAGRAMS.en.across);
   const rows = en.chooseRows
     .map(([want, kind]) => `| ${want} | ${kind} | ${kind in drawn ? en.supported : en.notYet} |`)
     .join('\n');
+  const labels = GUIDE_LABELS.en;
+  const kinds = en.chooseRows
+    .filter(([, kind]) => kind in drawn)
+    .map(([, kind]) => {
+      const [when, avoid, draws, missing] = GUIDE.en[kind];
+      return `#### ${kind}
+
+- ${labels.when}: ${when}
+- ${labels.avoid}: ${avoid}
+- ${labels.draws}: ${draws}
+- ${labels.missing}: ${missing}
+- ${labels.official}: ${docsUrl(kind)}
+
+\`\`\`mermaid
+${drawn[kind]}
+\`\`\``;
+    })
+    .join('\n\n');
   return `## ${en.title}
 
 ${en.intro}. The package is @jiumaru-ui/mermaid: \`<Mermaid code={...} aria-label="..." />\`, or
@@ -489,6 +500,10 @@ ${list(en.mistakeList)}
 ### ${en.limits}
 
 ${list(en.limitList)}
+
+### Each kind
+
+${kinds}
 
 ### Example
 
