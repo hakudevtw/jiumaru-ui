@@ -6,7 +6,7 @@
   "display": "standalone",
   "background_color": "#f5f5f5",
   "icons": [
-    { "src": "/en/icon.svg", "sizes": "any", "type": "image/svg+xml" },
-    { "src": "/en/apple-icon.png", "sizes": "180x180", "type": "image/png" }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }

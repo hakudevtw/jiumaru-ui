@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Prom
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: 'JIUMARU UI', template: '%s · JIUMARU UI' },
+    // in public/, so the address is the same one the manifest names
+    icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' }, apple: '/apple-icon.png' },
     // here, beside opengraph-image.png: a page that sets openGraph itself loses the image
     openGraph: { type: 'website', siteName: 'JIUMARU UI', locale: LOCALES[lang] },
   };
