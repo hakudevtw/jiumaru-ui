@@ -28,9 +28,9 @@ export type FlowModel = {
 export type Size = { width: number; height: number };
 export type Point = { x: number; y: number };
 /** `stretch` gives the box its width rather than leaving it as wide as its words. */
-export type Box = Point & Size & { stretch?: boolean; fill?: boolean };
+export type Box = Point & Size & { stretch?: boolean; fill?: boolean; color?: string };
 
-export type Line = Point & { length: number; angle: number; stroke: string };
+export type Line = Point & { length: number; angle: number; stroke: string; color?: string };
 export type Head = Point & { angle: number };
 export type Placed = {
   width: number;

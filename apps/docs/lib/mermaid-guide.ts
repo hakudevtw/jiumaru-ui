@@ -131,8 +131,8 @@ const zh: Record<string, Note> = {
   GitGraph: [
     '說明分支策略和合併順序',
     '一般時間順序 用 Timeline',
-    '`commit`（含 `id` `tag`）、`branch`、`checkout`、`merge`、`cherry-pick`',
-    '`type: HIGHLIGHT` 等樣式　直向 `TB` `BT` 仍畫成橫的',
+    '`commit`（含 `id` `tag` `type`）、`branch`、`checkout`、`merge`、`cherry-pick`　每條分支一個顏色',
+    '直向 `TB` `BT` 仍畫成橫的',
   ],
   Ishikawa: [
     '檢討一個問題有哪些可能原因',
@@ -332,8 +332,8 @@ const en: Record<string, Note> = {
   GitGraph: [
     'Explaining a branching strategy and merge order',
     'Events in general: use Timeline',
-    '`commit` (with `id` `tag`), `branch`, `checkout`, `merge`, `cherry-pick`',
-    '`type: HIGHLIGHT` and other styles. `TB` `BT` are still drawn across',
+    '`commit` (with `id` `tag` `type`), `branch`, `checkout`, `merge`, `cherry-pick`. A colour per branch',
+    '`TB` `BT` are still drawn across',
   ],
   Ishikawa: [
     'The possible causes of one problem',
@@ -533,8 +533,8 @@ const ja: Record<string, Note> = {
   GitGraph: [
     'ブランチ戦略とマージの順番を説明するとき',
     '一般の出来事なら Timeline',
-    '`commit`（`id` `tag` 可）、`branch`、`checkout`、`merge`、`cherry-pick`',
-    '`type: HIGHLIGHT` などの装飾　`TB` `BT` も横向きになります',
+    '`commit`（`id` `tag` `type` 可）、`branch`、`checkout`、`merge`、`cherry-pick`　ブランチごとに色が付きます',
+    '`TB` `BT` も横向きになります',
   ],
   Ishikawa: [
     'ひとつの問題の原因を洗い出すとき',
@@ -734,8 +734,8 @@ const ko: Record<string, Note> = {
   GitGraph: [
     '브랜치 전략과 병합 순서를 설명할 때',
     '일반 사건은 Timeline',
-    '`commit`(`id` `tag` 가능), `branch`, `checkout`, `merge`, `cherry-pick`',
-    '`type: HIGHLIGHT` 등의 꾸밈. `TB` `BT`도 가로로 그립니다',
+    '`commit`(`id` `tag` `type` 가능), `branch`, `checkout`, `merge`, `cherry-pick`. 브랜치마다 색이 다릅니다',
+    '`TB` `BT`도 가로로 그립니다',
   ],
   Ishikawa: [
     '한 문제의 원인을 찾아볼 때',

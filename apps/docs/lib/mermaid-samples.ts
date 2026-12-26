@@ -269,13 +269,24 @@ Drinks,Tea,60`,
   ${menu} :after a, 4d
   ${publish} :milestone, 2026-01-10, 0d`,
     GitGraph: `gitGraph
+  commit id: "init"
+  branch develop
   commit
-  branch dev
+  branch feature
   commit
-  commit tag: "v1"
+  commit type: HIGHLIGHT id: "api"
+  checkout develop
+  merge feature
   checkout main
-  commit
-  merge dev`,
+  branch hotfix
+  commit id: "fix"
+  checkout main
+  merge hotfix tag: "v1.0.1"
+  checkout develop
+  cherry-pick id: "fix"
+  commit type: REVERSE
+  checkout main
+  merge develop tag: "v1.1"`,
     Block: `block-beta
   columns 3
   a["${guest}"] b["${shop}"]:2
