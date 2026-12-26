@@ -37,21 +37,6 @@ const AUTO = `import '@jiumaru-ui/mermaid/auto';
 //     A --> B
 // </pre>`;
 
-function Notes({ items }: { items: [string, string][] }) {
-  return (
-    <dl className="diagram-notes">
-      {items.map(([title, text]) => (
-        <div key={title}>
-          <dt>{title}</dt>
-          <dd>
-            <InlineCode text={text} />
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 function Official({ lang, kind }: { lang: Lang; kind: string }) {
   return (
     <a href={docsUrl(kind)} target="_blank" rel="noreferrer">
@@ -133,27 +118,9 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
                         close={t.close}
                         copy={copy}
                         copied={copied}
-                        before={
-                          <Notes
-                            items={[
-                              [labels.when, GUIDE[lang][kind][0]],
-                              [labels.avoid, GUIDE[lang][kind][1]],
-                            ]}
-                          />
-                        }
-                        after={
-                          <>
-                            <Notes
-                              items={[
-                                [labels.draws, GUIDE[lang][kind][2]],
-                                [labels.missing, GUIDE[lang][kind][3]],
-                              ]}
-                            />
-                            <p>
-                              <Official lang={lang} kind={kind} />
-                            </p>
-                          </>
-                        }
+                        note={GUIDE[lang][kind]}
+                        labels={labels}
+                        url={docsUrl(kind)}
                       />
                     </td>
                   </tr>
