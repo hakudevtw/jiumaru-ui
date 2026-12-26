@@ -4,12 +4,12 @@ import {
   Button,
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogTitle,
   DialogTrigger,
   Separator,
 } from '@jiumaru-ui/react';
+import { Callout } from './callout';
 import { CodeBlock } from './code-block';
 import { InlineCode } from './inline-code';
 
@@ -37,7 +37,13 @@ export function DiagramDialog({
   copied: string;
   /** When to use it, when not to, what is drawn and what is left out. */
   note: [string, string, string, string];
-  labels: { avoid: string; draws: string; missing: string; official: string };
+  labels: {
+    goodFor: string;
+    badFor: string;
+    draws: string;
+    missing: string;
+    official: string;
+  };
   /** Mermaid's page for this kind. */
   url: string;
 }) {
@@ -65,8 +71,14 @@ export function DiagramDialog({
       </DialogTrigger>
       <DialogContent closeLabel={close} className="diagram-dialog">
         <DialogTitle>{name}</DialogTitle>
-        <DialogDescription>{when}</DialogDescription>
-        <dl className="diagram-notes">{row(labels.avoid, avoid)}</dl>
+        <div className="callouts">
+          <Callout tone="use" title={labels.goodFor}>
+            <InlineCode text={when} />
+          </Callout>
+          <Callout tone="avoid" title={labels.badFor}>
+            <InlineCode text={avoid} />
+          </Callout>
+        </div>
         <Mermaid code={code} aria-label={name} />
         <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
         <Separator />
