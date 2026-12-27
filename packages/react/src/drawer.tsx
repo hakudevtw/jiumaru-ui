@@ -45,7 +45,6 @@ export function DrawerContent({
           data-rough={rough}
           className={cx('sk-card', 'sk-dialog', 'sk-drawer', className)}
         >
-          <span className="sk-dialog__pin" aria-hidden="true" />
           {showHandle && <span className="sk-drawer__handle" aria-hidden="true" />}
           {showClose && (
             <Base.Close className="sk-close sk-framed" aria-label={closeLabel}>

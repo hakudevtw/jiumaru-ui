@@ -8,8 +8,22 @@
   padding-inline-end: 36px;
 }
 
-/* Sheet: the same frame, stuck to a side */
+/*
+ * Sheet and drawer: only the edge that comes out has the drawn line. The rest of the frame, and the
+ * paper with it, runs off the screen by --sk-frame.
+ */
+.sk-card.sk-dialog:is(.sk-sheet, .sk-drawer)::before,
+.sk-card.sk-dialog:is(.sk-sheet, .sk-drawer)::after {
+  inset: var(--sk-frame);
+}
+/* the paper stops inside the line */
+.sk-card.sk-dialog:is(.sk-sheet, .sk-drawer)::before {
+  margin: 6px;
+}
+
+/* Sheet: stuck to a side */
 .sk-card.sk-dialog.sk-sheet {
+  --sk-frame: -30px -30px -30px 0;
   position: fixed;
   z-index: 50;
   top: 0;
@@ -21,6 +35,7 @@
   transition: transform 0.25s ease-out;
 }
 .sk-card.sk-dialog.sk-sheet[data-side='left'] {
+  --sk-frame: -30px 0 -30px -30px;
   right: auto;
   left: 0;
 }
@@ -28,9 +43,9 @@
   --sk-scroll-out: -10px;
   height: 100%;
 }
-/* starts under the ×, clear of the pins */
+/* starts under the × */
 .sk-sheet > .sk-scroll > .sk-scroll__bar {
-  margin-block: 44px 14px;
+  margin-block: 44px 6px;
 }
 .sk-sheet__body {
   box-sizing: border-box;
@@ -45,13 +60,7 @@
 .sk-sheet > .sk-close {
   z-index: 2;
 }
-/*
- * Header and footer stick inside the scrolling body; their negative margins cover its padding.
- * The body is clipped inside the sheet's drawn line, so their backgrounds never paint over it.
- */
-.sk-sheet__body:has(.sk-sheet__header, .sk-sheet__footer) {
-  clip-path: inset(12px 0);
-}
+/* header and footer stick inside the scrolling body; their negative margins cover its padding */
 .sk-sheet__header,
 .sk-sheet__footer {
   position: sticky;

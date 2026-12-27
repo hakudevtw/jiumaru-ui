@@ -83,7 +83,6 @@ export function SheetContent({
         data-side={side}
         className={cx('sk-card', 'sk-dialog', 'sk-sheet', className)}
       >
-        <span className="sk-dialog__pin" aria-hidden="true" />
         {showClose && <Close label={closeLabel} />}
         <Scroller className="sk-sheet__body">{children}</Scroller>
       </Base.Popup>
