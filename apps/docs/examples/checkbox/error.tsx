@@ -21,7 +21,7 @@ export default function Example() {
             <FieldError match="valueMissing">You need to accept the terms</FieldError>
           </FieldContent>
         </Field>
-        <div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button type="submit">Sign up</Button>
         </div>
       </FieldGroup>

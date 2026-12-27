@@ -29,7 +29,7 @@ export default function Example() {
           <FieldDescription>Added to your weekly box</FieldDescription>
           <FieldError match="valueMissing">Please pick a fruit</FieldError>
         </Field>
-        <div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button type="submit">Save</Button>
         </div>
       </FieldGroup>
