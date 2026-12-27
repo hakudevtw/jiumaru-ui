@@ -80,8 +80,10 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
         <div className="row">
           <Checkbox defaultChecked aria-label={t('Remind me')} />
           <Switch defaultChecked aria-label={t('Notify me')} />
-          <Button variant="primary">{t('Join')}</Button>
+        </div>
+        <div className="row" style={{ justifyContent: 'flex-end' }}>
           <Button>{t('Later')}</Button>
+          <Button variant="primary">{t('Join')}</Button>
         </div>
       </Card>
       <Card>
@@ -126,7 +128,9 @@ export function ThemeSamples({ lang }: { lang: Lang }) {
             {t('Daily digest')}
           </label>
         </RadioGroup>
-        <Button variant="primary">{t('Save changes')}</Button>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <Button variant="primary">{t('Save changes')}</Button>
+        </div>
       </Card>
       <Card>
         <CardTitle>{t('Stall list')}</CardTitle>
