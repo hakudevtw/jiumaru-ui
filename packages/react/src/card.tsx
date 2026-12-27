@@ -35,7 +35,7 @@ export function CardContent({ className, ...props }: ComponentProps<'div'>) {
   return <div {...props} className={cx('sk-card__content', className)} />;
 }
 
-/** A row for buttons under the content. */
+/** A row for buttons under the content, at the right end. Put the primary one last. */
 export function CardFooter({ className, ...props }: ComponentProps<'div'>) {
   return <div {...props} className={cx('sk-card__footer', className)} />;
 }

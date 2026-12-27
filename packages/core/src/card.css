@@ -97,6 +97,7 @@
 .sk-card__footer {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 12px;
   margin-top: 18px;
 }
