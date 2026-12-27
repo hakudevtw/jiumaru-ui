@@ -230,10 +230,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   button: {
     use: {
-      'zh-Hant': '送出、確認、打開某個東西等動作',
-      en: 'Actions such as submit, confirm or open',
-      ja: '送信、確定、何かを開くなどの操作',
-      ko: '제출, 확인, 열기 같은 작업',
+      'zh-Hant': '送出、確認、打開某個東西等動作 最主要的那顆放最右邊',
+      en: 'Actions such as submit, confirm or open, with the primary one on the far right',
+      ja: '送信、確定、何かを開くなどの操作　いちばん大事なボタンは右端に',
+      ko: '제출, 확인, 열기 같은 작업. 가장 중요한 버튼은 맨 오른쪽에 둡니다',
     },
     avoid: {
       'zh-Hant': '要換頁時用連結 不要用按鈕',

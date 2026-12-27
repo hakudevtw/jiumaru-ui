@@ -11,7 +11,7 @@ export default function Example() {
           <FieldError match="valueMissing">Please enter your email</FieldError>
           <FieldError match="typeMismatch">That is not an email address</FieldError>
         </Field>
-        <div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button type="submit">Send</Button>
         </div>
       </FieldGroup>
