@@ -119,8 +119,10 @@ function openHeart(pen: CanvasRenderingContext2D, end: () => void) {
 }
 
 /**
- * A big button pressed on the home page starts a little magic: over the words that say what is
- * coming, a small wand draws in stars, is waved and throws them out, and the next page opens in a heart.
+ * The first link followed from the home page into the site, in the header and the footer too,
+ * starts a little magic: over the words that say what is coming, a small wand draws in stars, is
+ * waved and throws them out, and the next page opens in a heart. Not for another language, GitHub
+ * or a search result, which is wanted at once.
  * It sits in the layout because it has to outlive the home page. A press or Esc skips it.
  */
 export function Magic({ lang }: { lang: Lang }) {
@@ -146,9 +148,10 @@ export function Magic({ lang }: { lang: Lang }) {
     if (!home) return;
     // before React's own listener, so the link sees that its press is taken
     const press = (event: MouseEvent) => {
+      // a language is `/ja` alone, GitHub is another site, and a search result is not a link
       const link =
         event.target instanceof Element &&
-        event.target.closest<HTMLAnchorElement>('.home a.sk-btn[href^="/"]');
+        event.target.closest<HTMLAnchorElement>(`a[href^="/${lang}/"]:not([target])`);
       if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
       if (played) return;
@@ -162,7 +165,7 @@ export function Magic({ lang }: { lang: Lang }) {
     };
     document.addEventListener('click', press, true);
     return () => document.removeEventListener('click', press, true);
-  }, [home, router]);
+  }, [home, lang, router]);
 
   const skip = useCallback(() => {
     if (!href || stage !== 'play') return;
