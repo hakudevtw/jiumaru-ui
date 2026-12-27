@@ -40,12 +40,12 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <h1>JIUMARU UI</h1>
             <p className="lead">{t.tagline}</p>
             <div className="home__actions">
+              <ButtonLink variant="outline" href={`/${lang}/components`}>
+                {t.components}
+              </ButtonLink>
               <ButtonLink variant="primary" href={`/${lang}/installation`}>
                 {t.start}
                 <PlayIcon />
-              </ButtonLink>
-              <ButtonLink variant="outline" href={`/${lang}/components`}>
-                {t.components}
               </ButtonLink>
             </div>
           </MascotHello>

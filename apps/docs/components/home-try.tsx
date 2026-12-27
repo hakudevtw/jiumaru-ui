@@ -50,9 +50,6 @@ function Buttons({ lang }: { lang: Lang }) {
   }, [saving]);
   return (
     <>
-      <Button variant="primary" loading={saving} onClick={() => setSaving(true)}>
-        {w('Save')}
-      </Button>
       <Button
         onClick={() =>
           toast.add({
@@ -80,6 +77,9 @@ function Buttons({ lang }: { lang: Lang }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <Button variant="primary" loading={saving} onClick={() => setSaving(true)}>
+        {w('Save')}
+      </Button>
     </>
   );
 }
