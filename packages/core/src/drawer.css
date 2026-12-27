@@ -1,5 +1,5 @@
 /*
- * Framework-free. Needs card.css, alert-dialog.css (frame and pins), dialog.css and close.css.
+ * Framework-free. Needs card.css, alert-dialog.css (frame), dialog.css and close.css.
  * [data-swipe-direction] on the panel says which edge it is stuck to: down (bottom), up, left, right.
  */
 .sk-drawer-viewport {
@@ -9,14 +9,15 @@
 }
 .sk-card.sk-dialog.sk-drawer {
   --closed: translateY(100%);
+  --sk-frame: 0 -30px -30px;
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   max-width: none;
   max-height: 85dvh;
   margin: 0;
-  /* the frame's lines, which scrolled content would otherwise cross */
-  padding: 10px 0;
+  /* the drawn line, which scrolled content would otherwise cross */
+  padding: 10px 0 0;
   overflow: hidden;
   transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
   transition: transform 0.25s ease-out;
@@ -24,22 +25,27 @@
 }
 .sk-card.sk-dialog.sk-drawer[data-swipe-direction='up'] {
   --closed: translateY(-100%);
+  --sk-frame: -30px -30px 0;
   inset: 0 0 auto;
+  padding: 0 0 10px;
 }
 .sk-card.sk-dialog.sk-drawer:is([data-swipe-direction='left'], [data-swipe-direction='right']) {
   --closed: translateX(100%);
+  --sk-frame: -30px -30px -30px 0;
   inset: 0 0 0 auto;
   width: min(360px, 88%);
   max-height: none;
+  padding: 0;
 }
 .sk-card.sk-dialog.sk-drawer[data-swipe-direction='left'] {
   --closed: translateX(-100%);
+  --sk-frame: -30px 0 -30px -30px;
   inset: 0 auto 0 0;
 }
 /* the panel spans the screen; what is in it stays a readable width */
 .sk-drawer__body {
   box-sizing: border-box;
-  max-height: calc(85dvh - 20px);
+  max-height: calc(85dvh - 10px);
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--sk-drawer-top, 20px) max(34px, calc(50% - 246px)) 26px;
@@ -117,7 +123,7 @@
   ~ .sk-drawer__content
   .sk-drawer__body {
   --sk-drawer-top: 12px;
-  max-height: calc(85dvh - 36px);
+  max-height: calc(85dvh - 26px);
 }
 .sk-drawer > .sk-close ~ .sk-drawer__content .sk-card__title {
   padding-inline-end: 36px;
