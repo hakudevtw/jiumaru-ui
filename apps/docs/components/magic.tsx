@@ -217,72 +217,77 @@ export function Magic({ lang }: { lang: Lang }) {
   }, [leaving, stage]);
 
   return (
-    <div
-      ref={box}
-      className={`magic${href ? ' magic--on' : ''}${leaving ? ` magic--${stage}` : ''}`}
-      // the second half of a double click is not a wish to skip
-      onClick={(event) => event.detail < 2 && skip()}
-    >
-      <p className="magic__status" role="status">
-        {href && words}
-      </p>
-      {href && <canvas ref={sheet} className="magic__paper" aria-hidden="true" />}
-      {href && (
-        <div className="magic__stage" aria-hidden="true">
-          <div className="magic__wand">
-            {GATHER.map(({ Icon, angle, far }, i) => (
-              <span
-                key={i}
-                className="magic__gather"
-                style={
-                  {
-                    '--i': i,
-                    '--side': `${Math.cos(angle * 2 * Math.PI) * far}px`,
-                    // from below only from near by: the words are there
-                    '--up': `${Math.sin(angle * 2 * Math.PI) * far * (angle < 0.5 ? 0.4 : 1)}px`,
-                  } as CSSProperties
-                }
-              >
-                <Icon />
-              </span>
-            ))}
-            {BLAST.map(({ Icon, side, up, down, size, turn }, i) => (
-              <span
-                key={i}
-                className="magic__spark"
-                style={
-                  {
-                    fontSize: size,
-                    '--side': side,
-                    '--up': -up,
-                    '--down': `${down}px`,
-                    '--turn': `${turn}deg`,
-                  } as CSSProperties
-                }
-              >
-                <span>
+    <>
+      <div
+        ref={box}
+        className={`magic${href ? ' magic--on' : ''}${leaving ? ` magic--${stage}` : ''}`}
+        // the second half of a double click is not a wish to skip
+        onClick={(event) => event.detail < 2 && skip()}
+      >
+        <p className="magic__status" role="status">
+          {href && words}
+        </p>
+        {href && <canvas ref={sheet} className="magic__paper" aria-hidden="true" />}
+        {href && (
+          <div className="magic__stage" aria-hidden="true">
+            <div className="magic__wand">
+              {GATHER.map(({ Icon, angle, far }, i) => (
+                <span
+                  key={i}
+                  className="magic__gather"
+                  style={
+                    {
+                      '--i': i,
+                      '--side': `${Math.cos(angle * 2 * Math.PI) * far}px`,
+                      // from below only from near by: the words are there
+                      '--up': `${Math.sin(angle * 2 * Math.PI) * far * (angle < 0.5 ? 0.4 : 1)}px`,
+                    } as CSSProperties
+                  }
+                >
                   <Icon />
                 </span>
+              ))}
+              {BLAST.map(({ Icon, side, up, down, size, turn }, i) => (
+                <span
+                  key={i}
+                  className="magic__spark"
+                  style={
+                    {
+                      fontSize: size,
+                      '--side': side,
+                      '--up': -up,
+                      '--down': `${down}px`,
+                      '--turn': `${turn}deg`,
+                    } as CSSProperties
+                  }
+                >
+                  <span>
+                    <Icon />
+                  </span>
+                </span>
+              ))}
+              {/* her star icon on a stick made in the stroke of the icons, as she asked */}
+              <svg className="magic__stick" viewBox="0 0 768 1152">
+                <g transform="translate(0 1152) scale(.1 -.1)">
+                  <path className="magic__inside" d={drawing.paper + drawing.star} />
+                  <path fill="currentColor" d={drawing.ink} />
+                </g>
+              </svg>
+            </div>
+            <p className="magic__words">
+              {words}
+              <span className="magic__dots">
+                <i>.</i>
+                <i>.</i>
+                <i>.</i>
               </span>
-            ))}
-            {/* her star icon on a stick made in the stroke of the icons, as she asked */}
-            <svg className="magic__stick" viewBox="0 0 768 1152">
-              <g transform="translate(0 1152) scale(.1 -.1)">
-                <path className="magic__inside" d={drawing.paper + drawing.star} />
-                <path fill="currentColor" d={drawing.ink} />
-              </g>
-            </svg>
+            </p>
           </div>
-          <p className="magic__words">
-            {words}
-            <span className="magic__dots">
-              <i>.</i>
-              <i>.</i>
-              <i>.</i>
-            </span>
-          </p>
-        </div>
+        )}
+      </div>
+      {leaving && stage === 'open' && (
+        <div className="magic__under" style={{ top: scrollY + innerHeight }} aria-hidden="true" />
       )}
-    </div>
+    </>
   );
 }
