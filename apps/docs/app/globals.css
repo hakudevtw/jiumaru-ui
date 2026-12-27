@@ -1511,6 +1511,11 @@ h2.group-title {
     padding: 0;
     border: 0;
   }
+  /* a type longer than the screen breaks */
+  .props--api td code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
   .props--api td:first-child {
     opacity: 0.65;
   }
@@ -2271,7 +2276,8 @@ strong code {
     display: flex;
     order: -1;
     max-height: 40dvh;
-    overflow-y: auto;
+    /* a scroller scrolls both ways unless told: a button's spark, past the edge, made it slide sideways */
+    overflow: hidden auto;
     padding: 4px 4px 8px;
   }
   .theme .theme__group > span:first-child {
@@ -2349,6 +2355,25 @@ strong code {
   visibility: visible;
   pointer-events: auto;
   animation: magic-in 0.25s ease-out;
+}
+/*
+ * Safari on iOS 26 shows the page behind its floating bar, where nothing fixed is drawn: the paper
+ * ends above it. So the page itself fades out under the paper, and while the heart opens this strip
+ * lies on the page just below the paper.
+ */
+body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.magic__under {
+  position: absolute;
+  z-index: 60;
+  right: 0;
+  left: 0;
+  height: 200px;
+  background: var(--sk-bg);
+  pointer-events: none;
+  animation: magic-in 0.3s 0.8s ease-in reverse both;
 }
 /* the page is there already, and can be used */
 .magic--open,
