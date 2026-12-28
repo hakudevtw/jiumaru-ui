@@ -3104,14 +3104,18 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   --under: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
 }
 
-/* the home page below its first screens is not laid out until it comes near: less to do before the
+/* the home page below its first screen is not laid out until it comes near: less to do before the
    mascot is painted, and the fonts only those words need wait too. The heights hold its place */
+.home__play,
 .home__drawn,
 .home__end,
 .home ~ .site-footer {
   content-visibility: auto;
   /* a few drawings stand a little past their section */
   overflow-clip-margin: 24px;
+}
+.home__play {
+  contain-intrinsic-block-size: auto 475px;
 }
 .home__drawn {
   contain-intrinsic-block-size: auto 570px;
@@ -3123,6 +3127,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   contain-intrinsic-block-size: auto 330px;
 }
 @media (max-width: 760px) {
+  .home__play {
+    contain-intrinsic-block-size: auto 855px;
+  }
   .home__drawn {
     contain-intrinsic-block-size: auto 1950px;
     /* room inside for the last number under the scatter chart: Safari has no clip margin */
