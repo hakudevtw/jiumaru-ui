@@ -1,5 +1,5 @@
 import type { Diagram } from './diagram';
-import { connect, words, type Line, type Placed } from './layout';
+import { cast, connect, words, type Line, type Placed } from './layout';
 
 type Statement =
   | { kind: 'message'; from: string; to: string; text: string; arrow: string }
@@ -19,6 +19,9 @@ type Sequence = {
   statements: Statement[];
 };
 
+// who calls when the text names nobody: ZenUML shows a figure for it
+const STARTER = '_STARTER_';
+
 /** Roughly how wide words are before they are on the page: a CJK letter is nearly twice a Latin one. */
 const wide = (text: string) =>
   text.split('').reduce((sum, letter) => sum + (letter.charCodeAt(0) > 0x2e7f ? 15 : 8), 0);
@@ -35,6 +38,9 @@ export const sequence = (model: Sequence): Diagram => {
   const notes = all.filter((s) => s.kind === 'note');
   const column = (id: string) => model.participants.findIndex((p) => p.id === id);
   const label = (id: string) => model.participants[column(id)]?.label ?? id;
+  // someone with a name comes before the one ZenUML adds
+  const actors = model.participants.filter((p) => p.kind === 'actor').map((p) => p.id);
+  const who = cast([...actors.filter((id) => id !== STARTER), ...actors]);
   return {
     title: model.title,
     nodes: [
@@ -42,6 +48,7 @@ export const sequence = (model: Sequence): Diagram => {
         id: `p:${p.id}`,
         text: p.label,
         kind: p.kind === 'actor' ? ('actor' as const) : undefined,
+        who: [who(p.id)],
       })),
       ...notes.map((note, i) => ({ id: `n:${i}`, text: note.text, kind: 'note' as const })),
     ],
@@ -195,9 +202,6 @@ type Zen = {
   statements?: Zen[];
   sections?: { label?: string; statements: Zen[] }[];
 };
-
-// who calls when the text names nobody: ZenUML shows a figure for it
-const STARTER = '_STARTER_';
 
 /** ZenUML nests its calls; told one after another, it is a sequence diagram. */
 export const zenuml = (model: {
