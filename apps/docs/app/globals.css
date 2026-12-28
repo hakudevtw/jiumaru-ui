@@ -1116,11 +1116,24 @@ a.scroll-hint {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 32px;
-  align-items: end;
+  align-items: start;
 }
 /* out to both sides of the icons' card above it */
 .home__drawn > .sk-pie {
   justify-content: space-between;
+}
+/* the two small charts have one frame: the same numbers up the side and nothing else around it */
+.home__charts .sk-chart__title,
+.home__charts .sk-chart__axis[data-upright] {
+  display: none;
+}
+/* the room for the last number under the dots, and the taller marks over them, made the same */
+.home__charts .sk-chart.sk-chart {
+  padding-inline-end: 0;
+}
+.home__charts .sk-chart__legend {
+  height: 20px;
+  align-items: center;
 }
 .home__drawn > .sk-flow {
   grid-column: 1 / -1;
