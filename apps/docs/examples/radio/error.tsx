@@ -32,7 +32,7 @@ export default function Example() {
           </RadioGroup>
           <FieldError match="valueMissing">Please pick a plan</FieldError>
         </Field>
-        <div>
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <Button type="submit">Continue</Button>
         </div>
       </FieldGroup>
