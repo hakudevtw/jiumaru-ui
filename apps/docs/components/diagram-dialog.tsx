@@ -112,7 +112,7 @@ export function DiagramDialog({
             {row(labels.missing, missing)}
           </dl>
         </ScrollArea>
-        <DialogFooter className="diagram-dialog__foot" data-more={more || undefined}>
+        <DialogFooter className="diagram-dialog__foot">
           {more && <ScrollHint row onPress={down} />}
           <Button
             variant="outline"

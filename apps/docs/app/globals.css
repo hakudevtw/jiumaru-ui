@@ -2200,7 +2200,7 @@ strong code {
     padding-bottom: 92px;
     translate: -5px;
   }
-  /* out of sight until the pointer is over the settings or they scroll; the fade below hints at more */
+  /* out of sight until the pointer is over the settings or they scroll */
   .theme__side > .sk-scroll > .sk-scroll__bar:not([data-hovering], [data-scrolling]) {
     opacity: 0;
     pointer-events: none;
@@ -2209,19 +2209,6 @@ strong code {
     .theme__side > .sk-scroll > .sk-scroll__bar {
       transition: opacity 0.2s ease-out;
     }
-  }
-  /* the last row fades out while there is more below */
-  .theme__bar::before {
-    content: '';
-    position: absolute;
-    inset: auto 0 100%;
-    height: 64px;
-    background: linear-gradient(transparent, var(--under));
-    pointer-events: none;
-    transition: opacity 0.15s;
-  }
-  .sk-scroll__viewport:not([data-overflow-y-end]) .theme__bar::before {
-    opacity: 0;
   }
 }
 /* no room to widen here: the longest title, the Japanese one, still fits beside the switch */
@@ -2724,13 +2711,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   .sk-card.sk-dialog.diagram-dialog {
     padding-inline: 18px;
   }
-  .diagram-dialog .diagram-dialog__foot {
-    margin-inline: -11px;
-    padding-inline: 11px;
-  }
-  .diagram-dialog__foot button.scroll-hint {
-    left: 11px;
-  }
 }
 /* room for the scroll bar, which would lie over the drawing and the code */
 .diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
@@ -2744,20 +2724,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   border-radius: 0 0 8px 8px;
   background: var(--under);
 }
-/* what is still below runs smoothly into the block */
-.diagram-dialog__foot::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 100%;
-  height: 56px;
-  background: linear-gradient(transparent, var(--under));
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-.diagram-dialog__foot[data-more]::before {
-  opacity: 1;
-}
 /* more below: her arrow and words, in the empty end of the block */
 .diagram-dialog__foot button.scroll-hint {
   position: absolute;
@@ -2767,7 +2733,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: fit-content;
+  height: 34px;
   margin-block: auto;
   padding: 0;
   border: 0;
@@ -2775,11 +2741,27 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   color: inherit;
   cursor: pointer;
 }
+.scroll-hint--row svg {
+  /* the dialog's footer pulls icons about; these sit in one line */
+  margin: 0;
+}
 .scroll-hint--row svg:first-of-type {
   width: 14px;
+  height: 33px;
 }
 .scroll-hint--row svg:last-of-type {
   width: 72px;
+  height: 11px;
+}
+/* a phone's frame has less padding, and the block follows it in */
+@media (max-width: 480px) {
+  .diagram-dialog .diagram-dialog__foot {
+    margin-inline: -11px;
+    padding-inline: 11px;
+  }
+  .diagram-dialog__foot button.scroll-hint {
+    left: 11px;
+  }
 }
 .diagram-dialog__body > .sk-scroll__viewport {
   height: auto;
@@ -2810,61 +2792,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   margin-block: 4px 16px;
 }
 
-/* --under: the block the buttons sit on under a scroller, in the scrollbar's grey.
-   What can still scroll down fades away, until the end; a browser without scroll timelines
-   shows no fade */
+/* the block the buttons sit on under a scroller: the scrollbar's grey */
 :root,
 .dark,
 .theme__main {
   --under: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
-}
-@supports (animation-timeline: scroll()) {
-  :is(
-    .sidebar__scroll,
-    .sk-sheet__body,
-    .theme__code-body,
-    .code-scroll,
-    .source pre,
-    .sk-command__list,
-    .theme__group[data-open]
-  )::after {
-    content: '';
-    display: block;
-    position: sticky;
-    /* down over the scroller's own padding */
-    bottom: calc(-1 * var(--foot, 0px));
-    left: 0;
-    z-index: 1;
-    flex: none;
-    height: 48px;
-    margin-top: -48px;
-    background: linear-gradient(transparent, var(--fade, var(--sk-bg)));
-    pointer-events: none;
-    opacity: 0;
-    animation: scroll-foot linear both;
-    animation-timeline: scroll(nearest);
-    animation-range: calc(100% - 48px) 100%;
-  }
-  .sidebar__scroll {
-    --foot: 40px;
-  }
-  .sk-sheet__body {
-    --foot: 28px;
-  }
-  .source pre {
-    --foot: 14px;
-    /* the code box is tinted */
-    --fade: color-mix(in srgb, var(--sk-ink) 3%, var(--sk-bg));
-  }
-  .theme__group[data-open] {
-    --foot: 8px;
-  }
-}
-@keyframes scroll-foot {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
 }
