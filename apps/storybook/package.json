@@ -10,6 +10,7 @@
   "dependencies": {
     "@jiumaru-ui/chart": "workspace:*",
     "@jiumaru-ui/icons": "workspace:*",
+    "@jiumaru-ui/mermaid": "workspace:*",
     "@jiumaru-ui/react": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"

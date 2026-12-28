@@ -264,6 +264,9 @@ importers:
       '@jiumaru-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@jiumaru-ui/mermaid':
+        specifier: workspace:*
+        version: link:../../packages/mermaid
       '@jiumaru-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
