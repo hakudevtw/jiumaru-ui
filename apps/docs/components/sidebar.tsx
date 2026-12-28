@@ -13,7 +13,7 @@ import { LICENSE_PAGE } from '../lib/license';
 /** The two kinds under Charts in the header. */
 export const chartPages = (lang: Lang) => [
   ['charts', STRINGS[lang].dataCharts],
-  ['mermaid', STRINGS[lang].diagrams],
+  ['mermaid', 'Mermaid'],
 ];
 
 /** The pages that are read, not looked up. */
@@ -73,7 +73,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
               href={`/${lang}/mermaid`}
               aria-current={path === `/${lang}/mermaid` ? 'page' : undefined}
             >
-              {t.diagrams}
+              Mermaid
             </Link>
           </span>
         )}
