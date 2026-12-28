@@ -1785,6 +1785,21 @@ html[lang='zh-Hant'] body {
     monospace;
   letter-spacing: 0;
 }
+/* inside something that scrolls already, one scroll up and down is enough: a hidden overflow
+   passes the wheel and the finger on to what is around it */
+.source pre[data-fold] {
+  max-height: none;
+}
+.source pre[data-fold='cut'] {
+  max-height: 200px;
+  overflow: auto hidden;
+}
+.source .source__more {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  border-top: 1px solid color-mix(in srgb, var(--sk-ink) 10%, transparent);
+}
 /* a browser gives code a face of its own */
 .source pre code {
   font-family: inherit;
