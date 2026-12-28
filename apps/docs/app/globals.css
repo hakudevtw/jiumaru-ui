@@ -1135,6 +1135,10 @@ a.scroll-hint {
   height: 20px;
   align-items: center;
 }
+/* many dots on a small chart: each drawn smaller, the same shape */
+.home__charts .sk-chart__spot > .sk-point {
+  scale: 0.65;
+}
 .home__drawn > .sk-flow {
   grid-column: 1 / -1;
 }
