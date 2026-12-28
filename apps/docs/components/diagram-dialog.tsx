@@ -16,9 +16,6 @@ import { CodeBlock } from './code-block';
 import { InlineCode } from './inline-code';
 import { ScrollHint } from './scroll-hint';
 
-// once pressed or scrolled, the reader knows: not shown again until the page is loaded anew
-let known = false;
-
 /** A diagram kind's sample, drawn with its code, without lengthening the page. Yellow while a draft. */
 export function DiagramDialog({
   name,
@@ -60,8 +57,7 @@ export function DiagramDialog({
     if (!port?.firstElementChild) return;
     view.current = port;
     const check = () => {
-      if (port.scrollTop > 8) known = true;
-      setMore(!known && port.scrollHeight - port.clientHeight > 40);
+      setMore(port.scrollHeight - port.clientHeight - port.scrollTop > 8);
     };
     const sizes = new ResizeObserver(check);
     sizes.observe(port);
@@ -73,8 +69,6 @@ export function DiagramDialog({
     };
   }, []);
   const down = () => {
-    known = true;
-    setMore(false);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     view.current?.scrollBy({
       top: view.current.clientHeight * 0.8,
@@ -118,8 +112,8 @@ export function DiagramDialog({
             {row(labels.missing, missing)}
           </dl>
         </ScrollArea>
-        <DialogFooter className="diagram-dialog__foot">
-          {more && <ScrollHint onPress={down} />}
+        <DialogFooter className="diagram-dialog__foot" data-more={more || undefined}>
+          {more && <ScrollHint row onPress={down} />}
           <Button
             variant="outline"
             size="sm"
