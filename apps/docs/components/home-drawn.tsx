@@ -25,7 +25,7 @@ export function HomeDrawn({ lang }: { lang: Lang }) {
     watch.observe(section.current!);
     return () => watch.disconnect();
   }, []);
-  const [hungry, change, chicken, water, happy] = steps;
+  const [hungry, change, chicken, water, pepper, basil, sit, eat, happy] = steps;
   return (
     <section ref={section} className="home__drawn">
       {near && (
@@ -37,7 +37,11 @@ export function HomeDrawn({ lang }: { lang: Lang }) {
   A[${hungry}] --> B{${change}}
   B -->|${answers[0]}| C[${chicken}]
   B -->|${answers[1]}| D[${water}]
-  C ==> E[${happy}]`}
+  C --> P[${pepper}]
+  P --> E[${basil}]
+  E --> S[${sit}]
+  S --> F[${eat}]
+  F ==> G[${happy}]`}
           />
         </>
       )}
