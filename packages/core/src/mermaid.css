@@ -303,11 +303,24 @@
   --sk-mark-paper: var(--sk-ink);
   --sk-fill: var(--sk-ink);
 }
-.sk-flow__ring {
+.sk-flow__ring,
+.sk-flow__ring + .sk-point {
   position: absolute;
-  inset: 2px;
   background: var(--sk-ink);
   mask: var(--sk-flow-oval) 0 0 / 100% 100% no-repeat;
+}
+/* about as big as the other circles, one inside the other */
+.sk-flow__ring {
+  inset: 6px;
+}
+.sk-flow__ring + .sk-point {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+}
+.sk-flow__ring + .sk-point::before,
+.sk-flow__ring + .sk-point::after {
+  content: none;
 }
 /* her jiumaru, standing for a person, and three others for when there are more */
 .sk-flow__actor {

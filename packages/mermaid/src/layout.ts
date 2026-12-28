@@ -46,6 +46,8 @@ export type FlowModel = {
   subgraphs: { id: string; title?: string; nodes: string[] }[];
   /** Lines turn with a rounded corner rather than crossing. */
   round?: boolean;
+  /** Room between one rank and the next, for a diagram whose line ends carry much. */
+  ranksep?: number;
   /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
   lanes?: boolean;
 };
@@ -443,7 +445,7 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
     rankdir: sideways ? (reversed ? 'RL' : 'LR') : reversed ? 'BT' : 'TB',
     nodesep: 40,
     // a frame reaches into the gap on both sides of it
-    ranksep: model.subgraphs.length ? 80 : 56,
+    ranksep: model.ranksep ?? (model.subgraphs.length ? 80 : 56),
     marginx: MARGIN,
     marginy: MARGIN,
   });
