@@ -362,7 +362,7 @@ const ko: typeof zh = {
     ['요구 사항과 연결 관계', 'Requirement'],
     ['양이 어디에서 어디로 흐르는지', 'Sankey'],
     ['담당자별 레인으로 보는 절차', 'Swimlanes'],
-    ['면적으로 크기를 보이는 계층', 'Treemap'],
+    ['면적으로 크기를 나타내는 계층', 'Treemap'],
     ['폴더 같은 계층', 'TreeView'],
     ['누가 시스템에서 무엇을 할 수 있는지', 'Use Case'],
     ['사용자가 단계마다 느끼는 것', 'User Journey'],
