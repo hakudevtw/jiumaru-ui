@@ -1,15 +1,12 @@
 'use client';
 import { ScatterChart } from '@jiumaru-ui/chart';
 
-const data = [
-  { temperature: 13, cups: 12 },
-  { temperature: 17, cups: 17 },
-  { temperature: 20, cups: 21 },
-  { temperature: 24, cups: 31 },
-  { temperature: 27, cups: 38 },
-  { temperature: 30, cups: 41 },
-  { temperature: 33, cups: 47 },
-];
+const data = Array.from({ length: 60 }, (_, day) => {
+  const temperature = 12 + day / 3;
+  // warmer days sell more, give or take: the same numbers every time
+  const luck = ((day * day * 7 + day * 3) % 23) - 11;
+  return { temperature, cups: Math.round(temperature * 1.6 - 6 + luck) };
+});
 
 export default function Example() {
   return (
