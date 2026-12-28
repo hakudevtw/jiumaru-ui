@@ -1094,29 +1094,27 @@ a.scroll-hint {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
-/* the same columns as the components above */
+/* two by two, and the diagram across the whole width under them, or it would be turned downwards */
 .home__drawn {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 64px 80px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 64px;
   align-items: center;
   /* they load later: their room is kept */
-  min-height: 560px;
+  min-height: 500px;
 }
-.home__drawn > *,
-.home__charts > * {
+/* closer to the components than one section is to the next: it goes on from them */
+.home__body section.home__drawn {
+  padding-top: 64px;
+}
+.home__drawn > * {
   min-width: 0;
 }
-.home__charts {
-  display: grid;
-  gap: 48px;
+.home__drawn > .sk-radial {
+  justify-self: center;
 }
-.home__rings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+.home__drawn > .sk-flow {
+  grid-column: 1 / -1;
 }
 .home__try {
   container-type: inline-size;
@@ -1269,14 +1267,14 @@ body:has(.theme-page) .to-top {
   }
 }
 @media (max-width: 760px) {
-  .home__rings {
-    justify-content: space-around;
-  }
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
   .home__body section {
     padding-top: 96px;
+  }
+  .home__body section.home__drawn {
+    padding-top: 48px;
   }
   .home__body > .sk-sep {
     margin-top: 72px;

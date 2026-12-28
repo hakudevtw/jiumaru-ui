@@ -33,11 +33,11 @@ export function HomeDrawn({ lang }: { lang: Lang }) {
           <HomeCharts w={say(lang)} />
           <Mermaid
             aria-label={label}
-            code={`flowchart TD
+            code={`flowchart LR
   A[${hungry}] --> B{${change}}
   B -->|${answers[0]}| C[${chicken}]
   B -->|${answers[1]}| D[${water}]
-  C --> E[${happy}]`}
+  C ==> E[${happy}]`}
           />
         </>
       )}
