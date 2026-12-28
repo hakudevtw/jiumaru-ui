@@ -724,13 +724,32 @@ export function place(
       nodes[vertex.id] = { ...nodes[vertex.id], color: vertex.color };
   const across = room('x', width);
   const down = room('y', height);
+  // dagre keeps room for words beside the lines that are written on them here, which leaves more
+  // paper on one side than on the other: cut both to the narrower, so the drawing sits in the middle
+  const reach = [
+    ...Object.values(nodes).map((box) => [box.x, box.x + box.width]),
+    ...groups.map((box) => [box.x, box.x + box.width]),
+    ...ends.map(({ x }) => [x - 12, x + 12]),
+    ...labels.map(({ x, text }) => {
+      // the widest of its lines: a letter of an East Asian script is about twice a Latin one
+      const half = Math.max(
+        ...text.split('\n').map((line) => line.length + (line.match(/[^\x20-\x7e]/g)?.length ?? 0)),
+      );
+      return [x - half * 5 - 6, x + half * 5 + 6];
+    }),
+  ];
+  const before = Math.min(...reach.map(([from]) => from)) + across.shift;
+  const after = across.length - Math.max(...reach.map(([, to]) => to)) - across.shift;
+  const spare = Number.isFinite(before + after) ? Math.max(0, Math.min(before, after)) : 0;
+  const left = Number.isFinite(before) ? before - spare : 0;
+  const right = Number.isFinite(after) ? after - spare : 0;
   const move = <T extends Point>(item: T): T => ({
     ...item,
-    x: item.x + across.shift,
+    x: item.x + across.shift - left,
     y: item.y + down.shift,
   });
   return {
-    width: across.length,
+    width: across.length - left - right,
     height: down.length,
     nodes: Object.fromEntries(Object.entries(nodes).map(([id, box]) => [id, move(box)])),
     groups: groups.map(move),

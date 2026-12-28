@@ -26,6 +26,7 @@ import {
   type Placed,
   type Size,
 } from './layout';
+import { Scroller } from '@jiumaru-ui/react/scroll-area';
 
 export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-label'> & {
   /** The diagram in Mermaid's syntax. See the docs for which kinds are drawn. */
@@ -136,11 +137,12 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
   // the boxes are as big as their words, which only the page knows, and only once its font is in
   useLayoutEffect(() => {
     if (!diagram || !canvas.current) return;
-    const figure = canvas.current.parentElement!;
+    const figure = canvas.current.closest('figure')!;
     const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
     // a shape takes its size from its words
     const inner = (element: HTMLElement) =>
       element.querySelector<HTMLElement>('.sk-flow__shape > span');
+    let measured: { room: number; sizes: Record<string, Size> } | undefined;
     const layout = () => {
       const sizes: Record<string, Size> = {};
       for (const element of elements) {
@@ -151,7 +153,20 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
           ? shapeSize(shapeOf({ type })!, { width, height }, type)
           : { width, height };
       }
-      const next = diagram.place(sizes, figure.clientWidth, emphasis);
+      const room = figure.clientWidth;
+      // a box measured inside a shrunk drawing can come out a pixel off each time it is drawn again,
+      // and laying out for that pixel would never come to rest
+      const same =
+        measured?.room === room &&
+        Object.entries(sizes).every(([id, { width, height }]) => {
+          const before = measured!.sizes[id];
+          return (
+            before && Math.abs(before.width - width) < 2 && Math.abs(before.height - height) < 2
+          );
+        });
+      if (same) return;
+      measured = { room, sizes };
+      const next = diagram.place(sizes, room, emphasis);
       const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
       setPlaced({ ...next, zoom });
     };
@@ -179,116 +194,119 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
         <>
           {diagram.title && <figcaption className="sk-flow__title">{diagram.title}</figcaption>}
           {diagram.chart}
-          <div
-            ref={canvas}
-            className="sk-flow__canvas"
-            aria-hidden="true"
-            style={{
-              width: placed?.width,
-              height: placed?.height,
-              visibility: placed ? undefined : 'hidden',
-              zoom: placed?.zoom,
-            }}
-          >
-            {placed?.groups.map((group, i) => (
-              <div
-                key={i}
-                className="sk-flow__group sk-card"
-                style={{
-                  left: group.x,
-                  top: group.y,
-                  width: group.width,
-                  height: group.height,
-                  ...(group.color && ({ '--sk-ink': group.color } as CSSProperties)),
-                }}
-              >
-                <span>{group.title}</span>
-              </div>
-            ))}
-            {placed?.lines.map((line, i) => {
-              // a little past each end, so corners cross and lines reach into the boxes
-              const [before, after] = line.double ?? [3, 3];
-              return (
+          {/* what is too wide for the page is slid along, with her scroll bar under it */}
+          <Scroller orientation="horizontal" className="sk-scroll__viewport">
+            <div
+              ref={canvas}
+              className="sk-flow__canvas"
+              aria-hidden="true"
+              style={{
+                width: placed?.width,
+                height: placed?.height,
+                visibility: placed ? undefined : 'hidden',
+                zoom: placed?.zoom,
+              }}
+            >
+              {placed?.groups.map((group, i) => (
                 <div
                   key={i}
-                  className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}${line.double ? ' sk-flow__line--double' : ''}`}
-                  data-stroke={line.stroke}
+                  className="sk-flow__group sk-card"
+                  style={{
+                    left: group.x,
+                    top: group.y,
+                    width: group.width,
+                    height: group.height,
+                    ...(group.color && ({ '--sk-ink': group.color } as CSSProperties)),
+                  }}
+                >
+                  <span>{group.title}</span>
+                </div>
+              ))}
+              {placed?.lines.map((line, i) => {
+                // a little past each end, so corners cross and lines reach into the boxes
+                const [before, after] = line.double ?? [3, 3];
+                return (
+                  <div
+                    key={i}
+                    className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}${line.double ? ' sk-flow__line--double' : ''}`}
+                    data-stroke={line.stroke}
+                    style={
+                      {
+                        '--sk-ink': line.color,
+                        left: line.x - Math.cos(line.angle) * before,
+                        top: line.y - 4 - Math.sin(line.angle) * before,
+                        width: line.length + before + after,
+                        transform: `rotate(${line.angle}rad)`,
+                      } as CSSProperties
+                    }
+                  />
+                );
+              })}
+              {placed?.corners?.map((corner, i) => (
+                <i
+                  key={i}
+                  className="sk-flow__corner"
                   style={
                     {
-                      '--sk-ink': line.color,
-                      left: line.x - Math.cos(line.angle) * before,
-                      top: line.y - 4 - Math.sin(line.angle) * before,
-                      width: line.length + before + after,
-                      transform: `rotate(${line.angle}rad)`,
+                      '--sk-ink': corner.color,
+                      left: corner.x - 3.3,
+                      top: corner.y - 3.3,
+                      transform: `rotate(${corner.angle}deg)`,
                     } as CSSProperties
                   }
                 />
-              );
-            })}
-            {placed?.corners?.map((corner, i) => (
-              <i
-                key={i}
-                className="sk-flow__corner"
-                style={
-                  {
-                    '--sk-ink': corner.color,
-                    left: corner.x - 3.3,
-                    top: corner.y - 3.3,
-                    transform: `rotate(${corner.angle}deg)`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-            {placed?.heads.map((head, i) => (
-              <i
-                key={i}
-                className={`sk-flow__head${head.kind && head.kind !== 'arrow' ? ` sk-flow__head--${head.kind}` : ''}`}
-                // its tip on the end of the line, and turned about that tip
-                style={
-                  {
-                    '--sk-ink': head.color,
-                    left: head.x - 16,
-                    top: head.y - 12,
-                    transform: `rotate(${head.angle}rad)`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-            {placed?.labels.map((label, i) => (
-              <span key={i} className="sk-flow__label" style={{ left: label.x, top: label.y }}>
-                {label.text}
-              </span>
-            ))}
-            {diagram.nodes.map((node) => {
-              const box = placed?.nodes[node.id];
-              return (
-                <Node
-                  key={node.id}
-                  node={node}
-                  style={{
-                    left: box?.x ?? 0,
-                    top: box?.y ?? 0,
-                    ...(box?.stretch && { width: box.width, maxWidth: box.width }),
-                    ...(box?.fill && { height: box.height }),
-                    ...(box && shapeOf(node) && { width: box.width, height: box.height }),
-                    ...(box && isDiamond(node) && { '--sk-flow-scale': diamondScale(box.width) }),
-                    // how much larger than drawn the cylinder is
-                    ...(box && shapeOf(node) === 'can' && { '--sk-flow-scale': box.width / 98 }),
-                    // the frame or the mark takes the colour; words in a frame stay in the ink
-                    ...(box?.color && {
-                      '--sk-ink': box.color,
-                      color: node.kind === 'bare' ? box.color : 'inherit',
-                    }),
-                  }}
+              ))}
+              {placed?.heads.map((head, i) => (
+                <i
+                  key={i}
+                  className={`sk-flow__head${head.kind && head.kind !== 'arrow' ? ` sk-flow__head--${head.kind}` : ''}`}
+                  // its tip on the end of the line, and turned about that tip
+                  style={
+                    {
+                      '--sk-ink': head.color,
+                      left: head.x - 16,
+                      top: head.y - 12,
+                      transform: `rotate(${head.angle}rad)`,
+                    } as CSSProperties
+                  }
                 />
-              );
-            })}
-          </div>
-          <ul className="sk-flow__text">
-            {diagram.text.map((line, i) => (
-              <li key={i}>{line}</li>
-            ))}
-          </ul>
+              ))}
+              {placed?.labels.map((label, i) => (
+                <span key={i} className="sk-flow__label" style={{ left: label.x, top: label.y }}>
+                  {label.text}
+                </span>
+              ))}
+              {diagram.nodes.map((node) => {
+                const box = placed?.nodes[node.id];
+                return (
+                  <Node
+                    key={node.id}
+                    node={node}
+                    style={{
+                      left: box?.x ?? 0,
+                      top: box?.y ?? 0,
+                      ...(box?.stretch && { width: box.width, maxWidth: box.width }),
+                      ...(box?.fill && { height: box.height }),
+                      ...(box && shapeOf(node) && { width: box.width, height: box.height }),
+                      ...(box && isDiamond(node) && { '--sk-flow-scale': diamondScale(box.width) }),
+                      // how much larger than drawn the cylinder is
+                      ...(box && shapeOf(node) === 'can' && { '--sk-flow-scale': box.width / 98 }),
+                      // the frame or the mark takes the colour; words in a frame stay in the ink
+                      ...(box?.color && {
+                        '--sk-ink': box.color,
+                        color: node.kind === 'bare' ? box.color : 'inherit',
+                      }),
+                    }}
+                  />
+                );
+              })}
+            </div>
+            <ul className="sk-flow__text">
+              {diagram.text.map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+          </Scroller>
         </>
       )}
     </figure>

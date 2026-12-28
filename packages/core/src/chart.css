@@ -917,6 +917,19 @@
   }
 }
 
+/* a card or a sticky note around a chart hands down the lines of its own frame by these names, and
+   they are thinner than the shadow of a bar */
+.sk-chart,
+.sk-chart__tooltip {
+  --b-tl: initial;
+  --b-tc: initial;
+  --b-tr: initial;
+  --b-ml: initial;
+  --b-mr: initial;
+  --b-bl: initial;
+  --b-bc: initial;
+  --b-br: initial;
+}
 [data-rough='1'] .sk-chart,
 [data-rough='1'] .sk-chart__tooltip,
 .sk-chart[data-rough='1'],

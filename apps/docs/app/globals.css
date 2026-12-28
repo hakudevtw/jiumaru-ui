@@ -1094,6 +1094,57 @@ a.scroll-hint {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
+/* the same two columns as the components above: the bars and dots under those, the donut under the
+   icons, and the diagram across both */
+.home__drawn {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px 80px;
+  align-items: center;
+  /* they load later: their room is kept */
+  min-height: 420px;
+}
+/* closer to the components than one section is to the next: it goes on from them */
+.home__body section.home__drawn {
+  padding-top: 64px;
+}
+.home__drawn > *,
+.home__charts > * {
+  min-width: 0;
+}
+.home__charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 32px;
+  align-items: start;
+}
+/* out to both sides of the icons' card above it */
+.home__drawn > .sk-pie {
+  justify-content: space-between;
+}
+/* the two small charts have one frame: the same numbers up the side and nothing else around it */
+.home__charts .sk-chart__title,
+.home__charts .sk-chart__axis[data-upright] {
+  display: none;
+}
+/* the room for the last number under the dots, and the taller marks over them, made the same */
+.home__charts .sk-chart.sk-chart {
+  padding-inline-end: 0;
+}
+.home__charts .sk-chart__legend {
+  height: 20px;
+  align-items: center;
+}
+.home__drawn > .sk-flow {
+  grid-column: 1 / -1;
+}
+/* a diagram keeps 40px of room around its boxes: across, the boxes themselves reach both sides */
+@media (min-width: 1100px) {
+  .home__drawn > .sk-flow {
+    width: auto;
+    margin-inline: -40px;
+  }
+}
 .home__try {
   container-type: inline-size;
   display: grid;
@@ -1239,12 +1290,20 @@ body:has(.theme-page) .to-top {
   font-size: 13px;
   opacity: 0.65;
 }
+@media (max-width: 960px) {
+  .home__drawn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 760px) {
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
   .home__body section {
     padding-top: 96px;
+  }
+  .home__body section.home__drawn {
+    padding-top: 48px;
   }
   .home__body > .sk-sep {
     margin-top: 72px;
@@ -1353,6 +1412,35 @@ h2.group-title {
 }
 .component-grid a:hover .sk-card::before {
   background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
+}
+.chart-wall__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 28px;
+}
+.component-grid.chart-wall {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 24px;
+}
+.chart-wall .sk-card {
+  display: flex;
+  flex-direction: column;
+}
+.chart-wall__chart {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-height: 250px;
+  margin-bottom: 16px;
+}
+.chart-wall__chart > * {
+  min-width: 0;
+}
+.chart-wall__number {
+  justify-self: center;
+  font-size: 30px;
 }
 @media (max-width: 1100px) {
   .doc {
