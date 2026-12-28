@@ -189,6 +189,7 @@ export const mindmap = (model: Mindmap): Diagram =>
         })),
       ),
       subgraphs: [],
+      round: true,
     },
     false,
   );
