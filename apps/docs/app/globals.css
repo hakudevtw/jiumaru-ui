@@ -790,17 +790,19 @@ main {
   height: 100%;
 }
 .parade__row > span {
+  display: flex;
   padding: 0 0.3em;
 }
 @media (prefers-reduced-motion: no-preference) {
   .parade__row {
     animation: parade 70s linear infinite;
   }
-  .parade__row svg {
+  /* on the box, not the svg: the browser can turn it without repainting */
+  .parade__row > span {
     animation: parade-sway 0.9s ease-in-out infinite alternate;
   }
   /* neighbours lean opposite ways */
-  .parade__row > span:nth-child(even) svg {
+  .parade__row > span:nth-child(even) {
     animation-delay: -0.9s;
   }
 }
@@ -1352,14 +1354,14 @@ body:has(.theme-page) .to-top {
   .hero .lead {
     font-size: 16px;
   }
-  /* no mouse on a phone */
-  .scroll-hint svg {
+  /* no mouse on a phone; the row in a dialog has its own shape */
+  .scroll-hint:not(.scroll-hint--row) svg {
     margin-bottom: -40px;
   }
   .scroll-hint__mouse {
     display: none;
   }
-  .scroll-hint__arrow {
+  .scroll-hint:not(.scroll-hint--row) .scroll-hint__arrow {
     translate: 0 -590px;
   }
   .home__try {
