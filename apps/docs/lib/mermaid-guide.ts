@@ -221,7 +221,7 @@ const zh: Record<string, Note> = {
   'User Journey': [
     '檢視使用者每一步的感受 找出痛點',
     '沒有感受分數只有步驟 用 Timeline',
-    '`section`、`步驟: 分數: 人`　分數 1–5 越高站越高',
+    '`section`、`步驟: 分數: 人`　分數 1–5 越高站越高　每個人是不同的小雞（四隻 再多會重複）',
     '依人上色',
   ],
   Venn: [
@@ -428,7 +428,7 @@ const en: Record<string, Note> = {
   'User Journey': [
     'How each step feels to a user, to find the painful ones',
     'Steps with no score: use Timeline',
-    '`section`, `step: score: people`. A score of 1–5 stands higher the better',
+    '`section`, `step: score: people`. A score of 1–5 stands higher the better. Each person is a different chick (four of them, then they repeat)',
     'Colour per person',
   ],
   Venn: [
@@ -635,7 +635,7 @@ const ja: Record<string, Note> = {
   'User Journey': [
     '各手順の利用者の気持ちを見て 不満点を探すとき',
     '点数がなく手順だけなら Timeline',
-    '`section`、`手順: 点数: 人`　1〜5 点で高いほど上',
+    '`section`、`手順: 点数: 人`　1〜5 点で高いほど上　人ごとに違うひよこ（四羽 それ以上は繰り返し）',
     '人ごとの色',
   ],
   Venn: [
@@ -842,7 +842,7 @@ const ko: Record<string, Note> = {
   'User Journey': [
     '단계마다 사용자가 느끼는 것을 보고 불편한 곳을 찾을 때',
     '점수 없이 단계만이면 Timeline',
-    '`section`, `단계: 점수: 사람`. 1~5점, 높을수록 위',
+    '`section`, `단계: 점수: 사람`. 1~5점, 높을수록 위. 사람마다 다른 병아리(네 마리, 그 이상은 반복)',
     '사람별 색',
   ],
   Venn: [

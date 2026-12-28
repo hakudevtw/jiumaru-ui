@@ -176,7 +176,7 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
     Sequence: `sequenceDiagram
   actor A as ${guest}
   participant B as ${shop}
-  participant C as ${staff}
+  actor C as ${staff}
   A->>B: ${order}
   B-->>A: ${got}
   Note over B,C: ${daily}
