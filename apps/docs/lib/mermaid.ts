@@ -17,7 +17,7 @@ const zh = {
   limits: '目前的限制',
   limitList: [
     '手繪版目前是草稿 各圖種只做了常見寫法',
-    '菱形、圓形等形狀還沒有專屬的圖 目前都是方框',
+    '圓形、藥丸等形狀還沒有專屬的圖 目前都是方框（菱形有）',
     '圖很大時 線可能重疊 請拆成幾張',
     '顏色樣式（`classDef`、`style`、`linkStyle`、主題）和 `click` 連結不會套用',
     '標籤裡的圖示和粗體斜體不會顯示',
@@ -26,7 +26,8 @@ const zh = {
   install: '安裝',
   installNote: '套件還沒發到 npm',
   component: '當元件用',
-  componentNote: '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人',
+  componentNote:
+    '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人\n想強調的線寫 `==>` 會畫成雙線 想改用顏色就加 `emphasis="color"` 顏色用 CSS 的 `--sk-flow-emphasis` 換',
   auto: '原本就在用 Mermaid',
   autoNote:
     '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 沒有手繪版的圖照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
@@ -112,7 +113,7 @@ const en: typeof zh = {
   limits: 'Limits for now',
   limitList: [
     'The hand-drawn versions are drafts that cover the common syntax of each kind',
-    'Diamonds, circles and other shapes have no drawings yet, so every node is a box',
+    'Circles, pills and other shapes have no drawings yet, so they are boxes. Diamonds are drawn',
     'Lines can overlap in very large diagrams, so split them up',
     'Colours and themes (`classDef`, `style`, `linkStyle`) and `click` links are not applied',
     'Icons, bold and italics in labels are not shown',
@@ -121,7 +122,8 @@ const en: typeof zh = {
   install: 'Install',
   installNote: 'The package is not on npm yet',
   component: 'As a component',
-  componentNote: 'Use `aria-label` to say what the diagram shows to someone who cannot see it',
+  componentNote:
+    'Use `aria-label` to say what the diagram shows to someone who cannot see it\nA line written `==>` stands out as a double line. Add `emphasis="color"` for a coloured one, and set the colour with `--sk-flow-emphasis` in CSS',
   auto: 'Already using Mermaid',
   autoNote:
     'Add one import and the `.mermaid` blocks on the page are drawn by hand. Anything with no hand-drawn version keeps Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
@@ -213,7 +215,7 @@ const ja: typeof zh = {
   limits: '今の制限',
   limitList: [
     '手描き版はまだ下書きで よく使う書き方だけに対応しています',
-    'ひし形や円などの絵はまだないため すべて四角で表示されます',
+    '円や角丸などの絵はまだないため 四角で表示されます（ひし形はあります）',
     '大きな図では線が重なることがあるので 分けてください',
     '色やテーマ（`classDef`、`style`、`linkStyle`）と `click` のリンクは反映されません',
     'ラベル内のアイコン、太字、斜体は表示されません',
@@ -222,7 +224,8 @@ const ja: typeof zh = {
   install: 'インストール',
   installNote: 'パッケージはまだ npm にありません',
   component: 'コンポーネントとして使う',
-  componentNote: '`aria-label` には 画面が見えない人のために図の内容を書いてください',
+  componentNote:
+    '`aria-label` には 画面が見えない人のために図の内容を書いてください\n目立たせたい線は `==>` と書くと二重線になります　色で目立たせるなら `emphasis="color"` を付け 色は CSS の `--sk-flow-emphasis` で変えます',
   auto: 'すでに Mermaid を使っている場合',
   autoNote:
     'import を一行足すと ページの `.mermaid` が手描きになります　手描き版がない図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
@@ -308,7 +311,7 @@ const ko: typeof zh = {
   limits: '지금의 제한',
   limitList: [
     '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
-    '마름모, 원 같은 모양은 아직 그림이 없어 모두 네모로 나옵니다',
+    '원, 둥근 상자 같은 모양은 아직 그림이 없어 네모로 나옵니다 (마름모는 있습니다)',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '색과 테마(`classDef`, `style`, `linkStyle`)와 `click` 링크는 적용되지 않습니다',
     '레이블의 아이콘, 굵게, 기울임은 표시되지 않습니다',
@@ -317,7 +320,8 @@ const ko: typeof zh = {
   install: '설치',
   installNote: '패키지는 아직 npm에 없습니다',
   component: '컴포넌트로 쓰기',
-  componentNote: '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요',
+  componentNote:
+    '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요\n강조할 선은 `==>`로 쓰면 이중선이 됩니다. 색으로 강조하려면 `emphasis="color"`를 넣고, 색은 CSS의 `--sk-flow-emphasis`로 바꿉니다',
   auto: '이미 Mermaid를 쓰고 있다면',
   autoNote:
     'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다. 손그림 버전이 없는 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',
@@ -402,7 +406,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|有| D[付款]
   C -->|沒有| E[通知補貨]
   E -.-> B
-  D ==> F[出貨]`,
+  D --> F[出貨]`,
     across: `flowchart LR
   A[寫稿] --> B[排版]
   subgraph 檢查
@@ -417,7 +421,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|Yes| D[Pay]
   C -->|No| E[Restock]
   E -.-> B
-  D ==> F[Ship]`,
+  D --> F[Ship]`,
     across: `flowchart LR
   A[Draft] --> B[Layout]
   subgraph Review
@@ -432,7 +436,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|はい| D[支払い]
   C -->|いいえ| E[入荷依頼]
   E -.-> B
-  D ==> F[発送]`,
+  D --> F[発送]`,
     across: `flowchart LR
   A[執筆] --> B[組版]
   subgraph 確認
@@ -447,7 +451,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|예| D[결제]
   C -->|아니요| E[입고 요청]
   E -.-> B
-  D ==> F[발송]`,
+  D --> F[발송]`,
     across: `flowchart LR
   A[원고] --> B[편집]
   subgraph 검토

@@ -23,6 +23,7 @@ export const state = (model: State): Diagram => {
           id: s.id,
           text: s.kind === 'plain' ? s.descriptions?.join('\n') || s.id : ' ',
           kind: s.kind === 'start' || s.kind === 'end' ? (s.kind as 'start' | 'end') : undefined,
+          type: s.kind === 'choice' ? 'diamond' : undefined,
         })),
       ...model.notes.map((note, i) => ({
         id: `note:${i}`,

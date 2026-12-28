@@ -47,8 +47,8 @@ const zh: Record<string, Note> = {
   Flowchart: [
     '要看步驟順序和每個判斷往哪走',
     '重點是角色之間的來回 用 Sequence　沒有分支的三五步 寫清單就好',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `==>` `<-->`、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線',
-    '所有形狀都畫成方框　`--o` `--x` 的線頭畫成箭頭',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線',
+    '菱形以外的形狀都畫成方框　`--o` `--x` 的線頭畫成箭頭',
   ],
   Sequence: [
     '兩個以上的角色照時間來回傳東西 例如 API 呼叫、客人和店員',
@@ -60,7 +60,7 @@ const zh: Record<string, Note> = {
     '一樣東西有固定幾種狀態 例如訂單：待付款、已付款、已出貨',
     '在講做事步驟而不是狀態 用 Flowchart',
     '`[*]` 開始和結束、`A --> B: 文字`、`state X { }` 巢狀狀態、`note`、`state "名稱" as X`',
-    '`<<choice>>` `<<fork>>` `<<join>>` 只會是空框　`--` 並行區不分隔',
+    '`<<fork>>` `<<join>>` 只會是空框　`--` 並行區不分隔',
   ],
   'Entity Relationship': [
     '設計或說明資料表和它們的一對多關係',
@@ -173,7 +173,7 @@ const zh: Record<string, Note> = {
   Radar: [
     '一兩個對象在多個面向的強弱',
     '面向少於三個或要讀精確值 用表格或長條',
-    '`axis`、`curve`、`max` `min`　第一條粗線 之後虛線',
+    '`axis`、`curve`、`max` `min`　第一條實線 之後虛線',
     '圖例和刻度格線　超過兩三條會分不出來',
   ],
   Railroad: [
@@ -254,8 +254,8 @@ const en: Record<string, Note> = {
   Flowchart: [
     'Showing the order of steps and where each decision leads',
     'For back and forth between parties use Sequence. Three to five steps with no branch: write a list',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `==>` `<-->`, text on lines, nested `subgraph`, invisible `~~~`',
-    'Every shape is a box. `--o` and `--x` ends are drawn as arrows',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`',
+    'Every shape but the diamond is a box. `--o` and `--x` ends are drawn as arrows',
   ],
   Sequence: [
     'Two or more parties passing things in time order, such as API calls',
@@ -267,7 +267,7 @@ const en: Record<string, Note> = {
     'One thing with a fixed set of states, such as an order: unpaid, paid, shipped',
     'Describing steps rather than states: use Flowchart',
     '`[*]` start and end, `A --> B: text`, nested `state X { }`, `note`, `state "Name" as X`',
-    '`<<choice>>` `<<fork>>` `<<join>>` are empty boxes. `--` regions are not divided',
+    '`<<fork>>` `<<join>>` are empty boxes. `--` regions are not divided',
   ],
   'Entity Relationship': [
     'Designing or explaining database tables and how many relate to how many',
@@ -380,7 +380,7 @@ const en: Record<string, Note> = {
   Radar: [
     'Strengths of one or two subjects across several measures',
     'Fewer than three measures or exact values: use a table or bars',
-    '`axis`, `curve`, `max` `min`. The first curve is thick, later ones dashed',
+    '`axis`, `curve`, `max` `min`. The first curve is solid, later ones dashed',
     'Legend and grid. Past two or three curves they are hard to tell apart',
   ],
   Railroad: [
@@ -461,8 +461,8 @@ const ja: Record<string, Note> = {
   Flowchart: [
     '手順の順番と 各分岐の行き先を見せたいとき',
     '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `==>` `<-->`、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
-    '形はすべて四角　`--o` `--x` の線端は矢印になります',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
+    'ひし形以外の形は四角　`--o` `--x` の線端は矢印になります',
   ],
   Sequence: [
     '二者以上が時間順にやり取りするとき 例 API 呼び出し',
@@ -474,7 +474,7 @@ const ja: Record<string, Note> = {
     'ひとつのものが決まった状態を持つとき 例 注文の未払い・支払済・発送済',
     '状態でなく作業手順なら Flowchart',
     '`[*]` 開始と終了、`A --> B: 文字`、入れ子の `state X { }`、`note`、`state "名前" as X`',
-    '`<<choice>>` `<<fork>>` `<<join>>` は空の四角　`--` の並行領域は区切りません',
+    '`<<fork>>` `<<join>>` は空の四角　`--` の並行領域は区切りません',
   ],
   'Entity Relationship': [
     'データベースのテーブルと その対応関係（1 対多など）を設計・説明するとき',
@@ -587,7 +587,7 @@ const ja: Record<string, Note> = {
   Radar: [
     '一、二の対象を複数の観点で比べるとき',
     '観点が三未満や正確な値なら表か棒',
-    '`axis`、`curve`、`max` `min`　一本目は太線 以降は破線',
+    '`axis`、`curve`、`max` `min`　一本目は実線 以降は破線',
     '凡例と目盛り線　三本を超えると見分けにくい',
   ],
   Railroad: [
@@ -668,8 +668,8 @@ const ko: Record<string, Note> = {
   Flowchart: [
     '단계의 순서와 각 판단이 어디로 가는지 보여 줄 때',
     '주고받는 것이 핵심이면 Sequence, 갈림길 없는 3~5단계는 목록이면 충분',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `==>` `<-->`, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`',
-    '모양은 모두 네모. `--o` `--x` 끝은 화살표로 그립니다',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`',
+    '마름모 외의 모양은 모두 네모. `--o` `--x` 끝은 화살표로 그립니다',
   ],
   Sequence: [
     '둘 이상이 시간 순서로 주고받을 때 (예: API 호출)',
@@ -681,7 +681,7 @@ const ko: Record<string, Note> = {
     '정해진 상태가 있는 대상 (예: 주문의 미결제, 결제, 발송)',
     '상태가 아니라 작업 절차라면 Flowchart',
     '`[*]` 시작과 끝, `A --> B: 글`, 중첩 `state X { }`, `note`, `state "이름" as X`',
-    '`<<choice>>` `<<fork>>` `<<join>>`은 빈 네모. `--` 병행 영역은 나누지 않습니다',
+    '`<<fork>>` `<<join>>`은 빈 네모. `--` 병행 영역은 나누지 않습니다',
   ],
   'Entity Relationship': [
     '데이터베이스 테이블과 개수 관계를 설계하거나 설명할 때',
@@ -794,7 +794,7 @@ const ko: Record<string, Note> = {
   Radar: [
     '한두 대상을 여러 항목으로 비교할 때',
     '항목이 셋 미만이거나 정확한 값이 필요하면 표나 막대',
-    '`axis`, `curve`, `max` `min`. 첫 곡선은 굵게, 다음은 점선',
+    '`axis`, `curve`, `max` `min`. 첫 곡선은 실선, 다음은 점선',
     '범례와 눈금. 셋을 넘으면 구분하기 어렵습니다',
   ],
   Railroad: [
