@@ -36,6 +36,7 @@
     "@dagrejs/dagre": "^3.1.5",
     "@jiumaru-ui/chart": "workspace:*",
     "@jiumaru-ui/core": "workspace:*",
+    "@jiumaru-ui/react": "workspace:*",
     "mermaid": "^13.0.0"
   },
   "devDependencies": {
