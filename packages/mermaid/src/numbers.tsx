@@ -1,7 +1,7 @@
 /** The diagrams that show amounts. Pie and XY are her charts; the rest are boxes and lines. */
 import { BarChart, LineChart, PieChart } from '@jiumaru-ui/chart';
 import { flow, type Diagram } from './diagram';
-import { words, type FlowModel, type Line, type Placed, type Point } from './layout';
+import { words, type FlowModel, type Line, type Placed, type Point, hue } from './layout';
 
 const empty = (width = 0, height = 0): Placed => ({
   width,
@@ -85,15 +85,14 @@ export const quadrant = (model: Quadrant): Diagram => {
     title: model.title,
     nodes: [
       ...ends.map((end, i) => ({ id: `a${i}`, text: end?.text ?? ' ', kind: 'bare' as const })),
-      ...model.points.map((p, i) => ({
-        id: `p${i}`,
-        text: `● ${p.label.text}`,
-        kind: 'bare' as const,
-      })),
+      ...model.points.flatMap((p, i) => [
+        { id: `d${i}`, text: '', kind: 'start' as const },
+        { id: `p${i}`, text: p.label.text, kind: 'bare' as const },
+      ]),
     ],
     text: model.points.map((p) => `${p.label.text}: ${p.x}, ${p.y}`),
     place: (sizes) => {
-      const placed = empty(side * 2 + 24, side * 2 + 72);
+      const placed = empty(side * 2 + 24, side * 2 + 80);
       // Mermaid counts them anticlockwise from the top right
       [1, 0, 0, 1].forEach((col, i) => {
         const row = i < 2 ? 0 : 1;
@@ -113,9 +112,12 @@ export const quadrant = (model: Quadrant): Diagram => {
       put('a1', 12 + side * 2 - sizes.a1.width, under);
       put('a2', 12, under + 20);
       put('a3', 12, 0);
-      model.points.forEach((p, i) =>
-        put(`p${i}`, 12 + Number(p.x) * side * 2 - 6, 28 + (1 - Number(p.y)) * side * 2 - 10),
-      );
+      model.points.forEach((p, i) => {
+        const x = 12 + Number(p.x) * side * 2;
+        const y = 28 + (1 - Number(p.y)) * side * 2;
+        put(`d${i}`, x - 12, y - 12);
+        put(`p${i}`, x + 8, y - sizes[`p${i}`].height / 2);
+      });
       return placed;
     },
   };
@@ -183,11 +185,11 @@ export const packet = (model: Packet): Diagram => {
     nodes: parts.map((part, i) => ({ id: `f${i}`, text: model.fields[part.field].label })),
     text: model.fields.map((f) => `${f.start}-${f.end}: ${f.label}`),
     place: () => {
-      const placed = empty(576, model.rows.length * 72);
+      const placed = empty(584, model.rows.length * 72 + 4);
       let i = 0;
       model.rows.forEach((row, r) => {
         for (const part of row) {
-          const x = (part.start % model.bitsPerRow) * bit;
+          const x = (part.start % model.bitsPerRow) * bit + 4;
           const width = (part.end - part.start + 1) * bit;
           placed.nodes[`f${i++}`] = { x, y: r * 72, width, height: 48, stretch: true, fill: true };
           placed.labels.push({ x: x + 12, y: r * 72 + 60, text: String(part.start) });
@@ -228,7 +230,13 @@ export const radar = (model: Radar): Diagram => {
   );
   return {
     title: model.title,
-    nodes: model.axes.map((axis, i) => ({ id: `x${i}`, text: axis.label, kind: 'bare' })),
+    nodes: [
+      ...model.axes.map((axis, i) => ({ id: `x${i}`, text: axis.label, kind: 'bare' as const })),
+      // a name for each colour, when there is more than one
+      ...(model.curves.length > 1
+        ? model.curves.map((c, i) => ({ id: `c${i}`, text: c.label, kind: 'bare' as const }))
+        : []),
+    ],
     text,
     place: (sizes) => {
       const placed = empty(440, 360);
@@ -250,8 +258,13 @@ export const radar = (model: Radar): Diagram => {
       model.curves.forEach((curve, c) => {
         const points = curve.entries.map((e, i) => at(i, (e.value - min) / (max - min || 1)));
         points.forEach((point, i) =>
-          placed.lines.push(join(point, points[(i + 1) % points.length], c ? 'dotted' : 'normal')),
+          placed.lines.push({
+            ...join(point, points[(i + 1) % points.length], 'normal'),
+            color: hue(c),
+          }),
         );
+        const name = sizes[`c${c}`];
+        if (name) placed.nodes[`c${c}`] = { ...name, x: 8, y: 8 + c * 20, color: hue(c) };
       });
       return placed;
     },
@@ -272,6 +285,7 @@ export const venn = (model: Venn): Diagram => {
       const placed = empty(200 + (sets.length - 1) * 140 + 24, 244 + (sets.length - 2) * 24);
       sets.forEach((s, i) =>
         placed.groups.push({
+          color: hue(i),
           x: 12 + i * 140,
           y: 12 + i * 24,
           width: 200,

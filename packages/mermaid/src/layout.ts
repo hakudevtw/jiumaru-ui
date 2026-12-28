@@ -1,5 +1,16 @@
 import dagre from '@dagrejs/dagre';
 
+// a stroke of a double line runs past a corner by half its own width, which closes the corner
+const CLOSE = 0.75;
+const PAST = 3;
+
+// half the gap between a double line's two, and how far they stop before the tip
+const APART = 1.75;
+const SHORT = 6;
+
+// a stroke across a line, before the little it runs past each end
+const BAR = 6;
+
 /** What this package reads of Mermaid's flowchart model. */
 export type FlowModel = {
   direction?: string;
@@ -13,6 +24,11 @@ export type FlowModel = {
     rows?: string[];
     /** How it is drawn. A box without one. */
     kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
+    /** Which of her characters stand for an actor, by `cast`. Jiumaru without it. */
+    who?: number[];
+    /** A dot's shape, for one that is not the plain kind: square, or hollow. */
+    mark?: 'square' | 'hollow';
+    color?: string;
   }[];
   edges: {
     start: string;
@@ -21,21 +37,59 @@ export type FlowModel = {
     stroke?: string;
     text?: string;
     labelType?: string;
+    /** What is drawn at its two ends, when the type has no name for it. */
+    marks?: Ends;
+    color?: string;
+    /** Says in words what the marks show. */
+    alt?: string;
   }[];
   subgraphs: { id: string; title?: string; nodes: string[] }[];
+  /** Lines turn with a rounded corner rather than crossing. */
+  round?: boolean;
+  /** Room between one rank and the next, for a diagram whose line ends carry much. */
+  ranksep?: number;
   /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
   lanes?: boolean;
 };
+
+/**
+ * A character for each person: the first is jiumaru, who has the leading part, and the others take
+ * turns after that.
+ */
+export const cast = (people: string[]) => {
+  const names = [...new Set(people)];
+  return (name: string) => {
+    const at = names.indexOf(name);
+    return at < 1 ? 0 : 1 + ((at - 1) % 3);
+  };
+};
+
+// one ink first, and the theme's colours only to tell groups apart
+const HUES = [
+  'currentColor',
+  ...['info', 'warning', 'success', 'bad'].map((n) => `var(--sk-${n})`),
+];
+/** The colour of the group at this place, the theme's chart colour if it has one. */
+export const hue = (at: number) => `var(--sk-chart-${(at % 5) + 1}, ${HUES[at % 5]})`;
 
 export type Size = { width: number; height: number };
 export type Point = { x: number; y: number };
 /** `stretch` gives the box its width rather than leaving it as wide as its words. */
 export type Box = Point &
-  Size & { stretch?: boolean; fill?: boolean; color?: string; diamond?: boolean };
+  Size & { stretch?: boolean; fill?: boolean; color?: string; diamond?: boolean; oval?: boolean };
 
-/** A decision, by the names Mermaid has for its shape. */
-export const isDiamond = (node: { type?: string; kind?: string }) =>
-  !node.kind && /^(diamond|diam|decision|question)$/.test(node.type ?? '');
+/** The shapes that are not a box, by the names Mermaid has for them. */
+const SHAPES = {
+  diamond: /^(diamond|diam|decision|question)$/,
+  oval: /^(ellipse|circle|doublecircle|circ|dbl-circ)$/,
+  can: /^(cylinder|cyl|database|db|disk)$/,
+};
+export type Shape = keyof typeof SHAPES;
+export const shapeOf = (node: { type?: string; kind?: string }) =>
+  node.kind
+    ? undefined
+    : (Object.keys(SHAPES) as Shape[]).find((shape) => SHAPES[shape].test(node.type ?? ''));
+export const isDiamond = (node: { type?: string; kind?: string }) => shapeOf(node) === 'diamond';
 
 // her drawing's size, the slope of its edges, and the room its line takes inside that size
 const DIAMOND = { width: 137, height: 86, slope: 0.617, edge: 8 };
@@ -45,6 +99,23 @@ export const diamondAround = (text: Size): Size => {
   const across = text.width + 8 + (text.height + 4) / DIAMOND.slope + DIAMOND.edge;
   const width = Math.max(DIAMOND.width, Math.ceil(across));
   return { width, height: DIAMOND.height + (width - DIAMOND.width) * DIAMOND.slope };
+};
+
+// her cylinder's size, and the width of the room for words inside it
+const CAN = { width: 98, height: 101, room: 82 };
+
+/** The size of a shape that words this big fit inside. */
+export const shapeSize = (shape: Shape, text: Size, type?: string): Size => {
+  if (shape === 'diamond') return diamondAround(text);
+  if (shape === 'can') {
+    const scale = Math.max(1, text.width / CAN.room);
+    return { width: CAN.width * scale, height: CAN.height * scale };
+  }
+  const width = Math.ceil(text.width * 1.42) + 16;
+  const height = Math.ceil(text.height * 1.42) + 16;
+  if (type === 'ellipse') return { width: Math.max(120, width), height: Math.max(56, height) };
+  const across = Math.max(72, width, height);
+  return { width: across, height: across };
 };
 
 /** How much the drawing itself is enlarged: not at all until its edges are too short to meet. */
@@ -58,7 +129,20 @@ export type Line = Point & {
   /** One of the two strokes of a double line: how far it runs on past its start and its end. */
   double?: [number, number];
 };
-export type Head = Point & { angle: number; color?: string };
+/** What a line can end in. `many` is the arrowhead turned round: the crow's foot. */
+export type HeadKind =
+  | 'arrow'
+  | 'many'
+  | 'diamond'
+  | 'diamond-fill'
+  | 'triangle'
+  | 'cross'
+  | 'circle'
+  | 'plus';
+/** A `bar` is a short stroke across the line. `back` is how far from the end it stands. */
+export type Mark = { kind: HeadKind | 'bar'; back?: number };
+export type Ends = { start?: Mark[]; end?: Mark[] };
+export type Head = Point & { angle: number; color?: string; kind?: HeadKind };
 /** How a `==>` line stands out: drawn twice, or in a colour. */
 export type Emphasis = 'double' | 'color';
 export type Placed = {
@@ -69,6 +153,40 @@ export type Placed = {
   lines: Line[];
   heads: Head[];
   labels: (Point & { text: string })[];
+  corners?: Corner[];
+};
+/** A turn in a line, drawn with the corner of her button. `angle` is in degrees. */
+export type Corner = Point & { angle: number; color?: string };
+
+// how far the drawn corner reaches along each line, and how far a line runs past its own end
+const TURNED = 12.7;
+const OVER = -1;
+
+/** Pieces of one line that follow on at right angles, with the corners rounded where there is room. */
+export const round = (pieces: Line[]) => {
+  const lines = pieces.map((piece) => ({ ...piece }));
+  const corners: Corner[] = [];
+  const step = TURNED + OVER;
+  for (let i = 1; i < lines.length; i++) {
+    const a = lines[i - 1];
+    const b = lines[i];
+    if (a.length < step || b.length < step) continue;
+    // the two arms, seen from the corner
+    const x = Math.sign(Math.round(Math.cos(b.angle) - Math.cos(a.angle)));
+    const y = Math.sign(Math.round(Math.sin(b.angle) - Math.sin(a.angle)));
+    if (!x || !y) continue;
+    corners.push({
+      x: b.x,
+      y: b.y,
+      angle: y > 0 ? (x > 0 ? 0 : 90) : x < 0 ? 180 : 270,
+      color: a.color,
+    });
+    a.length -= step;
+    b.x += Math.cos(b.angle) * step;
+    b.y += Math.sin(b.angle) * step;
+    b.length -= step;
+  }
+  return { lines, corners };
 };
 
 const ENTITIES: Record<string, string> = {
@@ -143,8 +261,19 @@ const route = (a: Box, b: Box): Point[] => {
 
 /** Moves the end of a line that misses a diamond's tip in to the slanted edge. */
 const ontoEdge = (end: Point, next: Point, box: Box): Point => {
-  if (!box.diamond) return end;
+  if (!box.diamond && !box.oval) return end;
   const middle = center(box);
+  // how far in from the box the outline is, this far off the middle
+  const curve = (off: number, across: number, along: number) =>
+    (along / 2) * (1 - Math.sqrt(Math.max(0, 1 - ((2 * off) / across) ** 2)));
+  if (box.oval) {
+    if (Math.abs(next.x - end.x) < 0.01) {
+      const depth = curve(Math.abs(end.x - middle.x), box.width, box.height);
+      return { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth };
+    }
+    const depth = curve(Math.abs(end.y - middle.y), box.height, box.width);
+    return { x: end.x + Math.sign(middle.x - end.x) * depth, y: end.y };
+  }
   if (Math.abs(next.x - end.x) < 0.01) {
     const depth = (Math.abs(end.x - middle.x) / box.width) * box.height;
     return { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth };
@@ -188,6 +317,73 @@ const shorten = (end: Point, next: Point, by: number): Point => {
     x: end.x + ((next.x - end.x) / length) * by,
     y: end.y + ((next.y - end.y) / length) * by,
   };
+};
+
+const KINDS: Record<string, HeadKind> = { arrow_cross: 'cross', arrow_circle: 'circle' };
+
+/** The marks for the names Mermaid gives its arrows, e.g. `double_arrow_point`. */
+export const endsOf = (type = ''): Ends => {
+  if (type === 'arrow_open') return {};
+  if (type === 'arrow_back') return { start: [{ kind: 'arrow' }] };
+  const mark = [{ kind: KINDS[type.replace('double_', '')] ?? 'arrow' }];
+  return { start: type.startsWith('double_') ? mark : undefined, end: mark };
+};
+
+/** The straight pieces along some points, and what is drawn at the two ends. */
+export const connect = (
+  points: Point[],
+  stroke: string,
+  marks: Ends,
+  emphasis: Emphasis = 'double',
+  own?: string,
+) => {
+  const color = stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : own;
+  const straight = (route: Point[]): Line[] =>
+    route.slice(1).map((to, i) => {
+      const from = route[i];
+      return {
+        x: from.x,
+        y: from.y,
+        length: Math.hypot(to.x - from.x, to.y - from.y),
+        angle: Math.atan2(to.y - from.y, to.x - from.x),
+        stroke,
+        color,
+      };
+    });
+  const pieces = straight(points);
+  let lines = pieces;
+  if (stroke === 'thick' && emphasis === 'double') {
+    const short = [...points];
+    if (marks.start) short[0] = shorten(points[0], points[1], SHORT);
+    if (marks.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
+    lines = [APART, -APART].flatMap((by) =>
+      straight(beside(short, by)).map((piece, i, all) => ({
+        ...piece,
+        double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] as [number, number],
+      })),
+    );
+  }
+  const heads: Head[] = [];
+  const draw = (end: Point, angle: number, list: Mark[] = []) => {
+    for (const { kind, back = 0 } of list) {
+      const at = { x: end.x - Math.cos(angle) * back, y: end.y - Math.sin(angle) * back };
+      if (kind !== 'bar') heads.push({ ...at, angle, color, kind });
+      else
+        lines = [
+          ...lines,
+          {
+            x: at.x + Math.sin(angle) * (BAR / 2),
+            y: at.y - Math.cos(angle) * (BAR / 2),
+            length: BAR,
+            angle: angle + Math.PI / 2,
+            stroke: 'normal',
+          },
+        ];
+    }
+  };
+  draw(points.at(-1)!, pieces.at(-1)!.angle, marks.end);
+  draw(points[0], pieces[0].angle + Math.PI, marks.start);
+  return { pieces, lines, heads };
 };
 
 const within = (box: Box, frame: Box) =>
@@ -249,7 +445,7 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
     rankdir: sideways ? (reversed ? 'RL' : 'LR') : reversed ? 'BT' : 'TB',
     nodesep: 40,
     // a frame reaches into the gap on both sides of it
-    ranksep: model.subgraphs.length ? 80 : 56,
+    ranksep: model.ranksep ?? (model.subgraphs.length ? 80 : 56),
     marginx: MARGIN,
     marginy: MARGIN,
   });
@@ -259,13 +455,27 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
   for (const group of model.subgraphs) graph.setNode(group.id, {});
   for (const group of model.subgraphs)
     for (const id of group.nodes) if (graph.hasNode(id)) graph.setParent(id, group.id);
+  // dagre cannot join a subgraph: a line into one is laid out as if it went to the first box in it,
+  // and a line out of one as if it left the last. It is drawn to the subgraph's frame
+  const members = (id: string): string[] =>
+    model.subgraphs.find((group) => group.id === id)?.nodes.flatMap(members) ?? [id];
+  const stand = (id: string, side: 'start' | 'end') => {
+    if (!groupIds.has(id)) return id;
+    const inside = members(id);
+    const other = side === 'start' ? 'end' : 'start';
+    const joined = (box: string) =>
+      model.edges.some((edge) => edge[side] === box && inside.includes(edge[other]));
+    return inside.find((box) => !joined(box)) ?? inside[0];
+  };
   model.edges.forEach((edge, i) => {
-    // dagre cannot join a subgraph; such a line is still drawn, to the subgraph's frame
-    if (groupIds.has(edge.start) || groupIds.has(edge.end)) return;
     const size = edge.text ? { width: words(edge.text).length * 14, height: 20 } : {};
     // dagre takes a line from a box to itself as a rank of its own; it is drawn here instead
     if (edge.start === edge.end) return;
-    graph.setEdge(edge.start, edge.end, size, String(i));
+    const start = stand(edge.start, 'start');
+    const end = stand(edge.end, 'end');
+    // between a subgraph and what is in it
+    if (!start || !end || start === end) return;
+    graph.setEdge(start, end, size, String(i));
   });
   dagre.layout(graph);
 
@@ -406,14 +616,6 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
   };
 };
 
-// a stroke of a double line runs past a corner by half its own width, which closes the corner
-const CLOSE = 0.75;
-const PAST = 3;
-
-// half the gap between a double line's two, and how far they stop before the tip
-const APART = 1.75;
-const SHORT = 6;
-
 export function place(
   model: FlowModel,
   sizes: Record<string, Size>,
@@ -434,10 +636,15 @@ export function place(
     return sideways ? { x: down, y: x } : { x, y: down };
   };
 
-  const diamonds = new Set(model.vertices.filter(isDiamond).map((vertex) => vertex.id));
-  const turned = (id: string): Box => ({ ...turnBox(boxes[id]), diamond: diamonds.has(id) });
+  const shapes = new Map(model.vertices.map((vertex) => [vertex.id, shapeOf(vertex)]));
+  const turned = (id: string): Box => ({
+    ...turnBox(boxes[id]),
+    diamond: shapes.get(id) === 'diamond',
+    oval: shapes.get(id) === 'oval',
+  });
 
   const lines: Line[] = [];
+  const corners: Corner[] = [];
   const heads: Head[] = [];
   const labels: Placed['labels'] = [];
   const taken = { left: 0, right: 0 };
@@ -469,36 +676,21 @@ export function place(
       ontoEdge(path.at(-1)!, path.at(-2)!, b),
     ];
     const points = path.map(turnBack);
-    const stroke = edge.stroke ?? 'normal';
-    const type = edge.type ?? '';
-    const ends = {
-      start: type.startsWith('double_') || type === 'arrow_back',
-      end: type !== 'arrow_open' && type !== 'arrow_back',
-    };
-    const color =
-      stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : undefined;
-    const straight = (route: Point[]) =>
-      route.slice(1).map((to, i) => {
-        const from = route[i];
-        return {
-          x: from.x,
-          y: from.y,
-          length: Math.hypot(to.x - from.x, to.y - from.y),
-          angle: Math.atan2(to.y - from.y, to.x - from.x),
-          stroke,
-          color,
-        };
-      });
-    const pieces = straight(points);
-    if (stroke === 'thick' && emphasis === 'double') {
-      const short = [...points];
-      if (ends.start) short[0] = shorten(points[0], points[1], SHORT);
-      if (ends.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
-      for (const by of [APART, -APART])
-        straight(beside(short, by)).forEach((piece, i, all) =>
-          lines.push({ ...piece, double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] }),
-        );
-    } else lines.push(...pieces);
+    const drawing = connect(
+      points,
+      edge.stroke ?? 'normal',
+      edge.marks ?? endsOf(edge.type),
+      emphasis,
+      edge.color,
+    );
+    const { pieces } = drawing;
+    if (model.round && drawing.lines.length === pieces.length) {
+      const bent = round(drawing.lines);
+      drawing.lines = bent.lines;
+      corners.push(...bent.corners);
+    }
+    lines.push(...drawing.lines);
+    heads.push(...drawing.heads);
     if (edge.text) {
       // after the bend below a diamond, so that each way out has its words to itself
       const bent = (a.diamond || b.diamond) && path.length === 4 && path[3].y > path[0].y;
@@ -511,8 +703,6 @@ export function place(
         text: words(edge.text, edge.labelType),
       });
     }
-    if (ends.end) heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle, color });
-    if (ends.start) heads.push({ ...points[0], angle: pieces[0].angle + Math.PI, color });
   }
 
   // lines that go round the outside can reach past what dagre measured
@@ -529,20 +719,43 @@ export function place(
     const full = Number.isFinite(dagreSize) ? dagreSize : 0;
     return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
   };
+  for (const vertex of model.vertices)
+    if (vertex.color && nodes[vertex.id])
+      nodes[vertex.id] = { ...nodes[vertex.id], color: vertex.color };
   const across = room('x', width);
   const down = room('y', height);
+  // dagre keeps room for words beside the lines that are written on them here, which leaves more
+  // paper on one side than on the other: cut both to the narrower, so the drawing sits in the middle
+  const reach = [
+    ...Object.values(nodes).map((box) => [box.x, box.x + box.width]),
+    ...groups.map((box) => [box.x, box.x + box.width]),
+    ...ends.map(({ x }) => [x - 12, x + 12]),
+    ...labels.map(({ x, text }) => {
+      // the widest of its lines: a letter of an East Asian script is about twice a Latin one
+      const half = Math.max(
+        ...text.split('\n').map((line) => line.length + (line.match(/[^\x20-\x7e]/g)?.length ?? 0)),
+      );
+      return [x - half * 5 - 6, x + half * 5 + 6];
+    }),
+  ];
+  const before = Math.min(...reach.map(([from]) => from)) + across.shift;
+  const after = across.length - Math.max(...reach.map(([, to]) => to)) - across.shift;
+  const spare = Number.isFinite(before + after) ? Math.max(0, Math.min(before, after)) : 0;
+  const left = Number.isFinite(before) ? before - spare : 0;
+  const right = Number.isFinite(after) ? after - spare : 0;
   const move = <T extends Point>(item: T): T => ({
     ...item,
-    x: item.x + across.shift,
+    x: item.x + across.shift - left,
     y: item.y + down.shift,
   });
   return {
-    width: across.length,
+    width: across.length - left - right,
     height: down.length,
     nodes: Object.fromEntries(Object.entries(nodes).map(([id, box]) => [id, move(box)])),
     groups: groups.map(move),
     lines: lines.map(move),
     heads: heads.map(move),
     labels: labels.map(move),
+    corners: corners.map(move),
   };
 }

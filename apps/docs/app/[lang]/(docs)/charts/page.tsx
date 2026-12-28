@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ComponentGrid } from '../../../../components/component-grid';
-import { CHARTS } from '../../../../lib/components';
+import { ChartWall } from '../../../../components/chart-wall';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
 
@@ -18,7 +17,7 @@ export default async function Page({ params }: PageProps<'/[lang]/charts'>) {
   return (
     <div className="page">
       <h1>{STRINGS[lang].charts}</h1>
-      <ComponentGrid lang={lang} items={CHARTS} />
+      <ChartWall lang={lang} />
     </div>
   );
 }

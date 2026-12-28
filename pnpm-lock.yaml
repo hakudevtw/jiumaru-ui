@@ -374,6 +374,9 @@ importers:
       '@jiumaru-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@jiumaru-ui/react':
+        specifier: workspace:*
+        version: link:../react
       mermaid:
         specifier: ^13.0.0
         version: 13.0.0

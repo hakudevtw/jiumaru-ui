@@ -1,6 +1,15 @@
 /** The diagrams that are columns: a journey, a timeline, a kanban board. */
 import { TURN, type Diagram } from './diagram';
-import { words, type FlowModel, type Placed, type Size } from './layout';
+import {
+  cast,
+  connect,
+  endsOf,
+  hue,
+  words,
+  type FlowModel,
+  type Placed,
+  type Size,
+} from './layout';
 
 const empty = (): Placed => ({
   width: 0,
@@ -20,49 +29,57 @@ type Journey = {
   tasks: { name: string; score: number; people: string[]; section?: string }[];
 };
 
-/** A person for each task, standing higher the better it went. */
-export const journey = (model: Journey): Diagram => ({
-  title: model.title,
-  nodes: model.tasks.flatMap((task, i) => [
-    ...(task.section && task.section !== model.tasks[i - 1]?.section
-      ? [{ id: `s:${i}`, text: task.section, kind: 'bare' as const }]
-      : []),
-    { id: `a:${i}`, text: `${task.score}/5 ${task.people.join(', ')}`, kind: 'actor' as const },
-    { id: `t:${i}`, text: task.name },
-  ]),
-  text: model.tasks.map((task) =>
-    `${task.section ?? ''} ${task.name}: ${task.score}/5 (${task.people.join(', ')})`.trim(),
-  ),
-  place: (sizes) => {
-    const placed = empty();
-    const column = widest(sizes);
-    const head = Math.max(0, ...Object.keys(sizes).flatMap((id) => (id[0] === 's' ? [28] : [])));
-    const actor = Math.max(...model.tasks.map((_, i) => sizes[`a:${i}`].height));
-    const base = head + actor + 4 * 28 + 24;
-    model.tasks.forEach((_, i) => {
-      const x = 12 + i * (column + 16);
-      const task = sizes[`t:${i}`];
-      const person = sizes[`a:${i}`];
-      const y = head + (5 - Math.max(1, Math.min(5, model.tasks[i].score))) * 28;
-      if (sizes[`s:${i}`])
-        placed.nodes[`s:${i}`] = { ...sizes[`s:${i}`], x, y: 0, width: column, stretch: true };
-      placed.nodes[`a:${i}`] = { ...person, x: x + (column - person.width) / 2, y };
-      placed.nodes[`t:${i}`] = { ...task, x, y: base, width: column, stretch: true };
-      placed.lines.push({
-        x: x + column / 2,
-        y: y + person.height,
-        length: base - y - person.height,
-        angle: Math.PI / 2,
-        stroke: 'dotted',
+/** The people in each task, standing higher the better it went. */
+export const journey = (model: Journey): Diagram => {
+  const who = cast(model.tasks.flatMap((task) => task.people));
+  return {
+    title: model.title,
+    nodes: model.tasks.flatMap((task, i) => [
+      ...(task.section && task.section !== model.tasks[i - 1]?.section
+        ? [{ id: `s:${i}`, text: task.section, kind: 'bare' as const }]
+        : []),
+      {
+        id: `a:${i}`,
+        text: `${task.score}/5 ${task.people.join(', ')}`,
+        kind: 'actor' as const,
+        who: task.people.length ? task.people.map(who) : undefined,
+      },
+      { id: `t:${i}`, text: task.name },
+    ]),
+    text: model.tasks.map((task) =>
+      `${task.section ?? ''} ${task.name}: ${task.score}/5 (${task.people.join(', ')})`.trim(),
+    ),
+    place: (sizes) => {
+      const placed = empty();
+      const column = widest(sizes);
+      const head = Math.max(0, ...Object.keys(sizes).flatMap((id) => (id[0] === 's' ? [28] : [])));
+      const actor = Math.max(...model.tasks.map((_, i) => sizes[`a:${i}`].height));
+      const base = head + actor + 4 * 28 + 24;
+      model.tasks.forEach((_, i) => {
+        const x = 12 + i * (column + 16);
+        const task = sizes[`t:${i}`];
+        const person = sizes[`a:${i}`];
+        const y = head + (5 - Math.max(1, Math.min(5, model.tasks[i].score))) * 28;
+        if (sizes[`s:${i}`])
+          placed.nodes[`s:${i}`] = { ...sizes[`s:${i}`], x, y: 0, width: column, stretch: true };
+        placed.nodes[`a:${i}`] = { ...person, x: x + (column - person.width) / 2, y };
+        placed.nodes[`t:${i}`] = { ...task, x, y: base, width: column, stretch: true };
+        placed.lines.push({
+          x: x + column / 2,
+          y: y + person.height,
+          length: base - y - person.height,
+          angle: Math.PI / 2,
+          stroke: 'dotted',
+        });
       });
-    });
-    placed.width = 12 + model.tasks.length * (column + 16);
-    placed.height = base + Math.max(...model.tasks.map((_, i) => sizes[`t:${i}`].height)) + 12;
-    return placed;
-  },
-});
+      placed.width = 12 + model.tasks.length * (column + 16);
+      placed.height = base + Math.max(...model.tasks.map((_, i) => sizes[`t:${i}`].height)) + 12;
+      return placed;
+    },
+  };
+};
 
-type Column = { frame?: string; head?: string; over?: string; items: string[] };
+type Column = { frame?: string; head?: string; over?: string; items: string[]; color?: string };
 
 /** Side by side, or one under another when the page is too narrow for that. */
 const columns = (
@@ -86,12 +103,20 @@ const columns = (
     let at = top + (stacked ? 0 : over);
     const left = x + (framed ? 8 : 0);
     const put = (id: string, gap = 10) => {
-      placed.nodes[id] = { ...sizes[id], x: left, y: at, width, stretch: true };
+      placed.nodes[id] = {
+        ...sizes[id],
+        x: left,
+        y: at,
+        width,
+        stretch: true,
+        color: column.color,
+      };
       at += sizes[id].height + gap;
     };
     if (column.over) {
       if (stacked) put(column.over);
-      else placed.nodes[column.over] = { ...sizes[column.over], x: left, y: 12 };
+      else
+        placed.nodes[column.over] = { ...sizes[column.over], x: left, y: 12, color: column.color };
     }
     if (framed) at += 36;
     if (column.head) {
@@ -108,15 +133,14 @@ const columns = (
     else x += step;
   }
   // the line the periods hang on
-  if (axis && !stacked && middles.length > 1)
-    placed.lines.push({
-      x: 12,
-      y: middles[0],
-      length: list.length * step - 24,
-      angle: 0,
-      stroke: 'normal',
-    });
-  placed.width = stacked ? width + (framed ? 40 : 24) : list.length * step + 12;
+  const arrow = axis && !stacked && middles.length > 1;
+  if (arrow) {
+    const end = { x: list.length * step + 20, y: middles[0] };
+    const line = connect([{ x: 12, y: middles[0] }, end], 'normal', endsOf('arrow_point'));
+    placed.lines.push(...line.lines);
+    placed.heads.push(...line.heads);
+  }
+  placed.width = stacked ? width + (framed ? 40 : 24) : list.length * step + (arrow ? 28 : 12);
   placed.height = bottom + 12;
   return placed;
 };
@@ -129,17 +153,21 @@ type Timeline = {
 
 export const timeline = (model: Timeline): Diagram => {
   const nodes: FlowModel['vertices'] = [];
+  // a colour a section, so that its periods read as one
+  const sections = [...new Set(model.periods.map((period) => period.section ?? -1))];
   const list = model.periods.map((period, i) => {
+    const color = sections.length > 1 ? hue(sections.indexOf(period.section ?? -1)) : undefined;
     const section =
       period.section !== model.periods[i - 1]?.section
         ? model.sections[period.section ?? -1]?.text
         : undefined;
-    if (section) nodes.push({ id: `s:${i}`, text: section, kind: 'bare' });
-    nodes.push({ id: `p:${i}`, text: period.text });
+    if (section) nodes.push({ id: `s:${i}`, text: section, kind: 'bare', color });
+    nodes.push({ id: `p:${i}`, text: period.text, color });
     period.events.forEach((event, j) =>
-      nodes.push({ id: `e:${i}:${j}`, text: event.text, kind: 'note' }),
+      nodes.push({ id: `e:${i}:${j}`, text: event.text, kind: 'note', color }),
     );
     return {
+      color,
       over: section ? `s:${i}` : undefined,
       head: `p:${i}`,
       items: period.events.map((_, j) => `e:${i}:${j}`),
