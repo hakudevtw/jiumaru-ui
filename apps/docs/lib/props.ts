@@ -506,7 +506,7 @@ export const PROPS: Record<string, Prop[]> = {
         '「上一張」按鈕的名稱 到第一張時停用 開 `loop` 就不會',
         'Names the button. Disabled on the first slide unless it loops',
         '「前へ」ボタンの名前　ループしない場合は最初の1枚で無効',
-        '이전 버튼의 이름. 반복이 아니면 첫 장에서 비활성화',
+        '이전 버튼의 이름. loop가 아니면 첫 장에서 비활성화됩니다',
       ),
     ),
     carouselNext(
@@ -1109,7 +1109,7 @@ export const PROPS: Record<string, Prop[]> = {
         '這條線在講什麼 例如越來越多',
         'What the line shows, such as "going up"',
         '何を示す線か　「増えている」など',
-        '무엇을 보여 주는 선인지. 「늘고 있음」 등',
+        '무엇을 보여 주는 선인지. ‘늘고 있음’ 등',
       ),
     ),
     sparkline('width', 'number', '120', d('寬度 px', 'Width in px', '幅（px）', '너비(px)')),
@@ -1171,7 +1171,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   barWidth: d(
     '長條最寬幾 px 位子不夠會自己變窄',
     'The widest a bar gets, in px; they narrow when there is less room',
-    '棒の最大の幅（px）　狭いときは細くなります',
+    '棒の最大の幅（px）　狭いときは細くなる',
     '막대의 최대 너비(px). 자리가 좁으면 가늘어집니다',
   ),
   height: d(
@@ -1391,7 +1391,7 @@ export const PROP_TEXT: Record<string, Record<Lang, string>> = {
   spare: d(
     '頁面上備用的開關：側邊欄裡的按鈕看不到時才出現 例如在手機上 或側邊欄整個收起來時',
     'A backup button for the page, shown only when the sidebar’s own button is out of reach: on a phone, or when the sidebar is hidden',
-    'ページ側の予備のボタン　サイドバーの中のボタンが見えないとき（スマホや、完全に閉じたとき）だけ出ます',
+    'ページ側の予備のボタン　サイドバーの中のボタンが見えないとき（スマホや、完全に閉じたとき）だけ出る',
     '페이지에 두는 예비 버튼. 사이드바 안의 버튼이 보이지 않을 때(휴대폰, 완전히 접었을 때)만 나타납니다',
   ),
   closeLabel: d(
