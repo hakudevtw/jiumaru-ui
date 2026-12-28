@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { CHARTS } from '../lib/components';
 import { say, type Say } from '../lib/demo-words';
+import { drinksByDay } from '../lib/drinks-by-day';
 import { STRINGS, type Lang, type Strings } from '../lib/i18n';
 
 type Ask = keyof Strings['chartsAsk'];
@@ -38,15 +39,6 @@ const COSTS: [item: string, cost: number][] = [
   ['Transport', 4500],
   ['Fun', 3600],
   ['Other', 2400],
-];
-const DAYS: [temperature: number, cups: number][] = [
-  [13, 12],
-  [17, 17],
-  [20, 21],
-  [24, 31],
-  [27, 38],
-  [30, 41],
-  [33, 47],
 ];
 
 const drinks = (t: Say) => [
@@ -96,11 +88,12 @@ const WALL: Record<string, { ask: Exclude<Ask, 'all'>; draw: (t: Say) => ReactNo
     draw: (t) => (
       <ScatterChart
         aria-label={t('Temperature and cups sold')}
-        data={DAYS.map(([temperature, cups]) => ({ temperature, cups }))}
+        data={drinksByDay(t)}
         x="temperature"
         y="cups"
         xLabel={t('Temperature')}
         yLabel={t('Cups')}
+        group="drink"
       />
     ),
   },
@@ -133,7 +126,8 @@ const WALL: Record<string, { ask: Exclude<Ask, 'all'>; draw: (t: Say) => ReactNo
   },
   'radial-chart': {
     ask: 'share',
-    draw: (t) => <RadialChart value={72} label={t('Savings goal')} />,
+    // its ring is then as wide across as the pie and the donut beside it
+    draw: (t) => <RadialChart value={72} label={t('Savings goal')} size={178} />,
   },
   sparkline: {
     ask: 'change',
