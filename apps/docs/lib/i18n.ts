@@ -80,14 +80,11 @@ const zh = {
     share: '看佔多少',
     relation: '看關係',
   },
-  see: (name: string) => (/^\w/.test(name) ? `看 ${name}` : `看${name}`),
-  /** One line for each part of the library, on the home page. */
-  intro: {
-    components: (n: number) => `按鈕、表單、日曆 ${n} 個都是手繪的`,
-    charts: '數字也可以很可愛 長條、折線、圓餅都有',
-    mermaid: '打幾行字 就變成一張手繪流程圖',
-    flow: ['肚子餓', '買鹹酥雞', '好滿足'],
-    flowLabel: '肚子餓就去買鹹酥雞 然後好滿足',
+  /** The diagram on the home page. */
+  flow: {
+    steps: ['肚子餓', '有零錢嗎？', '買鹹酥雞', '喝水', '好滿足'],
+    answers: ['有', '沒有'],
+    label: '肚子餓 有零錢就買鹹酥雞 沒有就喝水',
   },
   seoCharts: '手繪風格 React 圖表',
   seoChartsText:
@@ -213,13 +210,10 @@ const en: Strings = {
     share: 'See a share',
     relation: 'See a relation',
   },
-  see: (name) => `See ${name === 'Mermaid' ? name : name.toLowerCase()}`,
-  intro: {
-    components: (n) => `Buttons, forms, a calendar: ${n} of them, all drawn by hand`,
-    charts: 'Numbers can be cute too: bars, lines, pies and more',
-    mermaid: 'Type a few lines and get a hand-drawn flowchart',
-    flow: ['Hungry', 'Get fried chicken', 'Happy'],
-    flowLabel: 'Hungry, so get fried chicken, then happy',
+  flow: {
+    steps: ['Hungry', 'Got change?', 'Fried chicken', 'Water', 'Happy'],
+    answers: ['Yes', 'No'],
+    label: 'Hungry: with change, fried chicken; without, water',
   },
   seoCharts: 'Hand-drawn React charts',
   seoChartsText:
@@ -346,13 +340,10 @@ const ja: Strings = {
   charts: 'グラフ',
   chartsWant: '見たいのは',
   chartsAsk: { all: 'ぜんぶ', size: '大小', change: '変化', share: '割合', relation: '関係' },
-  see: (name) => `${name}${name === 'Mermaid' ? ' ' : ''}を見る`,
-  intro: {
-    components: (n) => `ボタンもフォームも　${n} 個ぜんぶ手描き`,
-    charts: '数字だってかわいくなる　棒も折れ線も円も',
-    mermaid: '数行書くだけで　手描きのフローチャートに',
-    flow: ['おなかすいた', 'からあげを買う', 'しあわせ'],
-    flowLabel: 'おなかがすいたら　からあげを買って　しあわせ',
+  flow: {
+    steps: ['おなかすいた', '小銭ある？', 'からあげ', 'お水', 'しあわせ'],
+    answers: ['ある', 'ない'],
+    label: 'おなかすいた　小銭があればからあげ　なければお水',
   },
   seoCharts: '手描き風の React グラフ',
   seoChartsText:
@@ -476,13 +467,10 @@ const ko: Strings = {
   charts: '차트',
   chartsWant: '보고 싶은 것',
   chartsAsk: { all: '전체', size: '크기', change: '변화', share: '비율', relation: '관계' },
-  see: (name) => `${name} 보기`,
-  intro: {
-    components: (n) => `버튼, 폼, 캘린더까지 ${n}개 모두 손그림`,
-    charts: '숫자도 귀여울 수 있어요. 막대, 꺾은선, 원그래프까지',
-    mermaid: '몇 줄만 쓰면 손그림 순서도가 됩니다',
-    flow: ['배고파', '치킨 사기', '행복해'],
-    flowLabel: '배고프면 치킨을 사고 행복해진다',
+  flow: {
+    steps: ['배고파', '잔돈 있어?', '치킨', '물', '행복해'],
+    answers: ['있어', '없어'],
+    label: '배고플 때 잔돈이 있으면 치킨, 없으면 물',
   },
   seoCharts: '손그림 스타일 React 차트',
   seoChartsText:

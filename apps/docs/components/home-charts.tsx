@@ -1,0 +1,46 @@
+import { BarChart, DonutChart, RadialChart } from '@jiumaru-ui/chart';
+import type { Say } from '../lib/demo-words';
+
+const CUPS: [season: string, tea: number, coffee: number][] = [
+  ['Spring', 86, 64],
+  ['Summer', 132, 48],
+  ['Autumn', 74, 91],
+  ['Winter', 58, 120],
+];
+const COSTS: [item: string, cost: number][] = [
+  ['Rent', 12000],
+  ['Food', 7500],
+  ['Transport', 4500],
+  ['Fun', 3600],
+  ['Other', 2400],
+];
+
+/** The charts on the home page, in a file of their own so that they can load later. */
+export function HomeCharts({ w }: { w: Say }) {
+  return (
+    <div className="home__charts">
+      <BarChart
+        aria-label={w('Cups sold each season')}
+        data={CUPS.map(([season, tea, coffee]) => ({ season: w(season), tea, coffee }))}
+        x="season"
+        series={[
+          { key: 'tea', label: w('Tea') },
+          { key: 'coffee', label: w('Coffee') },
+        ]}
+      />
+      <div className="home__rings">
+        <DonutChart
+          aria-label={w('Spending this month')}
+          data={COSTS.map(([item, cost]) => ({ item: w(item), cost }))}
+          name="item"
+          value="cost"
+          size={170}
+        >
+          <b style={{ fontSize: 17 }}>30,000</b>
+          {w('Total')}
+        </DonutChart>
+        <RadialChart value={72} label={w('Savings goal')} />
+      </div>
+    </div>
+  );
+}

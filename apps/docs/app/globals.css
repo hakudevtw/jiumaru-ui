@@ -1094,67 +1094,29 @@ a.scroll-hint {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
-/* the three share their rows, so the names and buttons line up under cards of one height */
-.home__body .home__intro {
+/* the same columns as the components above */
+.home__drawn {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto auto auto auto;
-  column-gap: 40px;
-}
-.home__intro > div {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  justify-items: start;
-}
-.home__intro > div > .sk-card {
-  box-sizing: border-box;
-  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 64px 80px;
   align-items: center;
-  width: 100%;
-  /* the chart and the diagram come later: their room is kept */
-  min-height: 330px;
+  /* they load later: their room is kept */
+  min-height: 560px;
 }
-.home__intro > div > .sk-card > * {
+.home__drawn > *,
+.home__charts > * {
   min-width: 0;
 }
-.home__intro h2 {
-  margin: 24px 0 6px;
-}
-.home__intro p {
-  margin: 0 0 20px;
-  text-wrap: balance;
-}
-.home__parts {
+.home__charts {
   display: grid;
-  gap: 24px;
+  gap: 48px;
 }
-.home__parts > div:not([class^='sk-']) {
+.home__rings {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-}
-.home__parts > .home__parts-end.home__parts-end {
-  justify-content: flex-end;
-}
-@media (max-width: 960px) {
-  .home__body .home__intro {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    row-gap: 56px;
-  }
-  .home__intro > div {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-  .home__intro > div > .sk-card {
-    min-height: 0;
-  }
-  .home__intro > div:not(:first-child) > .sk-card {
-    min-height: 300px;
-  }
+  gap: 32px;
 }
 .home__try {
   container-type: inline-size;
@@ -1301,7 +1263,15 @@ body:has(.theme-page) .to-top {
   font-size: 13px;
   opacity: 0.65;
 }
+@media (max-width: 960px) {
+  .home__drawn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 760px) {
+  .home__rings {
+    justify-content: space-around;
+  }
   .home__play {
     grid-template-columns: minmax(0, 1fr);
   }
