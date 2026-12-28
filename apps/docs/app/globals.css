@@ -3103,3 +3103,33 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .theme__main {
   --under: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
 }
+
+/* the home page below its first screens is not laid out until it comes near: less to do before the
+   mascot is painted, and the fonts only those words need wait too. The heights hold its place */
+.home__drawn,
+.home__end,
+.home ~ .site-footer {
+  content-visibility: auto;
+  /* a few drawings stand a little past their section */
+  overflow-clip-margin: 24px;
+}
+.home__drawn {
+  contain-intrinsic-block-size: auto 570px;
+}
+.home__end {
+  contain-intrinsic-block-size: auto 250px;
+}
+.home ~ .site-footer {
+  contain-intrinsic-block-size: auto 330px;
+}
+@media (max-width: 760px) {
+  .home__drawn {
+    contain-intrinsic-block-size: auto 1950px;
+  }
+  .home__end {
+    contain-intrinsic-block-size: auto 350px;
+  }
+  .home ~ .site-footer {
+    contain-intrinsic-block-size: auto 845px;
+  }
+}
