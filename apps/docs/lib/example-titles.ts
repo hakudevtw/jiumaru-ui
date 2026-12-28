@@ -437,7 +437,7 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         'zh-Hant': '最上面那條線是總數 最重要的放第一個 它在最底下最好讀',
         en: 'The top line is the total. Put the one that matters first: at the bottom it is easiest to read',
         ja: 'いちばん上の線が合計　大事なものを最初に書くと、下に来て読みやすい',
-        ko: '맨 위 선이 합계입니다. 중요한 것을 처음에 쓰면 맨 아래에 놓여 읽기 쉽습니다',
+        ko: '맨 위 선이 합계입니다. 중요한 것을 맨 먼저 쓰면 맨 아래에 놓여 읽기 쉽습니다',
       },
     },
     'area-target': {

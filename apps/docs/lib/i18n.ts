@@ -290,7 +290,7 @@ const ja: Strings = {
   seoFramework: '{name} に手描き風 React コンポーネントを入れる',
   seoFrameworkText:
     '{name} のプロジェクトに JIUMARU UI を入れる：パッケージ、設定、最初の手描き風ボタン',
-  seoIconsText: '手描き風の React アイコン。太さは 3 種類、検索してコピーできる',
+  seoIconsText: '手描き風の React アイコン　太さは 3 種類、検索してコピーできる',
   seoStartText:
     'Vite や Next.js に JIUMARU UI を入れて、最初の手描き風 React コンポーネントを追加する',
   seoComponentsText:
