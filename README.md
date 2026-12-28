@@ -6,7 +6,7 @@ Hand-drawn React components, charts, icons and Mermaid diagrams. Every line is d
 Docs and live examples: <https://ui.jiumaru.com>
 
 The packages are not on npm yet; the first release is planned for 2027-01-01. Until then, clone
-the repo and use the [single file or the shadcn registry](docs/打包與安裝.md).
+the repo and use the [single file or the shadcn registry](docs/packaging.md).
 
 ## License
 
@@ -48,12 +48,14 @@ pnpm build:registry     # shadcn registry, after build
 
 ## Documents
 
-| File                                     | For                                        |
-| ---------------------------------------- | ------------------------------------------ |
-| [給設計師.md](給設計師.md)               | What waits for the designer                |
-| [給工程師.md](給工程師.md)               | What waits for the engineer, ideas         |
-| [docs/打包與安裝.md](docs/打包與安裝.md) | Single file, shadcn command, AI assistants |
-| [docs/已決定.md](docs/已決定.md)         | Settled questions                          |
+| File                                   | For                                        |
+| -------------------------------------- | ------------------------------------------ |
+| [給設計師.md](給設計師.md)             | What the designer does before launch       |
+| [給工程師.md](給工程師.md)             | What the engineer does before launch       |
+| [docs/rules.md](docs/rules.md)         | Design and working rules                   |
+| [docs/decisions.md](docs/decisions.md) | Settled questions                          |
+| [docs/later.md](docs/later.md)         | Ideas and work for after launch            |
+| [docs/packaging.md](docs/packaging.md) | Single file, shadcn command, AI assistants |
 
 ## Using the packages in another app
 
