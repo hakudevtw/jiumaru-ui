@@ -1,6 +1,6 @@
 import type { Lang } from './i18n';
 
-/** The longer reading on a chart's page; the whole of it is in docs/圖表指南.md. */
+/** The longer reading on a chart's page. */
 export type ChartGuide = {
   id: string;
   title: Record<Lang, string>;
