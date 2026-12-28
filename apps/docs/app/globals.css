@@ -2304,7 +2304,7 @@ strong code {
     position: absolute;
     inset: auto 0 100%;
     height: 64px;
-    background: linear-gradient(transparent, var(--theme-bar));
+    background: linear-gradient(transparent, var(--sk-bg));
     pointer-events: none;
     transition: opacity 0.15s;
   }
@@ -2812,21 +2812,33 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   .sk-card.sk-dialog.diagram-dialog {
     padding-inline: 18px;
   }
+  .diagram-dialog .diagram-dialog__foot {
+    margin-inline: -11px;
+    padding-inline: 11px;
+  }
 }
 /* room for the scroll bar, which would lie over the drawing and the code */
 .diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
   padding-inline-end: 12px;
 }
-/* more below: her mouse, in the empty corner beside the link */
-.diagram-dialog__foot {
+/* the button's block, out to just inside the drawn frame, as in the theme editor */
+.diagram-dialog .diagram-dialog__foot {
   position: relative;
+  margin: 12px -27px -21px;
+  padding: 16px 27px;
+  border-radius: 8px;
+  background: var(--under);
 }
+/* more below: her mouse, in the empty corner beside the link */
 .diagram-dialog__foot button.scroll-hint {
   position: absolute;
   z-index: 1;
-  /* down into the frame's padding, clear of what scrolls above */
-  bottom: -20px;
-  left: 0;
+  /* in the block, level with the link */
+  bottom: 2px;
+  left: 28px;
+  /* small enough to sit in the block */
+  scale: 0.75;
+  transform-origin: bottom left;
   width: 56px;
   padding: 0;
   border: 0;
@@ -2864,8 +2876,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   margin-block: 4px 16px;
 }
 
-/* what can still scroll down fades into a slightly darker foot (#f0f0f0 on the light page),
-   which goes away at the end; a browser without scroll timelines shows nothing */
+/* --under: the block the buttons sit on under a scroller, #f0f0f0 on the light page.
+   What can still scroll down fades away, until the end; a browser without scroll timelines
+   shows no fade */
 :root,
 .dark,
 .theme__main {
@@ -2892,7 +2905,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     flex: none;
     height: 48px;
     margin-top: -48px;
-    background: linear-gradient(transparent, var(--under));
+    background: linear-gradient(transparent, var(--fade, var(--sk-bg)));
     pointer-events: none;
     opacity: 0;
     animation: scroll-foot linear both;
@@ -2907,6 +2920,8 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
   .source pre {
     --foot: 14px;
+    /* the code box is tinted */
+    --fade: color-mix(in srgb, var(--sk-ink) 3%, var(--sk-bg));
   }
   .theme__group[data-open] {
     --foot: 8px;
