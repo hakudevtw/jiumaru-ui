@@ -3,6 +3,7 @@ import { flow, type Diagram } from './diagram';
 import {
   cast,
   connect,
+  hue,
   endsOf,
   round,
   shapeOf,
@@ -134,15 +135,6 @@ type Git = {
     tags: string[];
   }[];
 };
-// one colour a branch, the theme's chart colours if it has them
-const HUES = [
-  'currentColor',
-  ...['info', 'warning', 'success', 'bad'].map((n) => `var(--sk-${n})`),
-];
-const hue = (lane: number) => `var(--sk-chart-${(lane % 5) + 1}, ${HUES[lane % 5]})`;
-// the other types are her dot, ringed for a merge
-const MARKS: Record<string, string> = { HIGHLIGHT: '■', CHERRY_PICK: '○' };
-
 export const git = (model: Git): Diagram => {
   const branches = [...model.branches].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const lane = (name: string) => branches.findIndex((b) => b.name === name);
@@ -151,17 +143,20 @@ export const git = (model: Git): Diagram => {
     title: model.title,
     nodes: [
       ...branches.map((b, i) => ({ id: `b${i}`, text: b.name, kind: 'note' as const })),
+      // a dot, ringed for a merge, square when highlighted, hollow when picked from elsewhere
       ...model.commits.flatMap((c, i) =>
         c.type === 'REVERSE'
           ? []
           : {
               id: `c${i}`,
-              text: MARKS[c.type] ?? '',
-              kind: MARKS[c.type]
-                ? ('bare' as const)
-                : c.type === 'MERGE'
-                  ? ('end' as const)
-                  : ('start' as const),
+              text: '',
+              kind: c.type === 'MERGE' ? ('end' as const) : ('start' as const),
+              mark:
+                c.type === 'HIGHLIGHT'
+                  ? ('square' as const)
+                  : c.type === 'CHERRY_PICK'
+                    ? ('hollow' as const)
+                    : undefined,
             },
       ),
       // a tag is framed, an id only written
@@ -177,25 +172,39 @@ export const git = (model: Git): Diagram => {
       // a column a commit, pushed along only where two names on one branch would run together
       const half = (i: number) => (notes[i] ? sizes[`t${i}`].width / 2 : 0);
       const at: { x: number; y: number }[] = [];
+      // a lane is tall enough for a mark, its tag under it, and air
+      const LANE = 84;
       model.commits.forEach((c, i) => {
         const clear = model.commits
           .slice(0, i)
           .map((other, j) => (other.branch === c.branch ? at[j].x + half(j) + half(i) + 10 : 0));
-        const next = i ? at[i - 1].x + 56 : left + Math.max(20, half(0));
-        at.push({ x: Math.max(next, ...clear), y: 30 + lane(c.branch) * 70 });
+        // a line turns beside a tag rather than through it
+        const merge = c.type === 'MERGE' && notes[i] ? at[i - 1].x + half(i) + 28 : 0;
+        const forks = c.parents.map((id) => {
+          const j = model.commits.findIndex((other) => other.id === id);
+          return at[j] && model.commits[j].branch !== c.branch && c.type !== 'MERGE'
+            ? at[j].x + Math.max(28, half(j) + 10) + 24
+            : 0;
+        });
+        const next = i ? Math.max(at[i - 1].x + 56, merge, ...forks) : left + Math.max(20, half(0));
+        at.push({ x: Math.max(next, ...clear), y: 30 + lane(c.branch) * LANE });
       });
       const put = (id: string, x: number, y: number, color: string) => {
         const size = sizes[id];
         placed.nodes[id] = { ...size, x: x - size.width / 2, y: y - size.height / 2, color };
       };
-      branches.forEach((_, i) => put(`b${i}`, sizes[`b${i}`].width / 2, 30 + i * 70, hue(i)));
+      branches.forEach((_, i) => put(`b${i}`, sizes[`b${i}`].width / 2, 30 + i * LANE, hue(i)));
       model.commits.forEach((c, i) => {
         const own = hue(lane(c.branch));
         // undone: a cross instead of the dot
         if (c.type === 'REVERSE')
           placed.heads.push({ x: at[i].x + 7, y: at[i].y, angle: 0, color: own, kind: 'cross' });
         else put(`c${i}`, at[i].x, at[i].y, own);
-        if (notes[i]) put(`t${i}`, at[i].x, at[i].y + 28, c.tags.length ? own : 'currentColor');
+        if (notes[i]) {
+          // under the mark, clear of its ring
+          const y = at[i].y + 16 + sizes[`t${i}`].height / 2;
+          put(`t${i}`, at[i].x, y, c.tags.length ? own : 'currentColor');
+        }
         // a cherry-pick's second parent is where the change was copied from, not a line
         const parents = c.type === 'CHERRY_PICK' ? c.parents.slice(0, 1) : c.parents;
         for (const parent of parents) {
@@ -210,7 +219,9 @@ export const git = (model: Git): Diagram => {
           // branch it brings in
           const out = from.y < at[i].y;
           const color = out ? own : hue(lane(model.commits[j].branch));
-          const bend = out ? from.x + 28 : at[i].x - 28;
+          const bend = out
+            ? from.x + Math.max(28, half(j) + 10)
+            : at[i].x - Math.max(28, half(i) + 10);
           const way = Math.sign(at[i].y - from.y);
           const tall = Math.abs(at[i].y - from.y);
           const turned = round(
@@ -224,9 +235,8 @@ export const git = (model: Git): Diagram => {
           (placed.corners ??= []).push(...turned.corners);
         }
       });
-      const last = model.commits.length - 1;
-      placed.width = at[last].x + Math.max(20, half(last)) + 12;
-      placed.height = 36 + branches.length * 70;
+      placed.width = Math.max(...model.commits.map((_, i) => at[i].x + Math.max(20, half(i)))) + 16;
+      placed.height = 30 + (branches.length - 1) * LANE + 76;
       return placed;
     },
   };
@@ -586,7 +596,7 @@ export const wardley = (model: Wardley): Diagram => ({
   ],
   text: model.links.map((l) => `${l.source} → ${l.target}`),
   place: (sizes) => {
-    const placed = empty(560, 400);
+    const placed = empty(560, 408);
     // x is how evolved it is, y how visible, both out of a hundred
     const at = new Map(model.nodes.map((n) => [n.id, { x: 40 + n.x * 4.8, y: 360 - n.y * 3.4 }]));
     for (const n of model.nodes) {

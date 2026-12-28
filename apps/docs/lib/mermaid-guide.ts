@@ -83,13 +83,13 @@ const zh: Record<string, Note> = {
   Timeline: [
     '照年份或階段回顧發生過的事',
     '事情有工期和相依 用 Gantt',
-    '`title`、`section`、`時間 : 事件 : 事件`　畫面窄時改直排',
-    '顏色分段不套用',
+    '`title`、`section`、`時間 : 事件 : 事件`　畫面窄時改直排　每段一個顏色',
+    '沒有自訂的配色主題',
   ],
   Mindmap: [
     '腦力激盪、把一個主題分成幾層',
     '項目之間互相有關聯（不只上下層）用 Flowchart',
-    '用縮排分層 由左往右長',
+    '用縮排分層 由左往右長　每個大分支一個顏色',
     '節點形狀和 `::icon` 圖示　`**粗體**` 的星號會照樣印出來',
   ],
   Agentflow: [
@@ -149,7 +149,7 @@ const zh: Record<string, Note> = {
   Kanban: [
     '快照目前每件事在哪一欄',
     '要看時間長短 用 Gantt',
-    '欄和卡片　畫面窄時改直排',
+    '欄和卡片　畫面窄時改直排　每段一個顏色',
     '`@{ assigned, ticket, priority }` 資訊',
   ],
   Packet: [
@@ -173,8 +173,8 @@ const zh: Record<string, Note> = {
   Radar: [
     '一兩個對象在多個面向的強弱',
     '面向少於三個或要讀精確值 用表格或長條',
-    '`axis`、`curve`、`max` `min`　第一條實線 之後虛線',
-    '圖例和刻度格線　超過兩三條會分不出來',
+    '`axis`、`curve`、`max` `min`　兩條以上各一個顏色並標名字',
+    '刻度格線　超過兩三條會分不出來',
   ],
   Railroad: [
     '把語法規則畫給人看',
@@ -227,7 +227,7 @@ const zh: Record<string, Note> = {
   Venn: [
     '兩三個集合哪裡重疊',
     '超過三個集合 用表格',
-    '`set` 和 `union` 的文字',
+    '`set` 和 `union` 的文字　每個集合一個顏色',
     '目前是重疊的方框不是圓　大小不照數值',
   ],
   Wardley: [
@@ -290,13 +290,13 @@ const en: Record<string, Note> = {
   Timeline: [
     'Looking back at what happened by year or stage',
     'Work with durations and dependencies: use Gantt',
-    '`title`, `section`, `period : event : event`. Stacks on a narrow screen',
-    'Colours per section',
+    '`title`, `section`, `period : event : event`. Stacks on a narrow screen. A colour per section',
+    'Custom colour themes',
   ],
   Mindmap: [
     'Brainstorming, or splitting one topic into levels',
     'Items that relate across branches: use Flowchart',
-    'Levels by indentation, growing to the right',
+    'Levels by indentation, growing to the right. A colour per main branch',
     'Node shapes and `::icon`. The asterisks of `**bold**` are printed as they are',
   ],
   Agentflow: [
@@ -356,7 +356,7 @@ const en: Record<string, Note> = {
   Kanban: [
     'A snapshot of which column each task is in',
     'How long things take: use Gantt',
-    'Columns and cards. Stacks on a narrow screen',
+    'Columns and cards. Stacks on a narrow screen. A colour per section',
     '`@{ assigned, ticket, priority }` details',
   ],
   Packet: [
@@ -380,8 +380,8 @@ const en: Record<string, Note> = {
   Radar: [
     'Strengths of one or two subjects across several measures',
     'Fewer than three measures or exact values: use a table or bars',
-    '`axis`, `curve`, `max` `min`. The first curve is solid, later ones dashed',
-    'Legend and grid. Past two or three curves they are hard to tell apart',
+    '`axis`, `curve`, `max` `min`. Two or more curves get a colour and a name each',
+    'Grid. Past two or three curves they are hard to tell apart',
   ],
   Railroad: [
     'Showing grammar rules to people',
@@ -434,7 +434,7 @@ const en: Record<string, Note> = {
   Venn: [
     'Where two or three sets overlap',
     'More than three sets: use a table',
-    'The text of `set` and `union`',
+    'The text of `set` and `union`. A colour per set',
     'Overlapping boxes rather than circles for now. Sizes ignore the values',
   ],
   Wardley: [
@@ -497,13 +497,13 @@ const ja: Record<string, Note> = {
   Timeline: [
     '年や段階ごとに出来事を振り返るとき',
     '期間や依存関係があるなら Gantt',
-    '`title`、`section`、`時期 : 出来事 : 出来事`　狭い画面では縦並び',
-    '区分ごとの色',
+    '`title`、`section`、`時期 : 出来事 : 出来事`　狭い画面では縦並び　区分ごとに色',
+    '独自の配色テーマ',
   ],
   Mindmap: [
     'アイデア出しや ひとつのテーマの階層分け',
     '枝をまたぐ関係があるなら Flowchart',
-    'インデントで階層 右へ伸びます',
+    'インデントで階層 右へ伸びます　大きな枝ごとに色',
     'ノードの形と `::icon`　`**太字**` の記号はそのまま表示されます',
   ],
   Agentflow: [
@@ -563,7 +563,7 @@ const ja: Record<string, Note> = {
   Kanban: [
     '今どのタスクがどの列にあるかを示すとき',
     '期間を見るなら Gantt',
-    '列とカード　狭い画面では縦並び',
+    '列とカード　狭い画面では縦並び　区分ごとに色',
     '`@{ assigned, ticket, priority }` の情報',
   ],
   Packet: [
@@ -587,8 +587,8 @@ const ja: Record<string, Note> = {
   Radar: [
     '一、二の対象を複数の観点で比べるとき',
     '観点が三未満や正確な値なら表か棒',
-    '`axis`、`curve`、`max` `min`　一本目は実線 以降は破線',
-    '凡例と目盛り線　三本を超えると見分けにくい',
+    '`axis`、`curve`、`max` `min`　二本以上は色分けして名前を表示',
+    '目盛り線　三本を超えると見分けにくい',
   ],
   Railroad: [
     '文法規則を人に見せるとき',
@@ -641,7 +641,7 @@ const ja: Record<string, Note> = {
   Venn: [
     '二、三の集合の重なり',
     '三つを超えるなら表',
-    '`set` と `union` の文字',
+    '`set` と `union` の文字　集合ごとに色',
     '今は円でなく重なる四角　大きさは値を反映しません',
   ],
   Wardley: [
@@ -704,13 +704,13 @@ const ko: Record<string, Note> = {
   Timeline: [
     '연도나 단계별로 있었던 일을 돌아볼 때',
     '기간과 의존 관계가 있으면 Gantt',
-    '`title`, `section`, `시기 : 사건 : 사건`. 좁은 화면에서는 세로 배치',
-    '구간별 색',
+    '`title`, `section`, `시기 : 사건 : 사건`. 좁은 화면에서는 세로 배치. 구간마다 색',
+    '사용자 지정 색 테마',
   ],
   Mindmap: [
     '아이디어를 내거나 한 주제를 단계로 나눌 때',
     '가지를 넘는 관계가 있으면 Flowchart',
-    '들여쓰기로 단계, 오른쪽으로 뻗습니다',
+    '들여쓰기로 단계, 오른쪽으로 뻗습니다. 큰 가지마다 색',
     '노드 모양과 `::icon`. `**굵게**`의 별표는 그대로 표시됩니다',
   ],
   Agentflow: [
@@ -770,7 +770,7 @@ const ko: Record<string, Note> = {
   Kanban: [
     '지금 어떤 작업이 어느 열에 있는지 보여 줄 때',
     '기간을 보려면 Gantt',
-    '열과 카드. 좁은 화면에서는 세로 배치',
+    '열과 카드. 좁은 화면에서는 세로 배치. 구간마다 색',
     '`@{ assigned, ticket, priority }` 정보',
   ],
   Packet: [
@@ -794,8 +794,8 @@ const ko: Record<string, Note> = {
   Radar: [
     '한두 대상을 여러 항목으로 비교할 때',
     '항목이 셋 미만이거나 정확한 값이 필요하면 표나 막대',
-    '`axis`, `curve`, `max` `min`. 첫 곡선은 실선, 다음은 점선',
-    '범례와 눈금. 셋을 넘으면 구분하기 어렵습니다',
+    '`axis`, `curve`, `max` `min`. 둘 이상이면 색을 나누고 이름을 표시',
+    '눈금. 셋을 넘으면 구분하기 어렵습니다',
   ],
   Railroad: [
     '문법 규칙을 사람에게 보여 줄 때',
@@ -848,7 +848,7 @@ const ko: Record<string, Note> = {
   Venn: [
     '두세 집합이 겹치는 부분',
     '셋을 넘으면 표',
-    '`set`과 `union`의 글',
+    '`set`과 `union`의 글. 집합마다 색',
     '지금은 원이 아니라 겹친 네모. 크기는 값을 반영하지 않습니다',
   ],
   Wardley: [

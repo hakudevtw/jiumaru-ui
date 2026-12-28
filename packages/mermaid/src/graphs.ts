@@ -1,6 +1,6 @@
 /** The diagrams that are boxes joined by lines: each is turned into a flowchart's model. */
 import { flow, type Diagram } from './diagram';
-import type { Mark } from './layout';
+import { hue, type Mark } from './layout';
 
 type State = {
   direction?: string;
@@ -175,17 +175,29 @@ export const classes = (model: Class): Diagram =>
 
 type Mindmap = { title?: string; nodes: { label: string; children: number[] }[] };
 
-export const mindmap = (model: Mindmap): Diagram =>
-  flow(
+export const mindmap = (model: Mindmap): Diagram => {
+  // each branch off the middle has a colour, and hands it down
+  const colors: (string | undefined)[] = [];
+  const paint = (at: number, color: string) => {
+    colors[at] = color;
+    model.nodes[at].children.forEach((child) => paint(child, color));
+  };
+  model.nodes[0]?.children.forEach((child, i) => paint(child, hue(i + 1)));
+  return flow(
     {
       direction: 'LR',
       title: model.title,
-      vertices: model.nodes.map((node, i) => ({ id: String(i), text: node.label })),
+      vertices: model.nodes.map((node, i) => ({
+        id: String(i),
+        text: node.label,
+        color: colors[i],
+      })),
       edges: model.nodes.flatMap((node, i) =>
         node.children.map((child) => ({
           start: String(i),
           end: String(child),
           type: 'arrow_open',
+          color: colors[child],
         })),
       ),
       subgraphs: [],
@@ -193,3 +205,4 @@ export const mindmap = (model: Mindmap): Diagram =>
     },
     false,
   );
+};
