@@ -250,7 +250,7 @@ export const radar = (model: Radar): Diagram => {
       model.curves.forEach((curve, c) => {
         const points = curve.entries.map((e, i) => at(i, (e.value - min) / (max - min || 1)));
         points.forEach((point, i) =>
-          placed.lines.push(join(point, points[(i + 1) % points.length], c ? 'dotted' : 'thick')),
+          placed.lines.push(join(point, points[(i + 1) % points.length], c ? 'dotted' : 'normal')),
         );
       });
       return placed;
