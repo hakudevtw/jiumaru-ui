@@ -61,14 +61,17 @@ async function read(code: string): Promise<Read> {
 export const preloadMermaid = (code: string) => void read(code);
 
 function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
-  const { id, kind, rows, type, labelType, who = [0] } = node;
+  const { id, kind, rows, type, labelType, mark, who = [0] } = node;
   const text = words(node.text ?? id, labelType);
   const shared = { 'data-node': id, 'data-shape': type, style };
   if (kind === 'start' || kind === 'end')
     return (
       <div {...shared} className={`sk-flow__dot sk-flow__dot--${kind}`}>
         {kind === 'end' && <span className="sk-point sk-flow__ring" />}
-        <span className="sk-point sk-flow__fill" />
+        <span
+          className={mark === 'hollow' ? 'sk-point' : 'sk-point sk-flow__fill'}
+          data-shape={mark === 'square' ? 'square' : undefined}
+        />
       </div>
     );
   if (kind === 'actor')
@@ -195,6 +198,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                   top: group.y,
                   width: group.width,
                   height: group.height,
+                  ...(group.color && ({ '--sk-ink': group.color } as CSSProperties)),
                 }}
               >
                 <span>{group.title}</span>

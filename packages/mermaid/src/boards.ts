@@ -1,6 +1,15 @@
 /** The diagrams that are columns: a journey, a timeline, a kanban board. */
 import { TURN, type Diagram } from './diagram';
-import { cast, connect, endsOf, words, type FlowModel, type Placed, type Size } from './layout';
+import {
+  cast,
+  connect,
+  endsOf,
+  hue,
+  words,
+  type FlowModel,
+  type Placed,
+  type Size,
+} from './layout';
 
 const empty = (): Placed => ({
   width: 0,
@@ -70,7 +79,7 @@ export const journey = (model: Journey): Diagram => {
   };
 };
 
-type Column = { frame?: string; head?: string; over?: string; items: string[] };
+type Column = { frame?: string; head?: string; over?: string; items: string[]; color?: string };
 
 /** Side by side, or one under another when the page is too narrow for that. */
 const columns = (
@@ -94,12 +103,20 @@ const columns = (
     let at = top + (stacked ? 0 : over);
     const left = x + (framed ? 8 : 0);
     const put = (id: string, gap = 10) => {
-      placed.nodes[id] = { ...sizes[id], x: left, y: at, width, stretch: true };
+      placed.nodes[id] = {
+        ...sizes[id],
+        x: left,
+        y: at,
+        width,
+        stretch: true,
+        color: column.color,
+      };
       at += sizes[id].height + gap;
     };
     if (column.over) {
       if (stacked) put(column.over);
-      else placed.nodes[column.over] = { ...sizes[column.over], x: left, y: 12 };
+      else
+        placed.nodes[column.over] = { ...sizes[column.over], x: left, y: 12, color: column.color };
     }
     if (framed) at += 36;
     if (column.head) {
@@ -136,17 +153,21 @@ type Timeline = {
 
 export const timeline = (model: Timeline): Diagram => {
   const nodes: FlowModel['vertices'] = [];
+  // a colour a section, so that its periods read as one
+  const sections = [...new Set(model.periods.map((period) => period.section ?? -1))];
   const list = model.periods.map((period, i) => {
+    const color = sections.length > 1 ? hue(sections.indexOf(period.section ?? -1)) : undefined;
     const section =
       period.section !== model.periods[i - 1]?.section
         ? model.sections[period.section ?? -1]?.text
         : undefined;
-    if (section) nodes.push({ id: `s:${i}`, text: section, kind: 'bare' });
-    nodes.push({ id: `p:${i}`, text: period.text });
+    if (section) nodes.push({ id: `s:${i}`, text: section, kind: 'bare', color });
+    nodes.push({ id: `p:${i}`, text: period.text, color });
     period.events.forEach((event, j) =>
-      nodes.push({ id: `e:${i}:${j}`, text: event.text, kind: 'note' }),
+      nodes.push({ id: `e:${i}:${j}`, text: event.text, kind: 'note', color }),
     );
     return {
+      color,
       over: section ? `s:${i}` : undefined,
       head: `p:${i}`,
       items: period.events.map((_, j) => `e:${i}:${j}`),

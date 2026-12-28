@@ -26,6 +26,9 @@ export type FlowModel = {
     kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
     /** Which of her characters stand for an actor, by `cast`. Jiumaru without it. */
     who?: number[];
+    /** A dot's shape, for one that is not the plain kind: square, or hollow. */
+    mark?: 'square' | 'hollow';
+    color?: string;
   }[];
   edges: {
     start: string;
@@ -36,6 +39,7 @@ export type FlowModel = {
     labelType?: string;
     /** What is drawn at its two ends, when the type has no name for it. */
     marks?: Ends;
+    color?: string;
     /** Says in words what the marks show. */
     alt?: string;
   }[];
@@ -57,6 +61,14 @@ export const cast = (people: string[]) => {
     return at < 1 ? 0 : 1 + ((at - 1) % 3);
   };
 };
+
+// one ink first, and the theme's colours only to tell groups apart
+const HUES = [
+  'currentColor',
+  ...['info', 'warning', 'success', 'bad'].map((n) => `var(--sk-${n})`),
+];
+/** The colour of the group at this place, the theme's chart colour if it has one. */
+export const hue = (at: number) => `var(--sk-chart-${(at % 5) + 1}, ${HUES[at % 5]})`;
 
 export type Size = { width: number; height: number };
 export type Point = { x: number; y: number };
@@ -321,8 +333,9 @@ export const connect = (
   stroke: string,
   marks: Ends,
   emphasis: Emphasis = 'double',
+  own?: string,
 ) => {
-  const color = stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : undefined;
+  const color = stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : own;
   const straight = (route: Point[]): Line[] =>
     route.slice(1).map((to, i) => {
       const from = route[i];
@@ -666,6 +679,7 @@ export function place(
       edge.stroke ?? 'normal',
       edge.marks ?? endsOf(edge.type),
       emphasis,
+      edge.color,
     );
     const { pieces } = drawing;
     if (model.round && drawing.lines.length === pieces.length) {
@@ -703,6 +717,9 @@ export function place(
     const full = Number.isFinite(dagreSize) ? dagreSize : 0;
     return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
   };
+  for (const vertex of model.vertices)
+    if (vertex.color && nodes[vertex.id])
+      nodes[vertex.id] = { ...nodes[vertex.id], color: vertex.color };
   const across = room('x', width);
   const down = room('y', height);
   const move = <T extends Point>(item: T): T => ({
