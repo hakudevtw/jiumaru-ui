@@ -353,13 +353,27 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
   for (const group of model.subgraphs) graph.setNode(group.id, {});
   for (const group of model.subgraphs)
     for (const id of group.nodes) if (graph.hasNode(id)) graph.setParent(id, group.id);
+  // dagre cannot join a subgraph: a line into one is laid out as if it went to the first box in it,
+  // and a line out of one as if it left the last. It is drawn to the subgraph's frame
+  const members = (id: string): string[] =>
+    model.subgraphs.find((group) => group.id === id)?.nodes.flatMap(members) ?? [id];
+  const stand = (id: string, side: 'start' | 'end') => {
+    if (!groupIds.has(id)) return id;
+    const inside = members(id);
+    const other = side === 'start' ? 'end' : 'start';
+    const joined = (box: string) =>
+      model.edges.some((edge) => edge[side] === box && inside.includes(edge[other]));
+    return inside.find((box) => !joined(box)) ?? inside[0];
+  };
   model.edges.forEach((edge, i) => {
-    // dagre cannot join a subgraph; such a line is still drawn, to the subgraph's frame
-    if (groupIds.has(edge.start) || groupIds.has(edge.end)) return;
     const size = edge.text ? { width: words(edge.text).length * 14, height: 20 } : {};
     // dagre takes a line from a box to itself as a rank of its own; it is drawn here instead
     if (edge.start === edge.end) return;
-    graph.setEdge(edge.start, edge.end, size, String(i));
+    const start = stand(edge.start, 'start');
+    const end = stand(edge.end, 'end');
+    // between a subgraph and what is in it
+    if (!start || !end || start === end) return;
+    graph.setEdge(start, end, size, String(i));
   });
   dagre.layout(graph);
 
