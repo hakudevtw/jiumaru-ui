@@ -26,7 +26,8 @@ const zh = {
   install: '安裝',
   installNote: '套件還沒發到 npm',
   component: '當元件用',
-  componentNote: '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人',
+  componentNote:
+    '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人\n想強調的線寫 `==>` 會畫成雙線 想改用顏色就加 `emphasis="color"` 顏色用 CSS 的 `--sk-flow-emphasis` 換',
   auto: '原本就在用 Mermaid',
   autoNote:
     '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 沒有手繪版的圖照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
@@ -121,7 +122,8 @@ const en: typeof zh = {
   install: 'Install',
   installNote: 'The package is not on npm yet',
   component: 'As a component',
-  componentNote: 'Use `aria-label` to say what the diagram shows to someone who cannot see it',
+  componentNote:
+    'Use `aria-label` to say what the diagram shows to someone who cannot see it\nA line written `==>` stands out as a double line. Add `emphasis="color"` for a coloured one, and set the colour with `--sk-flow-emphasis` in CSS',
   auto: 'Already using Mermaid',
   autoNote:
     'Add one import and the `.mermaid` blocks on the page are drawn by hand. Anything with no hand-drawn version keeps Mermaid’s own look\nIt needs a bundler and React; a CDN script tag does not work yet',
@@ -222,7 +224,8 @@ const ja: typeof zh = {
   install: 'インストール',
   installNote: 'パッケージはまだ npm にありません',
   component: 'コンポーネントとして使う',
-  componentNote: '`aria-label` には 画面が見えない人のために図の内容を書いてください',
+  componentNote:
+    '`aria-label` には 画面が見えない人のために図の内容を書いてください\n目立たせたい線は `==>` と書くと二重線になります　色で目立たせるなら `emphasis="color"` を付け 色は CSS の `--sk-flow-emphasis` で変えます',
   auto: 'すでに Mermaid を使っている場合',
   autoNote:
     'import を一行足すと ページの `.mermaid` が手描きになります　手描き版がない図は Mermaid 本来の表示のままです\nバンドラーと React が必要で CDN の script タグだけではまだ使えません',
@@ -317,7 +320,8 @@ const ko: typeof zh = {
   install: '설치',
   installNote: '패키지는 아직 npm에 없습니다',
   component: '컴포넌트로 쓰기',
-  componentNote: '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요',
+  componentNote:
+    '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요\n강조할 선은 `==>`로 쓰면 이중선이 됩니다. 색으로 강조하려면 `emphasis="color"`를 넣고, 색은 CSS의 `--sk-flow-emphasis`로 바꿉니다',
   auto: '이미 Mermaid를 쓰고 있다면',
   autoNote:
     'import 한 줄을 넣으면 페이지의 `.mermaid` 블록이 손그림이 됩니다. 손그림 버전이 없는 그림은 Mermaid 원래 모양 그대로입니다\n번들러와 React가 필요하며 CDN script 태그만으로는 아직 쓸 수 없습니다',

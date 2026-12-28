@@ -47,8 +47,8 @@ const zh: Record<string, Note> = {
   Flowchart: [
     '要看步驟順序和每個判斷往哪走',
     '重點是角色之間的來回 用 Sequence　沒有分支的三五步 寫清單就好',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線',
-    '菱形以外的形狀都畫成方框　`--o` `--x` 的線頭畫成箭頭　`==>` 和一般的線一樣粗',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線',
+    '菱形以外的形狀都畫成方框　`--o` `--x` 的線頭畫成箭頭',
   ],
   Sequence: [
     '兩個以上的角色照時間來回傳東西 例如 API 呼叫、客人和店員',
@@ -254,8 +254,8 @@ const en: Record<string, Note> = {
   Flowchart: [
     'Showing the order of steps and where each decision leads',
     'For back and forth between parties use Sequence. Three to five steps with no branch: write a list',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, text on lines, nested `subgraph`, invisible `~~~`',
-    'Every shape but the diamond is a box. `--o` and `--x` ends are drawn as arrows. `==>` is no thicker than other lines',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`',
+    'Every shape but the diamond is a box. `--o` and `--x` ends are drawn as arrows',
   ],
   Sequence: [
     'Two or more parties passing things in time order, such as API calls',
@@ -461,8 +461,8 @@ const ja: Record<string, Note> = {
   Flowchart: [
     '手順の順番と 各分岐の行き先を見せたいとき',
     '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
-    'ひし形以外の形は四角　`--o` `--x` の線端は矢印になります　`==>` もほかの線と同じ太さです',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
+    'ひし形以外の形は四角　`--o` `--x` の線端は矢印になります',
   ],
   Sequence: [
     '二者以上が時間順にやり取りするとき 例 API 呼び出し',
@@ -668,8 +668,8 @@ const ko: Record<string, Note> = {
   Flowchart: [
     '단계의 순서와 각 판단이 어디로 가는지 보여 줄 때',
     '주고받는 것이 핵심이면 Sequence, 갈림길 없는 3~5단계는 목록이면 충분',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`',
-    '마름모 외의 모양은 모두 네모. `--o` `--x` 끝은 화살표로 그립니다. `==>`도 다른 선과 굵기가 같습니다',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`',
+    '마름모 외의 모양은 모두 네모. `--o` `--x` 끝은 화살표로 그립니다',
   ],
   Sequence: [
     '둘 이상이 시간 순서로 주고받을 때 (예: API 호출)',
