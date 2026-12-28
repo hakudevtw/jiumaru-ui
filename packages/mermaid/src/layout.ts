@@ -400,7 +400,7 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
 };
 
 // half the gap between a double line's two, and how far they stop before the tip
-const APART = 2.5;
+const APART = 1.75;
 const SHORT = 6;
 
 export function place(
