@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
+import { MailIcon } from '@jiumaru-ui/icons';
 import { Button } from '@jiumaru-ui/react';
 
 const meta = {
@@ -41,15 +42,32 @@ export const Disabled: Story = {
     await expect(canvas.getByRole('button')).toBeDisabled();
   },
 };
+const SIZES = ['sm', 'default', 'lg'] as const;
+
 export const Loading: Story = {
   args: { loading: true, children: '送出中…' },
   render: (args) => (
     <div style={{ padding: 24 }}>
       <Button {...args} />
+      {SIZES.map((size) => (
+        <div key={size} data-testid="pair">
+          <Button size={size}>
+            <MailIcon /> 儲存
+          </Button>
+          <Button size={size} loading>
+            <MailIcon /> 儲存
+          </Button>
+        </div>
+      ))}
     </div>
   ),
   play: async ({ args, canvas, userEvent }) => {
-    const button = canvas.getByRole('button');
+    // the same width with and without the spinner
+    for (const pair of canvas.getAllByTestId('pair')) {
+      const [idle, busy] = [...pair.children].map((b) => b.getBoundingClientRect().width);
+      await expect(busy).toBeCloseTo(idle, 1);
+    }
+    const button = canvas.getByRole('button', { name: '送出中…' });
     await expect(button).toHaveAttribute('aria-busy', 'true');
     await userEvent.click(button);
     await expect(args.onClick).not.toHaveBeenCalled();

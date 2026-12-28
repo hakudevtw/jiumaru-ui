@@ -14,7 +14,7 @@ export type ButtonProps = Omit<ComponentProps<typeof BaseButton>, 'className'> &
   size?: 'sm' | 'default' | 'lg';
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
-  /** Shows a spinner and blocks presses while staying focusable. */
+  /** Shows a spinner in place of the label, at the same width, and blocks presses while staying focusable. */
   loading?: boolean;
   className?: string;
 };
@@ -46,10 +46,10 @@ export function Button({
     >
       <span className="sk-btn__ring" aria-hidden="true" />
       {loading ? (
-        <span className="sk-btn__label">
+        <>
           <span className="sk-btn__spinner" aria-hidden="true" />
-          {children}
-        </span>
+          <span className="sk-btn__label">{children}</span>
+        </>
       ) : (
         <>
           <Spark />
