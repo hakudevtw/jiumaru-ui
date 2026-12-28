@@ -38,7 +38,7 @@ export const isDiamond = (node: { type?: string; kind?: string }) =>
   !node.kind && /^(diamond|diam|decision|question)$/.test(node.type ?? '');
 
 // her drawing's size, the slope of its edges, and the room its line takes inside that size
-const DIAMOND = { width: 139, height: 85, slope: 0.6, edge: 7 };
+const DIAMOND = { width: 137, height: 86, slope: 0.617, edge: 8 };
 
 /** The smallest diamond, never under the drawing's own size, that words this big fit inside. */
 export const diamondAround = (text: Size): Size => {

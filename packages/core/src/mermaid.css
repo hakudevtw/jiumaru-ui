@@ -65,10 +65,6 @@
   --sk-line-size: auto 8px;
   --sk-line-repeat: repeat no-repeat;
 }
-.sk-flow__line.sk-sep[data-stroke='thick'] {
-  height: 12px;
-  --sk-line-size: max(100%, 176px) 12px;
-}
 /* the drawing points right, its tip 16px in */
 .sk-flow__head {
   width: 24px;
@@ -78,14 +74,14 @@
   mask: var(--sk-flow-head) center / 100% 100% no-repeat;
 }
 /*
- * The drawing is 139 x 85. A larger diamond keeps its slope, so each tip stays as drawn and shows more
+ * The drawing is 137 x 86. A larger diamond keeps its slope, so each tip stays as drawn and shows more
  * of the two edges that leave it: the lines get longer, not thicker. A much larger one is scaled.
  */
 .sk-flow__diamond {
   display: grid;
   place-content: center;
-  width: 139px;
-  height: 85px;
+  width: 137px;
+  height: 86px;
   text-align: center;
   white-space: pre-line;
 }
@@ -104,11 +100,11 @@
 .sk-flow__diamond > i {
   position: absolute;
   background: var(--sk-ink);
-  mask: var(--sk-flow-diamond) var(--tip) / calc(139px * var(--sk-flow-scale, 1)) auto no-repeat;
+  mask: var(--sk-flow-diamond) var(--tip) / calc(137px * var(--sk-flow-scale, 1)) auto no-repeat;
 }
 /* no more than half the drawing, whose other half has edges of its own */
 .sk-flow__diamond > i:nth-of-type(n + 3) {
-  height: min(50%, 42.5px * var(--sk-flow-scale, 1));
+  height: min(50%, 43px * var(--sk-flow-scale, 1));
 }
 /* left, right, top, bottom: together they cover the diamond once */
 .sk-flow__diamond > i:nth-of-type(1) {
