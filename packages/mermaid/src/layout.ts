@@ -40,6 +40,8 @@ export type FlowModel = {
     alt?: string;
   }[];
   subgraphs: { id: string; title?: string; nodes: string[] }[];
+  /** Lines turn with a rounded corner rather than crossing. */
+  round?: boolean;
   /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
   lanes?: boolean;
 };
@@ -60,11 +62,20 @@ export type Size = { width: number; height: number };
 export type Point = { x: number; y: number };
 /** `stretch` gives the box its width rather than leaving it as wide as its words. */
 export type Box = Point &
-  Size & { stretch?: boolean; fill?: boolean; color?: string; diamond?: boolean };
+  Size & { stretch?: boolean; fill?: boolean; color?: string; diamond?: boolean; oval?: boolean };
 
-/** A decision, by the names Mermaid has for its shape. */
-export const isDiamond = (node: { type?: string; kind?: string }) =>
-  !node.kind && /^(diamond|diam|decision|question)$/.test(node.type ?? '');
+/** The shapes that are not a box, by the names Mermaid has for them. */
+const SHAPES = {
+  diamond: /^(diamond|diam|decision|question)$/,
+  oval: /^(ellipse|circle|doublecircle|circ|dbl-circ)$/,
+  can: /^(cylinder|cyl|database|db|disk)$/,
+};
+export type Shape = keyof typeof SHAPES;
+export const shapeOf = (node: { type?: string; kind?: string }) =>
+  node.kind
+    ? undefined
+    : (Object.keys(SHAPES) as Shape[]).find((shape) => SHAPES[shape].test(node.type ?? ''));
+export const isDiamond = (node: { type?: string; kind?: string }) => shapeOf(node) === 'diamond';
 
 // her drawing's size, the slope of its edges, and the room its line takes inside that size
 const DIAMOND = { width: 137, height: 86, slope: 0.617, edge: 8 };
@@ -74,6 +85,23 @@ export const diamondAround = (text: Size): Size => {
   const across = text.width + 8 + (text.height + 4) / DIAMOND.slope + DIAMOND.edge;
   const width = Math.max(DIAMOND.width, Math.ceil(across));
   return { width, height: DIAMOND.height + (width - DIAMOND.width) * DIAMOND.slope };
+};
+
+// her cylinder's size, and the width of the room for words inside it
+const CAN = { width: 98, height: 101, room: 82 };
+
+/** The size of a shape that words this big fit inside. */
+export const shapeSize = (shape: Shape, text: Size, type?: string): Size => {
+  if (shape === 'diamond') return diamondAround(text);
+  if (shape === 'can') {
+    const scale = Math.max(1, text.width / CAN.room);
+    return { width: CAN.width * scale, height: CAN.height * scale };
+  }
+  const width = Math.ceil(text.width * 1.42) + 16;
+  const height = Math.ceil(text.height * 1.42) + 16;
+  if (type === 'ellipse') return { width: Math.max(120, width), height: Math.max(56, height) };
+  const across = Math.max(72, width, height);
+  return { width: across, height: across };
 };
 
 /** How much the drawing itself is enlarged: not at all until its edges are too short to meet. */
@@ -111,6 +139,40 @@ export type Placed = {
   lines: Line[];
   heads: Head[];
   labels: (Point & { text: string })[];
+  corners?: Corner[];
+};
+/** A turn in a line, drawn with the corner of her button. `angle` is in degrees. */
+export type Corner = Point & { angle: number; color?: string };
+
+// how far the drawn corner reaches along each line, and how far a line runs past its own end
+const TURNED = 12.7;
+const OVER = -1;
+
+/** Pieces of one line that follow on at right angles, with the corners rounded where there is room. */
+export const round = (pieces: Line[]) => {
+  const lines = pieces.map((piece) => ({ ...piece }));
+  const corners: Corner[] = [];
+  const step = TURNED + OVER;
+  for (let i = 1; i < lines.length; i++) {
+    const a = lines[i - 1];
+    const b = lines[i];
+    if (a.length < step || b.length < step) continue;
+    // the two arms, seen from the corner
+    const x = Math.sign(Math.round(Math.cos(b.angle) - Math.cos(a.angle)));
+    const y = Math.sign(Math.round(Math.sin(b.angle) - Math.sin(a.angle)));
+    if (!x || !y) continue;
+    corners.push({
+      x: b.x,
+      y: b.y,
+      angle: y > 0 ? (x > 0 ? 0 : 90) : x < 0 ? 180 : 270,
+      color: a.color,
+    });
+    a.length -= step;
+    b.x += Math.cos(b.angle) * step;
+    b.y += Math.sin(b.angle) * step;
+    b.length -= step;
+  }
+  return { lines, corners };
 };
 
 const ENTITIES: Record<string, string> = {
@@ -185,8 +247,19 @@ const route = (a: Box, b: Box): Point[] => {
 
 /** Moves the end of a line that misses a diamond's tip in to the slanted edge. */
 const ontoEdge = (end: Point, next: Point, box: Box): Point => {
-  if (!box.diamond) return end;
+  if (!box.diamond && !box.oval) return end;
   const middle = center(box);
+  // how far in from the box the outline is, this far off the middle
+  const curve = (off: number, across: number, along: number) =>
+    (along / 2) * (1 - Math.sqrt(Math.max(0, 1 - ((2 * off) / across) ** 2)));
+  if (box.oval) {
+    if (Math.abs(next.x - end.x) < 0.01) {
+      const depth = curve(Math.abs(end.x - middle.x), box.width, box.height);
+      return { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth };
+    }
+    const depth = curve(Math.abs(end.y - middle.y), box.height, box.width);
+    return { x: end.x + Math.sign(middle.x - end.x) * depth, y: end.y };
+  }
   if (Math.abs(next.x - end.x) < 0.01) {
     const depth = (Math.abs(end.x - middle.x) / box.width) * box.height;
     return { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth };
@@ -548,10 +621,15 @@ export function place(
     return sideways ? { x: down, y: x } : { x, y: down };
   };
 
-  const diamonds = new Set(model.vertices.filter(isDiamond).map((vertex) => vertex.id));
-  const turned = (id: string): Box => ({ ...turnBox(boxes[id]), diamond: diamonds.has(id) });
+  const shapes = new Map(model.vertices.map((vertex) => [vertex.id, shapeOf(vertex)]));
+  const turned = (id: string): Box => ({
+    ...turnBox(boxes[id]),
+    diamond: shapes.get(id) === 'diamond',
+    oval: shapes.get(id) === 'oval',
+  });
 
   const lines: Line[] = [];
+  const corners: Corner[] = [];
   const heads: Head[] = [];
   const labels: Placed['labels'] = [];
   const taken = { left: 0, right: 0 };
@@ -590,6 +668,11 @@ export function place(
       emphasis,
     );
     const { pieces } = drawing;
+    if (model.round && drawing.lines.length === pieces.length) {
+      const bent = round(drawing.lines);
+      drawing.lines = bent.lines;
+      corners.push(...bent.corners);
+    }
     lines.push(...drawing.lines);
     heads.push(...drawing.heads);
     if (edge.text) {
@@ -635,5 +718,6 @@ export function place(
     lines: lines.map(move),
     heads: heads.map(move),
     labels: labels.map(move),
+    corners: corners.map(move),
   };
 }

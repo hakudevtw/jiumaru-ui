@@ -4,7 +4,8 @@ import {
   cast,
   connect,
   endsOf,
-  isDiamond,
+  round,
+  shapeOf,
   words,
   type FlowModel,
   type Line,
@@ -142,14 +143,6 @@ const hue = (lane: number) => `var(--sk-chart-${(lane % 5) + 1}, ${HUES[lane % 5
 // the other types are her dot, ringed for a merge
 const MARKS: Record<string, string> = { HIGHLIGHT: '■', CHERRY_PICK: '○' };
 
-const between = (x: number, y: number, toX: number, toY: number): Line => ({
-  x,
-  y,
-  length: Math.hypot(toX - x, toY - y),
-  angle: Math.atan2(toY - y, toX - x),
-  stroke: 'normal',
-});
-
 export const git = (model: Git): Diagram => {
   const branches = [...model.branches].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   const lane = (name: string) => branches.findIndex((b) => b.name === name);
@@ -213,17 +206,22 @@ export const git = (model: Git): Diagram => {
             placed.lines.push({ ...across(from.x + 8, from.y, at[i].x - 8), color: own });
             continue;
           }
-          // slanting out to a new branch and back in to a merge: right angles look the same both
-          // ways. A merge keeps the colour of the branch it brings in
+          // turning out to a new branch and back in to a merge. A merge keeps the colour of the
+          // branch it brings in
           const out = from.y < at[i].y;
           const color = out ? own : hue(lane(model.commits[j].branch));
-          const bend = out ? from.x + 36 : at[i].x - 36;
-          const way = at[i].y > from.y ? 8 : -8;
-          const slant = out
-            ? between(from.x + 5, from.y + way, bend, at[i].y)
-            : between(bend, from.y, at[i].x - 5, at[i].y - way);
-          const level = out ? across(bend, at[i].y, at[i].x - 8) : across(from.x + 8, from.y, bend);
-          placed.lines.push({ ...slant, color }, { ...level, color });
+          const bend = out ? from.x + 28 : at[i].x - 28;
+          const way = Math.sign(at[i].y - from.y);
+          const tall = Math.abs(at[i].y - from.y);
+          const turned = round(
+            [
+              across(from.x + 8, from.y, bend),
+              { ...down(bend, from.y, from.y + tall), angle: (way * Math.PI) / 2 },
+              across(bend, at[i].y, at[i].x - 8),
+            ].map((line) => ({ ...line, color })),
+          );
+          placed.lines.push(...turned.lines);
+          (placed.corners ??= []).push(...turned.corners);
         }
       });
       const last = model.commits.length - 1;
@@ -352,8 +350,8 @@ export const block = (model: {
       // from the words, not the measured boxes: those are stretched to the grid and would grow it
       const longest = Math.max(...shown(model.blocks).map((c) => c.label.length));
       // a diamond is measured by its words, so it can be asked
-      const diamonds = shown(model.blocks).filter(isDiamond);
-      const step = Math.max(96, longest * 15 + 32, ...diamonds.map((c) => sizes[c.id].width)) + 40;
+      const shaped = shown(model.blocks).filter(shapeOf);
+      const step = Math.max(96, longest * 15 + 32, ...shaped.map((c) => sizes[c.id].width)) + 40;
       const placed = empty();
       // rows of the asked number of columns; a block of blocks is a frame round its own grid
       const grid = (cells: Cell[], columns: number, left: number, top: number) => {
@@ -392,7 +390,7 @@ export const block = (model: {
             tall = Math.max(tall, height);
           } else if (cell.type !== 'space') {
             const { width: w, height: h } = sizes[cell.id];
-            placed.nodes[cell.id] = isDiamond(cell)
+            placed.nodes[cell.id] = shapeOf(cell)
               ? { x: x + (width - w) / 2, y, width: w, height: h }
               : { x, y, width, height: 48, stretch: true, fill: true };
             tall = Math.max(tall, placed.nodes[cell.id].height);
@@ -506,7 +504,7 @@ export const requirement = (model: Requirements): Diagram =>
 type Architecture = {
   title?: string;
   groups: { id: string; title: string; in?: string }[];
-  services: { id: string; title?: string; in?: string }[];
+  services: { id: string; title?: string; icon?: string; in?: string }[];
   junctions: { id: string; in?: string }[];
   edges: { lhsId: string; rhsId: string; lhsInto: boolean; rhsInto: boolean; lhsDir: string }[];
 };
@@ -514,7 +512,8 @@ export const architecture = (model: Architecture): Diagram =>
   graph(
     model.title,
     [
-      ...model.services.map((s) => ({ id: s.id, text: s.title ?? s.id })),
+      // of its icons, only the ones for storage are drawn
+      ...model.services.map((s) => ({ id: s.id, text: s.title ?? s.id, type: s.icon })),
       ...model.junctions.map((j) => ({ id: j.id, text: ' ' })),
     ],
     model.edges.map((e) => ({
@@ -557,7 +556,7 @@ export const useCase = (model: UseCase): Diagram => {
         kind: 'actor' as const,
         who: [who(a.id)],
       })),
-      ...model.useCases.map((u) => ({ id: u.id, text: u.label })),
+      ...model.useCases.map((u) => ({ id: u.id, text: u.label, type: 'ellipse' })),
     ],
     model.relationships.map((r) => ({
       start: r.source,
