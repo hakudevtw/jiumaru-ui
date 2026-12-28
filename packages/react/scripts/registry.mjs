@@ -1,4 +1,4 @@
-// A shadcn registry: one JSON per component, holding its source, the files it imports and their
+// A shadcn registry: one JSON per component, chart and the Mermaid diagram, holding its source, the files it imports and their
 // CSS (drawings inlined), to be copied into another project. The docs build also writes it to
 // its public/r/, so the site serves it.
 // Run after `pnpm build`, then in that project: npx shadcn add /path/to/dist-registry/button.json
@@ -27,18 +27,64 @@ const iconFile = (names) =>
       }),
   ].join('\n');
 
+// every source file by name, across the three packages. They all land in one folder when
+// installed, so two may not share a name.
+const PACKAGES = { react: 'src/', chart: '../chart/src/', mermaid: '../mermaid/src/' };
+const sources = new Map();
+for (const dir of Object.values(PACKAGES)) {
+  for (const file of readdirSync(new URL(dir, root))) {
+    const name = file.replace(/\.tsx?$/, '');
+    if (name === 'index') continue;
+    if (sources.has(name)) throw new Error(`two source files called ${name}`);
+    sources.set(name, { file, path: dir + file });
+  }
+}
+
+// which file each name a package exports comes from
+const exportsOf = (dir) =>
+  new Map(
+    [...read(`${dir}index.ts`).matchAll(/export \{([^}]*)\} from '\.\/([\w-]+)'/g)].flatMap(
+      ([, names, file]) => names.split(',').map((n) => [n.trim().replace(/^type /, ''), file]),
+    ),
+  );
+const BARRELS = {
+  '@jiumaru-ui/react': exportsOf(PACKAGES.react),
+  '@jiumaru-ui/chart': exportsOf(PACKAGES.chart),
+};
+
+/** Imports of the other packages become imports of the files copied beside this one. */
+const local = (code) =>
+  code
+    .replace(/import \{([^}]*)\} from '(@jiumaru-ui\/(?:react|chart))';/g, (_, names, from) => {
+      const byFile = Map.groupBy(
+        names
+          .split(',')
+          .map((n) => n.trim())
+          .filter(Boolean),
+        (name) => BARRELS[from].get(name.replace(/^type /, '')),
+      );
+      return [...byFile]
+        .map(([file, list]) => {
+          if (!file) throw new Error(`${from} does not export ${list}`);
+          return `import { ${list.join(', ')} } from './${file}';`;
+        })
+        .join('\n');
+    })
+    .replaceAll("'@jiumaru-ui/react/", "'./");
+
 function collect(entry) {
   const files = new Map();
   const dependencies = new Set();
   let usesIcons = false;
   const visit = (name) => {
-    const file = ['tsx', 'ts'].map((ext) => `${name}.${ext}`).find((f) => sources.includes(f));
-    if (!file) throw new Error(`no source for ${name}`);
+    const source = sources.get(name);
+    if (!source) throw new Error(`no source for ${name}`);
+    const { file, path } = source;
     if (files.has(file)) return;
-    let code = read(`src/${file}`);
+    let code = local(read(path));
     usesIcons ||= code.includes("'@jiumaru-ui/icons'");
     for (const [, dependency] of code.matchAll(
-      /from '(@base-ui\/react|react-day-picker|react-resizable-panels|embla-carousel[\w-]*)[^']*'/g,
+      /(?:from |import\()'(@base-ui\/react|react-day-picker|react-resizable-panels|embla-carousel[\w-]*|d3-scale|@dagrejs\/dagre|mermaid)[^']*'/g,
     ))
       dependencies.add(dependency);
     const css = [...code.matchAll(/'@jiumaru-ui\/core\/([\w-]+\.css)'/g)].map((m) => m[1]);
@@ -54,27 +100,33 @@ function collect(entry) {
   return { files, dependencies: [...dependencies] };
 }
 
-const sources = readdirSync(new URL('src/', root));
-const used = sources.flatMap((file) =>
-  [...read(`src/${file}`).matchAll(/import \{([^}]*)\} from '@jiumaru-ui\/icons'/g)].flatMap(
-    ([, names]) => names.split(',').map((n) => n.trim()),
+const used = [...sources.values()].flatMap(({ path }) =>
+  [...read(path).matchAll(/import \{([^}]*)\} from '@jiumaru-ui\/icons'/g)].flatMap(([, names]) =>
+    names.split(',').map((n) => n.trim()),
   ),
 );
 const icons = iconFile(new Set(used.filter(Boolean)));
 // files that only serve other components are not offered on their own
 const HELPERS = ['index', 'cx', 'positioner', 'spark', 'arrow', 'close'];
+// the components, then the charts and the diagram; the rest of those packages is their insides
+const offered = [
+  ...readdirSync(new URL(PACKAGES.react, root))
+    .map((file) => file.replace(/\.tsx?$/, ''))
+    .filter((name) => !HELPERS.includes(name)),
+  ...new Set(BARRELS['@jiumaru-ui/chart'].values()),
+  'mermaid',
+].filter((name) => name !== 'chart');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 let count = 0;
-for (const file of sources) {
-  const name = file.replace(/\.tsx?$/, '');
-  if (HELPERS.includes(name)) continue;
+for (const name of offered) {
   const { files, dependencies } = collect(name);
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
     type: 'registry:ui',
     dependencies,
+    ...(dependencies.includes('d3-scale') && { devDependencies: ['@types/d3-scale'] }),
     files: [...files].map(([path, content]) => ({
       path: `${DIR}/${path}`,
       type: 'registry:file',

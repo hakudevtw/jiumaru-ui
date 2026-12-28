@@ -1,5 +1,6 @@
 // One jiumaru.js (React included, a `jiumaru` global) and one jiumaru.css, for pages with no
-// build step. Run after `pnpm build`. Everything is in it, drawings too.
+// build step. Run after `pnpm build`. Components, charts, icons and their drawings are in it;
+// Mermaid is left out, being many times the size of all the rest.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
@@ -11,8 +12,9 @@ writeFileSync(
   `import * as React from 'react';
 import { createRoot } from 'react-dom/client';
 import * as ui from './dist/index.mjs';
+import * as charts from '../chart/dist/index.mjs';
 import * as icons from '@jiumaru-ui/icons';
-export default { React, createRoot, h: React.createElement, ...ui, icons };
+export default { React, createRoot, h: React.createElement, ...ui, ...charts, icons };
 `,
 );
 try {
