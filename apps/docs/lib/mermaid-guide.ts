@@ -875,7 +875,7 @@ export const GUIDE: Record<Lang, Record<string, Note>> = { 'zh-Hant': zh, en, ja
 
 export const GUIDE_LABELS: Record<
   Lang,
-  { when: string; avoid: string; draws: string; missing: string; official: string }
+  { when: string; avoid: string; draws: string; missing: string; official: string; expand: string }
 > = {
   'zh-Hant': {
     when: '什麼時候用',
@@ -883,6 +883,7 @@ export const GUIDE_LABELS: Record<
     draws: '手繪版畫得出',
     missing: '畫不出或不一樣',
     official: 'Mermaid 官方語法',
+    expand: '展開全部',
   },
   en: {
     when: 'Use it for',
@@ -890,6 +891,7 @@ export const GUIDE_LABELS: Record<
     draws: 'Drawn by hand',
     missing: 'Missing or different',
     official: 'Mermaid’s official syntax',
+    expand: 'Show all',
   },
   ja: {
     when: '使いどころ',
@@ -897,6 +899,7 @@ export const GUIDE_LABELS: Record<
     draws: '手描きで対応',
     missing: '未対応・違い',
     official: 'Mermaid 公式の構文',
+    expand: 'すべて表示',
   },
   ko: {
     when: '이럴 때',
@@ -904,5 +907,6 @@ export const GUIDE_LABELS: Record<
     draws: '손그림에서 지원하는 것',
     missing: '지원하지 않거나 다른 점',
     official: 'Mermaid 공식 문법',
+    expand: '모두 펼치기',
   },
 };
