@@ -77,7 +77,7 @@ export function siteGroups(lang: Lang): Group[] {
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
         { name: t.components, path: '/components', words: 'components' },
-        { name: t.charts, path: '/charts', words: 'charts' },
+        { name: t.dataCharts, path: '/charts', words: 'charts' },
         { name: t.icons, path: '/icons', words: 'icons' },
         { name: t.fonts, path: '/installation/next#fonts', words: `${t.fontsText} fonts` },
         { name: t.theme, path: '/theme', words: `${t.themeText} theme` },
@@ -87,7 +87,7 @@ export function siteGroups(lang: Lang): Group[] {
     },
     { label: t.components, items: COMPONENTS.map(entry) },
     {
-      label: t.charts,
+      label: t.dataCharts,
       // so that the word for "chart" lists them all, in the reader's language
       items: CHARTS.map((c) => ({ ...entry(c), words: `${entry(c).words} ${t.charts}` })),
     },
