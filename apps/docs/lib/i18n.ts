@@ -72,6 +72,8 @@ const zh = {
   status: '還沒有發布 商用也可以免費使用 要署名',
   components: '元件',
   charts: '圖表',
+  dataCharts: '數據圖表',
+  diagrams: '流程圖解',
   seoCharts: '手繪風格 React 圖表',
   seoChartsText:
     '手繪風格的 React 圖表：長條、折線、面積、散佈、圓餅、甜甜圈、環形進度和迷你折線 附範例和參數',
@@ -188,6 +190,8 @@ const en: Strings = {
   status: 'Not released yet. Free with credit, commercial use included',
   components: 'Components',
   charts: 'Charts',
+  dataCharts: 'Data charts',
+  diagrams: 'Diagrams',
   seoCharts: 'Hand-drawn React charts',
   seoChartsText:
     'Hand-drawn React charts: bar, line, area, scatter, pie, donut, radial and sparkline, with examples and props',
@@ -311,6 +315,8 @@ const ja: Strings = {
   status: 'まだ公開していません　クレジットを表記すれば、商用利用も無料です',
   components: 'コンポーネント',
   charts: 'グラフ',
+  dataCharts: 'データグラフ',
+  diagrams: '図解',
   seoCharts: '手描き風の React グラフ',
   seoChartsText:
     '手描き風の React グラフ：棒、折れ線、面、散布図、円、ドーナツ、円形の進み具合、小さな折れ線　サンプルと props 付き',
@@ -431,6 +437,8 @@ const ko: Strings = {
   status: '아직 출시하지 않았습니다. 출처를 밝히면 상업적 이용도 무료입니다',
   components: '컴포넌트',
   charts: '차트',
+  dataCharts: '데이터 차트',
+  diagrams: '다이어그램',
   seoCharts: '손그림 스타일 React 차트',
   seoChartsText:
     '손그림 스타일 React 차트: 막대, 꺾은선, 영역, 산점도, 원, 도넛, 원형 진행률, 작은 추세선. 예제와 props 포함',
