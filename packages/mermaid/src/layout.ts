@@ -50,7 +50,14 @@ export const diamondAround = (text: Size): Size => {
 /** How much the drawing itself is enlarged: not at all until its edges are too short to meet. */
 export const diamondScale = (width: number) => Math.max(1, width / (DIAMOND.width * 1.8));
 
-export type Line = Point & { length: number; angle: number; stroke: string; color?: string };
+export type Line = Point & {
+  length: number;
+  angle: number;
+  stroke: string;
+  color?: string;
+  /** One of the two strokes of a double line: how far it runs on past its start and its end. */
+  double?: [number, number];
+};
 export type Head = Point & { angle: number; color?: string };
 /** How a `==>` line stands out: drawn twice, or in a colour. */
 export type Emphasis = 'double' | 'color';
@@ -399,6 +406,10 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
   };
 };
 
+// a stroke of a double line runs past a corner by half its own width, which closes the corner
+const CLOSE = 0.75;
+const PAST = 3;
+
 // half the gap between a double line's two, and how far they stop before the tip
 const APART = 1.75;
 const SHORT = 6;
@@ -483,7 +494,10 @@ export function place(
       const short = [...points];
       if (ends.start) short[0] = shorten(points[0], points[1], SHORT);
       if (ends.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
-      lines.push(...straight(beside(short, APART)), ...straight(beside(short, -APART)));
+      for (const by of [APART, -APART])
+        straight(beside(short, by)).forEach((piece, i, all) =>
+          lines.push({ ...piece, double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] }),
+        );
     } else lines.push(...pieces);
     if (edge.text) {
       // after the bend below a diamond, so that each way out has its words to itself
