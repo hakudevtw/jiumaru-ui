@@ -1,6 +1,7 @@
 /** The rest: mostly boxes joined by lines, or boxes set out on a grid. */
 import { flow, type Diagram } from './diagram';
 import {
+  cast,
   connect,
   endsOf,
   isDiamond,
@@ -444,13 +445,15 @@ type C4 = {
   boundaries: { label: string; parent: number }[];
   relations: { kind?: string; from: string; to: string; label: string }[];
 };
-export const c4 = (model: C4): Diagram =>
-  graph(
+export const c4 = (model: C4): Diagram => {
+  const who = cast(model.elements.filter((e) => e.kind === 'person').map((e) => e.alias));
+  return graph(
     model.title,
     model.elements.map((e) => ({
       id: e.alias,
       text: e.label,
       kind: e.kind === 'person' ? 'actor' : undefined,
+      who: [who(e.alias)],
       rows: e.kind !== 'person' && e.descr ? [e.descr] : undefined,
     })),
     model.relations.map((r) => ({
@@ -467,6 +470,7 @@ export const c4 = (model: C4): Diagram =>
       }))
       .filter((group) => group.nodes.length),
   );
+};
 
 type Requirements = {
   title?: string;
@@ -542,11 +546,17 @@ type UseCase = {
     arrowType?: string;
   }[];
 };
-export const useCase = (model: UseCase): Diagram =>
-  graph(
+export const useCase = (model: UseCase): Diagram => {
+  const who = cast(model.actors.map((a) => a.id));
+  return graph(
     model.title,
     [
-      ...model.actors.map((a) => ({ id: a.id, text: a.label, kind: 'actor' as const })),
+      ...model.actors.map((a) => ({
+        id: a.id,
+        text: a.label,
+        kind: 'actor' as const,
+        who: [who(a.id)],
+      })),
       ...model.useCases.map((u) => ({ id: u.id, text: u.label })),
     ],
     model.relationships.map((r) => ({
@@ -559,6 +569,7 @@ export const useCase = (model: UseCase): Diagram =>
     [],
     model.direction,
   );
+};
 
 type Wardley = {
   title?: string;

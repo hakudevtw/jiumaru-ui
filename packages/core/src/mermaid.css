@@ -248,7 +248,7 @@
 .sk-flow__ring {
   scale: 1.6;
 }
-/* her jiumaru, standing for a person */
+/* her jiumaru, standing for a person, and three others for when there are more */
 .sk-flow__actor {
   display: grid;
   justify-items: center;
@@ -257,11 +257,33 @@
   max-width: 160px;
   text-align: center;
 }
-.sk-flow__actor > i {
-  width: 48px;
+/* several people in one place */
+.sk-flow__actor:has(i + i) {
+  max-width: 300px;
+}
+.sk-flow__actor > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.sk-flow__actor > span > i {
+  width: 64px;
   height: 48px;
   background: var(--sk-ink);
-  mask: var(--sk-flow-actor) center / contain no-repeat;
+  mask: var(--sk-flow-actor) center bottom / contain no-repeat;
+}
+.sk-flow__actor [data-who='0'] {
+  width: 48px;
+}
+.sk-flow__actor [data-who='1'] {
+  --sk-flow-actor: var(--sk-flow-actor-2);
+}
+.sk-flow__actor [data-who='2'] {
+  --sk-flow-actor: var(--sk-flow-actor-3);
+}
+.sk-flow__actor [data-who='3'] {
+  --sk-flow-actor: var(--sk-flow-actor-4);
 }
 .sk-flow__bare {
   width: max-content;

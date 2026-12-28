@@ -24,6 +24,8 @@ export type FlowModel = {
     rows?: string[];
     /** How it is drawn. A box without one. */
     kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
+    /** Which of her characters stand for an actor, by `cast`. Jiumaru without it. */
+    who?: number[];
   }[];
   edges: {
     start: string;
@@ -40,6 +42,18 @@ export type FlowModel = {
   subgraphs: { id: string; title?: string; nodes: string[] }[];
   /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
   lanes?: boolean;
+};
+
+/**
+ * A character for each person: the first is jiumaru, who has the leading part, and the others take
+ * turns after that.
+ */
+export const cast = (people: string[]) => {
+  const names = [...new Set(people)];
+  return (name: string) => {
+    const at = names.indexOf(name);
+    return at < 1 ? 0 : 1 + ((at - 1) % 3);
+  };
 };
 
 export type Size = { width: number; height: number };

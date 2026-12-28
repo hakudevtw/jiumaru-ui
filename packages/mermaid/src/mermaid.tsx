@@ -60,7 +60,7 @@ async function read(code: string): Promise<Read> {
 export const preloadMermaid = (code: string) => void read(code);
 
 function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
-  const { id, kind, rows, type, labelType } = node;
+  const { id, kind, rows, type, labelType, who = [0] } = node;
   const text = words(node.text ?? id, labelType);
   const shared = { 'data-node': id, 'data-shape': type, style };
   if (kind === 'start' || kind === 'end')
@@ -73,7 +73,11 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
   if (kind === 'actor')
     return (
       <div {...shared} className="sk-flow__actor">
-        <i />
+        <span>
+          {who.map((one, i) => (
+            <i key={i} data-who={one} />
+          ))}
+        </span>
         {text}
       </div>
     );

@@ -1,6 +1,6 @@
 /** The diagrams that are columns: a journey, a timeline, a kanban board. */
 import { TURN, type Diagram } from './diagram';
-import { connect, endsOf, words, type FlowModel, type Placed, type Size } from './layout';
+import { cast, connect, endsOf, words, type FlowModel, type Placed, type Size } from './layout';
 
 const empty = (): Placed => ({
   width: 0,
@@ -20,47 +20,55 @@ type Journey = {
   tasks: { name: string; score: number; people: string[]; section?: string }[];
 };
 
-/** A person for each task, standing higher the better it went. */
-export const journey = (model: Journey): Diagram => ({
-  title: model.title,
-  nodes: model.tasks.flatMap((task, i) => [
-    ...(task.section && task.section !== model.tasks[i - 1]?.section
-      ? [{ id: `s:${i}`, text: task.section, kind: 'bare' as const }]
-      : []),
-    { id: `a:${i}`, text: `${task.score}/5 ${task.people.join(', ')}`, kind: 'actor' as const },
-    { id: `t:${i}`, text: task.name },
-  ]),
-  text: model.tasks.map((task) =>
-    `${task.section ?? ''} ${task.name}: ${task.score}/5 (${task.people.join(', ')})`.trim(),
-  ),
-  place: (sizes) => {
-    const placed = empty();
-    const column = widest(sizes);
-    const head = Math.max(0, ...Object.keys(sizes).flatMap((id) => (id[0] === 's' ? [28] : [])));
-    const actor = Math.max(...model.tasks.map((_, i) => sizes[`a:${i}`].height));
-    const base = head + actor + 4 * 28 + 24;
-    model.tasks.forEach((_, i) => {
-      const x = 12 + i * (column + 16);
-      const task = sizes[`t:${i}`];
-      const person = sizes[`a:${i}`];
-      const y = head + (5 - Math.max(1, Math.min(5, model.tasks[i].score))) * 28;
-      if (sizes[`s:${i}`])
-        placed.nodes[`s:${i}`] = { ...sizes[`s:${i}`], x, y: 0, width: column, stretch: true };
-      placed.nodes[`a:${i}`] = { ...person, x: x + (column - person.width) / 2, y };
-      placed.nodes[`t:${i}`] = { ...task, x, y: base, width: column, stretch: true };
-      placed.lines.push({
-        x: x + column / 2,
-        y: y + person.height,
-        length: base - y - person.height,
-        angle: Math.PI / 2,
-        stroke: 'dotted',
+/** The people in each task, standing higher the better it went. */
+export const journey = (model: Journey): Diagram => {
+  const who = cast(model.tasks.flatMap((task) => task.people));
+  return {
+    title: model.title,
+    nodes: model.tasks.flatMap((task, i) => [
+      ...(task.section && task.section !== model.tasks[i - 1]?.section
+        ? [{ id: `s:${i}`, text: task.section, kind: 'bare' as const }]
+        : []),
+      {
+        id: `a:${i}`,
+        text: `${task.score}/5 ${task.people.join(', ')}`,
+        kind: 'actor' as const,
+        who: task.people.length ? task.people.map(who) : undefined,
+      },
+      { id: `t:${i}`, text: task.name },
+    ]),
+    text: model.tasks.map((task) =>
+      `${task.section ?? ''} ${task.name}: ${task.score}/5 (${task.people.join(', ')})`.trim(),
+    ),
+    place: (sizes) => {
+      const placed = empty();
+      const column = widest(sizes);
+      const head = Math.max(0, ...Object.keys(sizes).flatMap((id) => (id[0] === 's' ? [28] : [])));
+      const actor = Math.max(...model.tasks.map((_, i) => sizes[`a:${i}`].height));
+      const base = head + actor + 4 * 28 + 24;
+      model.tasks.forEach((_, i) => {
+        const x = 12 + i * (column + 16);
+        const task = sizes[`t:${i}`];
+        const person = sizes[`a:${i}`];
+        const y = head + (5 - Math.max(1, Math.min(5, model.tasks[i].score))) * 28;
+        if (sizes[`s:${i}`])
+          placed.nodes[`s:${i}`] = { ...sizes[`s:${i}`], x, y: 0, width: column, stretch: true };
+        placed.nodes[`a:${i}`] = { ...person, x: x + (column - person.width) / 2, y };
+        placed.nodes[`t:${i}`] = { ...task, x, y: base, width: column, stretch: true };
+        placed.lines.push({
+          x: x + column / 2,
+          y: y + person.height,
+          length: base - y - person.height,
+          angle: Math.PI / 2,
+          stroke: 'dotted',
+        });
       });
-    });
-    placed.width = 12 + model.tasks.length * (column + 16);
-    placed.height = base + Math.max(...model.tasks.map((_, i) => sizes[`t:${i}`].height)) + 12;
-    return placed;
-  },
-});
+      placed.width = 12 + model.tasks.length * (column + 16);
+      placed.height = base + Math.max(...model.tasks.map((_, i) => sizes[`t:${i}`].height)) + 12;
+      return placed;
+    },
+  };
+};
 
 type Column = { frame?: string; head?: string; over?: string; items: string[] };
 
