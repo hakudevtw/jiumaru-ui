@@ -2869,9 +2869,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 /* the drawing stops a little short of its box: out to the edges of the words below */
 .site-footer__edge .sk-sep {
-  width: calc(100% + 33px);
+  width: 103.15%;
   max-width: none;
-  margin: 0 0 0 -14px;
+  margin: 0 0 0 -1.35%;
 }
 /* the friends of the header's chick, traced with thinner lines: at this size a line is as thick as
    the header's. Each drawing ends at its beak, 3px above the line */
@@ -2990,10 +2990,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
   .site-footer strong.site-footer__name {
     font-size: 23px;
-  }
-  /* no further than the edge of the page */
-  .site-footer__edge .sk-sep {
-    width: calc(100% + 28px);
   }
 }
 @media (max-width: 359px) {
