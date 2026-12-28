@@ -132,6 +132,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
     // a diamond takes its size from its words
     const inner = (element: HTMLElement) =>
       element.querySelector<HTMLElement>('.sk-flow__diamond > span');
+    let measured: { room: number; sizes: Record<string, Size> } | undefined;
     const layout = () => {
       const sizes: Record<string, Size> = {};
       for (const element of elements) {
@@ -139,7 +140,20 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
         const { offsetWidth: width, offsetHeight: height } = text ?? element;
         sizes[element.dataset.node!] = text ? diamondAround({ width, height }) : { width, height };
       }
-      const next = diagram.place(sizes, figure.clientWidth, emphasis);
+      const room = figure.clientWidth;
+      // a box measured inside a shrunk drawing can come out a pixel off each time it is drawn again,
+      // and laying out for that pixel would never come to rest
+      const same =
+        measured?.room === room &&
+        Object.entries(sizes).every(([id, { width, height }]) => {
+          const before = measured!.sizes[id];
+          return (
+            before && Math.abs(before.width - width) < 2 && Math.abs(before.height - height) < 2
+          );
+        });
+      if (same) return;
+      measured = { room, sizes };
+      const next = diagram.place(sizes, room, emphasis);
       const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
       setPlaced({ ...next, zoom });
     };

@@ -1,4 +1,4 @@
-import { BarChart, DonutChart, RadialChart, ScatterChart } from '@jiumaru-ui/chart';
+import { BarChart, DonutChart, ScatterChart } from '@jiumaru-ui/chart';
 import type { Say } from '../lib/demo-words';
 import { drinksByDay } from '../lib/drinks-by-day';
 
@@ -20,37 +20,40 @@ const COSTS: [item: string, cost: number][] = [
 export function HomeCharts({ w }: { w: Say }) {
   return (
     <>
-      <BarChart
-        aria-label={w('Cups sold each season')}
-        data={CUPS.map(([season, tea, coffee]) => ({ season: w(season), tea, coffee }))}
-        x="season"
-        series={[
-          { key: 'tea', label: w('Tea') },
-          { key: 'coffee', label: w('Coffee') },
-        ]}
-        height={200}
-      />
-      <ScatterChart
-        aria-label={w('Temperature and cups sold')}
-        data={drinksByDay(w)}
-        x="temperature"
-        y="cups"
-        xLabel={w('Temperature')}
-        yLabel={w('Cups')}
-        group="drink"
-        height={200}
-      />
+      {/* under the components: two charts small, side by side */}
+      <div className="home__charts">
+        <BarChart
+          aria-label={w('Cups sold each season')}
+          data={CUPS.map(([season, tea, coffee]) => ({ season: w(season), tea, coffee }))}
+          x="season"
+          series={[
+            { key: 'tea', label: w('Tea') },
+            { key: 'coffee', label: w('Coffee') },
+          ]}
+          height={180}
+        />
+        <ScatterChart
+          aria-label={w('Temperature and cups sold')}
+          data={drinksByDay(w)}
+          x="temperature"
+          y="cups"
+          xLabel={w('Temperature')}
+          yLabel={w('Cups')}
+          group="drink"
+          height={180}
+        />
+      </div>
+      {/* under the icons */}
       <DonutChart
         aria-label={w('Spending this month')}
         data={COSTS.map(([item, cost]) => ({ item: w(item), cost }))}
         name="item"
         value="cost"
-        size={170}
+        size={216}
       >
-        <b style={{ fontSize: 17 }}>30,000</b>
+        <b>30,000</b>
         {w('Total')}
       </DonutChart>
-      <RadialChart value={72} label={w('Savings goal')} size={178} />
     </>
   );
 }
