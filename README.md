@@ -2,16 +2,35 @@
 
 # jiumaru-ui
 
-Hand-drawn UI components on Base UI. Not published; every package is `private`.
-Free with credit, commercial use included; a one-time payment removes the credit: see [LICENSE](LICENSE)
-and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+Hand-drawn React components, charts, icons and Mermaid diagrams. Every line is drawn by hand.
+Docs and live examples: <https://ui.jiumaru.com>
 
-| Path             | What                                                         |
-| ---------------- | ------------------------------------------------------------ |
-| `packages/core`  | Framework-free CSS, tokens and the drawings (`assets/`)      |
-| `packages/react` | React components (Base UI + core)                            |
-| `apps/docs`      | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja` `/ko` |
-| `apps/storybook` | Stories and component tests, port 6006                       |
+The packages are not on npm yet; the first release is planned for 2027-01-01. Until then, clone
+the repo and use the [single file or the shadcn registry](docs/打包與安裝.md).
+
+## License
+
+Free for any use, commercial included, with this line where people who use your site or app can
+see it (a public project with no site may put it in its README):
+
+> JIUMARU UI, drawings by jiumaru, code by maomaru
+
+A one-time payment removes the line. The drawings may not be used apart from the components and
+icons: see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+## What is here
+
+| Path               | What                                                         |
+| ------------------ | ------------------------------------------------------------ |
+| `packages/core`    | Framework-free CSS, tokens and the drawings (`assets/`)      |
+| `packages/react`   | React components (Base UI + core)                            |
+| `packages/chart`   | Charts                                                       |
+| `packages/icons`   | Icons in three weights                                       |
+| `packages/mermaid` | Mermaid diagrams drawn by hand (a draft)                     |
+| `apps/docs`        | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja` `/ko` |
+| `apps/storybook`   | Stories and component tests, port 6006                       |
+
+## Development
 
 Needs Node 22.18+ or 24.11+, pnpm 12, and Google Chrome (story tests).
 With pnpm 10 on the machine, the automatic switch to 12 fails: upgrade pnpm, or prefix commands with `npx -y pnpm@12.30.1` instead of `pnpm`.
@@ -38,11 +57,10 @@ pnpm build:registry     # shadcn registry, after build
 
 ## Using the packages in another app
 
-Tested from packed tarballs with React 19: Next.js and Vite work as they are.
+The docs site has the [installation guide](https://ui.jiumaru.com/en/installation). Tested from packed tarballs with React 19: Next.js and Vite work as they are.
 Astro, React Router, TanStack Start and Laravel with SSR render on the server, where Node cannot
 load the CSS the components import. Add this to their Vite config
-(Astro wants `vite.resolve.noExternal` instead). The docs site has a page per framework under
-`/installation`:
+(Astro wants `vite.resolve.noExternal` instead).:
 
 ```js
 export default defineConfig({
