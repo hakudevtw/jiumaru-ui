@@ -51,7 +51,9 @@ export const diamondAround = (text: Size): Size => {
 export const diamondScale = (width: number) => Math.max(1, width / (DIAMOND.width * 1.8));
 
 export type Line = Point & { length: number; angle: number; stroke: string; color?: string };
-export type Head = Point & { angle: number };
+export type Head = Point & { angle: number; color?: string };
+/** How a `==>` line stands out: drawn twice, or in a colour. */
+export type Emphasis = 'double' | 'color';
 export type Placed = {
   width: number;
   height: number;
@@ -155,6 +157,30 @@ const loop = (box: Box): Point[] => {
     { x: right + 28, y: bottom },
     { x: right, y: bottom },
   ];
+};
+
+/** The same route moved to one side, its corners moved so that the two still run level. */
+const beside = (points: Point[], by: number): Point[] => {
+  const sides = points.slice(1).map((to, i) => {
+    const from = points[i];
+    const length = Math.hypot(to.x - from.x, to.y - from.y) || 1;
+    return { x: (-(to.y - from.y) / length) * by, y: ((to.x - from.x) / length) * by };
+  });
+  return points.map(({ x, y }, i) => {
+    const before = sides[i - 1];
+    const after = sides[i];
+    // every corner is a right angle, so the two sides simply add up
+    return { x: x + (before?.x ?? 0) + (after?.x ?? 0), y: y + (before?.y ?? 0) + (after?.y ?? 0) };
+  });
+};
+
+/** The end of a route, short of the arrowhead, so that a double line stops at its two strokes. */
+const shorten = (end: Point, next: Point, by: number): Point => {
+  const length = Math.hypot(next.x - end.x, next.y - end.y) || 1;
+  return {
+    x: end.x + ((next.x - end.x) / length) * by,
+    y: end.y + ((next.y - end.y) / length) * by,
+  };
 };
 
 const within = (box: Box, frame: Box) =>
@@ -373,7 +399,15 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
   };
 };
 
-export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
+// half the gap between a double line's two, and how far they stop before the tip
+const APART = 2.5;
+const SHORT = 6;
+
+export function place(
+  model: FlowModel,
+  sizes: Record<string, Size>,
+  emphasis: Emphasis = 'double',
+): Placed {
   const sideways = model.direction === 'LR' || model.direction === 'RL';
   const reversed = model.direction === 'BT' || model.direction === 'RL';
   const groupIds = new Set(model.subgraphs.map((group) => group.id));
@@ -425,17 +459,32 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     ];
     const points = path.map(turnBack);
     const stroke = edge.stroke ?? 'normal';
-    const pieces = points.slice(1).map((to, i) => {
-      const from = points[i];
-      return {
-        x: from.x,
-        y: from.y,
-        length: Math.hypot(to.x - from.x, to.y - from.y),
-        angle: Math.atan2(to.y - from.y, to.x - from.x),
-        stroke,
-      };
-    });
-    lines.push(...pieces);
+    const type = edge.type ?? '';
+    const ends = {
+      start: type.startsWith('double_') || type === 'arrow_back',
+      end: type !== 'arrow_open' && type !== 'arrow_back',
+    };
+    const color =
+      stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : undefined;
+    const straight = (route: Point[]) =>
+      route.slice(1).map((to, i) => {
+        const from = route[i];
+        return {
+          x: from.x,
+          y: from.y,
+          length: Math.hypot(to.x - from.x, to.y - from.y),
+          angle: Math.atan2(to.y - from.y, to.x - from.x),
+          stroke,
+          color,
+        };
+      });
+    const pieces = straight(points);
+    if (stroke === 'thick' && emphasis === 'double') {
+      const short = [...points];
+      if (ends.start) short[0] = shorten(points[0], points[1], SHORT);
+      if (ends.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
+      lines.push(...straight(beside(short, APART)), ...straight(beside(short, -APART)));
+    } else lines.push(...pieces);
     if (edge.text) {
       // after the bend below a diamond, so that each way out has its words to itself
       const bent = (a.diamond || b.diamond) && path.length === 4 && path[3].y > path[0].y;
@@ -448,11 +497,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
         text: words(edge.text, edge.labelType),
       });
     }
-    const type = edge.type ?? '';
-    if (type !== 'arrow_open' && type !== 'arrow_back')
-      heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle });
-    if (type.startsWith('double_') || type === 'arrow_back')
-      heads.push({ ...points[0], angle: pieces[0].angle + Math.PI });
+    if (ends.end) heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle, color });
+    if (ends.start) heads.push({ ...points[0], angle: pieces[0].angle + Math.PI, color });
   }
 
   // lines that go round the outside can reach past what dagre measured

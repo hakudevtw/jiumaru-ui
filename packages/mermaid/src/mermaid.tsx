@@ -20,6 +20,7 @@ import {
   diamondScale,
   isDiamond,
   words,
+  type Emphasis,
   type FlowModel,
   type Placed,
   type Size,
@@ -30,6 +31,11 @@ export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-lab
   code: string;
   /** Says what the diagram shows, to someone who cannot see it. */
   'aria-label': string;
+  /**
+   * How a `==>` line stands out: drawn as two lines, or in the colour of `--sk-flow-emphasis`.
+   * @default 'double'
+   */
+  emphasis?: Emphasis;
 };
 
 // a small screen shrinks the diagram this far, then it scrolls sideways
@@ -101,7 +107,7 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
 }
 
 /** A Mermaid diagram with its boxes, lines and arrows drawn by hand. */
-export function Mermaid({ code, className, ...props }: MermaidProps) {
+export function Mermaid({ code, emphasis = 'double', className, ...props }: MermaidProps) {
   const [result, setResult] = useState<Read>();
   const [placed, setPlaced] = useState<Placed & { zoom: number }>();
   const canvas = useRef<HTMLDivElement>(null);
@@ -133,7 +139,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
         const { offsetWidth: width, offsetHeight: height } = text ?? element;
         sizes[element.dataset.node!] = text ? diamondAround({ width, height }) : { width, height };
       }
-      const next = diagram.place(sizes, figure.clientWidth);
+      const next = diagram.place(sizes, figure.clientWidth, emphasis);
       const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
       setPlaced({ ...next, zoom });
     };
@@ -142,7 +148,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
       observer.observe(element),
     );
     return () => observer.disconnect();
-  }, [diagram]);
+  }, [diagram, emphasis]);
 
   // always the calm lines, whatever the page's roughness: a diagram has many boxes
   return (
@@ -208,11 +214,14 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                 key={i}
                 className="sk-flow__head"
                 // its tip on the end of the line, and turned about that tip
-                style={{
-                  left: head.x - 16,
-                  top: head.y - 12,
-                  transform: `rotate(${head.angle}rad)`,
-                }}
+                style={
+                  {
+                    '--sk-ink': head.color,
+                    left: head.x - 16,
+                    top: head.y - 12,
+                    transform: `rotate(${head.angle}rad)`,
+                  } as CSSProperties
+                }
               />
             ))}
             {placed?.labels.map((label, i) => (

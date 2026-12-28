@@ -10,6 +10,8 @@
  *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
  */
 .sk-flow {
+  /* a line that stands out, when that is done with a colour */
+  --sk-flow-emphasis: var(--sk-info);
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
