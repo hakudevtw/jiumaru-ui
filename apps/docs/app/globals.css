@@ -3125,6 +3125,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 @media (max-width: 760px) {
   .home__drawn {
     contain-intrinsic-block-size: auto 1950px;
+    /* room inside for the last number under the scatter chart: Safari has no clip margin */
+    margin-inline: -12px;
+    padding-inline: 12px;
   }
   .home__end {
     contain-intrinsic-block-size: auto 350px;
