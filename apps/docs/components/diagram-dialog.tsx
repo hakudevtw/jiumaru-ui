@@ -45,6 +45,7 @@ export function DiagramDialog({
     draws: string;
     missing: string;
     official: string;
+    expand: string;
   };
   /** Mermaid's page for this kind. */
   url: string;
@@ -104,7 +105,7 @@ export function DiagramDialog({
         <DialogDescription>{when}</DialogDescription>
         <ScrollArea ref={watch} className="diagram-dialog__body">
           <Mermaid code={code} aria-label={name} />
-          <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} />
+          <CodeBlock code={code} label="mermaid" copy={copy} copied={copied} fold={labels.expand} />
           <Separator />
           <dl className="diagram-notes">
             {row(labels.badFor, avoid)}
@@ -112,7 +113,7 @@ export function DiagramDialog({
             {row(labels.missing, missing)}
           </dl>
         </ScrollArea>
-        <DialogFooter className="diagram-dialog__foot" data-more={more || undefined}>
+        <DialogFooter className="diagram-dialog__foot">
           {more && <ScrollHint row onPress={down} />}
           <Button
             variant="outline"
