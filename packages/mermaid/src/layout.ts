@@ -29,6 +29,9 @@ export type FlowModel = {
     /** A dot's shape, for one that is not the plain kind: square, or hollow. */
     mark?: 'square' | 'hollow';
     color?: string;
+    /** What a box is filled with, and the colour of its words, when the diagram says. */
+    fill?: string;
+    ink?: string;
   }[];
   edges: {
     start: string;
@@ -43,7 +46,7 @@ export type FlowModel = {
     /** Says in words what the marks show. */
     alt?: string;
   }[];
-  subgraphs: { id: string; title?: string; nodes: string[] }[];
+  subgraphs: { id: string; title?: string; nodes: string[]; color?: string }[];
   /** Lines turn with a rounded corner rather than crossing. */
   round?: boolean;
   /** Room between one rank and the next, for a diagram whose line ends carry much. */
@@ -149,7 +152,7 @@ export type Placed = {
   width: number;
   height: number;
   nodes: Record<string, Box>;
-  groups: (Box & { title: string })[];
+  groups: (Box & { title: string; color?: string })[];
   lines: Line[];
   heads: Head[];
   labels: (Point & { text: string })[];
@@ -501,7 +504,7 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
       height: Math.max(...inside.map((box) => box.y + box.height)) + PAD - y,
     };
     boxes[group.id] = frame;
-    groups.push({ ...frame, title: words(group.title) });
+    groups.push({ ...frame, title: words(group.title), color: group.color });
   }
   const { width = 0, height = 0 } = graph.graph();
   return { nodes, boxes, groups, width, height };

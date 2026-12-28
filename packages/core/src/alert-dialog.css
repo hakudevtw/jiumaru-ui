@@ -71,6 +71,10 @@
   gap: 14px;
   margin-top: 22px;
 }
+/* on its way out, it lets clicks through to the page */
+.sk-dialog-backdrop[data-ending-style] {
+  pointer-events: none;
+}
 .sk-dialog-backdrop[data-starting-style],
 .sk-dialog-backdrop[data-ending-style],
 .sk-dialog[data-starting-style],

@@ -296,6 +296,9 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                         '--sk-ink': box.color,
                         color: node.kind === 'bare' ? box.color : 'inherit',
                       }),
+                      // a shape's drawing has no room for a fill behind it
+                      ...(node.fill && !shapeOf(node) && { background: node.fill }),
+                      ...(node.ink && { color: node.ink }),
                     }}
                   />
                 );

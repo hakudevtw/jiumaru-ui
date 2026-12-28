@@ -48,14 +48,14 @@ pnpm build:registry     # shadcn registry, after build
 
 ## Documents
 
-| File                                   | For                                        |
-| -------------------------------------- | ------------------------------------------ |
-| [給設計師.md](給設計師.md)             | What the designer does before launch       |
-| [給工程師.md](給工程師.md)             | What the engineer does before launch       |
-| [docs/rules.md](docs/rules.md)         | Design and working rules                   |
-| [docs/decisions.md](docs/decisions.md) | Settled questions                          |
-| [docs/later.md](docs/later.md)         | Ideas and work for after launch            |
-| [docs/packaging.md](docs/packaging.md) | Single file, shadcn command, AI assistants |
+| File                                           | For                                        |
+| ---------------------------------------------- | ------------------------------------------ |
+| [給設計師.md](給設計師.md)                     | What the designer does before launch       |
+| [docs/rules.md](docs/rules.md)                 | Design and working rules                   |
+| [docs/decisions.md](docs/decisions.md)         | Settled questions                          |
+| [docs/after-release.md](docs/after-release.md) | To do once the site is public              |
+| [docs/roadmap.md](docs/roadmap.md)             | Ideas and known limits                     |
+| [docs/packaging.md](docs/packaging.md)         | Single file, shadcn command, AI assistants |
 
 ## Using the packages in another app
 

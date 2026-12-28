@@ -439,6 +439,23 @@ export const Collision: Story = {
         },
       );
     }
+    // its button gone past the left edge, the bubble follows it out unless it sticks
+    for (const sticky of [false, true]) {
+      await live(
+        <div style={{ position: 'fixed', left: -300, top: 200 }}>
+          <ui.Tooltip open>
+            <ui.TooltipTrigger>a</ui.TooltipTrigger>
+            <ui.TooltipContent side="bottom" sticky={sticky}>
+              b
+            </ui.TooltipContent>
+          </ui.Tooltip>
+        </div>,
+        async () => {
+          const popup = await found('.sk-tooltip[data-side]');
+          await waitFor(() => expect(popup.getBoundingClientRect().left >= 0).toBe(sticky));
+        },
+      );
+    }
   },
 };
 

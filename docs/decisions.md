@@ -1,7 +1,7 @@
 # Decisions
 
 Finished or settled, kept for reference. Standing rules are in [rules](rules.md), later work in
-[later](later.md). Dates are month/day of 2026. "She" is the designer, jiumaru.
+[roadmap](roadmap.md). Dates are month/day of 2026. "She" is the designer, jiumaru.
 
 ## 12/22
 
@@ -134,8 +134,8 @@ Record:
       Mono).
 - [x] Japanese and English site copy reviewed (`apps/docs/lib/`).
 - [x] Chinese, Japanese and Korean words in the first demo of each component page reviewed.
-- [x] **Korean**: no extra letter spacing. The copy is Claude's and unreviewed; have a reader check
-      it after launch (12/24).
+- [x] **Korean**: no extra letter spacing. The copy is Claude's. It is checked with the
+      translation and korean-humanizer skills rather than by a reader (12/29).
 - [x] Components that did not look like her style, or were unneeded, were reviewed.
 - [x] Default theme: black and white, roughness 3, focus `#6892ee`.
 - [x] The theme page lets users adjust six colours (highlighter included), fonts per language,

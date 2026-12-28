@@ -39,6 +39,12 @@ Standing practice, not a to-do list. Why each was settled: [decisions](decisions
 - The designer reviewed every component and icon on 12/23. Ask her to look only at new and changed
   ones.
 
+## How far sizes go
+
+Tried on 12/29. A card keeps its drawn frame from 24×24 to at least 1000×500. A border radius does not
+round the drawn corners. A button looks right around its own heights (24–44 px); from about 80 px
+tall the stretched lines grow heavy, and it does not get narrower than its padding.
+
 ## Running it and changing drawings
 
 Needs Node 22.18+ or 24.11+, Google Chrome and pnpm 12 (with pnpm 10 on the machine, replace `pnpm`

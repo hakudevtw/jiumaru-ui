@@ -298,6 +298,13 @@ a:not([class*='sk-']):focus-visible::after {
   width: 32px;
   padding: 0;
 }
+/* with a count beside its mark the button is as wide as the two */
+.site-header__tools .sk-btn.site-header__github:has(.site-header__stars) {
+  width: auto;
+  gap: 4px;
+  padding-inline: 6px;
+  font-size: 13px;
+}
 /* the switch drawn 1.2 times larger, so the sun and the moon read on its knob */
 .mode-switch {
   position: relative;
@@ -1494,6 +1501,14 @@ h2.group-title {
   }
   .site-header__tools {
     gap: 12px;
+  }
+  /* no room for it here */
+  .site-header__tools .sk-btn.site-header__github:has(.site-header__stars) {
+    width: 32px;
+    padding: 0;
+  }
+  .site-header__stars {
+    display: none;
   }
   .site-header__brand {
     gap: 6px;

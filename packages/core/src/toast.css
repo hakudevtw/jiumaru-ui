@@ -70,6 +70,10 @@
   );
   height: var(--toast-height, auto);
 }
+/* held by a finger, it keeps up with it */
+.sk-card.sk-toast[data-swiping] {
+  transition: none;
+}
 .sk-toast__content {
   transition: opacity 0.2s ease-out;
 }

@@ -13,10 +13,12 @@ opening the site to the public, making the repo public. Pushing `main` deploys.
 ## 1. State
 
 - Clean working tree, `git pull --rebase` done.
-- Read `給工程師.md` and `給設計師.md` if they still exist: list unticked items that block the release,
-  and the screens under 「要再看的畫面」 she has not seen. At the first release both files get emptied
-  and deleted: move what is left to [later](../../../docs/later.md) and remove the links to them in
-  the README and `CLAUDE.md`.
+- Read `給設計師.md` if it still exists: list unticked items that block the release, and the screens
+  under 「要再看的畫面」 she has not seen. At the first release it is deleted: move what is left to
+  [roadmap](../../../docs/roadmap.md) and remove the links to it in the README and `CLAUDE.md`.
+
+- No yellow 「草稿」 button may be left on the Mermaid page: each kind is in `FINISHED`
+  (`apps/docs/lib/mermaid-samples.ts`) once she has passed it. Ask the user about any she has not.
 
 ## 2. New components and changelog
 
@@ -53,6 +55,8 @@ pnpm -r publish --dry-run
 
 ## 5. Go live (confirm each)
 
+- [ ] First release only: decide whether to publish this repo (its history and old notes become
+      visible) or a new clean one with just the code and drawings.
 - [ ] npm: `npm login`, then `pnpm -r publish`. A version number cannot be reused. The `jiumaru-ui`
       organisation exists (12/28).
 - [ ] Tag `v<version>`.
@@ -60,5 +64,6 @@ pnpm -r publish --dry-run
       English (from `changelog.ts`). A tag does not create one.
 - [ ] After deploy: `sitemap.xml` uses the public address, the home page opens in four languages,
       `/r/button.json` downloads.
-- [ ] Open the site to the public and submit `sitemap.xml` in Google Search Console.
+- [ ] Open the site to the public (remove Cloudflare Access) and submit `sitemap.xml` in Google Search Console.
 - [ ] Check the home page and one component page on a real phone.
+- [ ] Then work through [after release](../../../docs/after-release.md).

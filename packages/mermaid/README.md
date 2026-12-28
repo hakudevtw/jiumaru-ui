@@ -1,7 +1,7 @@
 # @jiumaru-ui/mermaid
 
 Mermaid diagrams drawn by hand, for React. A draft: every Mermaid diagram
-type has a version, covering its common syntax. Not on npm yet.
+type has a version, covering its common syntax.
 
 ```tsx
 import { Mermaid } from '@jiumaru-ui/mermaid';
