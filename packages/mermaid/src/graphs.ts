@@ -78,15 +78,15 @@ const MANY: Record<string, string> = {
 // the same in marks: a crow's foot is many, a stroke is one, a circle is none
 const FEET: Record<string, Mark[]> = {
   onlyOne: [
-    { kind: 'bar', back: 7 },
-    { kind: 'bar', back: 12 },
+    { kind: 'bar', back: 8 },
+    { kind: 'bar', back: 14 },
   ],
   zeroOrOne: [
-    { kind: 'bar', back: 5 },
-    { kind: 'circle', back: 10 },
+    { kind: 'bar', back: 8 },
+    { kind: 'circle', back: 17 },
   ],
-  oneOrMore: [{ kind: 'many' }, { kind: 'bar', back: 13 }],
-  zeroOrMore: [{ kind: 'many' }, { kind: 'circle', back: 9 }],
+  oneOrMore: [{ kind: 'many' }, { kind: 'bar', back: 17 }],
+  zeroOrMore: [{ kind: 'many' }, { kind: 'circle', back: 15 }],
 };
 
 export const er = (model: Er): Diagram =>
@@ -107,6 +107,8 @@ export const er = (model: Er): Diagram =>
       alt: [MANY[r.from.cardinality], r.label, MANY[r.to.cardinality]].filter(Boolean).join('  '),
     })),
     subgraphs: [],
+    // two feet and a name share each line, and need a length of it between them
+    ranksep: 112,
   });
 
 type Member = {
