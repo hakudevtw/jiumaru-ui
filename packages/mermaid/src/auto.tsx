@@ -14,7 +14,8 @@ const source = (element: Element) => {
 
 /**
  * Draws every matching Mermaid block on the page. The kinds there is a hand-drawn version of get it; the
- * rest are left to Mermaid's own renderer. Call it again after adding blocks.
+ * rest are left to Mermaid's own renderer. Call it again after adding blocks. `data-emphasis="color"` on
+ * a block is the component's `emphasis`.
  */
 export async function drawMermaid(selector = '.mermaid') {
   const { default: mermaid } = await import('mermaid');
@@ -40,6 +41,7 @@ export async function drawMermaid(selector = '.mermaid') {
     createRoot(host).render(
       createElement(Mermaid, {
         code,
+        emphasis: element.dataset.emphasis === 'color' ? 'color' : 'double',
         'aria-label': element.getAttribute('aria-label') ?? 'Diagram',
       }),
     );

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { place, words, type FlowModel, type Placed, type Size } from './layout';
+import { place, words, type Emphasis, type FlowModel, type Placed, type Size } from './layout';
 
 /** What every kind of diagram turns into: things to measure, and where they go once measured. */
 export type Diagram = {
@@ -7,7 +7,7 @@ export type Diagram = {
   /** Drawn by this rather than from nodes and lines. */
   chart?: ReactNode;
   nodes: FlowModel['vertices'];
-  place: (sizes: Record<string, Size>, room: number) => Placed;
+  place: (sizes: Record<string, Size>, room: number, emphasis?: Emphasis) => Placed;
   /** The diagram in words, for someone who cannot see it. */
   text: string[];
 };
@@ -26,11 +26,11 @@ export const flow = (model: FlowModel, turns = true): Diagram => {
   return {
     title: model.title,
     nodes: model.vertices.filter((vertex) => !groups.has(vertex.id)),
-    place: (sizes, room) => {
-      const placed = place(model, sizes);
+    place: (sizes, room, emphasis) => {
+      const placed = place(model, sizes, emphasis);
       const across = model.direction === 'LR' || model.direction === 'RL';
       return turns && across && placed.width * TURN > room
-        ? place({ ...model, direction: 'TB' }, sizes)
+        ? place({ ...model, direction: 'TB' }, sizes, emphasis)
         : placed;
     },
     text: model.edges.map(
