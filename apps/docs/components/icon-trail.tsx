@@ -118,6 +118,7 @@ export function IconTrail({ children }: { children: ReactNode }) {
       board.width = area.clientWidth * ratio;
       board.height = area.clientHeight * ratio;
       ink = '';
+      dirty = null;
     };
     // each icon is filled once per colour, then only copied
     const prepare = () => {
@@ -138,11 +139,21 @@ export function IconTrail({ children }: { children: ReactNode }) {
         return sprite;
       });
     };
+    // the part of the canvas last drawn on, so the rest of it is left alone
+    let dirty: [number, number, number, number] | null = null;
     const draw = () => {
       const now = performance.now();
       stamps = stamps.filter((stamp) => now - stamp.born < LIFE);
       pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-      pen.clearRect(0, 0, area.clientWidth, area.clientHeight);
+      if (dirty) pen.clearRect(...dirty);
+      dirty = null;
+      if (stamps.length) {
+        const xs = stamps.map((stamp) => stamp.x);
+        const ys = stamps.map((stamp) => stamp.y);
+        const left = Math.min(...xs) - SIZE;
+        const top = Math.min(...ys) - SIZE;
+        dirty = [left, top, Math.max(...xs) + SIZE - left, Math.max(...ys) + SIZE - top];
+      }
       for (const { x, y, icon, turn, born } of stamps) {
         const left = 1 - (now - born) / LIFE;
         const side = SIZE * (0.3 + 0.7 * left);
@@ -169,7 +180,8 @@ export function IconTrail({ children }: { children: ReactNode }) {
       cursor.style.translate = `${x}px ${y}px`;
       // things to press keep the hand
       cursor.hidden = event.target instanceof Element && Boolean(event.target.closest('a, button'));
-      prepare();
+      // reading the colour restyles the page, so only when a new tail starts
+      if (!frame) prepare();
       if (last) {
         const far = Math.hypot(x - last.x, y - last.y);
         for (let at = GAP - walked; at <= far; at += GAP) {
