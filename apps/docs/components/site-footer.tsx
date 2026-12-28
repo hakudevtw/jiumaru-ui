@@ -1,31 +1,25 @@
-'use client';
 import { MailIcon } from '@jiumaru-ui/icons';
 import { Separator, StickyNote, Tape } from '@jiumaru-ui/react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { FOOTER } from '../lib/footer';
 import { GUIDE } from '../lib/guide';
-import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+import { STRINGS, type Lang } from '../lib/i18n';
 import { CONTACT, LICENSE_PAGE } from '../lib/license';
 import { REPO_URL } from '../lib/repo';
-import { store } from '../lib/storage';
 import { ButtonLink } from './button-link';
-import { MascotSays } from './lost';
+import { LanguageMenu } from './language-menu';
 
-export type FooterLayout = 'peek' | 'says' | 'note';
-
-export function SiteFooter({ lang, layout = 'peek' }: { lang: Lang; layout?: FooterLayout }) {
+export function SiteFooter({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const f = FOOTER[lang];
-  const path = usePathname();
-  // plain links on every page: the header keeps the charts and the languages in menus, which are
-  // not in the HTML until they open, so a search engine would not find them there
+  // plain links on every page: the header keeps the charts in a menu, which is not in the HTML
+  // until it opens, so a search engine would not find them there
   const lists: [string, [string, string][]][] = [
     [
       f.explore,
       [
         ['components', t.components],
-        ['charts', t.charts],
+        ['charts', t.dataCharts],
         ['mermaid', 'Mermaid'],
         ['icons', t.icons],
         ['theme', t.theme],
@@ -40,37 +34,29 @@ export function SiteFooter({ lang, layout = 'peek' }: { lang: Lang; layout?: Foo
       ],
     ],
   ];
-  const mail = (
-    <ButtonLink variant="outline" size="sm" href={`mailto:${CONTACT}`}>
-      <MailIcon />
-      {LICENSE_PAGE[lang].write}
-    </ButtonLink>
-  );
   return (
-    <footer className={`site-footer site-footer--${layout}`}>
-      {layout === 'says' ? (
-        <div className="site-footer__says">
-          <MascotSays title={f.work} text={f.workText} />
-          {mail}
-        </div>
-      ) : (
-        <div className="site-footer__edge">
-          <span className="site-footer__chicks" aria-hidden="true">
-            {(layout === 'note' ? [1, 2, 3, 4] : [1]).map((n) => (
-              <i key={n} />
-            ))}
-          </span>
-          <Separator />
-        </div>
-      )}
+    <footer className="site-footer">
+      <div className="site-footer__edge">
+        <span className="site-footer__chicks" aria-hidden="true">
+          {[2, 3, 4].map((n) => (
+            <i key={n} />
+          ))}
+        </span>
+        <Separator />
+      </div>
       <div className="site-footer__body">
         <div className="site-footer__brand">
-          <strong>JIUMARU UI</strong>
+          <strong className="site-footer__name">
+            <i aria-hidden="true" />
+            JIUMARU UI
+          </strong>
           <span>{f.intro}</span>
+          <LanguageMenu lang={lang} named />
         </div>
         {lists.map(([title, links]) => (
           <nav key={title} aria-label={title}>
             <strong aria-hidden="true">{title}</strong>
+            <Separator aria-hidden="true" />
             <ul>
               {links.map(([page, label]) => (
                 <li key={page}>
@@ -87,50 +73,24 @@ export function SiteFooter({ lang, layout = 'peek' }: { lang: Lang; layout?: Foo
             </ul>
           </nav>
         ))}
-        {layout === 'peek' && (
-          <div className="site-footer__work">
-            <strong>{f.work}</strong>
-            <span>{f.workText}</span>
-            {mail}
-          </div>
-        )}
-        {layout === 'note' && (
-          <StickyNote className="site-footer__work" rough={1}>
-            <Tape position="top" />
-            <strong>{f.work}</strong>
-            <span>{f.workText}</span>
-            {mail}
-          </StickyNote>
-        )}
+        <StickyNote className="site-footer__work" rough={1}>
+          <Tape position="top" />
+          <strong>{f.work}</strong>
+          <p>{f.workText}</p>
+          <ButtonLink variant="outline" size="sm" href={`mailto:${CONTACT}`}>
+            <MailIcon />
+            {LICENSE_PAGE[lang].write}
+          </ButtonLink>
+        </StickyNote>
       </div>
       <div className="site-footer__end">
+        <span>© 2026</span>
         <span>
-          <span>© 2026</span>
-          <span>
-            {f.drawings} <span lang="en">jiumaru</span>
-          </span>
-          <span>
-            {f.code} <span lang="en">maomaru</span>
-          </span>
+          {f.drawings} <span lang="en">jiumaru</span>
         </span>
-        <nav aria-label={t.language}>
-          <ul>
-            {LANGS.map((other) => (
-              <li key={other}>
-                <Link
-                  href={path.replace(`/${lang}`, `/${other}`)}
-                  hrefLang={other}
-                  lang={other}
-                  aria-current={other === lang ? 'true' : undefined}
-                  // public/index.html reads it: a choice made here beats the browser's language
-                  onClick={() => store('lang', other)}
-                >
-                  {LANG_NAMES[other]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <span>
+          {f.code} <span lang="en">maomaru</span>
+        </span>
       </div>
     </footer>
   );
