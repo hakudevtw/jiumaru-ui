@@ -20,7 +20,9 @@
   min-width: 0;
   min-height: 48px;
   margin: 0;
-  overflow-x: auto;
+  /* the figure itself never scrolls: a finger moving over a diagram has to move the page. What is
+     too wide is slid inside it */
+  overflow: hidden;
   color: var(--sk-ink);
   font: 400 16px/1.4 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
@@ -28,6 +30,15 @@
 .sk-flow__title {
   margin-bottom: 8px;
   text-align: center;
+}
+/* said again over what the scroll area sets, for the same reason */
+.sk-flow .sk-scroll__viewport {
+  overflow-y: hidden !important;
+  overscroll-behavior-y: auto;
+}
+/* lower, as in other framed boxes, it would be cut off here */
+.sk-flow .sk-scroll--inside > .sk-scroll__bar[data-orientation='horizontal'] {
+  translate: none;
 }
 .sk-flow__canvas {
   position: relative;
