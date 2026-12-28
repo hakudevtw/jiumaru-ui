@@ -1,31 +1,12 @@
 import type { Say } from './demo-words';
 
-const COFFEE = [
-  [12, 141],
-  [15, 132],
-  [18, 108],
-  [21, 99],
-  [25, 72],
-  [29, 54],
-  [32, 45],
-];
-const JUICE = [
-  [13, 12],
-  [17, 51],
-  [20, 63],
-  [24, 93],
-  [27, 114],
-  [30, 123],
-  [33, 138],
-];
-
-/** Cups sold by the temperature of the day, two drinks, for the scatter charts that show groups. */
+/** Cups sold by the temperature of the day, two drinks, for the scatter charts that show groups:
+ * a cloud each with a way it leans, the same numbers every time. */
 export const drinksByDay = (t: Say) =>
-  (
-    [
-      ['Coffee', COFFEE],
-      ['Juice', JUICE],
-    ] as const
-  ).flatMap(([drink, days]) =>
-    days.map(([temperature, cups]) => ({ temperature, cups, drink: t(drink) })),
-  );
+  Array.from({ length: 70 }, (_, i) => {
+    const temperature = 12 + Math.floor(i / 2) * 0.6;
+    const luck = ((i * i * 7 + i * 3) % 37) - 18;
+    return i % 2
+      ? { temperature, cups: Math.round(temperature * 4.6 - 30 + luck), drink: t('Juice') }
+      : { temperature, cups: Math.round(175 - temperature * 4.4 + luck), drink: t('Coffee') };
+  });
