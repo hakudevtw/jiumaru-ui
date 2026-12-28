@@ -48,7 +48,7 @@ const zh: Record<string, Note> = {
     '要看步驟順序和每個判斷往哪走',
     '重點是角色之間的來回 用 Sequence　沒有分支的三五步 寫清單就好',
     '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線、`--o` 圓圈和 `--x` 叉叉線頭',
-    '菱形以外的形狀都畫成方框',
+    '菱形、圓、橢圓、圓柱以外的形狀都畫成方框',
   ],
   Sequence: [
     '兩個以上的角色照時間來回傳東西 例如 API 呼叫、客人和店員',
@@ -102,13 +102,13 @@ const zh: Record<string, Note> = {
     '部署圖：有哪些服務、放在哪個群組、怎麼連',
     '要講操作順序 用 Sequence',
     '`group`、`service`、`junction`、箭頭、線全接左右時橫排',
-    '雲、資料庫等圖示不畫　`L` `R` `T` `B` 的接點位置不照做',
+    '資料庫和硬碟畫成圓柱 雲等其他圖示不畫　`L` `R` `T` `B` 的接點位置不照做',
   ],
   Block: [
     '版面位置有意義 想自己決定誰在哪一格',
     '希望自動排版 用 Flowchart',
     '`columns`、跨欄 `:2`、`space`、巢狀 `block`、菱形 `{ }`、`-->` `---` `-.->` `<-->` 連線、`==>` 雙線或顏色',
-    '連線上的文字　菱形以外的形狀都畫成方框',
+    '連線上的文字　菱形、圓、橢圓、圓柱以外的形狀都畫成方框',
   ],
   C4: [
     '向不同讀者分層說明系統：人、系統、容器、元件',
@@ -216,7 +216,7 @@ const zh: Record<string, Note> = {
     '一開始盤點誰能用系統做哪些事',
     '要講做事的細節步驟 用 Flowchart',
     '`actor`（小人）、用例、箭頭和連線文字、`--|>` 空心三角形',
-    '系統邊界框　用例不是橢圓',
+    '系統邊界框',
   ],
   'User Journey': [
     '檢視使用者每一步的感受 找出痛點',
@@ -255,7 +255,7 @@ const en: Record<string, Note> = {
     'Showing the order of steps and where each decision leads',
     'For back and forth between parties use Sequence. Three to five steps with no branch: write a list',
     '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`, circle `--o` and cross `--x` ends',
-    'Every shape but the diamond is a box',
+    'Every shape but the diamond, circle, oval and cylinder is a box',
   ],
   Sequence: [
     'Two or more parties passing things in time order, such as API calls',
@@ -309,13 +309,13 @@ const en: Record<string, Note> = {
     'Deployment: which services there are, their groups and connections',
     'The order of operations: use Sequence',
     '`group`, `service`, `junction`, arrows. Laid across when every line uses left or right',
-    'Cloud, database and other icons. The `L` `R` `T` `B` sides are not followed',
+    'Database and disk are cylinders; cloud and other icons are not drawn. The `L` `R` `T` `B` sides are not followed',
   ],
   Block: [
     'Position carries meaning and you want to choose each cell',
     'You want automatic layout: use Flowchart',
     '`columns`, spans `:2`, `space`, nested `block`, `{ }` diamonds, `-->` `---` `-.->` `<-->` lines, `==>` as a double or coloured line',
-    'Text on lines. Every shape but the diamond is a box',
+    'Text on lines. Every shape but the diamond, circle, oval and cylinder is a box',
   ],
   C4: [
     'A system explained in levels: people, systems, containers, components',
@@ -423,7 +423,7 @@ const en: Record<string, Note> = {
     'Early on, listing who can do what with a system',
     'The detailed steps of a task: use Flowchart',
     '`actor` (drawn as a person), use cases, arrows and their text, hollow triangles for `--|>`',
-    'The system boundary. Use cases are not ovals',
+    'The system boundary',
   ],
   'User Journey': [
     'How each step feels to a user, to find the painful ones',
@@ -462,7 +462,7 @@ const ja: Record<string, Note> = {
     '手順の順番と 各分岐の行き先を見せたいとき',
     '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
     '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`、丸 `--o` と×印 `--x` の線端',
-    'ひし形以外の形は四角',
+    'ひし形・円・楕円・円柱以外の形は四角',
   ],
   Sequence: [
     '二者以上が時間順にやり取りするとき 例 API 呼び出し',
@@ -516,13 +516,13 @@ const ja: Record<string, Note> = {
     'サービス、グループ、接続を示す配置図',
     '操作の順番なら Sequence',
     '`group`、`service`、`junction`、矢印　線がすべて左右なら横並び',
-    'クラウドやデータベースのアイコン　`L` `R` `T` `B` の接続位置は反映されません',
+    'データベースとディスクは円柱　クラウドなど他のアイコンは描きません　`L` `R` `T` `B` の接続位置は反映されません',
   ],
   Block: [
     '位置に意味があり 自分でマスを決めたいとき',
     '自動配置でよければ Flowchart',
     '`columns`、列またぎ `:2`、`space`、入れ子の `block`、ひし形 `{ }`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き',
-    '線の文字　ひし形以外の形は四角',
+    '線の文字　ひし形・円・楕円・円柱以外の形は四角',
   ],
   C4: [
     '人、システム、コンテナ、部品の段階で説明するとき',
@@ -630,7 +630,7 @@ const ja: Record<string, Note> = {
     '最初に 誰がシステムで何をできるかを洗い出すとき',
     '作業の細かい手順なら Flowchart',
     '`actor`（人の絵）、ユースケース、矢印と文字、`--|>` の白抜き三角',
-    'システム境界の枠　ユースケースは楕円ではありません',
+    'システム境界の枠',
   ],
   'User Journey': [
     '各手順の利用者の気持ちを見て 不満点を探すとき',
@@ -669,7 +669,7 @@ const ko: Record<string, Note> = {
     '단계의 순서와 각 판단이 어디로 가는지 보여 줄 때',
     '주고받는 것이 핵심이면 Sequence, 갈림길 없는 3~5단계는 목록이면 충분',
     '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`, 원 `--o`과 X `--x` 선끝',
-    '마름모 외의 모양은 모두 네모',
+    '마름모, 원, 타원, 원기둥 외의 모양은 모두 네모',
   ],
   Sequence: [
     '둘 이상이 시간 순서로 주고받을 때 (예: API 호출)',
@@ -723,13 +723,13 @@ const ko: Record<string, Note> = {
     '서비스, 그룹, 연결을 보여 주는 배치도',
     '작업 순서는 Sequence',
     '`group`, `service`, `junction`, 화살표. 선이 모두 좌우면 가로 배치',
-    '클라우드, 데이터베이스 아이콘. `L` `R` `T` `B` 연결 위치는 반영되지 않습니다',
+    '데이터베이스와 디스크는 원기둥, 클라우드 등 다른 아이콘은 그리지 않습니다. `L` `R` `T` `B` 연결 위치는 반영되지 않습니다',
   ],
   Block: [
     '위치에 의미가 있어 칸을 직접 정하고 싶을 때',
     '자동 배치면 Flowchart',
     '`columns`, 칸 합치기 `:2`, `space`, 중첩 `block`, 마름모 `{ }`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색',
-    '선 위의 글. 마름모 외의 모양은 모두 네모',
+    '선 위의 글. 마름모, 원, 타원, 원기둥 외의 모양은 모두 네모',
   ],
   C4: [
     '사람, 시스템, 컨테이너, 구성 요소 단계로 설명할 때',
@@ -837,7 +837,7 @@ const ko: Record<string, Note> = {
     '초기에 누가 시스템에서 무엇을 할 수 있는지 정리할 때',
     '작업의 세부 절차는 Flowchart',
     '`actor`(사람 그림), 유스케이스, 화살표와 글, `--|>`의 빈 삼각형',
-    '시스템 경계 틀. 유스케이스는 타원이 아닙니다',
+    '시스템 경계 틀',
   ],
   'User Journey': [
     '단계마다 사용자가 느끼는 것을 보고 불편한 곳을 찾을 때',
