@@ -16,9 +16,10 @@ import {
 import type { Diagram } from './diagram';
 import { drawer } from './kinds';
 import {
-  diamondAround,
+  shapeSize,
   diamondScale,
   isDiamond,
+  shapeOf,
   words,
   type Emphasis,
   type FlowModel,
@@ -60,20 +61,28 @@ async function read(code: string): Promise<Read> {
 export const preloadMermaid = (code: string) => void read(code);
 
 function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSSProperties }) {
-  const { id, kind, rows, type, labelType } = node;
+  const { id, kind, rows, type, labelType, mark, who = [0] } = node;
   const text = words(node.text ?? id, labelType);
   const shared = { 'data-node': id, 'data-shape': type, style };
   if (kind === 'start' || kind === 'end')
     return (
       <div {...shared} className={`sk-flow__dot sk-flow__dot--${kind}`}>
-        {kind === 'end' && <span className="sk-point sk-flow__ring" />}
-        <span className="sk-point sk-flow__fill" />
+        {/* an end or a merge is two hollow rings, so that it cannot be taken for a dot */}
+        {kind === 'end' && <i className="sk-flow__ring" />}
+        <span
+          className={mark === 'hollow' || kind === 'end' ? 'sk-point' : 'sk-point sk-flow__fill'}
+          data-shape={mark === 'square' ? 'square' : undefined}
+        />
       </div>
     );
   if (kind === 'actor')
     return (
       <div {...shared} className="sk-flow__actor">
-        <i />
+        <span>
+          {who.map((one, i) => (
+            <i key={i} data-who={one} />
+          ))}
+        </span>
         {text}
       </div>
     );
@@ -83,14 +92,14 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
         {text}
       </div>
     );
-  if (isDiamond(node))
+  const shape = shapeOf(node);
+  if (shape)
     return (
-      <div {...shared} className="sk-flow__diamond">
+      <div {...shared} className={`sk-flow__shape sk-flow__${shape}`}>
         <span>{text}</span>
-        <i />
-        <i />
-        <i />
-        <i />
+        {/* one piece of the drawing per tip */}
+        {shape === 'diamond' && [0, 1, 2, 3].map((tip) => <i key={tip} />)}
+        {(type === 'doublecircle' || type === 'dbl-circ') && <i />}
       </div>
     );
   return (
@@ -129,16 +138,19 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
     if (!diagram || !canvas.current) return;
     const figure = canvas.current.parentElement!;
     const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
-    // a diamond takes its size from its words
+    // a shape takes its size from its words
     const inner = (element: HTMLElement) =>
-      element.querySelector<HTMLElement>('.sk-flow__diamond > span');
+      element.querySelector<HTMLElement>('.sk-flow__shape > span');
     let measured: { room: number; sizes: Record<string, Size> } | undefined;
     const layout = () => {
       const sizes: Record<string, Size> = {};
       for (const element of elements) {
         const text = inner(element);
         const { offsetWidth: width, offsetHeight: height } = text ?? element;
-        sizes[element.dataset.node!] = text ? diamondAround({ width, height }) : { width, height };
+        const type = element.dataset.shape;
+        sizes[element.dataset.node!] = text
+          ? shapeSize(shapeOf({ type })!, { width, height }, type)
+          : { width, height };
       }
       const room = figure.clientWidth;
       // a box measured inside a shrunk drawing can come out a pixel off each time it is drawn again,
@@ -201,6 +213,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                   top: group.y,
                   width: group.width,
                   height: group.height,
+                  ...(group.color && ({ '--sk-ink': group.color } as CSSProperties)),
                 }}
               >
                 <span>{group.title}</span>
@@ -226,10 +239,24 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                 />
               );
             })}
+            {placed?.corners?.map((corner, i) => (
+              <i
+                key={i}
+                className="sk-flow__corner"
+                style={
+                  {
+                    '--sk-ink': corner.color,
+                    left: corner.x - 3.3,
+                    top: corner.y - 3.3,
+                    transform: `rotate(${corner.angle}deg)`,
+                  } as CSSProperties
+                }
+              />
+            ))}
             {placed?.heads.map((head, i) => (
               <i
                 key={i}
-                className="sk-flow__head"
+                className={`sk-flow__head${head.kind && head.kind !== 'arrow' ? ` sk-flow__head--${head.kind}` : ''}`}
                 // its tip on the end of the line, and turned about that tip
                 style={
                   {
@@ -257,12 +284,10 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                     top: box?.y ?? 0,
                     ...(box?.stretch && { width: box.width, maxWidth: box.width }),
                     ...(box?.fill && { height: box.height }),
-                    ...(box &&
-                      isDiamond(node) && {
-                        width: box.width,
-                        height: box.height,
-                        '--sk-flow-scale': diamondScale(box.width),
-                      }),
+                    ...(box && shapeOf(node) && { width: box.width, height: box.height }),
+                    ...(box && isDiamond(node) && { '--sk-flow-scale': diamondScale(box.width) }),
+                    // how much larger than drawn the cylinder is
+                    ...(box && shapeOf(node) === 'can' && { '--sk-flow-scale': box.width / 98 }),
                     // the frame or the mark takes the colour; words in a frame stay in the ink
                     ...(box?.color && {
                       '--sk-ink': box.color,

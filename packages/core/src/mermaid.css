@@ -4,9 +4,12 @@
  *   figure.sk-flow > div.sk-flow__canvas >
  *       div.sk-flow__group.sk-card > span       (a subgraph and its title)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
- *     + i.sk-flow__head
+ *     + i.sk-flow__corner                     (a rounded turn)
+ *     + i.sk-flow__head                       (or --many, --diamond, --diamond-fill, --triangle, --circle,
+ *                                              --cross, --plus: what else a line can end in)
  *     + span.sk-flow__label
- *     + div.sk-flow__diamond > span + 4 i  (a decision: the words, and one piece of the drawing per tip)
+ *     + div.sk-flow__shape.sk-flow__diamond > span + 4 i  (the words, and one piece of the drawing per
+ *                                                          tip), or .sk-flow__oval, .sk-flow__can > span
  *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
  */
 .sk-flow {
@@ -87,6 +90,81 @@
   background: var(--sk-ink);
   mask: var(--sk-flow-head) center / 100% 100% no-repeat;
 }
+/* the arrowhead turned round, its two strokes ending on the box and the line running on between them */
+.sk-flow__head--many {
+  mask: var(--sk-flow-tail) center / 100% 100% no-repeat;
+}
+.sk-flow__head--cross {
+  mask: var(--sk-flow-cross) -3px center / 100% 100% no-repeat;
+}
+.sk-flow__head--plus,
+.sk-flow__head--circle,
+.sk-flow__head--triangle,
+.sk-flow__head--diamond,
+.sk-flow__head--diamond-fill {
+  background: none;
+  mask: none;
+}
+/* the paper hides the line under it, and the drawing goes over that */
+.sk-flow__head[class*='--']::before,
+.sk-flow__head[class*='--']::after {
+  position: absolute;
+  inset: 0;
+}
+.sk-flow__head--plus::before,
+.sk-flow__head--circle::before,
+.sk-flow__head--triangle::before,
+.sk-flow__head--diamond::before,
+.sk-flow__head--diamond-fill::before {
+  content: '';
+  background: var(--sk-bg);
+}
+.sk-flow__head--plus::after,
+.sk-flow__head--circle::after,
+.sk-flow__head--triangle::after,
+.sk-flow__head--diamond::after,
+.sk-flow__head--diamond-fill::after {
+  content: '';
+  background: var(--sk-ink);
+}
+/* two arrowheads back to back */
+.sk-flow__head--diamond::before,
+.sk-flow__head--diamond-fill::before {
+  clip-path: polygon(1.5px 50%, 8.5px 6.5px, 15.5px 50%, 8.5px 17.5px);
+}
+.sk-flow__head--diamond-fill::before {
+  background: var(--sk-ink);
+}
+.sk-flow__head--diamond::after,
+.sk-flow__head--diamond-fill::after {
+  mask:
+    var(--sk-flow-head) 0 center / 24px 24px no-repeat,
+    var(--sk-flow-tail) -7px center / 24px 24px no-repeat;
+}
+.sk-flow__head--circle::before {
+  mask: var(--sk-point-circle-lg-fill) 2px center / 16px 16px no-repeat;
+}
+.sk-flow__head--circle::after {
+  mask: var(--sk-point-circle-lg) 2px center / 16px 16px no-repeat;
+}
+.sk-flow__head--plus::before {
+  clip-path: circle(9px at 6px 50%);
+}
+.sk-flow__head--plus::after {
+  translate: -6px;
+  mask: var(--sk-flow-plus) center / 100% 100% no-repeat;
+}
+/* drawn pointing up */
+.sk-flow__head--triangle::before,
+.sk-flow__head--triangle::after {
+  rotate: 90deg;
+}
+.sk-flow__head--triangle::before {
+  mask: var(--sk-point-triangle-lg-fill) center 6px / 16px 16px no-repeat;
+}
+.sk-flow__head--triangle::after {
+  mask: var(--sk-point-triangle-lg) center 6px / 16px 16px no-repeat;
+}
 /*
  * The drawing is 137 x 86. A larger diamond keeps its slope, so each tip stays as drawn and shows more
  * of the two edges that leave it: the lines get longer, not thicker. A much larger one is scaled.
@@ -137,6 +215,62 @@
   inset: auto 25% 0;
   --tip: center bottom;
 }
+/* the top left corner of her button, whose line runs 3.3px in from its edges */
+.sk-flow__corner {
+  width: 16px;
+  height: 16px;
+  transform-origin: 3.3px 3.3px;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-corner) 0 0 / 141px 57px no-repeat;
+}
+.sk-flow__oval,
+.sk-flow__can {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  white-space: pre-line;
+}
+.sk-flow__oval > span,
+.sk-flow__can > span {
+  position: relative;
+  width: max-content;
+  max-width: 160px;
+}
+.sk-flow__oval::before,
+.sk-flow__oval::after,
+.sk-flow__can::before,
+.sk-flow__can::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.sk-flow__oval::before,
+.sk-flow__can::before {
+  background: var(--sk-bg);
+  border-radius: 50%;
+}
+.sk-flow__oval::after,
+.sk-flow__can::after {
+  background: var(--sk-ink);
+  mask: var(--sk-flow-oval) 0 0 / 100% 100% no-repeat;
+}
+/* the inner ring of a double circle */
+.sk-flow__oval > i {
+  position: absolute;
+  inset: 5px;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-oval) 0 0 / 100% 100% no-repeat;
+}
+.sk-flow__can::before {
+  border-radius: 50% / 11%;
+}
+.sk-flow__can::after {
+  mask-image: var(--sk-flow-cylinder);
+}
+/* between the second and third of its bands */
+.sk-flow__can > span {
+  translate: 0 calc(17px * var(--sk-flow-scale, 1));
+}
 .sk-flow__label {
   transform: translate(-50%, -50%);
   padding: 0 6px;
@@ -170,22 +304,49 @@
   --sk-fill: var(--sk-ink);
 }
 .sk-flow__ring {
-  scale: 1.6;
+  position: absolute;
+  inset: 2px;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-oval) 0 0 / 100% 100% no-repeat;
 }
-/* her jiumaru, standing for a person */
+/* her jiumaru, standing for a person, and three others for when there are more */
 .sk-flow__actor {
+  /* lines end at the box, so this keeps them off the drawing */
+  padding: 6px;
   display: grid;
   justify-items: center;
   gap: 2px;
   width: max-content;
-  max-width: 160px;
+  max-width: 172px;
   text-align: center;
 }
-.sk-flow__actor > i {
-  width: 48px;
+/* several people in one place */
+.sk-flow__actor:has(i + i) {
+  max-width: 312px;
+}
+.sk-flow__actor > span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.sk-flow__actor > span > i {
+  width: 58px;
   height: 48px;
   background: var(--sk-ink);
-  mask: var(--sk-flow-actor) center / contain no-repeat;
+  mask: var(--sk-flow-actor) center bottom / contain no-repeat;
+}
+.sk-flow__actor [data-who='0'] {
+  width: 48px;
+}
+.sk-flow__actor [data-who='1'] {
+  --sk-flow-actor: var(--sk-flow-actor-2);
+}
+.sk-flow__actor [data-who='2'] {
+  --sk-flow-actor: var(--sk-flow-actor-3);
+}
+.sk-flow__actor [data-who='3'] {
+  --sk-flow-actor: var(--sk-flow-actor-4);
 }
 .sk-flow__bare {
   width: max-content;

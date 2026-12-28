@@ -72,6 +72,7 @@ const zh = {
   status: '還沒有發布 商用也可以免費使用 要署名',
   components: '元件',
   charts: '圖表',
+  dataCharts: '數據圖表',
   chartsWant: '我想',
   chartsAsk: {
     all: '全部看',
@@ -212,6 +213,7 @@ const en: Strings = {
   status: 'Not released yet. Free with credit, commercial use included',
   components: 'Components',
   charts: 'Charts',
+  dataCharts: 'Data charts',
   chartsWant: 'I want to',
   chartsAsk: {
     all: 'See them all',
@@ -358,6 +360,7 @@ const ja: Strings = {
   status: 'まだ公開していません　クレジットを表記すれば、商用利用も無料です',
   components: 'コンポーネント',
   charts: 'グラフ',
+  dataCharts: 'データグラフ',
   chartsWant: '見たいのは',
   chartsAsk: { all: 'ぜんぶ', size: '大小', change: '変化', share: '割合', relation: '関係' },
   flow: {
@@ -495,6 +498,7 @@ const ko: Strings = {
   status: '아직 출시하지 않았습니다. 출처를 밝히면 상업적 이용도 무료입니다',
   components: '컴포넌트',
   charts: '차트',
+  dataCharts: '데이터 차트',
   chartsWant: '보고 싶은 것',
   chartsAsk: { all: '전체', size: '크기', change: '변화', share: '비율', relation: '관계' },
   flow: {

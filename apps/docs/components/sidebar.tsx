@@ -5,16 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
 import { CHANGELOG } from '../lib/changelog';
-import { MERMAID_PAGE } from '../lib/mermaid';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { LICENSE_PAGE } from '../lib/license';
 
+/** The two kinds under Charts in the header. */
+export const chartPages = (lang: Lang) => [
+  ['charts', STRINGS[lang].dataCharts],
+  ['mermaid', 'Mermaid'],
+];
+
 /** The pages that are read, not looked up. */
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
-  ['mermaid', MERMAID_PAGE[lang].title],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
   ['license', LICENSE_PAGE[lang].title],
@@ -25,7 +29,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
   const path = usePathname();
   const guides = guidePages(lang);
   // each section lists its own pages; the header goes between them
-  const charts = path.startsWith(`/${lang}/charts`);
+  const charts = chartPages(lang).some(([page]) => path.startsWith(`/${lang}/${page}`));
   const lists: [string, Component[]][] = charts
     ? [['', CHARTS]]
     : GROUPS.map((group) => [t.groups[group], COMPONENTS.filter((c) => c.group === group)]);
@@ -63,6 +67,16 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
       <div>
         <h2>{charts ? t.charts : t.components}</h2>
         {components}
+        {charts && (
+          <span>
+            <Link
+              href={`/${lang}/mermaid`}
+              aria-current={path === `/${lang}/mermaid` ? 'page' : undefined}
+            >
+              Mermaid
+            </Link>
+          </span>
+        )}
       </div>
     </>
   );
