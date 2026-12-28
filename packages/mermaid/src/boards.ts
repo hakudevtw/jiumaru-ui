@@ -1,6 +1,6 @@
 /** The diagrams that are columns: a journey, a timeline, a kanban board. */
 import { TURN, type Diagram } from './diagram';
-import { words, type FlowModel, type Placed, type Size } from './layout';
+import { connect, endsOf, words, type FlowModel, type Placed, type Size } from './layout';
 
 const empty = (): Placed => ({
   width: 0,
@@ -108,15 +108,14 @@ const columns = (
     else x += step;
   }
   // the line the periods hang on
-  if (axis && !stacked && middles.length > 1)
-    placed.lines.push({
-      x: 12,
-      y: middles[0],
-      length: list.length * step - 24,
-      angle: 0,
-      stroke: 'normal',
-    });
-  placed.width = stacked ? width + (framed ? 40 : 24) : list.length * step + 12;
+  const arrow = axis && !stacked && middles.length > 1;
+  if (arrow) {
+    const end = { x: list.length * step + 20, y: middles[0] };
+    const line = connect([{ x: 12, y: middles[0] }, end], 'normal', endsOf('arrow_point'));
+    placed.lines.push(...line.lines);
+    placed.heads.push(...line.heads);
+  }
+  placed.width = stacked ? width + (framed ? 40 : 24) : list.length * step + (arrow ? 28 : 12);
   placed.height = bottom + 12;
   return placed;
 };

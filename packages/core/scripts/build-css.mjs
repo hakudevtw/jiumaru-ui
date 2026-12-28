@@ -616,6 +616,10 @@ const flowArt = art({
   'flow-diamond': ['diamond-1'],
   // the arrowhead is the icon itself
   'flow-head': ['../../icons/assets/chevron-right'],
+  // and so are the other things a line can end in
+  'flow-tail': ['../../icons/assets/chevron-left'],
+  'flow-cross': ['../../icons/assets/x'],
+  'flow-plus': ['../../icons/assets/circle-plus'],
 }).join('');
 for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);

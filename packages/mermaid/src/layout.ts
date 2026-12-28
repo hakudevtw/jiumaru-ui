@@ -1,5 +1,16 @@
 import dagre from '@dagrejs/dagre';
 
+// a stroke of a double line runs past a corner by half its own width, which closes the corner
+const CLOSE = 0.75;
+const PAST = 3;
+
+// half the gap between a double line's two, and how far they stop before the tip
+const APART = 1.75;
+const SHORT = 6;
+
+// a stroke across a line, before the little it runs past each end
+const BAR = 6;
+
 /** What this package reads of Mermaid's flowchart model. */
 export type FlowModel = {
   direction?: string;
@@ -21,6 +32,10 @@ export type FlowModel = {
     stroke?: string;
     text?: string;
     labelType?: string;
+    /** What is drawn at its two ends, when the type has no name for it. */
+    marks?: Ends;
+    /** Says in words what the marks show. */
+    alt?: string;
   }[];
   subgraphs: { id: string; title?: string; nodes: string[] }[];
   /** The subgraphs are swimlanes: side by side and equally long, one step in line with the next. */
@@ -58,7 +73,20 @@ export type Line = Point & {
   /** One of the two strokes of a double line: how far it runs on past its start and its end. */
   double?: [number, number];
 };
-export type Head = Point & { angle: number; color?: string };
+/** What a line can end in. `many` is the arrowhead turned round: the crow's foot. */
+export type HeadKind =
+  | 'arrow'
+  | 'many'
+  | 'diamond'
+  | 'diamond-fill'
+  | 'triangle'
+  | 'cross'
+  | 'circle'
+  | 'plus';
+/** A `bar` is a short stroke across the line. `back` is how far from the end it stands. */
+export type Mark = { kind: HeadKind | 'bar'; back?: number };
+export type Ends = { start?: Mark[]; end?: Mark[] };
+export type Head = Point & { angle: number; color?: string; kind?: HeadKind };
 /** How a `==>` line stands out: drawn twice, or in a colour. */
 export type Emphasis = 'double' | 'color';
 export type Placed = {
@@ -188,6 +216,72 @@ const shorten = (end: Point, next: Point, by: number): Point => {
     x: end.x + ((next.x - end.x) / length) * by,
     y: end.y + ((next.y - end.y) / length) * by,
   };
+};
+
+const KINDS: Record<string, HeadKind> = { arrow_cross: 'cross', arrow_circle: 'circle' };
+
+/** The marks for the names Mermaid gives its arrows, e.g. `double_arrow_point`. */
+export const endsOf = (type = ''): Ends => {
+  if (type === 'arrow_open') return {};
+  if (type === 'arrow_back') return { start: [{ kind: 'arrow' }] };
+  const mark = [{ kind: KINDS[type.replace('double_', '')] ?? 'arrow' }];
+  return { start: type.startsWith('double_') ? mark : undefined, end: mark };
+};
+
+/** The straight pieces along some points, and what is drawn at the two ends. */
+export const connect = (
+  points: Point[],
+  stroke: string,
+  marks: Ends,
+  emphasis: Emphasis = 'double',
+) => {
+  const color = stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : undefined;
+  const straight = (route: Point[]): Line[] =>
+    route.slice(1).map((to, i) => {
+      const from = route[i];
+      return {
+        x: from.x,
+        y: from.y,
+        length: Math.hypot(to.x - from.x, to.y - from.y),
+        angle: Math.atan2(to.y - from.y, to.x - from.x),
+        stroke,
+        color,
+      };
+    });
+  const pieces = straight(points);
+  let lines = pieces;
+  if (stroke === 'thick' && emphasis === 'double') {
+    const short = [...points];
+    if (marks.start) short[0] = shorten(points[0], points[1], SHORT);
+    if (marks.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
+    lines = [APART, -APART].flatMap((by) =>
+      straight(beside(short, by)).map((piece, i, all) => ({
+        ...piece,
+        double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] as [number, number],
+      })),
+    );
+  }
+  const heads: Head[] = [];
+  const draw = (end: Point, angle: number, list: Mark[] = []) => {
+    for (const { kind, back = 0 } of list) {
+      const at = { x: end.x - Math.cos(angle) * back, y: end.y - Math.sin(angle) * back };
+      if (kind !== 'bar') heads.push({ ...at, angle, color, kind });
+      else
+        lines = [
+          ...lines,
+          {
+            x: at.x + Math.sin(angle) * (BAR / 2),
+            y: at.y - Math.cos(angle) * (BAR / 2),
+            length: BAR,
+            angle: angle + Math.PI / 2,
+            stroke: 'normal',
+          },
+        ];
+    }
+  };
+  draw(points.at(-1)!, pieces.at(-1)!.angle, marks.end);
+  draw(points[0], pieces[0].angle + Math.PI, marks.start);
+  return { pieces, lines, heads };
 };
 
 const within = (box: Box, frame: Box) =>
@@ -406,14 +500,6 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
   };
 };
 
-// a stroke of a double line runs past a corner by half its own width, which closes the corner
-const CLOSE = 0.75;
-const PAST = 3;
-
-// half the gap between a double line's two, and how far they stop before the tip
-const APART = 1.75;
-const SHORT = 6;
-
 export function place(
   model: FlowModel,
   sizes: Record<string, Size>,
@@ -469,36 +555,15 @@ export function place(
       ontoEdge(path.at(-1)!, path.at(-2)!, b),
     ];
     const points = path.map(turnBack);
-    const stroke = edge.stroke ?? 'normal';
-    const type = edge.type ?? '';
-    const ends = {
-      start: type.startsWith('double_') || type === 'arrow_back',
-      end: type !== 'arrow_open' && type !== 'arrow_back',
-    };
-    const color =
-      stroke === 'thick' && emphasis === 'color' ? 'var(--sk-flow-emphasis)' : undefined;
-    const straight = (route: Point[]) =>
-      route.slice(1).map((to, i) => {
-        const from = route[i];
-        return {
-          x: from.x,
-          y: from.y,
-          length: Math.hypot(to.x - from.x, to.y - from.y),
-          angle: Math.atan2(to.y - from.y, to.x - from.x),
-          stroke,
-          color,
-        };
-      });
-    const pieces = straight(points);
-    if (stroke === 'thick' && emphasis === 'double') {
-      const short = [...points];
-      if (ends.start) short[0] = shorten(points[0], points[1], SHORT);
-      if (ends.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
-      for (const by of [APART, -APART])
-        straight(beside(short, by)).forEach((piece, i, all) =>
-          lines.push({ ...piece, double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] }),
-        );
-    } else lines.push(...pieces);
+    const drawing = connect(
+      points,
+      edge.stroke ?? 'normal',
+      edge.marks ?? endsOf(edge.type),
+      emphasis,
+    );
+    const { pieces } = drawing;
+    lines.push(...drawing.lines);
+    heads.push(...drawing.heads);
     if (edge.text) {
       // after the bend below a diamond, so that each way out has its words to itself
       const bent = (a.diamond || b.diamond) && path.length === 4 && path[3].y > path[0].y;
@@ -511,8 +576,6 @@ export function place(
         text: words(edge.text, edge.labelType),
       });
     }
-    if (ends.end) heads.push({ ...points.at(-1)!, angle: pieces.at(-1)!.angle, color });
-    if (ends.start) heads.push({ ...points[0], angle: pieces[0].angle + Math.PI, color });
   }
 
   // lines that go round the outside can reach past what dagre measured

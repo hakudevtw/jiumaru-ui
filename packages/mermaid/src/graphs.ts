@@ -1,5 +1,6 @@
 /** The diagrams that are boxes joined by lines: each is turned into a flowchart's model. */
 import { flow, type Diagram } from './diagram';
+import type { Mark } from './layout';
 
 type State = {
   direction?: string;
@@ -74,6 +75,20 @@ const MANY: Record<string, string> = {
   zeroOrMore: '0..*',
 };
 
+// the same in marks: a crow's foot is many, a stroke is one, a circle is none
+const FEET: Record<string, Mark[]> = {
+  onlyOne: [
+    { kind: 'bar', back: 7 },
+    { kind: 'bar', back: 12 },
+  ],
+  zeroOrOne: [
+    { kind: 'bar', back: 5 },
+    { kind: 'circle', back: 10 },
+  ],
+  oneOrMore: [{ kind: 'many' }, { kind: 'bar', back: 13 }],
+  zeroOrMore: [{ kind: 'many' }, { kind: 'circle', back: 9 }],
+};
+
 export const er = (model: Er): Diagram =>
   flow({
     direction: model.direction,
@@ -86,9 +101,10 @@ export const er = (model: Er): Diagram =>
     edges: model.relationships.map((r) => ({
       start: r.from.name,
       end: r.to.name,
-      type: 'arrow_open',
+      marks: { start: FEET[r.from.cardinality], end: FEET[r.to.cardinality] },
       stroke: r.identifying ? 'normal' : 'dotted',
-      text: [MANY[r.from.cardinality], r.label, MANY[r.to.cardinality]].filter(Boolean).join('  '),
+      text: r.label,
+      alt: [MANY[r.from.cardinality], r.label, MANY[r.to.cardinality]].filter(Boolean).join('  '),
     })),
     subgraphs: [],
   });
@@ -120,9 +136,14 @@ type Class = {
   interfaces?: { id: string; label: string }[];
 };
 
-// no drawing of their own yet, so the ends of these two are written
-const DIAMONDS: Record<string, string> = { composition: '◆', aggregation: '◇' };
-const ARROWS = new Set(['extension', 'dependency', 'association']);
+const ENDS: Record<string, Mark[]> = {
+  composition: [{ kind: 'diamond-fill' }],
+  aggregation: [{ kind: 'diamond' }],
+  extension: [{ kind: 'triangle' }],
+  dependency: [{ kind: 'arrow' }],
+  association: [{ kind: 'arrow' }],
+  lollipop: [{ kind: 'circle' }],
+};
 
 export const classes = (model: Class): Diagram =>
   flow({
@@ -145,12 +166,9 @@ export const classes = (model: Class): Diagram =>
       start: r.start.id,
       end: r.end.id,
       stroke: r.line === 'dotted' ? 'dotted' : 'normal',
-      type: ARROWS.has(r.start.type)
-        ? 'arrow_back'
-        : ARROWS.has(r.end.type)
-          ? 'arrow_point'
-          : 'arrow_open',
-      text: [DIAMONDS[r.start.type], r.label, DIAMONDS[r.end.type]].filter(Boolean).join(' '),
+      marks: { start: ENDS[r.start.type], end: ENDS[r.end.type] },
+      text: r.label,
+      alt: [r.start.type, r.label, r.end.type].filter((word) => word && word !== 'none').join(' '),
     })),
     subgraphs: [],
   });

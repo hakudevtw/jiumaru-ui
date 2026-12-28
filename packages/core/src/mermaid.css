@@ -4,7 +4,8 @@
  *   figure.sk-flow > div.sk-flow__canvas >
  *       div.sk-flow__group.sk-card > span       (a subgraph and its title)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
- *     + i.sk-flow__head
+ *     + i.sk-flow__head                       (or --many, --diamond, --diamond-fill, --triangle, --circle,
+ *                                              --cross, --plus: what else a line can end in)
  *     + span.sk-flow__label
  *     + div.sk-flow__diamond > span + 4 i  (a decision: the words, and one piece of the drawing per tip)
  *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
@@ -86,6 +87,81 @@
   transform-origin: 16px 50%;
   background: var(--sk-ink);
   mask: var(--sk-flow-head) center / 100% 100% no-repeat;
+}
+/* the arrowhead turned round, its two strokes ending on the box and the line running on between them */
+.sk-flow__head--many {
+  mask: var(--sk-flow-tail) center / 100% 100% no-repeat;
+}
+.sk-flow__head--cross {
+  mask: var(--sk-flow-cross) -3px center / 100% 100% no-repeat;
+}
+.sk-flow__head--plus,
+.sk-flow__head--circle,
+.sk-flow__head--triangle,
+.sk-flow__head--diamond,
+.sk-flow__head--diamond-fill {
+  background: none;
+  mask: none;
+}
+/* the paper hides the line under it, and the drawing goes over that */
+.sk-flow__head[class*='--']::before,
+.sk-flow__head[class*='--']::after {
+  position: absolute;
+  inset: 0;
+}
+.sk-flow__head--plus::before,
+.sk-flow__head--circle::before,
+.sk-flow__head--triangle::before,
+.sk-flow__head--diamond::before,
+.sk-flow__head--diamond-fill::before {
+  content: '';
+  background: var(--sk-bg);
+}
+.sk-flow__head--plus::after,
+.sk-flow__head--circle::after,
+.sk-flow__head--triangle::after,
+.sk-flow__head--diamond::after,
+.sk-flow__head--diamond-fill::after {
+  content: '';
+  background: var(--sk-ink);
+}
+/* two arrowheads back to back */
+.sk-flow__head--diamond::before,
+.sk-flow__head--diamond-fill::before {
+  clip-path: polygon(1.5px 50%, 8.5px 6.5px, 15.5px 50%, 8.5px 17.5px);
+}
+.sk-flow__head--diamond-fill::before {
+  background: var(--sk-ink);
+}
+.sk-flow__head--diamond::after,
+.sk-flow__head--diamond-fill::after {
+  mask:
+    var(--sk-flow-head) 0 center / 24px 24px no-repeat,
+    var(--sk-flow-tail) -7px center / 24px 24px no-repeat;
+}
+.sk-flow__head--circle::before {
+  mask: var(--sk-point-circle-lg-fill) 2px center / 16px 16px no-repeat;
+}
+.sk-flow__head--circle::after {
+  mask: var(--sk-point-circle-lg) 2px center / 16px 16px no-repeat;
+}
+.sk-flow__head--plus::before {
+  clip-path: circle(9px at 6px 50%);
+}
+.sk-flow__head--plus::after {
+  translate: -6px;
+  mask: var(--sk-flow-plus) center / 100% 100% no-repeat;
+}
+/* drawn pointing up */
+.sk-flow__head--triangle::before,
+.sk-flow__head--triangle::after {
+  rotate: 90deg;
+}
+.sk-flow__head--triangle::before {
+  mask: var(--sk-point-triangle-lg-fill) center 6px / 16px 16px no-repeat;
+}
+.sk-flow__head--triangle::after {
+  mask: var(--sk-point-triangle-lg) center 6px / 16px 16px no-repeat;
 }
 /*
  * The drawing is 137 x 86. A larger diamond keeps its slope, so each tip stays as drawn and shows more

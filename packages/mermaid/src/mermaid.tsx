@@ -215,7 +215,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
             {placed?.heads.map((head, i) => (
               <i
                 key={i}
-                className="sk-flow__head"
+                className={`sk-flow__head${head.kind && head.kind !== 'arrow' ? ` sk-flow__head--${head.kind}` : ''}`}
                 // its tip on the end of the line, and turned about that tip
                 style={
                   {
