@@ -67,6 +67,18 @@
   --sk-line-size: auto 8px;
   --sk-line-repeat: repeat no-repeat;
 }
+/*
+ * Two strokes this close have to meet at the corners, so they use the part of the drawing that runs level:
+ * from 50 to 172 of its 176px, half a px above the middle.
+ */
+.sk-flow__line--double.sk-sep {
+  container-type: inline-size;
+}
+.sk-flow__line--double.sk-sep::before {
+  --wide: max(176px, 100cqw * 1.443);
+  mask-size: var(--wide) 8px;
+  mask-position: calc(var(--wide) * -0.284) 0.5px;
+}
 /* the drawing points right, its tip 16px in */
 .sk-flow__head {
   width: 24px;

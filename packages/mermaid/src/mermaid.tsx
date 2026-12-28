@@ -192,23 +192,26 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                 <span>{group.title}</span>
               </div>
             ))}
-            {placed?.lines.map((line, i) => (
-              <div
-                key={i}
-                className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}`}
-                data-stroke={line.stroke}
-                style={
-                  {
-                    '--sk-ink': line.color,
-                    // a little past each end, so corners cross and lines reach into the boxes
-                    left: line.x - Math.cos(line.angle) * 3,
-                    top: line.y - 4 - Math.sin(line.angle) * 3,
-                    width: line.length + 6,
-                    transform: `rotate(${line.angle}rad)`,
-                  } as CSSProperties
-                }
-              />
-            ))}
+            {placed?.lines.map((line, i) => {
+              // a little past each end, so corners cross and lines reach into the boxes
+              const [before, after] = line.double ?? [3, 3];
+              return (
+                <div
+                  key={i}
+                  className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}${line.double ? ' sk-flow__line--double' : ''}`}
+                  data-stroke={line.stroke}
+                  style={
+                    {
+                      '--sk-ink': line.color,
+                      left: line.x - Math.cos(line.angle) * before,
+                      top: line.y - 4 - Math.sin(line.angle) * before,
+                      width: line.length + before + after,
+                      transform: `rotate(${line.angle}rad)`,
+                    } as CSSProperties
+                  }
+                />
+              );
+            })}
             {placed?.heads.map((head, i) => (
               <i
                 key={i}
