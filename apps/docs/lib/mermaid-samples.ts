@@ -176,7 +176,7 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
     Sequence: `sequenceDiagram
   actor A as ${guest}
   participant B as ${shop}
-  participant C as ${staff}
+  actor C as ${staff}
   A->>B: ${order}
   B-->>A: ${got}
   Note over B,C: ${daily}
@@ -214,7 +214,10 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
     [*] --> ${id(queue)}
     ${id(queue)} --> ${id(ship)}
   }
-  ${id(paid)} --> ${id(done)}
+  state check <<choice>>
+  ${id(paid)} --> check
+  check --> ${id(done)}: ${inStock}
+  check --> ${id(sorry)}: ${soldOut}
   ${id(done)} --> [*]
   note right of ${id(unpaid)}: ${daily}`,
     'Entity Relationship': `erDiagram
@@ -376,7 +379,7 @@ Sweets,Cookie,10`,
     h["${tea}"] i["${cake}"] j["${coffee}"]
   end
   c-->d
-  d-->e
+  d==>e
   d-->f`,
     C4: `C4Context
   Person(u, "${guest}")

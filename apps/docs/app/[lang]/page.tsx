@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../components/button-link';
 import { HomeIcons } from '../../components/home-icons';
+import { HomeDrawn } from '../../components/home-drawn';
 import { HomeTry } from '../../components/home-try';
 import { IconParade } from '../../components/icon-parade';
 import { IconTrail } from '../../components/icon-trail';
@@ -58,6 +59,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           <HomeTry lang={lang} />
           <HomeIcons />
         </section>
+        <HomeDrawn lang={lang} />
         <Separator />
         <section className="home__end">
           <h2>{t.principles}</h2>

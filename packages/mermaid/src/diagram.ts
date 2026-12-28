@@ -35,7 +35,7 @@ export const flow = (model: FlowModel, turns = true): Diagram => {
     },
     text: model.edges.map(
       (edge) =>
-        `${name(edge.start)} → ${name(edge.end)}${edge.text ? ` (${words(edge.text)})` : ''}`,
+        `${name(edge.start)} → ${name(edge.end)}${edge.alt || edge.text ? ` (${words(edge.alt || edge.text)})` : ''}`,
     ),
   };
 };

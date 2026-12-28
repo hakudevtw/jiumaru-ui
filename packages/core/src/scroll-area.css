@@ -46,6 +46,8 @@
 /* across: the drawing already lies this way */
 .sk-scroll__bar[data-orientation='horizontal'] {
   align-items: center;
+  /* the thumb is moved along from the start of the track */
+  justify-content: flex-start;
   width: auto;
   height: 10px;
   padding: 0 20px;

@@ -15,7 +15,7 @@ import {
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { GUIDE } from '../lib/guide';
 import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
@@ -23,7 +23,7 @@ import { readStored, store } from '../lib/storage';
 import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
 import { ModeSwitch } from './mode-switch';
-import { guidePages } from './sidebar';
+import { chartPages, guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
@@ -58,7 +58,6 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
   const sections = [
     ['components', t.components],
-    ['charts', t.charts],
     ['icons', t.icons],
     ['theme', t.theme],
   ];
@@ -87,14 +86,35 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           </NavigationMenuContent>
         </NavigationMenuItem>
         {sections.map(([section, label]) => (
-          <NavigationMenuItem key={section}>
-            <NavigationMenuLink
-              active={isHere(section)}
-              render={<Link href={`/${lang}/${section}`} />}
-            >
-              {label}
-            </NavigationMenuLink>
-          </NavigationMenuItem>
+          <Fragment key={section}>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                active={isHere(section)}
+                render={<Link href={`/${lang}/${section}`} />}
+              >
+                {label}
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+            {section === 'components' && (
+              <NavigationMenuItem>
+                <NavigationMenuTrigger active={chartPages(lang).some(([page]) => isHere(page))}>
+                  {t.charts}
+                </NavigationMenuTrigger>
+                <NavigationMenuContent className="site-header__guides">
+                  {chartPages(lang).map(([page, name]) => (
+                    <NavigationMenuLink
+                      key={page}
+                      active={isHere(page)}
+                      closeOnClick
+                      render={<Link href={`/${lang}/${page}`} />}
+                    >
+                      {name}
+                    </NavigationMenuLink>
+                  ))}
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            )}
+          </Fragment>
         ))}
       </NavigationMenu>
       <div className="site-header__tools">
@@ -146,7 +166,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <ModeSwitch dark={dark} onChange={change} label={t.dark} />
           </>
         )}
-        <SiteMenu lang={lang} sections={sections} />
+        <SiteMenu
+          lang={lang}
+          sections={[...sections.slice(0, 1), ...chartPages(lang), ...sections.slice(1)]}
+        />
       </div>
     </header>
   );
