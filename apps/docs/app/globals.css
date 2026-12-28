@@ -2745,6 +2745,10 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   /* the dialog's footer pulls icons about; these sit in one line */
   margin: 0;
 }
+/* the home page lifts the arrow on a phone, into the room its mouse left */
+.scroll-hint--row .scroll-hint__arrow {
+  translate: none;
+}
 .scroll-hint--row svg:first-of-type {
   width: 14px;
   height: 33px;
