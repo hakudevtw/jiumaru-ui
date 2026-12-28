@@ -67,9 +67,10 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
   if (kind === 'start' || kind === 'end')
     return (
       <div {...shared} className={`sk-flow__dot sk-flow__dot--${kind}`}>
-        {kind === 'end' && <span className="sk-point sk-flow__ring" />}
+        {/* an end or a merge is two hollow rings, so that it cannot be taken for a dot */}
+        {kind === 'end' && <i className="sk-flow__ring" />}
         <span
-          className={mark === 'hollow' ? 'sk-point' : 'sk-point sk-flow__fill'}
+          className={mark === 'hollow' || kind === 'end' ? 'sk-point' : 'sk-point sk-flow__fill'}
           data-shape={mark === 'square' ? 'square' : undefined}
         />
       </div>
