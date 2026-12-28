@@ -2304,7 +2304,7 @@ strong code {
     position: absolute;
     inset: auto 0 100%;
     height: 64px;
-    background: linear-gradient(transparent, var(--sk-bg));
+    background: linear-gradient(transparent, var(--under));
     pointer-events: none;
     transition: opacity 0.15s;
   }
@@ -2816,6 +2816,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     margin-inline: -11px;
     padding-inline: 11px;
   }
+  .diagram-dialog__foot button.scroll-hint {
+    left: 11px;
+  }
 }
 /* room for the scroll bar, which would lie over the drawing and the code */
 .diagram-dialog__body > .sk-scroll__viewport > .sk-scroll__content {
@@ -2824,29 +2827,48 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 /* the button's block, out to just inside the drawn frame, as in the theme editor */
 .diagram-dialog .diagram-dialog__foot {
   position: relative;
-  margin: 12px -27px -21px;
+  margin: 0 -27px -21px;
   padding: 16px 27px;
-  border-radius: 8px;
+  border-radius: 0 0 8px 8px;
   background: var(--under);
 }
-/* more below: her mouse, in the empty corner beside the link */
+/* what is still below runs smoothly into the block */
+.diagram-dialog__foot::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 56px;
+  background: linear-gradient(transparent, var(--under));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.diagram-dialog__foot[data-more]::before {
+  opacity: 1;
+}
+/* more below: her arrow and words, in the empty end of the block */
 .diagram-dialog__foot button.scroll-hint {
   position: absolute;
-  z-index: 1;
-  /* in the block, level with the link */
-  bottom: 2px;
-  left: 28px;
-  /* small enough to sit in the block */
-  scale: 0.75;
-  transform-origin: bottom left;
-  width: 56px;
+  top: 0;
+  bottom: 0;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: fit-content;
+  margin-block: auto;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   cursor: pointer;
 }
-/* the name and the link stay put; what is between them scrolls, so the frame fits the screen */
+.scroll-hint--row svg:first-of-type {
+  width: 14px;
+}
+.scroll-hint--row svg:last-of-type {
+  width: 72px;
+}
 .diagram-dialog__body > .sk-scroll__viewport {
   height: auto;
   max-height: max(200px, calc(100dvh - 240px));
@@ -2876,13 +2898,13 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   margin-block: 4px 16px;
 }
 
-/* --under: the block the buttons sit on under a scroller, #f0f0f0 on the light page.
+/* --under: the block the buttons sit on under a scroller, in the scrollbar's grey.
    What can still scroll down fades away, until the end; a browser without scroll timelines
    shows no fade */
 :root,
 .dark,
 .theme__main {
-  --under: color-mix(in oklab, var(--sk-bg) 98%, var(--sk-ink));
+  --under: var(--sk-scrollbar, color-mix(in srgb, var(--sk-ink) 13%, var(--sk-bg)));
 }
 @supports (animation-timeline: scroll()) {
   :is(
@@ -2892,7 +2914,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     .code-scroll,
     .source pre,
     .sk-command__list,
-    .diagram-dialog__body > .sk-scroll__viewport,
     .theme__group[data-open]
   )::after {
     content: '';
