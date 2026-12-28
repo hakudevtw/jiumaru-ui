@@ -23,8 +23,8 @@ export default function Example() {
       </CardHeader>
       <CardContent>Twenty stalls selling postcards, stickers and used books</CardContent>
       <CardFooter>
-        <Button variant="primary">Join</Button>
         <Button>Later</Button>
+        <Button variant="primary">Join</Button>
       </CardFooter>
     </Card>
   );
