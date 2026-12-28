@@ -47,31 +47,31 @@ const zh: Record<string, Note> = {
   Flowchart: [
     '要看步驟順序和每個判斷往哪走',
     '重點是角色之間的來回 用 Sequence　沒有分支的三五步 寫清單就好',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線',
-    '菱形以外的形狀都畫成方框　`--o` `--x` 的線頭畫成箭頭',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線、`--o` 圓圈和 `--x` 叉叉線頭',
+    '菱形以外的形狀都畫成方框',
   ],
   Sequence: [
     '兩個以上的角色照時間來回傳東西 例如 API 呼叫、客人和店員',
     '只有一個角色做事 用 Flowchart',
-    '`participant`、`actor`（畫成小人）、`->>` `-->>` 實線虛線、`->` `-->` 沒箭頭、`Note`、`loop` `alt` `opt` `par` 框',
-    '`autonumber` 編號、`activate` 長條、`rect` 底色、`box` 分組都不畫　`-x` `-)` `<<->>` 只畫一般箭頭',
+    '`participant`、`actor`（畫成小人）、`->>` `-->>` 實線虛線、`->` `-->` 沒箭頭、`<<->>` 兩邊箭頭、`-x` 叉叉、`Note`、`loop` `alt` `opt` `par` 框',
+    '`autonumber` 編號、`activate` 長條、`rect` 底色、`box` 分組都不畫　`-)` 和 `->>` 的箭頭一樣',
   ],
   State: [
     '一樣東西有固定幾種狀態 例如訂單：待付款、已付款、已出貨',
     '在講做事步驟而不是狀態 用 Flowchart',
-    '`[*]` 開始和結束、`A --> B: 文字`、`state X { }` 巢狀狀態、`note`、`state "名稱" as X`',
+    '`[*]` 開始和結束、`A --> B: 文字`、`state X { }` 巢狀狀態、`note`、`state "名稱" as X`、`<<choice>>` 菱形',
     '`<<fork>>` `<<join>>` 只會是空框　`--` 並行區不分隔',
   ],
   'Entity Relationship': [
     '設計或說明資料表和它們的一對多關係',
     '要說明程式類別的方法和繼承 用 Class',
-    '資料表、欄位型別名稱和 `PK` `FK`、關係文字、數量寫成 `1` `0..1` `1..*` `0..*`、`..` 虛線',
-    '欄位註解不顯示　不畫鴉腳符號 用數字代替',
+    '資料表、欄位型別名稱和 `PK` `FK`、關係文字、兩端的數量用鴉腳符號（三叉是多個、短線是一個、圓圈是零個）、`..` 虛線',
+    '欄位註解不顯示',
   ],
   Class: [
     '說明物件導向的類別、成員和繼承',
     '只講資料怎麼存 用 Entity Relationship',
-    '屬性和方法、`+` `-` 可見度、`<<interface>>` 標註、繼承箭頭、組合 `◆` 聚合 `◇`、虛線依賴',
+    '屬性和方法、`+` `-` 可見度、`<<interface>>` 標註、繼承的空心三角形、組合的實心菱形、聚合的空心菱形、依賴的虛線箭頭',
     '兩端的數量（`"1"` `"many"`）、泛型 `~T~`、`note`、`namespace` 外框',
   ],
   Gantt: [
@@ -95,8 +95,8 @@ const zh: Record<string, Note> = {
   Agentflow: [
     '說明多個 AI 代理誰把什麼交給誰',
     '一般的流程 用 Flowchart 就好',
-    '和流程圖一樣的方框、箭頭和分組',
-    '節點種類不會有不同外觀',
+    '和流程圖一樣的方框、判斷的菱形、箭頭和分組',
+    '除了判斷 其他節點種類的外觀都一樣',
   ],
   Architecture: [
     '部署圖：有哪些服務、放在哪個群組、怎麼連',
@@ -107,8 +107,8 @@ const zh: Record<string, Note> = {
   Block: [
     '版面位置有意義 想自己決定誰在哪一格',
     '希望自動排版 用 Flowchart',
-    '`columns`、跨欄 `:2`、`space`、巢狀 `block`、`-->` 連線',
-    '連線上的文字和各種形狀',
+    '`columns`、跨欄 `:2`、`space`、巢狀 `block`、菱形 `{ }`、`-->` `---` `-.->` `<-->` 連線、`==>` 雙線或顏色',
+    '連線上的文字　菱形以外的形狀都畫成方框',
   ],
   C4: [
     '向不同讀者分層說明系統：人、系統、容器、元件',
@@ -137,7 +137,7 @@ const zh: Record<string, Note> = {
   Ishikawa: [
     '檢討一個問題有哪些可能原因',
     '原因之間有先後因果 用 Flowchart',
-    '用縮排分層 第一行是問題',
+    '用縮排分層 第一行是問題　箭頭從原因指向結果',
     '魚骨的斜線造型 目前是往右長的樹',
   ],
   'JSON & YAML': [
@@ -185,7 +185,7 @@ const zh: Record<string, Note> = {
   Requirement: [
     '追蹤需求和哪個元件滿足或驗證它',
     '一般待辦清單 用 Kanban 或表格',
-    '`requirement`、`element`、`satisfies` 等關係',
+    '`requirement`、`element`、`satisfies` 等關係（虛線箭頭）、`contains`（加號圓圈）',
     '`risk` 和 `verifymethod` 不顯示',
   ],
   Sankey: [
@@ -215,7 +215,7 @@ const zh: Record<string, Note> = {
   'Use Case': [
     '一開始盤點誰能用系統做哪些事',
     '要講做事的細節步驟 用 Flowchart',
-    '`actor`（小人）、用例、連線和連線文字',
+    '`actor`（小人）、用例、箭頭和連線文字、`--|>` 空心三角形',
     '系統邊界框　用例不是橢圓',
   ],
   'User Journey': [
@@ -233,8 +233,8 @@ const zh: Record<string, Note> = {
   Wardley: [
     '策略討論：哪些東西成熟了、使用者看不看得到',
     '只是要分四格 用 Quadrant',
-    '`component 名稱 [能見度, 成熟度]` 和 `->` 連線',
-    '`evolve` 箭頭、`note`、pipeline 等',
+    '`component 名稱 [能見度, 成熟度]` 和 `->` 連線、`evolve` 虛線箭頭',
+    '`note`、pipeline 等',
   ],
   'XY Chart': [
     '比較各類別的數量或看趨勢',
@@ -254,31 +254,31 @@ const en: Record<string, Note> = {
   Flowchart: [
     'Showing the order of steps and where each decision leads',
     'For back and forth between parties use Sequence. Three to five steps with no branch: write a list',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`',
-    'Every shape but the diamond is a box. `--o` and `--x` ends are drawn as arrows',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`, circle `--o` and cross `--x` ends',
+    'Every shape but the diamond is a box',
   ],
   Sequence: [
     'Two or more parties passing things in time order, such as API calls',
     'Only one party doing the work: use Flowchart',
-    '`participant`, `actor` (drawn as a person), solid `->>` and dashed `-->>`, headless `->` `-->`, `Note`, `loop` `alt` `opt` `par` frames',
-    '`autonumber`, `activate` bars, `rect` colour and `box` groups are not drawn. `-x` `-)` `<<->>` get a plain arrow',
+    '`participant`, `actor` (drawn as a person), solid `->>` and dashed `-->>`, headless `->` `-->`, two-way `<<->>`, crossed `-x`, `Note`, `loop` `alt` `opt` `par` frames',
+    '`autonumber`, `activate` bars, `rect` colour and `box` groups are not drawn. `-)` gets the same arrow as `->>`',
   ],
   State: [
     'One thing with a fixed set of states, such as an order: unpaid, paid, shipped',
     'Describing steps rather than states: use Flowchart',
-    '`[*]` start and end, `A --> B: text`, nested `state X { }`, `note`, `state "Name" as X`',
+    '`[*]` start and end, `A --> B: text`, nested `state X { }`, `note`, `state "Name" as X`, `<<choice>>` as a diamond',
     '`<<fork>>` `<<join>>` are empty boxes. `--` regions are not divided',
   ],
   'Entity Relationship': [
     'Designing or explaining database tables and how many relate to how many',
     'For methods and inheritance in code use Class',
-    'Tables, column types and names, `PK` `FK`, relation text, counts written as `1` `0..1` `1..*` `0..*`, dashed `..`',
-    'Column comments are hidden. Numbers replace the crow’s foot symbols',
+    'Tables, column types and names, `PK` `FK`, relation text, counts as crow’s feet (three prongs for many, a stroke for one, a circle for none), dashed `..`',
+    'Column comments are hidden',
   ],
   Class: [
     'Classes, members and inheritance in object-oriented code',
     'Only about how data is stored: use Entity Relationship',
-    'Fields and methods, `+` `-` visibility, `<<interface>>`, inheritance arrows, composition `◆`, aggregation `◇`, dashed dependency',
+    'Fields and methods, `+` `-` visibility, `<<interface>>`, hollow triangles for inheritance, filled diamonds for composition, hollow diamonds for aggregation, dashed arrows for dependency',
     'Multiplicity (`"1"` `"many"`), generics `~T~`, `note`, `namespace` frames',
   ],
   Gantt: [
@@ -302,8 +302,8 @@ const en: Record<string, Note> = {
   Agentflow: [
     'Which AI agent hands what to which',
     'An ordinary process: use Flowchart',
-    'The boxes, arrows and groups of a flowchart',
-    'Node kinds do not look different',
+    'The boxes, decision diamonds, arrows and groups of a flowchart',
+    'Node kinds other than decisions look the same',
   ],
   Architecture: [
     'Deployment: which services there are, their groups and connections',
@@ -314,8 +314,8 @@ const en: Record<string, Note> = {
   Block: [
     'Position carries meaning and you want to choose each cell',
     'You want automatic layout: use Flowchart',
-    '`columns`, spans `:2`, `space`, nested `block`, `-->` lines',
-    'Text on lines and the different shapes',
+    '`columns`, spans `:2`, `space`, nested `block`, `{ }` diamonds, `-->` `---` `-.->` `<-->` lines, `==>` as a double or coloured line',
+    'Text on lines. Every shape but the diamond is a box',
   ],
   C4: [
     'A system explained in levels: people, systems, containers, components',
@@ -344,7 +344,7 @@ const en: Record<string, Note> = {
   Ishikawa: [
     'The possible causes of one problem',
     'Causes that happen in sequence: use Flowchart',
-    'Levels by indentation, the first line being the problem',
+    'Levels by indentation, the first line being the problem. Arrows run from cause to effect',
     'The fishbone shape: it is a tree growing to the right',
   ],
   'JSON & YAML': [
@@ -392,7 +392,7 @@ const en: Record<string, Note> = {
   Requirement: [
     'Tracing requirements to what satisfies or verifies them',
     'A plain to-do list: use Kanban or a table',
-    '`requirement`, `element`, relations such as `satisfies`',
+    '`requirement`, `element`, relations such as `satisfies` (dashed arrows), `contains` (a circled plus)',
     '`risk` and `verifymethod` are hidden',
   ],
   Sankey: [
@@ -422,7 +422,7 @@ const en: Record<string, Note> = {
   'Use Case': [
     'Early on, listing who can do what with a system',
     'The detailed steps of a task: use Flowchart',
-    '`actor` (drawn as a person), use cases, lines and their text',
+    '`actor` (drawn as a person), use cases, arrows and their text, hollow triangles for `--|>`',
     'The system boundary. Use cases are not ovals',
   ],
   'User Journey': [
@@ -440,8 +440,8 @@ const en: Record<string, Note> = {
   Wardley: [
     'Strategy talk: what is mature and what the user can see',
     'Just four quadrants: use Quadrant',
-    '`component Name [visibility, evolution]` and `->` links',
-    '`evolve` arrows, `note`, pipelines and the like',
+    '`component Name [visibility, evolution]` and `->` links, `evolve` as a dashed arrow',
+    '`note`, pipelines and the like',
   ],
   'XY Chart': [
     'Comparing amounts by category, or seeing a trend',
@@ -461,31 +461,31 @@ const ja: Record<string, Note> = {
   Flowchart: [
     '手順の順番と 各分岐の行き先を見せたいとき',
     '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`',
-    'ひし形以外の形は四角　`--o` `--x` の線端は矢印になります',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`、丸 `--o` と×印 `--x` の線端',
+    'ひし形以外の形は四角',
   ],
   Sequence: [
     '二者以上が時間順にやり取りするとき 例 API 呼び出し',
     '動くのが一者だけなら Flowchart',
-    '`participant`、`actor`（人の絵）、実線 `->>` と破線 `-->>`、矢印なし `->` `-->`、`Note`、`loop` `alt` `opt` `par` の枠',
-    '`autonumber`、`activate` の帯、`rect` の背景、`box` は描きません　`-x` `-)` `<<->>` は普通の矢印',
+    '`participant`、`actor`（人の絵）、実線 `->>` と破線 `-->>`、矢印なし `->` `-->`、両向き `<<->>`、×印 `-x`、`Note`、`loop` `alt` `opt` `par` の枠',
+    '`autonumber`、`activate` の帯、`rect` の背景、`box` は描きません　`-)` の矢印は `->>` と同じ',
   ],
   State: [
     'ひとつのものが決まった状態を持つとき 例 注文の未払い・支払済・発送済',
     '状態でなく作業手順なら Flowchart',
-    '`[*]` 開始と終了、`A --> B: 文字`、入れ子の `state X { }`、`note`、`state "名前" as X`',
+    '`[*]` 開始と終了、`A --> B: 文字`、入れ子の `state X { }`、`note`、`state "名前" as X`、`<<choice>>` のひし形',
     '`<<fork>>` `<<join>>` は空の四角　`--` の並行領域は区切りません',
   ],
   'Entity Relationship': [
     'データベースのテーブルと その対応関係（1 対多など）を設計・説明するとき',
     'メソッドや継承の説明なら Class',
-    'テーブル、列の型と名前、`PK` `FK`、関係の文字、件数は `1` `0..1` `1..*` `0..*`、破線 `..`',
-    '列のコメントは非表示　鳥の足記号の代わりに数字を書きます',
+    'テーブル、列の型と名前、`PK` `FK`、関係の文字、件数は鳥の足記号（三つ又は多数、短い線は一つ、丸はゼロ）、破線 `..`',
+    '列のコメントは非表示',
   ],
   Class: [
     'オブジェクト指向のクラス、メンバー、継承を説明するとき',
     'データの持ち方だけなら Entity Relationship',
-    '属性とメソッド、`+` `-`、`<<interface>>`、継承の矢印、`◆` `◇`、依存の破線',
+    '属性とメソッド、`+` `-`、`<<interface>>`、継承の白抜き三角、コンポジションの黒いひし形、集約の白いひし形、依存の破線矢印',
     '多重度（`"1"` `"many"`）、ジェネリクス `~T~`、`note`、`namespace` の枠',
   ],
   Gantt: [
@@ -509,8 +509,8 @@ const ja: Record<string, Note> = {
   Agentflow: [
     'どの AI エージェントが何を誰に渡すか',
     '普通の手順なら Flowchart',
-    'フローチャートと同じ四角、矢印、グループ',
-    'ノードの種類による見た目の違いはありません',
+    'フローチャートと同じ四角、判断のひし形、矢印、グループ',
+    '判断以外のノードはどれも同じ見た目です',
   ],
   Architecture: [
     'サービス、グループ、接続を示す配置図',
@@ -521,8 +521,8 @@ const ja: Record<string, Note> = {
   Block: [
     '位置に意味があり 自分でマスを決めたいとき',
     '自動配置でよければ Flowchart',
-    '`columns`、列またぎ `:2`、`space`、入れ子の `block`、`-->`',
-    '線の文字と各種の形',
+    '`columns`、列またぎ `:2`、`space`、入れ子の `block`、ひし形 `{ }`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き',
+    '線の文字　ひし形以外の形は四角',
   ],
   C4: [
     '人、システム、コンテナ、部品の段階で説明するとき',
@@ -551,7 +551,7 @@ const ja: Record<string, Note> = {
   Ishikawa: [
     'ひとつの問題の原因を洗い出すとき',
     '原因が順に起きるなら Flowchart',
-    'インデントで階層 一行目が問題',
+    'インデントで階層 一行目が問題　矢印は原因から結果へ',
     '魚の骨の形ではなく 右へ伸びる木になります',
   ],
   'JSON & YAML': [
@@ -599,7 +599,7 @@ const ja: Record<string, Note> = {
   Requirement: [
     '要件と それを満たす・検証する要素を追うとき',
     '単なる作業一覧なら Kanban か表',
-    '`requirement`、`element`、`satisfies` などの関係',
+    '`requirement`、`element`、`satisfies` などの関係（破線矢印）、`contains`（丸に＋）',
     '`risk` と `verifymethod` は非表示',
   ],
   Sankey: [
@@ -629,7 +629,7 @@ const ja: Record<string, Note> = {
   'Use Case': [
     '最初に 誰がシステムで何をできるかを洗い出すとき',
     '作業の細かい手順なら Flowchart',
-    '`actor`（人の絵）、ユースケース、線と文字',
+    '`actor`（人の絵）、ユースケース、矢印と文字、`--|>` の白抜き三角',
     'システム境界の枠　ユースケースは楕円ではありません',
   ],
   'User Journey': [
@@ -647,8 +647,8 @@ const ja: Record<string, Note> = {
   Wardley: [
     '何が成熟し 利用者に見えるかを議論する戦略の場',
     '四つに分けるだけなら Quadrant',
-    '`component 名前 [可視性, 成熟度]` と `->`',
-    '`evolve` の矢印、`note`、pipeline など',
+    '`component 名前 [可視性, 成熟度]` と `->`、`evolve` の破線矢印',
+    '`note`、pipeline など',
   ],
   'XY Chart': [
     '項目ごとの量の比較や推移',
@@ -668,31 +668,31 @@ const ko: Record<string, Note> = {
   Flowchart: [
     '단계의 순서와 각 판단이 어디로 가는지 보여 줄 때',
     '주고받는 것이 핵심이면 Sequence, 갈림길 없는 3~5단계는 목록이면 충분',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`',
-    '마름모 외의 모양은 모두 네모. `--o` `--x` 끝은 화살표로 그립니다',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`, 원 `--o`과 X `--x` 선끝',
+    '마름모 외의 모양은 모두 네모',
   ],
   Sequence: [
     '둘 이상이 시간 순서로 주고받을 때 (예: API 호출)',
     '혼자 하는 일이면 Flowchart',
-    '`participant`, `actor`(사람 그림), 실선 `->>`와 점선 `-->>`, 화살표 없는 `->` `-->`, `Note`, `loop` `alt` `opt` `par` 틀',
-    '`autonumber`, `activate` 막대, `rect` 배경, `box`는 그리지 않습니다. `-x` `-)` `<<->>`는 일반 화살표',
+    '`participant`, `actor`(사람 그림), 실선 `->>`와 점선 `-->>`, 화살표 없는 `->` `-->`, 양방향 `<<->>`, X 표시 `-x`, `Note`, `loop` `alt` `opt` `par` 틀',
+    '`autonumber`, `activate` 막대, `rect` 배경, `box`는 그리지 않습니다. `-)`의 화살표는 `->>`와 같습니다',
   ],
   State: [
     '정해진 상태가 있는 대상 (예: 주문의 미결제, 결제, 발송)',
     '상태가 아니라 작업 절차라면 Flowchart',
-    '`[*]` 시작과 끝, `A --> B: 글`, 중첩 `state X { }`, `note`, `state "이름" as X`',
+    '`[*]` 시작과 끝, `A --> B: 글`, 중첩 `state X { }`, `note`, `state "이름" as X`, `<<choice>>` 마름모',
     '`<<fork>>` `<<join>>`은 빈 네모. `--` 병행 영역은 나누지 않습니다',
   ],
   'Entity Relationship': [
     '데이터베이스 테이블과 개수 관계를 설계하거나 설명할 때',
     '메서드와 상속 설명은 Class',
-    '테이블, 열의 타입과 이름, `PK` `FK`, 관계 글, 개수는 `1` `0..1` `1..*` `0..*`, 점선 `..`',
-    '열 주석은 숨깁니다. 까마귀발 기호 대신 숫자를 씁니다',
+    '테이블, 열의 타입과 이름, `PK` `FK`, 관계 글, 개수는 까마귀발 기호(세 갈래는 여럿, 짧은 선은 하나, 원은 없음), 점선 `..`',
+    '열 주석은 숨깁니다',
   ],
   Class: [
     '객체 지향의 클래스, 멤버, 상속을 설명할 때',
     '데이터 저장 구조만이면 Entity Relationship',
-    '속성과 메서드, `+` `-`, `<<interface>>`, 상속 화살표, `◆` `◇`, 의존 점선',
+    '속성과 메서드, `+` `-`, `<<interface>>`, 상속의 빈 삼각형, 합성의 채운 마름모, 집합의 빈 마름모, 의존의 점선 화살표',
     '다중성(`"1"` `"many"`), 제네릭 `~T~`, `note`, `namespace` 틀',
   ],
   Gantt: [
@@ -716,8 +716,8 @@ const ko: Record<string, Note> = {
   Agentflow: [
     '어느 AI 에이전트가 무엇을 누구에게 넘기는지',
     '일반 절차는 Flowchart',
-    '순서도와 같은 네모, 화살표, 그룹',
-    '노드 종류에 따른 모양 차이는 없습니다',
+    '순서도와 같은 네모, 판단 마름모, 화살표, 그룹',
+    '판단 외의 노드 종류는 모두 같은 모양입니다',
   ],
   Architecture: [
     '서비스, 그룹, 연결을 보여 주는 배치도',
@@ -728,8 +728,8 @@ const ko: Record<string, Note> = {
   Block: [
     '위치에 의미가 있어 칸을 직접 정하고 싶을 때',
     '자동 배치면 Flowchart',
-    '`columns`, 칸 합치기 `:2`, `space`, 중첩 `block`, `-->`',
-    '선 위의 글과 여러 모양',
+    '`columns`, 칸 합치기 `:2`, `space`, 중첩 `block`, 마름모 `{ }`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색',
+    '선 위의 글. 마름모 외의 모양은 모두 네모',
   ],
   C4: [
     '사람, 시스템, 컨테이너, 구성 요소 단계로 설명할 때',
@@ -758,7 +758,7 @@ const ko: Record<string, Note> = {
   Ishikawa: [
     '한 문제의 원인을 찾아볼 때',
     '원인이 차례로 일어나면 Flowchart',
-    '들여쓰기로 단계, 첫 줄이 문제',
+    '들여쓰기로 단계, 첫 줄이 문제. 화살표는 원인에서 결과로',
     '어골 모양이 아니라 오른쪽으로 뻗는 트리입니다',
   ],
   'JSON & YAML': [
@@ -806,7 +806,7 @@ const ko: Record<string, Note> = {
   Requirement: [
     '요구 사항과 그것을 충족하거나 검증하는 것을 추적할 때',
     '단순 할 일 목록은 Kanban이나 표',
-    '`requirement`, `element`, `satisfies` 등의 관계',
+    '`requirement`, `element`, `satisfies` 등의 관계(점선 화살표), `contains`(원 안의 더하기)',
     '`risk`와 `verifymethod`는 숨깁니다',
   ],
   Sankey: [
@@ -836,7 +836,7 @@ const ko: Record<string, Note> = {
   'Use Case': [
     '초기에 누가 시스템에서 무엇을 할 수 있는지 정리할 때',
     '작업의 세부 절차는 Flowchart',
-    '`actor`(사람 그림), 유스케이스, 선과 글',
+    '`actor`(사람 그림), 유스케이스, 화살표와 글, `--|>`의 빈 삼각형',
     '시스템 경계 틀. 유스케이스는 타원이 아닙니다',
   ],
   'User Journey': [
@@ -854,8 +854,8 @@ const ko: Record<string, Note> = {
   Wardley: [
     '무엇이 성숙했고 사용자에게 보이는지 논의하는 전략 회의',
     '네 칸 분류만이면 Quadrant',
-    '`component 이름 [가시성, 성숙도]`와 `->`',
-    '`evolve` 화살표, `note`, pipeline 등',
+    '`component 이름 [가시성, 성숙도]`와 `->`, `evolve` 점선 화살표',
+    '`note`, pipeline 등',
   ],
   'XY Chart': [
     '항목별 양 비교나 추세',
