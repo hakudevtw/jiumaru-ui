@@ -1954,7 +1954,7 @@ strong code {
   grid-template-columns: minmax(340px, max-content) minmax(0, 1fr);
   min-height: calc(100vh - 60px);
   /* a very light grey: sets the fixed bar off from the settings */
-  --theme-bar: color-mix(in oklab, var(--sk-bg) 95%, var(--sk-ink));
+  --theme-bar: var(--under);
 }
 .theme__side {
   grid-area: 1 / 1;
@@ -2216,7 +2216,7 @@ strong code {
     position: absolute;
     inset: auto 0 100%;
     height: 64px;
-    background: linear-gradient(transparent, var(--sk-bg));
+    background: linear-gradient(transparent, var(--theme-bar));
     pointer-events: none;
     transition: opacity 0.15s;
   }
@@ -2774,4 +2774,61 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 .diagram-dialog__body .sk-scroll__content > .sk-sep {
   margin-block: 4px 16px;
+}
+
+/* what can still scroll down fades into a slightly darker foot (#f0f0f0 on the light page),
+   which goes away at the end; a browser without scroll timelines shows nothing */
+:root,
+.dark,
+.theme__main {
+  --under: color-mix(in oklab, var(--sk-bg) 98%, var(--sk-ink));
+}
+@supports (animation-timeline: scroll()) {
+  :is(
+    .sidebar__scroll,
+    .sk-sheet__body,
+    .theme__code-body,
+    .code-scroll,
+    .source pre,
+    .sk-command__list,
+    .diagram-dialog__body > .sk-scroll__viewport,
+    .theme__group[data-open]
+  )::after {
+    content: '';
+    display: block;
+    position: sticky;
+    /* down over the scroller's own padding */
+    bottom: calc(-1 * var(--foot, 0px));
+    left: 0;
+    z-index: 1;
+    flex: none;
+    height: 48px;
+    margin-top: -48px;
+    background: linear-gradient(transparent, var(--under));
+    pointer-events: none;
+    opacity: 0;
+    animation: scroll-foot linear both;
+    animation-timeline: scroll(nearest);
+    animation-range: calc(100% - 48px) 100%;
+  }
+  .sidebar__scroll {
+    --foot: 40px;
+  }
+  .sk-sheet__body {
+    --foot: 28px;
+  }
+  .source pre {
+    --foot: 14px;
+  }
+  .theme__group[data-open] {
+    --foot: 8px;
+  }
+}
+@keyframes scroll-foot {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
