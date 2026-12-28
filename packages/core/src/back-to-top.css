@@ -61,7 +61,7 @@
 }
 @media (max-width: 720px) {
   .sk-btn.sk-to-top {
-    right: var(--sk-to-top-inset, 16px);
-    bottom: var(--sk-to-top-inset, 16px);
+    /* the drawing reaches past its box, and a phone's own bar takes the bottom */
+    bottom: var(--sk-to-top-inset, calc(32px + env(safe-area-inset-bottom, 0px)));
   }
 }

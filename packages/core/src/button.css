@@ -119,14 +119,18 @@
   cursor: not-allowed;
 }
 
-/* the spinner takes its own room, so the space at both ends stays the same as without it */
+/* the spinner stands over the label, which keeps its room and its name: the button never changes width */
 .sk-btn__label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: inherit;
+  opacity: 0;
 }
 .sk-btn__spinner {
-  flex: none;
+  position: absolute;
+  /* the drawn box stops short of the right and bottom edges */
+  inset: 0 2px 2px 0;
+  margin: auto;
   width: 16px;
   height: 16px;
   background: currentColor;

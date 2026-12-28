@@ -1,11 +1,5 @@
 'use client';
-import { GlobeIcon } from '@jiumaru-ui/icons';
 import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuLinkItem,
-  DropdownMenuTrigger,
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -17,31 +11,22 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useState } from 'react';
 import { GUIDE } from '../lib/guide';
-import { LANG_NAMES, LANGS, STRINGS, type Lang } from '../lib/i18n';
+import { STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
 import { readStored, store } from '../lib/storage';
 import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
+import { LanguageMenu } from './language-menu';
 import { ModeSwitch } from './mode-switch';
 import { chartPages, guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
 
-/** The search and the section being read, for the same place in another language. */
-function currentPlace() {
-  const past = [...document.querySelectorAll(':is(h2, h3)[id]')].filter(
-    (heading) => heading.getBoundingClientRect().top < 120,
-  );
-  const section = past.at(-1);
-  return window.location.search + (section ? `#${section.id}` : '');
-}
-
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
   const [dark, setDark] = useState(false);
-  const [here, setHere] = useState('');
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
     // nothing stored until the switch is used: the system's setting until then
@@ -132,33 +117,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <GitHubMark />
         </ButtonLink>
         <Separator orientation="vertical" />
-        <DropdownMenu onOpenChange={(open) => open && setHere(currentPlace())}>
-          <DropdownMenuTrigger
-            render={<Button variant="ghost" size="sm" aria-label={t.language} />}
-          >
-            <GlobeIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="center">
-            {LANGS.map((other) => (
-              // the same page in the other language
-              <DropdownMenuLinkItem
-                key={other}
-                closeOnClick
-                // public/index.html reads it: a choice made here beats the browser's language
-                onClick={() => store('lang', other)}
-                className="sk-menu__choice"
-                aria-current={other === lang ? 'true' : undefined}
-                render={
-                  <Link href={path.replace(`/${lang}`, `/${other}`) + here} hrefLang={other} />
-                }
-              >
-                <span lang={other}>{LANG_NAMES[other]}</span>
-                {/* the tick of the menu's own choice items, on what stays a link */}
-                {other === lang && <span className="sk-menu__tick" aria-hidden="true" />}
-              </DropdownMenuLinkItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <LanguageMenu lang={lang} />
         {/* the theme editor has its own, for its preview: two in sight would leave people guessing */}
         {path !== `/${lang}/theme` && (
           <>

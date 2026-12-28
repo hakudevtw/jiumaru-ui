@@ -3,7 +3,7 @@
   font-display: swap;
   src: url('https://cdn.jsdelivr.net/gh/Chenyu-otf/chenyuluoyan_thin@main/ChenYuluoyan-2.0-Thin.ttf');
 }
-/* the title face is for h1, h2 and the name in the header only, in every language; read it here, before the body turns it off */
+/* the title face is for h1, h2 and the name in the header and the footer only, in every language; read it here, before the body turns it off */
 :root {
   --docs-title: var(--sk-font-heading, var(--sk-font));
   --docs-title-scale: var(--sk-heading-scale, 1);
@@ -12,8 +12,25 @@
 body {
   /* every drawn line that only divides the page */
   --drawn-line: color-mix(in srgb, var(--sk-ink) 14%, var(--sk-bg));
+  /* from the window's edge to the header, the sidebar and the footer */
+  --page-side: 40px;
   --sk-font-heading: initial;
   --sk-heading-scale: 1;
+}
+@media (max-width: 1279px) {
+  body {
+    --page-side: 24px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --page-side: 20px;
+  }
+}
+@media (max-width: 359px) {
+  body {
+    --page-side: 16px;
+  }
 }
 html[lang='zh-Hant'] body {
   --sk-font: 'LXGW WenKai TC', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
@@ -42,23 +59,25 @@ body {
 }
 h1,
 h2,
-.site-header__brand {
+.site-header__brand,
+.site-footer__name {
   font-family: var(--docs-title);
 }
 /* the Chinese and Korean title faces draw small */
-:is(h1, h2, .site-header__brand):lang(zh):not([class*='sk-'], .group-title) {
+:is(h1, h2, .site-header__brand, .site-footer__name):lang(zh):not([class*='sk-'], .group-title) {
   font-size-adjust: 0.59;
 }
-:is(h1, h2, .site-header__brand):lang(ko):not([class*='sk-'], .group-title) {
+:is(h1, h2, .site-header__brand, .site-footer__name):lang(ko):not([class*='sk-'], .group-title) {
   font-size-adjust: 0.42;
 }
 /* Yusei Magic has one weight, already heavy; a faked bold would smear it */
-:is(h1, h2, .site-header__brand):lang(ja):not([class*='sk-'], .group-title) {
+:is(h1, h2, .site-header__brand, .site-footer__name):lang(ja):not([class*='sk-'], .group-title) {
   font-weight: 400;
 }
 /* bold Shantell Sans is heavy for the site's own titles; components keep theirs */
 html[lang='en'] :is(h1, h2, h3, .steps strong):not([class*='sk-']),
-html[lang='en'] :is(.component-grid .sk-card__title, .site-header__brand, .sidebar__body h2) {
+html[lang='en']
+  :is(.component-grid .sk-card__title, .site-header__brand, .site-footer__name, .sidebar__body h2) {
   font-weight: 500;
 }
 h2 {
@@ -213,7 +232,7 @@ a:not([class*='sk-']):focus-visible::after {
   gap: 8px 28px;
   box-sizing: border-box;
   min-height: 60px;
-  padding: 8px 24px;
+  padding: 8px var(--page-side);
   background: var(--sk-bg);
   border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
   font-size: 14px;
@@ -327,7 +346,7 @@ a:not([class*='sk-']):focus-visible::after {
 }
 .shell {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: calc(200px + var(--page-side)) minmax(0, 1fr);
 }
 main {
   box-sizing: border-box;
@@ -360,7 +379,7 @@ main {
   box-sizing: border-box;
   height: 100%;
   overflow: auto;
-  padding: 20px 20px 40px;
+  padding: 20px 20px 40px var(--page-side);
 }
 /* drawn lines where the layout would have had ruled ones */
 .sidebar > .sidebar__edge,
@@ -1461,12 +1480,12 @@ h2.group-title {
     display: block;
   }
   main {
-    padding: 16px 16px 60px;
+    padding: 16px var(--page-side) 60px;
   }
   .site-header {
     flex-wrap: nowrap;
     gap: 8px;
-    padding: 4px 16px;
+    padding-block: 4px;
   }
   .site-header > nav,
   .site-header__tools > :is(.site-search, .sk-sep.sk-sep),
@@ -1518,7 +1537,6 @@ h2.group-title {
   .site-header {
     flex-wrap: nowrap;
     gap: 8px 16px;
-    padding-inline: 16px;
   }
   .site-header > nav {
     flex-shrink: 0;
@@ -1539,6 +1557,12 @@ h2.group-title {
 /* the longer languages have no room for the links either, and the menu has those too */
 @media (min-width: 761px) and (max-width: 899px) {
   .site-header > nav {
+    display: none;
+  }
+}
+/* the longest of them */
+@media (min-width: 900px) and (max-width: 939px) {
+  .site-header > nav:lang(ja) {
     display: none;
   }
 }
@@ -1643,6 +1667,12 @@ h2.group-title {
 .site-search {
   position: relative;
   width: 220px;
+}
+/* just wide enough for the whole header: Japanese would take a second row */
+@media (min-width: 1280px) and (max-width: 1319px) {
+  .site-header .site-search {
+    width: 200px;
+  }
 }
 /* in front of the words; the box under it takes the press */
 .site-search .sk-input__control {
@@ -2796,14 +2826,180 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 
 .site-footer {
-  padding: 0 32px 24px;
+  --muted: color-mix(in srgb, var(--sk-ink) 62%, var(--sk-bg));
+  margin-top: 96px;
+  padding: 0 var(--page-side) 24px;
   font-size: 14px;
 }
-.site-footer p {
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer strong {
+  font-size: 15px;
+}
+/* the header's brand, bigger; the head is the thinner drawing, for a line like the header's */
+.site-footer strong.site-footer__name {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 26px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-footer__name i {
+  flex: none;
+  width: 2em;
+  aspect-ratio: 770 / 754;
+  background: var(--sk-ink);
+  mask: url('/chick-1.svg') center / 100% auto no-repeat;
+}
+.site-footer li a {
+  display: block;
+  color: var(--muted);
+  line-height: 20px;
+  padding-block: 3px;
+  text-decoration: none;
+}
+.site-footer li a:hover {
+  color: var(--sk-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* the drawing stops a little short of its box: out to the edges of the words below */
+.site-footer__edge .sk-sep {
+  width: calc(100% + 33px);
+  max-width: none;
+  margin: 0 0 0 -14px;
+}
+/* the friends of the header's chick, traced with thinner lines: at this size a line is as thick as
+   the header's. Each drawing ends at its beak, 3px above the line */
+.site-footer__chicks {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+}
+.site-footer__chicks i {
+  width: 63px;
+  aspect-ratio: 810 / 416;
+  background: var(--sk-ink);
+  mask: url('/chick-2.svg') top / 100% auto no-repeat;
+}
+.site-footer__chicks i:nth-child(2) {
+  aspect-ratio: 810 / 452;
+  mask-image: url('/chick-3.svg');
+}
+.site-footer__chicks i:nth-child(3) {
+  aspect-ratio: 810 / 557;
+  mask-image: url('/chick-4.svg');
+}
+.site-footer__body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.6fr;
+  gap: 32px 40px;
+  align-items: start;
+  padding: 32px 0 36px;
+}
+.site-footer__body > * {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.site-footer__brand > span,
+.site-footer__work > p {
+  margin: 0;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.site-footer__brand > span,
+.site-footer__end {
+  color: var(--muted);
+}
+.site-footer:lang(ja) {
+  word-break: auto-phrase;
+}
+.site-footer:lang(ko) {
+  word-break: keep-all;
+}
+.site-footer__brand .sk-btn {
+  margin-top: 4px;
+}
+.site-footer nav .sk-sep {
+  --sk-ink: var(--drawn-line);
+  width: 100%;
+  max-width: none;
+  margin: -4px 0;
+}
+.site-footer__end {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px 20px;
   justify-content: center;
-  gap: 1rem;
+}
+.sk-note.site-footer__work {
+  width: 270px;
+  min-height: 0;
+  margin-top: -84px;
+  justify-self: end;
+  background-color: var(--sk-bg);
+}
+/* the header's highlighter, always on: under the lower half of the words and a little below them */
+.site-footer__work > strong {
+  position: relative;
+  isolation: isolate;
+  padding-inline: 6px;
+  margin-left: -6px;
+}
+.site-footer__work > strong::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -4px;
+  height: 13px;
+  background: var(--sk-highlight);
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  opacity: var(--sk-highlight-opacity);
+}
+.site-footer__work > p {
+  white-space: pre-line;
+}
+.site-footer__work .sk-btn {
+  margin-top: 4px;
+}
+@media (max-width: 860px) {
+  .site-footer__body {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-footer__body > :not(nav) {
+    grid-column: 1 / -1;
+  }
+  .sk-note.site-footer__work {
+    margin-top: 12px;
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .site-footer {
+    /* the last line ends clear of the button to the top */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer:has(~ .machine-note) {
+    padding-bottom: 24px;
+  }
+  .site-footer strong.site-footer__name {
+    font-size: 23px;
+  }
+  /* no further than the edge of the page */
+  .site-footer__edge .sk-sep {
+    width: calc(100% + 28px);
+  }
+}
+@media (max-width: 359px) {
+  .site-footer {
+    padding-inline: 10px 14px;
+  }
 }
 
 /* the line round it is drawn in the ink too */

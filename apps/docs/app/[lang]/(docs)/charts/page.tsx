@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<'/[lang]/charts'>) {
   if (!isLang(lang)) notFound();
   return (
     <div className="page">
-      <h1>{STRINGS[lang].charts}</h1>
+      <h1>{STRINGS[lang].dataCharts}</h1>
       <ChartWall lang={lang} />
     </div>
   );
