@@ -2794,14 +2794,168 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 
 .site-footer {
+  margin-top: 96px;
   padding: 0 32px 24px;
-  font-size: 14px;
+  font-size: 15px;
 }
-.site-footer p {
+.site-footer :is(ul, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-footer strong {
+  font-size: 16px;
+}
+.site-footer li a {
+  text-decoration: none;
+}
+.site-footer li a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer > div {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+/* the chicks look out from behind the line, as jiumaru does on the home page */
+.site-footer__edge {
+  position: relative;
+}
+/* the drawing stops a little short of its box: out to the edges of the words below */
+.site-footer__edge .sk-sep {
+  width: calc(100% + 33px);
+  max-width: none;
+  margin: 0 0 0 -14px;
+}
+.site-footer__chicks {
+  display: flex;
+  gap: 28px;
+  align-items: flex-end;
+  padding-left: 8px;
+}
+.site-footer__chicks i {
+  width: 84px;
+  height: 45px;
+  background: var(--sk-ink);
+  mask: url('/mascot-head.svg') top / 100% auto no-repeat;
+}
+/* down to under the glasses */
+.site-footer__chicks i:nth-child(1) {
+  aspect-ratio: 770 / 680;
+  height: auto;
+}
+.site-footer__chicks i:nth-child(2) {
+  aspect-ratio: 810 / 418;
+  height: auto;
+  mask-image: url('/chick-2.svg');
+}
+.site-footer__chicks i:nth-child(3) {
+  aspect-ratio: 810 / 453;
+  height: auto;
+  mask-image: url('/chick-3.svg');
+}
+.site-footer__chicks i:nth-child(4) {
+  aspect-ratio: 810 / 558;
+  height: auto;
+  mask-image: url('/chick-4.svg');
+}
+.site-footer__body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.6fr;
+  gap: 32px 40px;
+  align-items: start;
+  padding: 36px 0 40px;
+}
+.site-footer__body > * {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.site-footer__body ul {
+  display: grid;
+  gap: 10px;
+}
+.site-footer__body span {
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.site-footer:lang(ja) {
+  word-break: auto-phrase;
+}
+.site-footer:lang(ko) {
+  word-break: keep-all;
+}
+.site-footer__brand strong {
+  font-size: 20px;
+}
+.site-footer__end,
+.site-footer__end ul,
+.site-footer__end > span {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
+  gap: 8px 20px;
+}
+.site-footer__end {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.site-footer__work .sk-btn {
+  margin-top: 4px;
+}
+.sk-note.site-footer__work {
+  width: 250px;
+  min-height: 0;
+  margin-top: -84px;
+  justify-self: end;
+  background-color: var(--sk-bg);
+}
+.site-footer__says {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* the bubble is on its left: the two of them in the middle */
+@media (min-width: 920px) {
+  .site-footer__says {
+    padding-left: 310px;
+  }
+}
+.site-footer--says .site-footer__body {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+@media (max-width: 860px) {
+  .site-footer .site-footer__body {
+    grid-template-columns: 1fr 1fr;
+  }
+  .site-footer__body > :not(nav) {
+    grid-column: 1 / -1;
+  }
+  .sk-note.site-footer__work {
+    margin-top: 12px;
+    justify-self: start;
+  }
+}
+@media (max-width: 480px) {
+  .site-footer {
+    padding-inline: 20px;
+  }
+  .site-footer__chicks {
+    gap: 14px;
+  }
+  .site-footer__chicks i {
+    width: 66px;
+  }
+}
+/* the page to choose one on */
+.footer-draft {
+  padding-top: 24px;
+}
+.footer-draft h2 {
+  margin: 48px 32px 0;
+}
+.footer-draft ~ .site-footer {
+  display: none;
 }
 
 /* the line round it is drawn in the ink too */
