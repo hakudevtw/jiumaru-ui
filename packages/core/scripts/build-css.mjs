@@ -604,23 +604,36 @@ for (const name of [
   writeFileSync(new URL(`dist/rough-1/${name}.css`, root), source);
 }
 
-// her jiumaru head, for the people in a diagram
+// her jiumaru head and three other characters, for the people in a diagram
 // her SVG is in double quotes and lines, neither of which may sit inside url("")
-const actor = uri(
-  readFileSync(new URL('assets/actor-1.svg', root), 'utf8')
-    .trim()
-    .replace(/"/g, "'")
-    .replace(/\s+/g, ' '),
+const actors = [1, 2, 3, 4]
+  .map((n) => {
+    const drawing = readFileSync(new URL(`assets/actor-${n}.svg`, root), 'utf8')
+      .trim()
+      .replace(/"/g, "'")
+      .replace(/\s+/g, ' ');
+    return `--sk-flow-actor${n > 1 ? `-${n}` : ''}:${uri(drawing)};`;
+  })
+  .join('');
+// a line down the middle of her oval, kept as it is: it stays as thick at any size
+const oval = uri(
+  readFileSync(new URL('assets/oval-1.svg', root), 'utf8').trim().replace(/"/g, "'"),
 );
 const flowArt = art({
   'flow-diamond': ['diamond-1'],
   // the arrowhead is the icon itself
   'flow-head': ['../../icons/assets/chevron-right'],
+  'flow-cylinder': ['cylinder-1'],
+  'flow-corner': ['button-1'],
+  // and so are the other things a line can end in
+  'flow-tail': ['../../icons/assets/chevron-left'],
+  'flow-cross': ['../../icons/assets/x'],
+  'flow-plus': ['../../icons/assets/circle-plus'],
 }).join('');
 for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);
   writeFileSync(
     file,
-    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-actor:${actor};${flowArt}}\n`,
+    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-oval:${oval};${actors}${flowArt}}\n`,
   );
 }

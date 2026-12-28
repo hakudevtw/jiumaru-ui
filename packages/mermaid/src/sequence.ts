@@ -1,5 +1,5 @@
 import type { Diagram } from './diagram';
-import { words, type Line, type Placed } from './layout';
+import { cast, connect, words, type Line, type Placed } from './layout';
 
 type Statement =
   | { kind: 'message'; from: string; to: string; text: string; arrow: string }
@@ -19,6 +19,9 @@ type Sequence = {
   statements: Statement[];
 };
 
+// who calls when the text names nobody: ZenUML shows a figure for it
+const STARTER = '_STARTER_';
+
 /** Roughly how wide words are before they are on the page: a CJK letter is nearly twice a Latin one. */
 const wide = (text: string) =>
   text.split('').reduce((sum, letter) => sum + (letter.charCodeAt(0) > 0x2e7f ? 15 : 8), 0);
@@ -35,6 +38,9 @@ export const sequence = (model: Sequence): Diagram => {
   const notes = all.filter((s) => s.kind === 'note');
   const column = (id: string) => model.participants.findIndex((p) => p.id === id);
   const label = (id: string) => model.participants[column(id)]?.label ?? id;
+  // someone with a name comes before the one ZenUML adds
+  const actors = model.participants.filter((p) => p.kind === 'actor').map((p) => p.id);
+  const who = cast([...actors.filter((id) => id !== STARTER), ...actors]);
   return {
     title: model.title,
     nodes: [
@@ -42,6 +48,7 @@ export const sequence = (model: Sequence): Diagram => {
         id: `p:${p.id}`,
         text: p.label,
         kind: p.kind === 'actor' ? ('actor' as const) : undefined,
+        who: [who(p.id)],
       })),
       ...notes.map((note, i) => ({ id: `n:${i}`, text: note.text, kind: 'note' as const })),
     ],
@@ -105,8 +112,12 @@ export const sequence = (model: Sequence): Diagram => {
           if (s.kind === 'message') {
             const from = xs[column(s.from)];
             const to = xs[column(s.to)];
-            const stroke = s.arrow.startsWith('dotted') ? 'dotted' : 'normal';
-            const open = s.arrow.includes('open');
+            const stroke = s.arrow.includes('dotted') ? 'dotted' : 'normal';
+            const mark = [{ kind: s.arrow.includes('cross') ? 'cross' : 'arrow' } as const];
+            const marks = {
+              start: s.arrow.startsWith('bidirectional') ? mark : undefined,
+              end: s.arrow.includes('open') ? undefined : mark,
+            };
             const self = from === to;
             placed.labels.push({
               x: self ? from + 40 + wide(words(s.text)) / 2 : (from + to) / 2,
@@ -115,16 +126,27 @@ export const sequence = (model: Sequence): Diagram => {
             });
             y += 24;
             if (self) {
-              placed.lines.push(
-                line(from, y - 16, from + 32, y - 16, stroke),
-                line(from + 32, y - 16, from + 32, y + 12, stroke),
-                line(from + 32, y + 12, from, y + 12, stroke),
-              );
-              if (!open) placed.heads.push({ x: from, y: y + 12, angle: Math.PI });
+              const loop = [
+                { x: from, y: y - 16 },
+                { x: from + 32, y: y - 16 },
+                { x: from + 32, y: y + 12 },
+                { x: from, y: y + 12 },
+              ];
+              const drawing = connect(loop, stroke, marks);
+              placed.lines.push(...drawing.lines);
+              placed.heads.push(...drawing.heads);
               y += 32;
             } else {
-              placed.lines.push(line(from, y, to, y, stroke));
-              if (!open) placed.heads.push({ x: to, y, angle: to > from ? 0 : Math.PI });
+              const drawing = connect(
+                [
+                  { x: from, y },
+                  { x: to, y },
+                ],
+                stroke,
+                marks,
+              );
+              placed.lines.push(...drawing.lines);
+              placed.heads.push(...drawing.heads);
               y += 28;
             }
           } else if (s.kind === 'note') {
@@ -180,9 +202,6 @@ type Zen = {
   statements?: Zen[];
   sections?: { label?: string; statements: Zen[] }[];
 };
-
-// who calls when the text names nobody: ZenUML shows a figure for it
-const STARTER = '_STARTER_';
 
 /** ZenUML nests its calls; told one after another, it is a sequence diagram. */
 export const zenuml = (model: {
