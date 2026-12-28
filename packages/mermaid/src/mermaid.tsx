@@ -3,7 +3,6 @@
 import '@jiumaru-ui/core/tokens.css';
 import '@jiumaru-ui/core/card.css';
 import '@jiumaru-ui/core/separator.css';
-import '@jiumaru-ui/core/arrow.css';
 import '@jiumaru-ui/core/chart.css';
 import '@jiumaru-ui/core/mermaid.css';
 import {
@@ -16,7 +15,15 @@ import {
 } from 'react';
 import type { Diagram } from './diagram';
 import { drawer } from './kinds';
-import { words, type FlowModel, type Placed, type Size } from './layout';
+import {
+  diamondAround,
+  diamondScale,
+  isDiamond,
+  words,
+  type FlowModel,
+  type Placed,
+  type Size,
+} from './layout';
 
 export type MermaidProps = Omit<ComponentProps<'figure'>, 'children' | 'aria-label'> & {
   /** The diagram in Mermaid's syntax. See the docs for which kinds are drawn. */
@@ -70,6 +77,16 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
         {text}
       </div>
     );
+  if (isDiamond(node))
+    return (
+      <div {...shared} className="sk-flow__diamond">
+        <span>{text}</span>
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+    );
   return (
     <div {...shared} className={`sk-card sk-flow__node${kind ? ` sk-flow__node--${kind}` : ''}`}>
       {text}
@@ -106,29 +123,34 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
     if (!diagram || !canvas.current) return;
     const figure = canvas.current.parentElement!;
     const elements = [...canvas.current.querySelectorAll<HTMLElement>('[data-node]')];
+    // a diamond takes its size from its words
+    const inner = (element: HTMLElement) =>
+      element.querySelector<HTMLElement>('.sk-flow__diamond > span');
     const layout = () => {
       const sizes: Record<string, Size> = {};
-      for (const element of elements)
-        sizes[element.dataset.node!] = {
-          width: element.offsetWidth,
-          height: element.offsetHeight,
-        };
+      for (const element of elements) {
+        const text = inner(element);
+        const { offsetWidth: width, offsetHeight: height } = text ?? element;
+        sizes[element.dataset.node!] = text ? diamondAround({ width, height }) : { width, height };
+      }
       const next = diagram.place(sizes, figure.clientWidth);
       const zoom = Math.max(SMALLEST, Math.min(1, figure.clientWidth / next.width));
       setPlaced({ ...next, zoom });
     };
     const observer = new ResizeObserver(layout);
-    [figure, ...elements].forEach((element) => observer.observe(element));
+    [figure, ...elements.map((element) => inner(element) ?? element)].forEach((element) =>
+      observer.observe(element),
+    );
     return () => observer.disconnect();
   }, [diagram]);
 
-  // calm lines by default: a diagram has many boxes, and the rougher drawings crowd it
+  // always the calm lines, whatever the page's roughness: a diagram has many boxes
   return (
     <figure
-      data-rough="1"
       aria-busy={!result || (diagram && !placed) || undefined}
       className={className ? `sk-flow ${className}` : 'sk-flow'}
       {...props}
+      data-rough="1"
     >
       {result && 'error' in result && (
         <pre className="sk-flow__error" role="alert">
@@ -182,19 +204,16 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
               />
             ))}
             {placed?.heads.map((head, i) => (
-              <span
+              <i
                 key={i}
-                className="sk-arrow sk-flow__head"
+                className="sk-flow__head"
+                // its tip on the end of the line, and turned about that tip
                 style={{
-                  left: head.x - 8 - Math.cos(head.angle) * 7,
-                  top: head.y - 7 - Math.sin(head.angle) * 7,
-                  // the drawing points down
-                  transform: `rotate(${head.angle - Math.PI / 2}rad)`,
+                  left: head.x - 16,
+                  top: head.y - 12,
+                  transform: `rotate(${head.angle}rad)`,
                 }}
-              >
-                <i className="sk-arrow__body" />
-                <i className="sk-arrow__shade" />
-              </span>
+              />
             ))}
             {placed?.labels.map((label, i) => (
               <span key={i} className="sk-flow__label" style={{ left: label.x, top: label.y }}>
@@ -212,6 +231,12 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                     top: box?.y ?? 0,
                     ...(box?.stretch && { width: box.width, maxWidth: box.width }),
                     ...(box?.fill && { height: box.height }),
+                    ...(box &&
+                      isDiamond(node) && {
+                        width: box.width,
+                        height: box.height,
+                        '--sk-flow-scale': diamondScale(box.width),
+                      }),
                     // the frame or the mark takes the colour; words in a frame stay in the ink
                     ...(box?.color && {
                       '--sk-ink': box.color,

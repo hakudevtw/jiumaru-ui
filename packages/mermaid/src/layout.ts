@@ -30,7 +30,25 @@ export type FlowModel = {
 export type Size = { width: number; height: number };
 export type Point = { x: number; y: number };
 /** `stretch` gives the box its width rather than leaving it as wide as its words. */
-export type Box = Point & Size & { stretch?: boolean; fill?: boolean; color?: string };
+export type Box = Point &
+  Size & { stretch?: boolean; fill?: boolean; color?: string; diamond?: boolean };
+
+/** A decision, by the names Mermaid has for its shape. */
+export const isDiamond = (node: { type?: string; kind?: string }) =>
+  !node.kind && /^(diamond|diam|decision|question)$/.test(node.type ?? '');
+
+// her drawing's size, the slope of its edges, and the room its line takes inside that size
+const DIAMOND = { width: 139, height: 85, slope: 0.6, edge: 7 };
+
+/** The smallest diamond, never under the drawing's own size, that words this big fit inside. */
+export const diamondAround = (text: Size): Size => {
+  const across = text.width + 8 + (text.height + 4) / DIAMOND.slope + DIAMOND.edge;
+  const width = Math.max(DIAMOND.width, Math.ceil(across));
+  return { width, height: DIAMOND.height + (width - DIAMOND.width) * DIAMOND.slope };
+};
+
+/** How much the drawing itself is enlarged: not at all until its edges are too short to meet. */
+export const diamondScale = (width: number) => Math.max(1, width / (DIAMOND.width * 1.8));
 
 export type Line = Point & { length: number; angle: number; stroke: string; color?: string };
 export type Head = Point & { angle: number };
@@ -82,6 +100,17 @@ const route = (a: Box, b: Box): Point[] => {
       { x: edge(b), y: to.y },
     ];
   }
+  // a diamond is left and entered by its tips, with a bend early on when they are not in line
+  const near = Math.abs(to.x - from.x) < a.width / 2 + 24;
+  if ((a.diamond || b.diamond) && b.y - a.y - a.height > 24 && near) {
+    const inside = (x: number, box: Box) => x > box.x + 12 && x < box.x + box.width - 12;
+    const out = a.diamond || !inside(to.x, a) ? from.x : to.x;
+    const into = b.diamond || !inside(out, b) ? to.x : out;
+    const start = { x: out, y: a.y + a.height };
+    const end = { x: into, y: b.y };
+    if (Math.abs(into - out) < 1) return [start, end];
+    return [start, { x: out, y: start.y + 16 }, { x: into, y: start.y + 16 }, end];
+  }
   // one above the other: straight down
   const left = Math.max(a.x, b.x);
   const right = Math.min(a.x + a.width, b.x + b.width);
@@ -101,6 +130,18 @@ const route = (a: Box, b: Box): Point[] => {
     { x: to.x, y: from.y },
     { x: to.x, y: b.y },
   ];
+};
+
+/** Moves the end of a line that misses a diamond's tip in to the slanted edge. */
+const ontoEdge = (end: Point, next: Point, box: Box): Point => {
+  if (!box.diamond) return end;
+  const middle = center(box);
+  if (Math.abs(next.x - end.x) < 0.01) {
+    const depth = (Math.abs(end.x - middle.x) / box.width) * box.height;
+    return { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth };
+  }
+  const depth = (Math.abs(end.y - middle.y) / box.height) * box.width;
+  return { x: end.x + Math.sign(middle.x - end.x) * depth, y: end.y };
 };
 
 /** A small loop out of the side, for a line from a box to itself. */
@@ -348,6 +389,9 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     return sideways ? { x: down, y: x } : { x, y: down };
   };
 
+  const diamonds = new Set(model.vertices.filter(isDiamond).map((vertex) => vertex.id));
+  const turned = (id: string): Box => ({ ...turnBox(boxes[id]), diamond: diamonds.has(id) });
+
   const lines: Line[] = [];
   const heads: Head[] = [];
   const labels: Placed['labels'] = [];
@@ -357,8 +401,8 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
   );
   const pair = (edge: FlowModel['edges'][number]) => `${edge.start}\n${edge.end}`;
   for (const [index, edge] of drawn.entries()) {
-    const a = turnBox(boxes[edge.start]);
-    const b = turnBox(boxes[edge.end]);
+    const a = turned(edge.start);
+    const b = turned(edge.end);
     // several lines between the same two boxes sit side by side
     const twins = drawn.filter((other) => pair(other) === pair(edge));
     const twin = twins.indexOf(drawn[index]);
@@ -374,6 +418,11 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
       const shift = (twin - (twins.length - 1) / 2) * 24;
       path = path.map((p) => ({ x: p.x + shift, y: p.y }));
     }
+    path = [
+      ontoEdge(path[0], path[1], a),
+      ...path.slice(1, -1),
+      ontoEdge(path.at(-1)!, path.at(-2)!, b),
+    ];
     const points = path.map(turnBack);
     const stroke = edge.stroke ?? 'normal';
     const pieces = points.slice(1).map((to, i) => {
@@ -388,7 +437,11 @@ export function place(model: FlowModel, sizes: Record<string, Size>): Placed {
     });
     lines.push(...pieces);
     if (edge.text) {
-      const long = pieces.reduce((best, piece) => (piece.length > best.length ? piece : best));
+      // after the bend below a diamond, so that each way out has its words to itself
+      const bent = (a.diamond || b.diamond) && path.length === 4 && path[3].y > path[0].y;
+      const long = bent
+        ? pieces[2]
+        : pieces.reduce((best, piece) => (piece.length > best.length ? piece : best));
       labels.push({
         x: long.x + (Math.cos(long.angle) * long.length) / 2,
         y: long.y + (Math.sin(long.angle) * long.length) / 2 + twin * 20,
