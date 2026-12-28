@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import '../title-font.css';
 import { notFound } from 'next/navigation';
+import { FontSheet } from '../../components/font-sheet';
 import { Magic } from '../../components/magic';
 import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
@@ -42,7 +43,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
         {/* the site's choice of faces; the library itself loads no font */}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={fontSheet(lang)} />
+        <FontSheet href={fontSheet(lang)} />
       </head>
       <body>
         <SiteHeader lang={lang} />
