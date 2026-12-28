@@ -1,14 +1,17 @@
 /*
- * Needs tokens.css, card.css, separator.css, arrow.css and chart.css, and JavaScript that places the pieces
+ * Needs tokens.css, card.css, separator.css and chart.css, and JavaScript that places the pieces
  * (the mermaid package does). DOM:
  *   figure.sk-flow > div.sk-flow__canvas >
  *       div.sk-flow__group.sk-card > span       (a subgraph and its title)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
- *     + span.sk-arrow.sk-flow__head
+ *     + i.sk-flow__head
  *     + span.sk-flow__label
+ *     + div.sk-flow__diamond > span + 4 i  (a decision: the words, and one piece of the drawing per tip)
  *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
  */
 .sk-flow {
+  /* a line that stands out, when that is done with a colour */
+  --sk-flow-emphasis: var(--sk-info);
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -64,14 +67,75 @@
   --sk-line-size: auto 8px;
   --sk-line-repeat: repeat no-repeat;
 }
-.sk-flow__line.sk-sep[data-stroke='thick'] {
-  height: 12px;
-  --sk-line-size: max(100%, 176px) 12px;
+/*
+ * Two strokes this close have to meet at the corners, so they use the part of the drawing that runs level:
+ * from 50 to 172 of its 176px, half a px above the middle.
+ */
+.sk-flow__line--double.sk-sep {
+  container-type: inline-size;
 }
-.sk-flow__head.sk-arrow {
+.sk-flow__line--double.sk-sep::before {
+  --wide: max(176px, 100cqw * 1.443);
+  mask-size: var(--wide) 8px;
+  mask-position: calc(var(--wide) * -0.284) 0.5px;
+}
+/* the drawing points right, its tip 16px in */
+.sk-flow__head {
+  width: 24px;
+  height: 24px;
+  transform-origin: 16px 50%;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-head) center / 100% 100% no-repeat;
+}
+/*
+ * The drawing is 137 x 86. A larger diamond keeps its slope, so each tip stays as drawn and shows more
+ * of the two edges that leave it: the lines get longer, not thicker. A much larger one is scaled.
+ */
+.sk-flow__diamond {
+  display: grid;
+  place-content: center;
+  width: 137px;
+  height: 86px;
+  text-align: center;
+  white-space: pre-line;
+}
+.sk-flow__diamond::before {
+  content: '';
   position: absolute;
-  width: 16px;
-  height: 14px;
+  inset: 0;
+  background: var(--sk-bg);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.sk-flow__diamond > span {
+  position: relative;
+  width: max-content;
+  max-width: 132px;
+}
+.sk-flow__diamond > i {
+  position: absolute;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-diamond) var(--tip) / calc(137px * var(--sk-flow-scale, 1)) auto no-repeat;
+}
+/* no more than half the drawing, whose other half has edges of its own */
+.sk-flow__diamond > i:nth-of-type(n + 3) {
+  height: min(50%, 43px * var(--sk-flow-scale, 1));
+}
+/* left, right, top, bottom: together they cover the diamond once */
+.sk-flow__diamond > i:nth-of-type(1) {
+  inset: 0 75% 0 0;
+  --tip: left center;
+}
+.sk-flow__diamond > i:nth-of-type(2) {
+  inset: 0 0 0 75%;
+  --tip: right center;
+}
+.sk-flow__diamond > i:nth-of-type(3) {
+  inset: 0 25% auto;
+  --tip: center top;
+}
+.sk-flow__diamond > i:nth-of-type(4) {
+  inset: auto 25% 0;
+  --tip: center bottom;
 }
 .sk-flow__label {
   transform: translate(-50%, -50%);

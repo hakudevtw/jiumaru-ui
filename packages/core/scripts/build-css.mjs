@@ -612,7 +612,15 @@ const actor = uri(
     .replace(/"/g, "'")
     .replace(/\s+/g, ' '),
 );
+const flowArt = art({
+  'flow-diamond': ['diamond-1'],
+  // the arrowhead is the icon itself
+  'flow-head': ['../../icons/assets/chevron-right'],
+}).join('');
 for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);
-  writeFileSync(file, `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-actor:${actor}}\n`);
+  writeFileSync(
+    file,
+    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-actor:${actor};${flowArt}}\n`,
+  );
 }

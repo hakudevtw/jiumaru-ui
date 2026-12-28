@@ -77,7 +77,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         <Heading id="install">{t.install}</Heading>
         <p>{t.installNote}</p>
         <h3>{t.component}</h3>
-        <p>
+        <p className="credit-text">
           <InlineCode text={t.componentNote} />
         </p>
         <CodeBlock code={COMPONENT} copy={copy} copied={copied} />
