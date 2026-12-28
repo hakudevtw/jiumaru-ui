@@ -28,9 +28,16 @@ const KINDS: [RegExp, (model: never) => Diagram][] = [
     /^swimlane/,
     (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [], lanes: true }),
   ],
+  [/^flowchart/, (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [] })],
   [
-    /^(flowchart|agentflow)/,
-    (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [] }),
+    /^agentflow/,
+    // its `kind` says what a step does, not how it is drawn
+    (model: FlowModel) =>
+      flow({
+        ...model,
+        vertices: model.vertices.map((vertex) => ({ ...vertex, kind: undefined })),
+        subgraphs: model.subgraphs ?? [],
+      }),
   ],
   [/^state/, state],
   [/^er(Diagram)?$/, er],

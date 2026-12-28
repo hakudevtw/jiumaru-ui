@@ -1,6 +1,14 @@
 /** The rest: mostly boxes joined by lines, or boxes set out on a grid. */
 import { flow, type Diagram } from './diagram';
-import { words, type FlowModel, type Line, type Placed } from './layout';
+import {
+  connect,
+  endsOf,
+  isDiamond,
+  words,
+  type FlowModel,
+  type Line,
+  type Placed,
+} from './layout';
 
 type Edge = FlowModel['edges'][number];
 type Vertex = FlowModel['vertices'][number];
@@ -41,13 +49,13 @@ const down = (x: number, y1: number, y2: number, stroke = 'normal'): Line => ({
 type Tree = { text: string; children: Tree[] };
 
 /** Anything nested, drawn as a tree growing to the right. */
-const tree = (title: string | undefined, roots: Tree[]) => {
+const tree = (title: string | undefined, roots: Tree[], type = 'arrow_open') => {
   const vertices: Vertex[] = [];
   const edges: Edge[] = [];
   const add = (node: Tree, parent?: string) => {
     const id = `v${vertices.length}`;
     vertices.push({ id, text: node.text });
-    if (parent) edges.push({ start: parent, end: id, type: 'arrow_open' });
+    if (parent) edges.push({ start: parent, end: id, type });
     node.children.forEach((child) => add(child, id));
   };
   roots.forEach((root) => add(root));
@@ -63,7 +71,12 @@ export const treeView = (model: { title?: string; roots: Named[] }): Diagram => 
 type Cause = { text: string; causes: Cause[] };
 export const ishikawa = (model: { title?: string; effect: Cause; causes: Cause[] }): Diagram => {
   const turn = (cause: Cause): Tree => ({ text: cause.text, children: cause.causes.map(turn) });
-  return tree(model.title, [{ text: model.effect.text, children: model.causes.map(turn) }]);
+  // the arrows run from each cause to what it leads to
+  return tree(
+    model.title,
+    [{ text: model.effect.text, children: model.causes.map(turn) }],
+    'arrow_back',
+  );
 };
 
 type Value = {
@@ -126,7 +139,7 @@ const HUES = [
 ];
 const hue = (lane: number) => `var(--sk-chart-${(lane % 5) + 1}, ${HUES[lane % 5]})`;
 // the other types are her dot, ringed for a merge
-const MARKS: Record<string, string> = { HIGHLIGHT: '■', REVERSE: '✕', CHERRY_PICK: '○' };
+const MARKS: Record<string, string> = { HIGHLIGHT: '■', CHERRY_PICK: '○' };
 
 const between = (x: number, y: number, toX: number, toY: number): Line => ({
   x,
@@ -144,15 +157,19 @@ export const git = (model: Git): Diagram => {
     title: model.title,
     nodes: [
       ...branches.map((b, i) => ({ id: `b${i}`, text: b.name, kind: 'note' as const })),
-      ...model.commits.map((c, i) => ({
-        id: `c${i}`,
-        text: MARKS[c.type] ?? '',
-        kind: MARKS[c.type]
-          ? ('bare' as const)
-          : c.type === 'MERGE'
-            ? ('end' as const)
-            : ('start' as const),
-      })),
+      ...model.commits.flatMap((c, i) =>
+        c.type === 'REVERSE'
+          ? []
+          : {
+              id: `c${i}`,
+              text: MARKS[c.type] ?? '',
+              kind: MARKS[c.type]
+                ? ('bare' as const)
+                : c.type === 'MERGE'
+                  ? ('end' as const)
+                  : ('start' as const),
+            },
+      ),
       // a tag is framed, an id only written
       ...notes.flatMap((text, i) => {
         const kind = model.commits[i].tags.length ? ('note' as const) : ('bare' as const);
@@ -180,7 +197,10 @@ export const git = (model: Git): Diagram => {
       branches.forEach((_, i) => put(`b${i}`, sizes[`b${i}`].width / 2, 30 + i * 70, hue(i)));
       model.commits.forEach((c, i) => {
         const own = hue(lane(c.branch));
-        put(`c${i}`, at[i].x, at[i].y, own);
+        // undone: a cross instead of the dot
+        if (c.type === 'REVERSE')
+          placed.heads.push({ x: at[i].x + 7, y: at[i].y, angle: 0, color: own, kind: 'cross' });
+        else put(`c${i}`, at[i].x, at[i].y, own);
         if (notes[i]) put(`t${i}`, at[i].x, at[i].y + 28, c.tags.length ? own : 'currentColor');
         // a cherry-pick's second parent is where the change was copied from, not a line
         const parents = c.type === 'CHERRY_PICK' ? c.parents.slice(0, 1) : c.parents;
@@ -260,11 +280,9 @@ export const gantt = (model: Gantt): Diagram => {
       ...model.tasks.flatMap((t, i) => [
         ...(heading(i) ? [{ id: `s${i}`, text: heading(i), kind: 'bare' as const }] : []),
         { id: `t${i}`, text: t.text.trim(), kind: 'bare' as const },
-        {
-          id: `bar${i}`,
-          text: t.tags.includes('milestone') ? '◆' : ' ',
-          kind: t.tags.includes('milestone') ? ('bare' as const) : ('note' as const),
-        },
+        ...(t.tags.includes('milestone')
+          ? []
+          : [{ id: `bar${i}`, text: ' ', kind: 'note' as const }]),
       ]),
     ],
     text: model.tasks.map(
@@ -286,9 +304,10 @@ export const gantt = (model: Gantt): Diagram => {
         const x = left + ((spans[i].from - first) / days) * wide;
         const width = Math.max(12, ((spans[i].to - spans[i].from) / days) * wide - 4);
         placed.nodes[`t${i}`] = { ...sizes[`t${i}`], x: 0, y: y + 6 };
-        placed.nodes[`bar${i}`] = t.tags.includes('milestone')
-          ? { ...sizes[`bar${i}`], x: x - 6, y: y + 6 }
-          : { x, y, width, height: 32, stretch: true, fill: true };
+        // the diamond's middle on the day
+        if (t.tags.includes('milestone'))
+          placed.heads.push({ x: x + 7.5, y: y + 16, angle: 0, kind: 'diamond-fill' });
+        else placed.nodes[`bar${i}`] = { x, y, width, height: 32, stretch: true, fill: true };
         y += 44;
       });
       placed.nodes.from = { ...sizes.from, x: left, y: 0 };
@@ -312,18 +331,28 @@ export const block = (model: {
   title?: string;
   blocks: Cell[];
   columns: number;
-  edges: { start: string; end: string; label?: string }[];
+  edges: {
+    start: string;
+    end: string;
+    label?: string;
+    arrowTypeStart?: string;
+    arrowTypeEnd?: string;
+    thickness?: string;
+    pattern?: string;
+  }[];
 }): Diagram => {
   const shown = (cells: Cell[]): Cell[] =>
     cells.flatMap((c) => (c.children.length ? shown(c.children) : c.type === 'space' ? [] : [c]));
   return {
     title: model.title,
-    nodes: shown(model.blocks).map((c) => ({ id: c.id, text: c.label })),
+    nodes: shown(model.blocks).map((c) => ({ id: c.id, text: c.label, type: c.type })),
     text: model.edges.map((e) => `${e.start} → ${e.end}`),
-    place: () => {
+    place: (sizes, _, emphasis) => {
       // from the words, not the measured boxes: those are stretched to the grid and would grow it
       const longest = Math.max(...shown(model.blocks).map((c) => c.label.length));
-      const step = Math.max(96, longest * 15 + 32) + 40;
+      // a diamond is measured by its words, so it can be asked
+      const diamonds = shown(model.blocks).filter(isDiamond);
+      const step = Math.max(96, longest * 15 + 32, ...diamonds.map((c) => sizes[c.id].width)) + 40;
       const placed = empty();
       // rows of the asked number of columns; a block of blocks is a frame round its own grid
       const grid = (cells: Cell[], columns: number, left: number, top: number) => {
@@ -332,8 +361,15 @@ export const block = (model: {
         let y = top;
         let tall = 48;
         let right = left;
+        let row: string[] = [];
+        // boxes stand level with the middle of a taller diamond beside them
+        const level = () => {
+          for (const id of row) placed.nodes[id].y = y + (tall - placed.nodes[id].height) / 2;
+          row = [];
+        };
         for (const cell of cells) {
           if (column + cell.span > count) {
+            level();
             column = 0;
             y += tall + 40;
             tall = 48;
@@ -354,11 +390,17 @@ export const block = (model: {
             });
             tall = Math.max(tall, height);
           } else if (cell.type !== 'space') {
-            placed.nodes[cell.id] = { x, y, width, height: 48, stretch: true, fill: true };
+            const { width: w, height: h } = sizes[cell.id];
+            placed.nodes[cell.id] = isDiamond(cell)
+              ? { x: x + (width - w) / 2, y, width: w, height: h }
+              : { x, y, width, height: 48, stretch: true, fill: true };
+            tall = Math.max(tall, placed.nodes[cell.id].height);
+            row.push(cell.id);
           }
           right = Math.max(right, x + width);
           column += cell.span;
         }
+        level();
         return { right, bottom: y + tall };
       };
       const size = grid(model.blocks, model.columns, 12, 12);
@@ -368,17 +410,26 @@ export const block = (model: {
         if (!a || !b) continue;
         const from = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
         const to = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-        const level = from.y === to.y;
-        const start = level ? { x: a.x + a.width, y: from.y } : { x: from.x, y: a.y + a.height };
-        const end = level ? { x: b.x, y: to.y } : { x: to.x, y: b.y };
-        const angle = Math.atan2(end.y - start.y, end.x - start.x);
-        placed.lines.push({
-          ...start,
-          length: Math.hypot(end.x - start.x, end.y - start.y),
-          angle,
-          stroke: 'normal',
-        });
-        placed.heads.push({ ...end, angle });
+        // out of the side that faces the other box
+        const level = Math.abs(from.y - to.y) < 1;
+        const way = Math.sign(level ? to.x - from.x : to.y - from.y);
+        const side = (box: typeof a, middle: typeof from, by: number) =>
+          level
+            ? { x: middle.x + (by * box.width) / 2, y: middle.y }
+            : { x: middle.x, y: middle.y + (by * box.height) / 2 };
+        const stroke =
+          edge.thickness === 'thick' ? 'thick' : edge.pattern === 'dotted' ? 'dotted' : 'normal';
+        const drawing = connect(
+          [side(a, from, way), side(b, to, -way)],
+          stroke,
+          {
+            start: endsOf(edge.arrowTypeStart || 'arrow_open').end,
+            end: endsOf(edge.arrowTypeEnd || 'arrow_open').end,
+          },
+          emphasis,
+        );
+        placed.lines.push(...drawing.lines);
+        placed.heads.push(...drawing.heads);
       }
       placed.width = size.right + 12;
       placed.height = size.bottom + 12;
@@ -391,7 +442,7 @@ type C4 = {
   title?: string;
   elements: { alias: string; kind: string; label: string; descr: string; parent: number }[];
   boundaries: { label: string; parent: number }[];
-  relations: { from: string; to: string; label: string }[];
+  relations: { kind?: string; from: string; to: string; label: string }[];
 };
 export const c4 = (model: C4): Diagram =>
   graph(
@@ -402,7 +453,12 @@ export const c4 = (model: C4): Diagram =>
       kind: e.kind === 'person' ? 'actor' : undefined,
       rows: e.kind !== 'person' && e.descr ? [e.descr] : undefined,
     })),
-    model.relations.map((r) => ({ start: r.from, end: r.to, text: r.label })),
+    model.relations.map((r) => ({
+      start: r.from,
+      end: r.to,
+      text: r.label,
+      type: r.kind === 'birel' ? 'double_arrow_point' : 'arrow_point',
+    })),
     model.boundaries
       .map((b, i) => ({
         id: `boundary${i}`,
@@ -430,7 +486,15 @@ export const requirement = (model: Requirements): Diagram =>
       })),
       ...model.elements.map((e) => ({ id: e.name, text: e.name, rows: [e.type] })),
     ],
-    model.relations.map((r) => ({ start: r.src, end: r.dst, text: r.kind })),
+    model.relations.map((r) => ({
+      start: r.src,
+      end: r.dst,
+      text: r.kind,
+      // what holds the other has a plus at its end, and the rest are dashed arrows
+      ...(r.kind === 'contains'
+        ? { marks: { start: [{ kind: 'plus' as const }] } }
+        : { stroke: 'dotted' }),
+    })),
     [],
     model.direction,
   );
@@ -452,7 +516,10 @@ export const architecture = (model: Architecture): Diagram =>
     model.edges.map((e) => ({
       start: e.lhsId,
       end: e.rhsId,
-      type: e.rhsInto ? 'arrow_point' : e.lhsInto ? 'arrow_back' : 'arrow_open',
+      marks: {
+        start: e.lhsInto ? [{ kind: 'arrow' }] : undefined,
+        end: e.rhsInto ? [{ kind: 'arrow' }] : undefined,
+      },
     })),
     model.groups.map((g) => ({
       id: g.id,
@@ -467,7 +534,13 @@ type UseCase = {
   direction?: string;
   actors: { id: string; label: string }[];
   useCases: { id: string; label: string }[];
-  relationships: { source: string; target: string; label?: string }[];
+  relationships: {
+    source: string;
+    target: string;
+    label?: string;
+    type?: string;
+    arrowType?: string;
+  }[];
 };
 export const useCase = (model: UseCase): Diagram =>
   graph(
@@ -479,7 +552,8 @@ export const useCase = (model: UseCase): Diagram =>
     model.relationships.map((r) => ({
       start: r.source,
       end: r.target,
-      type: 'arrow_open',
+      marks: r.type === 'generalization' ? { end: [{ kind: 'triangle' }] } : undefined,
+      type: r.arrowType === 'line' ? 'arrow_open' : `arrow_${r.arrowType ?? 'point'}`,
       text: r.label,
     })),
     [],
@@ -490,6 +564,8 @@ type Wardley = {
   title?: string;
   nodes: { id: string; label: string; x: number; y: number }[];
   links: { source: string; target: string; dashed: boolean }[];
+  /** Where a part is heading, further along to the right. */
+  trends?: { nodeId: string; targetX: number; targetY: number }[];
 };
 const STAGES = ['Genesis', 'Custom', 'Product', 'Commodity'];
 export const wardley = (model: Wardley): Diagram => ({
@@ -518,6 +594,14 @@ export const wardley = (model: Wardley): Diagram => ({
         angle: Math.atan2(b.y - a.y, b.x - a.x),
         stroke: link.dashed ? 'dotted' : 'normal',
       });
+    }
+    for (const trend of model.trends ?? []) {
+      const from = at.get(trend.nodeId);
+      if (!from) continue;
+      const to = { x: 40 + trend.targetX * 4.8, y: 360 - trend.targetY * 3.4 };
+      const drawing = connect([from, to], 'dotted', endsOf('arrow_point'));
+      placed.lines.push(...drawing.lines);
+      placed.heads.push(...drawing.heads);
     }
     STAGES.forEach((_, i) => {
       placed.nodes[`stage${i}`] = { ...sizes[`stage${i}`], x: 20 + i * 135, y: 384 };
