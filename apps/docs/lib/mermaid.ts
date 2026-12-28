@@ -17,7 +17,7 @@ const zh = {
   limits: '目前的限制',
   limitList: [
     '手繪版目前是草稿 各圖種只做了常見寫法',
-    '菱形、圓形等形狀還沒有專屬的圖 目前都是方框',
+    '圓形、藥丸等形狀還沒有專屬的圖 目前都是方框（菱形有）',
     '圖很大時 線可能重疊 請拆成幾張',
     '顏色樣式（`classDef`、`style`、`linkStyle`、主題）和 `click` 連結不會套用',
     '標籤裡的圖示和粗體斜體不會顯示',
@@ -112,7 +112,7 @@ const en: typeof zh = {
   limits: 'Limits for now',
   limitList: [
     'The hand-drawn versions are drafts that cover the common syntax of each kind',
-    'Diamonds, circles and other shapes have no drawings yet, so every node is a box',
+    'Circles, pills and other shapes have no drawings yet, so they are boxes. Diamonds are drawn',
     'Lines can overlap in very large diagrams, so split them up',
     'Colours and themes (`classDef`, `style`, `linkStyle`) and `click` links are not applied',
     'Icons, bold and italics in labels are not shown',
@@ -213,7 +213,7 @@ const ja: typeof zh = {
   limits: '今の制限',
   limitList: [
     '手描き版はまだ下書きで よく使う書き方だけに対応しています',
-    'ひし形や円などの絵はまだないため すべて四角で表示されます',
+    '円や角丸などの絵はまだないため 四角で表示されます（ひし形はあります）',
     '大きな図では線が重なることがあるので 分けてください',
     '色やテーマ（`classDef`、`style`、`linkStyle`）と `click` のリンクは反映されません',
     'ラベル内のアイコン、太字、斜体は表示されません',
@@ -308,7 +308,7 @@ const ko: typeof zh = {
   limits: '지금의 제한',
   limitList: [
     '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
-    '마름모, 원 같은 모양은 아직 그림이 없어 모두 네모로 나옵니다',
+    '원, 둥근 상자 같은 모양은 아직 그림이 없어 네모로 나옵니다 (마름모는 있습니다)',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '색과 테마(`classDef`, `style`, `linkStyle`)와 `click` 링크는 적용되지 않습니다',
     '레이블의 아이콘, 굵게, 기울임은 표시되지 않습니다',
