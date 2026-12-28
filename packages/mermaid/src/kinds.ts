@@ -20,6 +20,7 @@ import {
 } from './more';
 import { packet, pie, quadrant, radar, sankey, treemap, venn, xy } from './numbers';
 import { sequence, zenuml } from './sequence';
+import { styled, type StyledModel } from './styles';
 
 // by what Mermaid calls the diagram's type, matched from its start
 const KINDS: [RegExp, (model: never) => Diagram][] = [
@@ -28,7 +29,7 @@ const KINDS: [RegExp, (model: never) => Diagram][] = [
     /^swimlane/,
     (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [], lanes: true }),
   ],
-  [/^flowchart/, (model: FlowModel) => flow({ ...model, subgraphs: model.subgraphs ?? [] })],
+  [/^flowchart/, (model: StyledModel) => flow(styled(model))],
   [
     /^agentflow/,
     // its `kind` says what a step does, not how it is drawn

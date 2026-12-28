@@ -970,3 +970,39 @@
     background: CanvasText;
   }
 }
+
+/* A heatmap: a table whose squares are filled by how large their number is. */
+.sk-heatmap {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 4px;
+}
+.sk-heatmap th {
+  padding: 4px;
+  font-weight: 400;
+}
+.sk-heatmap td {
+  position: relative;
+  z-index: 0;
+  height: 40px;
+  text-align: center;
+}
+.sk-heatmap tbody td::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(in oklab, var(--sk-series) var(--share), var(--sk-fill));
+  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+}
+.sk-heatmap tbody td[data-dark] {
+  color: var(--sk-bg);
+}
+@media (forced-colors: active) {
+  .sk-heatmap tbody td::before {
+    display: none;
+  }
+  .sk-heatmap tbody td[data-dark] {
+    color: CanvasText;
+  }
+}

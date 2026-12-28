@@ -17,11 +17,6 @@
     opacity: 0.45;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sk-skeleton {
-    animation: none;
-  }
-}
 @media (forced-colors: active) {
   .sk-skeleton {
     background: GrayText;

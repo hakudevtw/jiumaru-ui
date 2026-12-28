@@ -22,11 +22,13 @@ import { chartPages, guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
+import { useStars } from './use-stars';
 
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
   const [dark, setDark] = useState(false);
+  const stars = useStars();
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
     // nothing stored until the switch is used: the system's setting until then
@@ -111,10 +113,15 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           variant="ghost"
           size="sm"
           href={REPO_URL}
-          label="GitHub"
+          label={stars ? `GitHub ★ ${stars}` : 'GitHub'}
           newTab
         >
           <GitHubMark />
+          {stars > 0 && (
+            <span className="site-header__stars">
+              {new Intl.NumberFormat('en', { notation: 'compact' }).format(stars)}
+            </span>
+          )}
         </ButtonLink>
         <Separator orientation="vertical" />
         <LanguageMenu lang={lang} />

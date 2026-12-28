@@ -85,8 +85,8 @@ Dependencies such as `@base-ui/react` are installed for you.
 
 - Tried: 50 of them into an empty Vite project; type check and build pass, dropdowns and dialogs
   open correctly.
-- 12/28: charts and `mermaid` type-check after being written to files; not yet installed with the
-  CLI or looked at.
+- 12/29: the charts and `mermaid` installed with the CLI into an empty Vite project; they type-check,
+  build and draw.
 - Not tried: Next.js and other frameworks; most components were only built, never clicked.
 - Shared files (`tokens.css`, `icons.ts` and so on) make the CLI ask about overwriting on the second
   install.
