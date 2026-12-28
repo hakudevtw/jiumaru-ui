@@ -1094,6 +1094,68 @@ a.scroll-hint {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
+/* the three share their rows, so the names and buttons line up under cards of one height */
+.home__body .home__intro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto;
+  column-gap: 40px;
+}
+.home__intro > div {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  justify-items: start;
+}
+.home__intro > div > .sk-card {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  /* the chart and the diagram come later: their room is kept */
+  min-height: 330px;
+}
+.home__intro > div > .sk-card > * {
+  min-width: 0;
+}
+.home__intro h2 {
+  margin: 24px 0 6px;
+}
+.home__intro p {
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.home__parts {
+  display: grid;
+  gap: 24px;
+}
+.home__parts > div:not([class^='sk-']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home__parts > .home__parts-end.home__parts-end {
+  justify-content: flex-end;
+}
+@media (max-width: 960px) {
+  .home__body .home__intro {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 56px;
+  }
+  .home__intro > div {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .home__intro > div > .sk-card {
+    min-height: 0;
+  }
+  .home__intro > div:not(:first-child) > .sk-card {
+    min-height: 300px;
+  }
+}
 .home__try {
   container-type: inline-size;
   display: grid;
@@ -1353,6 +1415,35 @@ h2.group-title {
 }
 .component-grid a:hover .sk-card::before {
   background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
+}
+.chart-wall__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 28px;
+}
+.component-grid.chart-wall {
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 24px;
+}
+.chart-wall .sk-card {
+  display: flex;
+  flex-direction: column;
+}
+.chart-wall__chart {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-height: 250px;
+  margin-bottom: 16px;
+}
+.chart-wall__chart > * {
+  min-width: 0;
+}
+.chart-wall__number {
+  justify-self: center;
+  font-size: 30px;
 }
 @media (max-width: 1100px) {
   .doc {
