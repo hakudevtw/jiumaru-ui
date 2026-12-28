@@ -402,7 +402,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|有| D[付款]
   C -->|沒有| E[通知補貨]
   E -.-> B
-  D ==> F[出貨]`,
+  D --> F[出貨]`,
     across: `flowchart LR
   A[寫稿] --> B[排版]
   subgraph 檢查
@@ -417,7 +417,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|Yes| D[Pay]
   C -->|No| E[Restock]
   E -.-> B
-  D ==> F[Ship]`,
+  D --> F[Ship]`,
     across: `flowchart LR
   A[Draft] --> B[Layout]
   subgraph Review
@@ -432,7 +432,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|はい| D[支払い]
   C -->|いいえ| E[入荷依頼]
   E -.-> B
-  D ==> F[発送]`,
+  D --> F[発送]`,
     across: `flowchart LR
   A[執筆] --> B[組版]
   subgraph 確認
@@ -447,7 +447,7 @@ export const DIAGRAMS: Record<Lang, { down: string; across: string }> = {
   C -->|예| D[결제]
   C -->|아니요| E[입고 요청]
   E -.-> B
-  D ==> F[발송]`,
+  D --> F[발송]`,
     across: `flowchart LR
   A[원고] --> B[편집]
   subgraph 검토

@@ -196,7 +196,7 @@ export function Mermaid({ code, className, ...props }: MermaidProps) {
                     '--sk-ink': line.color,
                     // a little past each end, so corners cross and lines reach into the boxes
                     left: line.x - Math.cos(line.angle) * 3,
-                    top: line.y - (line.stroke === 'thick' ? 6 : 4) - Math.sin(line.angle) * 3,
+                    top: line.y - 4 - Math.sin(line.angle) * 3,
                     width: line.length + 6,
                     transform: `rotate(${line.angle}rad)`,
                   } as CSSProperties
