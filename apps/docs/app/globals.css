@@ -12,8 +12,25 @@
 body {
   /* every drawn line that only divides the page */
   --drawn-line: color-mix(in srgb, var(--sk-ink) 14%, var(--sk-bg));
+  /* from the window's edge to the header, the sidebar and the footer */
+  --page-side: 40px;
   --sk-font-heading: initial;
   --sk-heading-scale: 1;
+}
+@media (max-width: 1279px) {
+  body {
+    --page-side: 24px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    --page-side: 20px;
+  }
+}
+@media (max-width: 359px) {
+  body {
+    --page-side: 16px;
+  }
 }
 html[lang='zh-Hant'] body {
   --sk-font: 'LXGW WenKai TC', 'LXGW WenKai Mono TC', 'Kaiti TC', serif;
@@ -215,7 +232,7 @@ a:not([class*='sk-']):focus-visible::after {
   gap: 8px 28px;
   box-sizing: border-box;
   min-height: 60px;
-  padding: 8px 24px;
+  padding: 8px var(--page-side);
   background: var(--sk-bg);
   border-bottom: 1px solid color-mix(in srgb, var(--sk-ink) 12%, transparent);
   font-size: 14px;
@@ -329,7 +346,7 @@ a:not([class*='sk-']):focus-visible::after {
 }
 .shell {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: calc(200px + var(--page-side)) minmax(0, 1fr);
 }
 main {
   box-sizing: border-box;
@@ -362,7 +379,7 @@ main {
   box-sizing: border-box;
   height: 100%;
   overflow: auto;
-  padding: 20px 20px 40px;
+  padding: 20px 20px 40px var(--page-side);
 }
 /* drawn lines where the layout would have had ruled ones */
 .sidebar > .sidebar__edge,
@@ -1461,12 +1478,12 @@ h2.group-title {
     display: block;
   }
   main {
-    padding: 16px 16px 60px;
+    padding: 16px var(--page-side) 60px;
   }
   .site-header {
     flex-wrap: nowrap;
     gap: 8px;
-    padding: 4px 16px;
+    padding-block: 4px;
   }
   .site-header > nav,
   .site-header__tools > :is(.site-search, .sk-sep.sk-sep),
@@ -1518,7 +1535,6 @@ h2.group-title {
   .site-header {
     flex-wrap: nowrap;
     gap: 8px 16px;
-    padding-inline: 16px;
   }
   .site-header > nav {
     flex-shrink: 0;
@@ -1539,6 +1555,12 @@ h2.group-title {
 /* the longer languages have no room for the links either, and the menu has those too */
 @media (min-width: 761px) and (max-width: 899px) {
   .site-header > nav {
+    display: none;
+  }
+}
+/* the longest of them */
+@media (min-width: 900px) and (max-width: 939px) {
+  .site-header > nav:lang(ja) {
     display: none;
   }
 }
@@ -1643,6 +1665,12 @@ h2.group-title {
 .site-search {
   position: relative;
   width: 220px;
+}
+/* just wide enough for the whole header: Japanese would take a second row */
+@media (min-width: 1280px) and (max-width: 1319px) {
+  .site-header .site-search {
+    width: 200px;
+  }
 }
 /* in front of the words; the box under it takes the press */
 .site-search .sk-input__control {
@@ -2798,7 +2826,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .site-footer {
   --muted: color-mix(in srgb, var(--sk-ink) 62%, var(--sk-bg));
   margin-top: 96px;
-  padding: 0 24px 24px;
+  padding: 0 var(--page-side) 24px;
   font-size: 14px;
 }
 .site-footer ul {
@@ -2952,7 +2980,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 @media (max-width: 760px) {
   .site-footer {
-    padding-inline: 16px;
     /* the last line ends clear of the button to the top */
     padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
