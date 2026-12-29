@@ -631,6 +631,16 @@ const actors = [1, 2, 3, 4]
 const oval = uri(
   readFileSync(new URL('assets/oval-1.svg', root), 'utf8').trim().replace(/"/g, "'"),
 );
+// the double ring of an end or a merge: her oval twice in one drawing with room around it, as a mask
+// of its own for a ring this small gets cut flat on its sides
+const ovalLine = /<path d="([^"]+)"/.exec(
+  readFileSync(new URL('assets/oval-1.svg', root), 'utf8'),
+)[1];
+const ring = (size) =>
+  `<path transform='translate(${10 - size / 2} ${10 - size / 2}) scale(${size / 100})' d='${ovalLine}' stroke-width='${(1.5 / size) * 100}'/>`;
+const rings = uri(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='#000' stroke-linejoin='round'>${ring(13.5)}${ring(6)}</svg>`,
+);
 const flowArt = art({
   'flow-diamond': ['diamond-1'],
   // the arrowhead is the icon itself
@@ -653,6 +663,6 @@ for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);
   writeFileSync(
     file,
-    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-oval:${oval};${actors}${flowArt}${flowFrames}}\n`,
+    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-oval:${oval};--sk-flow-rings:${rings};${actors}${flowArt}${flowFrames}}\n`,
   );
 }
