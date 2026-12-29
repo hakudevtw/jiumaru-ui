@@ -18,7 +18,7 @@ import {
   SYNTAX_URL,
 } from '../../../../lib/mermaid';
 import { docsUrl, GUIDE, GUIDE_LABELS } from '../../../../lib/mermaid-guide';
-import { FINISHED, samples } from '../../../../lib/mermaid-samples';
+import { samples } from '../../../../lib/mermaid-samples';
 import { pageMetadata } from '../../../../lib/seo';
 
 export async function generateMetadata({
@@ -114,8 +114,6 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
                           <DiagramDialog
                             name={kind}
                             code={drawn[kind]}
-                            done={FINISHED.has(kind)}
-                            draft={t.draft}
                             see={t.see}
                             close={t.close}
                             copy={copy}

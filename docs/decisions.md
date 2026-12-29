@@ -175,6 +175,8 @@ Record:
       `apps/storybook/scripts/make-home-banner.mjs`, so the page does not load the code for them.
 - [x] Progress is not redrawn, and no "Coming soon" on the site (12/29).
 - [x] GitGraph turns are all rounded; coloured diagrams use the theme's colours (12/29).
+- [x] She has been through every Mermaid kind: none is a draft, their buttons say "see an example" in
+      black, and the tables have three equal columns (12/29).
 - [x] The heatmap is framed squares, not highlighter strokes (12/29).
 - [x] Footer: her option C (12/28). The sticky note has two buttons, drawn like the home page's:
       coffee at the left, mail at the right in the highlighter's yellow; that note may have two yellow

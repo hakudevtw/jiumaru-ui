@@ -16,7 +16,7 @@ const zh = {
   ],
   limits: '目前的限制',
   limitList: [
-    '手繪版目前是草稿 各圖種只做了常見寫法',
+    '各圖種只做了常見的寫法',
     '梯形等少見的形狀還沒有圖 先畫成方框',
     '圖很大時 線可能重疊 請拆成幾張',
     '`classDef` `style` `linkStyle` 只會套用顏色 Mermaid 的主題設定和 `click` 連結不會套用',
@@ -35,11 +35,9 @@ const zh = {
   choose: '該用哪一種圖',
   want: '想讓人看懂什麼',
   kind: '用哪一種',
-  draft: '草稿',
   see: '看範例',
   close: '關閉',
-  status: '手繪版',
-  supported: '草稿',
+  status: '範例',
   groups: ['流程與互動', '資料與系統', '時間與工作', '數字', '整理想法'],
   chooseRows: [
     ['做事的步驟 中間有判斷', 'Flowchart'],
@@ -112,7 +110,7 @@ const en: typeof zh = {
   ],
   limits: 'Limits for now',
   limitList: [
-    'The hand-drawn versions are drafts that cover the common syntax of each kind',
+    'Each kind covers its common syntax only',
     'Trapezoids and other rare shapes have no drawings yet, so they are boxes',
     'Lines can overlap in very large diagrams, so split them up',
     '`classDef`, `style` and `linkStyle` only set colours. Mermaid themes and `click` links are not applied',
@@ -131,11 +129,9 @@ const en: typeof zh = {
   choose: 'Which diagram to use',
   want: 'To show',
   kind: 'Use',
-  draft: 'Draft',
   see: 'Sample',
   close: 'Close',
-  status: 'Drawn by hand',
-  supported: 'Draft',
+  status: 'Example',
   groups: [
     'Processes and interaction',
     'Data and systems',
@@ -214,7 +210,7 @@ const ja: typeof zh = {
   ],
   limits: '今の制限',
   limitList: [
-    '手描き版はまだ下書きで よく使う書き方だけに対応しています',
+    'どの図も よく使う書き方だけに対応しています',
     '台形などの絵はまだないため 四角で表示されます',
     '大きな図では線が重なることがあるので 分けてください',
     '`classDef` `style` `linkStyle` で変わるのは色だけです　Mermaid のテーマと `click` のリンクは反映されません',
@@ -233,11 +229,9 @@ const ja: typeof zh = {
   choose: 'どの図を使うか',
   want: '伝えたいこと',
   kind: '図の種類',
-  draft: '下書き',
   see: '例を見る',
   close: '閉じる',
-  status: '手描き',
-  supported: '下書き',
+  status: '例',
   groups: ['流れとやり取り', 'データとシステム', '時間と作業', '数値', '考えの整理'],
   chooseRows: [
     ['判断を含む作業の手順', 'Flowchart'],
@@ -310,7 +304,7 @@ const ko: typeof zh = {
   ],
   limits: '지금의 제한',
   limitList: [
-    '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
+    '각 다이어그램은 자주 쓰는 문법만 지원합니다',
     '사다리꼴 같은 드문 모양은 아직 그림이 없어 네모로 나옵니다',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '`classDef`, `style`, `linkStyle`은 색만 적용됩니다. Mermaid 테마와 `click` 링크는 적용되지 않습니다',
@@ -329,11 +323,9 @@ const ko: typeof zh = {
   choose: '어떤 그림을 쓸까',
   want: '보여 주려는 것',
   kind: '그림 종류',
-  draft: '초안',
   see: '예시 보기',
   close: '닫기',
-  status: '손그림',
-  supported: '초안',
+  status: '예시',
   groups: ['흐름과 상호작용', '데이터와 시스템', '시간과 작업', '숫자', '생각 정리'],
   chooseRows: [
     ['판단이 있는 작업 절차', 'Flowchart'],
@@ -467,9 +459,7 @@ export const SYNTAX_URL = 'https://mermaid.js.org/syntax/flowchart.html';
 export function mermaidMarkdown() {
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
   const drawn = samples('en', DIAGRAMS.en.across);
-  const rows = en.chooseRows
-    .map(([want, kind]) => `| ${want} | ${kind} | ${en.supported} |`)
-    .join('\n');
+  const rows = en.chooseRows.map(([want, kind]) => `| ${want} | ${kind} |`).join('\n');
   const labels = GUIDE_LABELS.en;
   const kinds = en.chooseRows
     .filter(([, kind]) => kind in drawn)
@@ -496,8 +486,8 @@ Official syntax: ${SYNTAX_URL}
 
 ### ${en.choose}
 
-| ${en.want} | ${en.kind} | ${en.status} |
-| --- | --- | --- |
+| ${en.want} | ${en.kind} |
+| --- | --- |
 ${rows}
 
 ${list(en.chooseNotes)}
