@@ -101,6 +101,15 @@
   --c-m: none;
   --c-r: none;
 }
+/* its own level wins inside something drawn plainer */
+.sk-btn[data-rough='3'] {
+  --b-l: var(--s2-l);
+  --b-m: var(--s2-m);
+  --b-r: var(--s2-r);
+  --c-l: var(--s3-l);
+  --c-m: var(--s3-m);
+  --c-r: var(--s3-r);
+}
 
 .sk-btn:active:not(:disabled, [aria-disabled='true']) {
   transform: translate(2px, 3px);
