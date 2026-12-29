@@ -1,12 +1,20 @@
 import type { Diagram } from './diagram';
-import { cast, connect, words, type Line, type Placed } from './layout';
+import { cast, connect, words, type HeadKind, type Line, type Placed } from './layout';
 
 type Statement =
-  | { kind: 'message'; from: string; to: string; text: string; arrow: string }
-  | { kind: 'note'; participants: string[]; text: string }
-  // drawn as if they were not there: an activation, a number, a coloured background
-  | { kind: 'activation' | 'autonumber' }
-  | { kind: 'rect'; statements: Statement[] }
+  | {
+      kind: 'message';
+      from: string;
+      to: string;
+      text: string;
+      arrow: string;
+      /** Whether the one called starts to be busy with this message, or the caller stops. */
+      activation?: string;
+    }
+  | { kind: 'note'; participants: string[]; text: string; placement?: string }
+  | { kind: 'activation'; participant: string; active: boolean }
+  | { kind: 'autonumber'; visible?: boolean; start?: number; step?: number }
+  | { kind: 'rect'; color?: string; statements: Statement[] }
   | {
       kind: 'fragment';
       fragment: string;
@@ -16,7 +24,18 @@ type Statement =
 type Sequence = {
   title?: string;
   participants: { id: string; label: string; kind: string }[];
+  boxes?: { label?: string; participants: string[]; color?: string }[];
   statements: Statement[];
+};
+
+// half the width of the bar on the line of someone who is busy
+const BUSY = 5;
+
+// a call waits for its answer, and its head is solid; one that does not wait has an open head
+const headOf = (arrow: string): HeadKind | undefined => {
+  if (arrow.includes('open')) return undefined;
+  if (arrow.includes('cross')) return 'cross';
+  return arrow.includes('point') ? 'arrow' : 'triangle-fill';
 };
 
 // who calls when the text names nobody: ZenUML shows a figure for it
@@ -48,6 +67,7 @@ export const sequence = (model: Sequence): Diagram => {
         id: `p:${p.id}`,
         text: p.label,
         kind: p.kind === 'actor' ? ('actor' as const) : undefined,
+        type: p.kind,
         who: [who(p.id)],
       })),
       ...notes.map((note, i) => ({ id: `n:${i}`, text: note.text, kind: 'note' as const })),
@@ -82,13 +102,17 @@ export const sequence = (model: Sequence): Diagram => {
             : 0,
         ),
       );
-      const tall = Math.max(...heads.map((size) => size.height));
+      const boxes = model.boxes ?? [];
+      // a box round some of them has its name over their heads
+      const top = boxes.length ? 36 : 0;
+      const tall = top + Math.max(...heads.map((size) => size.height));
 
       const placed: Placed = {
         width,
         height: 0,
         nodes: {},
         groups: [],
+        fills: [],
         lines: [],
         heads: [],
         labels: [],
@@ -107,22 +131,61 @@ export const sequence = (model: Sequence): Diagram => {
 
       let y = tall + 16;
       let noted = 0;
+      let numbered: { at: number; step: number } | undefined;
+      const busy = model.participants.map((): number[] => []);
+      const start = (id: string, from: number) => busy[column(id)]?.push(from);
+      const stop = (id: string, to: number) => {
+        const at = column(id);
+        const from = busy[at]?.pop();
+        if (from === undefined) return;
+        // busy with something else at the same time: a little to the side
+        const x = xs[at] + busy[at].length * BUSY;
+        const box = { x: x - BUSY, y: from, width: BUSY * 2, height: Math.max(12, to - from) };
+        // over the line of the one it stands on, and inside its own four
+        placed.fills!.push({
+          x: box.x + 1,
+          y: from + 1,
+          width: box.width - 2,
+          height: box.height - 2,
+          color: 'var(--sk-bg)',
+          over: true,
+        });
+        bars.push(
+          line(x - BUSY, from, x - BUSY, from + box.height),
+          line(x + BUSY, from, x + BUSY, from + box.height),
+          line(x - BUSY, from, x + BUSY, from),
+          line(x - BUSY, from + box.height, x + BUSY, from + box.height),
+        );
+      };
+      const bars: Line[] = [];
       const walk = (statements: Statement[], depth: number) => {
         for (const s of statements) {
           if (s.kind === 'message') {
-            const from = xs[column(s.from)];
-            const to = xs[column(s.to)];
+            const text = numbered ? `${numbered.at}. ${words(s.text)}`.trim() : words(s.text);
+            if (numbered) numbered.at += numbered.step;
+            const way = Math.sign(column(s.to) - column(s.from));
+            if (s.activation === 'activate') start(s.to, y + 24);
+            // up to the edge of the bar of someone busy
+            const edge = (id: string, side: number) => {
+              const deep = busy[column(id)].length;
+              if (!deep) return 0;
+              return side > 0 ? BUSY * deep : -BUSY;
+            };
+            const from = xs[column(s.from)] + edge(s.from, way || 1);
+            const to = xs[column(s.to)] + edge(s.to, -way || 1);
             const stroke = s.arrow.includes('dotted') ? 'dotted' : 'normal';
-            const mark = [{ kind: s.arrow.includes('cross') ? 'cross' : 'arrow' } as const];
+            const kind = headOf(s.arrow);
+            const mark = kind && [{ kind }];
             const marks = {
               start: s.arrow.startsWith('bidirectional') ? mark : undefined,
-              end: s.arrow.includes('open') ? undefined : mark,
+              end: mark,
             };
-            const self = from === to;
+            const self = s.from === s.to;
             placed.labels.push({
-              x: self ? from + 40 + wide(words(s.text)) / 2 : (from + to) / 2,
+              x: self ? from + 40 + wide(text) / 2 : (from + to) / 2,
               y: y + (self ? 22 : 8),
-              text: words(s.text),
+              text,
+              clear: Math.abs(column(s.to) - column(s.from)) === 1,
             });
             y += 24;
             if (self) {
@@ -149,15 +212,36 @@ export const sequence = (model: Sequence): Diagram => {
               placed.heads.push(...drawing.heads);
               y += 28;
             }
+            if (s.activation === 'deactivate') stop(s.from, y - (self ? 20 : 28));
+          } else if (s.kind === 'activation') {
+            // from the message before it
+            if (s.active) start(s.participant, y - 28);
+            else stop(s.participant, y - 20);
+          } else if (s.kind === 'autonumber') {
+            numbered = s.visible === false ? undefined : { at: s.start ?? 1, step: s.step ?? 1 };
           } else if (s.kind === 'note') {
             const id = `n:${noted++}`;
             const size = sizes[id];
             const over = s.participants.map((p) => xs[column(p)]);
             const middle = (Math.min(...over) + Math.max(...over)) / 2;
-            placed.nodes[id] = { ...size, x: Math.max(0, middle - size.width / 2), y };
+            const aside = { left: -size.width / 2 - 12, right: size.width / 2 + 12 };
+            const x = middle - size.width / 2 + (aside[s.placement as 'left'] ?? 0);
+            placed.nodes[id] = { ...size, x: Math.max(0, x), y };
+            placed.width = Math.max(placed.width, x + size.width + 8);
             y += size.height + 16;
           } else if (s.kind === 'rect') {
+            const from = y;
             walk(s.statements, depth);
+            const color = s.color && CSS.supports('color', s.color) ? s.color : 'var(--sk-ink)';
+            const inset = 8 + depth * 8;
+            placed.fills!.unshift({
+              x: inset,
+              y: from - 6,
+              width: width - inset * 2,
+              height: y - from + 4,
+              color: `color-mix(in oklab, ${color} 14%, transparent)`,
+            });
+            y += 8;
           } else if (s.kind === 'fragment') {
             const top = y;
             const inset = 8 + depth * 8;
@@ -182,9 +266,28 @@ export const sequence = (model: Sequence): Diagram => {
         }
       };
       walk(model.statements, 0);
+      busy.forEach((list, i) => {
+        while (list.length) stop(model.participants[i].id, y);
+      });
       // lifelines first, so that everything else is drawn over them
       placed.lines.unshift(...xs.map((x) => line(x, tall, x, y + 8, 'dotted')));
-      placed.height = y + 16;
+      placed.lines.push(...bars);
+      for (const box of boxes) {
+        const inside = box.participants.map(column).filter((i) => i >= 0);
+        if (!inside.length) continue;
+        const [first, end] = [Math.min(...inside), Math.max(...inside)];
+        const x = xs[first] - heads[first].width / 2 - 10;
+        const color = box.color && CSS.supports('color', box.color) ? box.color : undefined;
+        placed.groups.unshift({
+          x,
+          y: 0,
+          width: xs[end] + heads[end].width / 2 + 10 - x,
+          height: y + 16,
+          title: words(box.label),
+          paper: color && `color-mix(in oklab, ${color} 14%, var(--sk-bg))`,
+        });
+      }
+      placed.height = y + 24;
       return placed;
     },
   };

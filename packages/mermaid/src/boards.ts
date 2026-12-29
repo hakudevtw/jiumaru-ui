@@ -185,14 +185,18 @@ export const timeline = (model: Timeline): Diagram => {
 
 type Kanban = {
   title?: string;
-  items: { label: string }[];
+  items: { label: string; assigned?: string; ticket?: string; priority?: string }[];
   columns: { item: number; cards: number[] }[];
 };
 
 export const kanban = (model: Kanban): Diagram => ({
   title: model.title,
   nodes: model.columns.flatMap((column) =>
-    column.cards.map((card) => ({ id: `c:${card}`, text: model.items[card].label, kind: 'note' })),
+    column.cards.map((card) => {
+      const { label, ticket, assigned, priority } = model.items[card];
+      const about = [ticket, assigned, priority].filter(Boolean).join(' · ');
+      return { id: `c:${card}`, text: label, kind: 'note', rows: about ? [about] : undefined };
+    }),
   ) as FlowModel['vertices'],
   text: model.columns.map(
     (column) =>

@@ -637,11 +637,18 @@ const flowArt = art({
   'flow-tail': ['../../icons/assets/chevron-left'],
   'flow-cross': ['../../icons/assets/x'],
   'flow-plus': ['../../icons/assets/circle-plus'],
+  // her line, thick: a state that splits, or comes together again
+  'flow-bar': ['drawer-handle-1'],
 }).join('');
+// a rounded box is her button's line; a pill is put together from her circle and her line
+const flowFrames = [
+  ...nine(read('button-1')).map(([k, svg]) => `--sk-flow-round-${k}:${uri(svg)};`),
+  ...vars({ 'flow-pill': [read('pill-1')] }, 25),
+].join('');
 for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);
   writeFileSync(
     file,
-    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-oval:${oval};${actors}${flowArt}}\n`,
+    `${readFileSync(file, 'utf8')}.sk-flow{--sk-flow-oval:${oval};${actors}${flowArt}${flowFrames}}\n`,
   );
 }
