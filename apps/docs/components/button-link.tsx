@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import type { MouseEventHandler, ReactNode } from 'react';
 
 /** A link that looks and hovers like a Button, but stays a link for screen readers. */
 export function ButtonLink({
@@ -10,6 +10,7 @@ export function ButtonLink({
   newTab,
   sparkLeft,
   className,
+  onClick,
   children,
 }: {
   href: string;
@@ -22,6 +23,8 @@ export function ButtonLink({
   /** For a link that points left. */
   sparkLeft?: boolean;
   className?: string;
+  /** Only from a client component. */
+  onClick?: MouseEventHandler;
   children: ReactNode;
 }) {
   return (
@@ -29,6 +32,7 @@ export function ButtonLink({
       className={`sk-btn sk-btn--${variant}${size ? ` sk-btn--${size}` : ''}${className ? ` ${className}` : ''}`}
       href={href}
       aria-label={label}
+      onClick={onClick}
       data-spark={sparkLeft ? 'left' : undefined}
       {...(newTab && { target: '_blank', rel: 'noreferrer' })}
     >
