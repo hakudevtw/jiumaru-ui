@@ -41,6 +41,7 @@ export const PLAYGROUNDS = [
   'number-field',
   'otp-field',
   'pagination',
+  'stepper',
   'popover',
   'select',
   'table',

@@ -934,6 +934,27 @@ ${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}
   <OTPField${only('length') || ' length={6}'}${only('rough', 'disabled')} />
 </Field>`,
   },
+  stepper: {
+    controls: [
+      { name: 'value', options: [0, 1, 2, 3, 4], initial: 2 },
+      pick('orientation', 'horizontal', 'vertical'),
+      rough,
+    ],
+    render: (v, t) => (
+      <ui.Stepper
+        {...v}
+        value={v.value}
+        aria-label={t('Checkout')}
+        steps={['Cart', 'Address', 'Payment', 'Done'].map((step) => ({ title: t(step) }))}
+        doneLabel={t('done')}
+      />
+    ),
+    code: (_, t, only) => `<Stepper
+  aria-label="${t('Checkout')}"
+  steps={[${['Cart', 'Address', 'Payment', 'Done'].map((step) => `{ title: '${t(step)}' }`).join(', ')}]}
+ ${only('value') || ' value={2}'}${only('orientation', 'rough')}
+/>`,
+  },
   pagination: {
     controls: [rough, flag('disabled')],
     render: (v, t) => <Pages {...v} t={t} />,
