@@ -52,7 +52,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           </strong>
           <span>{f.intro}</span>
           <ButtonLink
-            variant="primary"
+            variant="outline"
             size="sm"
             className="site-footer__sponsor"
             href={SPONSOR_URL}

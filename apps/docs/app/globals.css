@@ -3159,8 +3159,11 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
 }
 
-/* the beige behind Ko-fi's cup, with dark words on it in both themes */
-.site-footer__sponsor {
-  --sk-ink: #e8d5c4;
-  --sk-bg: #111;
+/* filled with the beige behind Ko-fi's cup, inside the usual drawn lines */
+.sk-btn.site-footer__sponsor {
+  --sk-fill: #e8d5c4;
+  color: #111;
+}
+.sk-btn.site-footer__sponsor::before {
+  content: '';
 }
