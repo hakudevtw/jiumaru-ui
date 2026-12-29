@@ -1585,21 +1585,32 @@ h2.group-title {
   text-align: start;
   vertical-align: top;
 }
-/* one table a group: the same three equal columns in each */
+/* one table a group, the same columns in each: the button at the right edge, and the names where the
+ * room before and after them is about the same */
+/* always as wide as the page, so it never scrolls: the room is for a button's sparks */
+.kinds {
+  overflow: visible;
+}
 .kinds table {
   table-layout: fixed;
 }
-/* a phone gives the words what the button does not need */
+.kinds th:first-child {
+  width: 47%;
+}
+.kinds th:nth-child(3) {
+  width: 98px;
+}
+.kinds :is(th, td):nth-child(3) {
+  padding-inline-end: 0;
+  text-align: center;
+}
 @media (max-width: 600px) {
+  .kinds th:first-child {
+    width: auto;
+  }
   .kinds th:nth-child(2) {
     width: 34%;
   }
-  .kinds th:nth-child(3) {
-    width: 98px;
-  }
-}
-.kinds td:nth-child(3) {
-  padding-inline-end: 0;
 }
 .kinds td {
   vertical-align: middle;
