@@ -3167,11 +3167,3 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .sk-btn.site-footer__sponsor::before {
   content: '';
 }
-
-.sponsor-dialog iframe {
-  width: 100%;
-  height: min(640px, 70svh);
-  border: 0;
-  background: #f9f9f9;
-  color-scheme: light;
-}
