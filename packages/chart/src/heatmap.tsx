@@ -1,6 +1,6 @@
 'use client';
 import '@jiumaru-ui/core/tokens.css';
-import '@jiumaru-ui/core/selected.css';
+import '@jiumaru-ui/core/card.css';
 import '@jiumaru-ui/core/chart.css';
 import type { ComponentProps } from 'react';
 import { vars } from './chart';
@@ -18,6 +18,10 @@ export type HeatmapProps<Row> = Omit<ComponentProps<'table'>, 'children' | 'aria
   value: keyof Row & string;
   /** Any CSS colour. */
   color?: string;
+  /** Writes the number in each square. Without it there is a key from less to more instead. */
+  values?: boolean;
+  /** The words at the two ends of the key. */
+  ends?: [less: string, more: string];
   /** How numbers are written, as in `Intl.NumberFormat`. */
   format?: Intl.NumberFormatOptions;
   locale?: Intl.LocalesArgument;
@@ -31,17 +35,25 @@ export function Heatmap<Row>({
   y,
   value,
   color,
+  values = true,
+  ends = ['Less', 'More'],
   format,
   locale = 'en-US',
   className,
+  style,
   ...props
 }: HeatmapProps<Row>) {
   const number = new Intl.NumberFormat(locale, format);
   const names = (key: keyof Row) => [...new Set(data.map((row) => String(row[key])))];
   const across = names(x);
   const largest = data.reduce((a, row) => Math.max(a, amount(row[value]) ?? 0), 0);
-  return (
-    <table {...props} className={['sk-heatmap', className].filter(Boolean).join(' ')}>
+  const paint = vars({ '--sk-series': color ?? 'var(--sk-chart-1, var(--sk-ink))' });
+  const table = (
+    <table
+      {...props}
+      className={['sk-heatmap', className].filter(Boolean).join(' ')}
+      style={{ ...paint, ...style }}
+    >
       <thead>
         <tr>
           <td />
@@ -61,16 +73,19 @@ export function Heatmap<Row>({
               const n = row ? amount(row[value]) : null;
               const share = n === null || !largest ? 0 : Math.max(0, n) / largest;
               return (
-                <td
-                  key={name}
-                  // past the middle the square is dark enough to need the paper's colour on it
-                  data-dark={share > 0.55 || undefined}
-                  style={vars({
-                    '--sk-series': color ?? 'var(--sk-chart-1, var(--sk-ink))',
-                    '--share': `${Math.round(share * 100)}%`,
-                  })}
-                >
-                  {n === null ? '–' : number.format(n)}
+                <td key={name}>
+                  <div
+                    className="sk-card sk-heatmap__square"
+                    // one line round each: with more there is too much drawing in a small space
+                    data-rough="1"
+                    // past the middle the square is dark enough to need the paper's colour on it
+                    data-dark={share > 0.5 || undefined}
+                    style={vars({ '--share': `${Math.round(share * 100)}%` })}
+                  >
+                    <span className={values ? undefined : 'sk-heatmap__said'}>
+                      {n === null ? '–' : number.format(n)}
+                    </span>
+                  </div>
                 </td>
               );
             })}
@@ -78,5 +93,23 @@ export function Heatmap<Row>({
         ))}
       </tbody>
     </table>
+  );
+  if (values) return table;
+  return (
+    <div>
+      {table}
+      <div className="sk-heatmap__key" style={paint} aria-hidden="true">
+        {ends[0]}
+        {[0, 25, 50, 75, 100].map((share) => (
+          <i
+            key={share}
+            className="sk-card sk-heatmap__square"
+            data-rough="1"
+            style={vars({ '--share': `${share}%` })}
+          />
+        ))}
+        {ends[1]}
+      </div>
+    </div>
   );
 }
