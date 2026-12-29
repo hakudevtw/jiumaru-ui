@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, within } from 'storybook/test';
 import { BarChart, Heatmap, Histogram, LineChart, ParetoChart } from '@jiumaru-ui/chart';
 import { Mermaid } from '@jiumaru-ui/mermaid';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@jiumaru-ui/react';
@@ -46,12 +46,35 @@ export const Pareto: Story = {
 const risks = ['高', '中', '低'].flatMap((chance, i) =>
   ['小', '中', '大'].map((harm, j) => ({ chance, harm, score: (3 - i) * (j + 1) })),
 );
+const GUESTS = [
+  [4, 6, 5, 8, 12, 18, 16],
+  [10, 9, 12, 11, 20, 24, 22],
+  [3, 5, 4, 7, 15, 21, 9],
+];
+const visits = ['早上', '下午', '晚上'].flatMap((time, i) =>
+  ['一', '二', '三', '四', '五', '六', '日'].map((day, j) => ({ time, day, guests: GUESTS[i][j] })),
+);
 export const Risk: Story = {
-  name: '熱力圖（風險矩陣）',
-  render: () => <Heatmap aria-label="風險矩陣" data={risks} x="harm" y="chance" value="score" />,
+  name: '熱力圖',
+  render: () => (
+    <div style={{ display: 'grid', gap: 40, maxWidth: 560 }}>
+      <Heatmap aria-label="風險矩陣" data={risks} x="harm" y="chance" value="score" />
+      <Heatmap
+        aria-label="一週客人"
+        data={visits}
+        x="day"
+        y="time"
+        value="guests"
+        color="var(--sk-info)"
+        values={false}
+        ends={['少', '多']}
+      />
+    </div>
+  ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('table', { name: '風險矩陣' })).toBeInTheDocument();
-    await expect(canvas.getAllByRole('cell')).toHaveLength(10);
+    const table = canvas.getByRole('table', { name: '風險矩陣' });
+    await expect(within(table).getAllByRole('cell')).toHaveLength(10);
+    await expect(canvas.getByRole('table', { name: '一週客人' })).toHaveTextContent('24');
   },
 };
 
@@ -146,15 +169,14 @@ export const Arrow: Story = {
 };
 
 export const Coloured: Story = {
-  name: '流程圖上色（背景色請確認）',
+  name: '流程圖上色',
   render: () => (
     <Mermaid
       aria-label="上色的流程圖"
       code={`flowchart LR
-  A[通過]:::ok --> B[待確認]:::wait --> C[退回]:::no
-  classDef ok fill:#e3f5e1,stroke:#2e7d32
-  classDef wait fill:#fff4cc,stroke:#a66f00
-  classDef no fill:#fde2e2,stroke:#c62828`}
+  A([開始]):::info --> B[通過]:::success --> C{待確認}:::warning --> D(退回):::error
+  D --> E[自己指定的顏色]
+  style E fill:#e8dcf5,stroke:#7a5aa8`}
     />
   ),
 };

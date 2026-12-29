@@ -971,38 +971,67 @@
   }
 }
 
-/* A heatmap: a table whose squares are filled by how large their number is. */
+/* A heatmap: a table of framed squares, each filled by how large its number is. Needs card.css. */
 .sk-heatmap {
   width: 100%;
   table-layout: fixed;
-  border-spacing: 4px;
+  border-spacing: 0;
+  font: 400 15px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
 }
 .sk-heatmap th {
-  padding: 4px;
+  padding: 4px 8px;
   font-weight: 400;
 }
-.sk-heatmap td {
-  position: relative;
-  z-index: 0;
-  height: 40px;
-  text-align: center;
+.sk-heatmap tbody th {
+  text-align: end;
 }
-.sk-heatmap tbody td::before {
+.sk-heatmap td {
+  padding: 0;
+}
+.sk-heatmap__square.sk-card {
+  display: grid;
+  place-content: center;
+  height: 52px;
+  /* the drawn line stands 6px in from the edge, so two neighbours would be far apart */
+  margin: -2px;
+  padding: 0;
+  isolation: isolate;
+}
+.sk-heatmap__square.sk-card::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0;
-  background: color-mix(in oklab, var(--sk-series) var(--share), var(--sk-fill));
-  mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
+  inset: 6px;
+  background: color-mix(in oklab, var(--sk-series) var(--share), var(--sk-bg));
 }
-.sk-heatmap tbody td[data-dark] {
+.sk-heatmap__square[data-dark] {
   color: var(--sk-bg);
 }
+.sk-heatmap__said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sk-heatmap__key {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 8px;
+  font: 400 13px/1.4 var(--sk-font);
+}
+.sk-heatmap__key > .sk-heatmap__square {
+  width: 32px;
+  height: 32px;
+}
 @media (forced-colors: active) {
-  .sk-heatmap tbody td::before {
+  .sk-heatmap__square.sk-card::before {
     display: none;
   }
-  .sk-heatmap tbody td[data-dark] {
+  .sk-heatmap__square[data-dark] {
     color: CanvasText;
   }
 }

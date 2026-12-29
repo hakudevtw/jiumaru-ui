@@ -1,0 +1,6 @@
+/* her drawings are made to stand on the theme's own paper */
+body {
+  background: var(--sk-bg);
+  color: var(--sk-ink);
+  font-family: var(--sk-font);
+}
