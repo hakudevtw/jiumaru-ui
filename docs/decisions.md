@@ -187,7 +187,11 @@ Record:
 - [x] Decoration: tape and sticky notes, one or two on a screen, never over content; one yellow
       highlighter. Tape keeps its size and corner at every width. No stamp will be drawn (12/29).
 - [x] The Checkbox's tick draws itself from her one stroke, uncovered left to right (12/29).
-- [x] A slider marks what is selected, a single one too, once she has drawn that line (12/29).
+- [x] A slider marks what is selected with her thicker line: from the left end to the thumb, or between
+      the two thumbs of a range (12/30).
+- [x] Sticky note: 1 is her open drawing, 2 and 3 are what 1 and 2 were (12/30).
+- [x] Kbd has its own frame: 1 the frame, 2 strokes on its side, 3 its top filled in black (12/30).
+- [x] The sets of a Venn diagram are her circle, the small gap at the top included (12/30).
 - [x] No more illustrations on the site: it is rich enough (12/29).
 - [x] Domain `jiumaru.com`, library at `ui.jiumaru.com` (bought 12/28).
 - [x] Launch date 2027/1/1 (12/28).
