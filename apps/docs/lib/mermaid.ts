@@ -17,7 +17,7 @@ const zh = {
   limits: '目前的限制',
   limitList: [
     '手繪版目前是草稿 各圖種只做了常見寫法',
-    '平行四邊形、六角形等形狀還沒有圖 先畫成方框',
+    '梯形等少見的形狀還沒有圖 先畫成方框',
     '圖很大時 線可能重疊 請拆成幾張',
     '`classDef` `style` `linkStyle` 只會套用顏色 Mermaid 的主題設定和 `click` 連結不會套用',
     '標籤裡的圖示和粗體斜體不會顯示',
@@ -113,7 +113,7 @@ const en: typeof zh = {
   limits: 'Limits for now',
   limitList: [
     'The hand-drawn versions are drafts that cover the common syntax of each kind',
-    'Parallelograms, hexagons and some other shapes have no drawings yet, so they are boxes',
+    'Trapezoids and other rare shapes have no drawings yet, so they are boxes',
     'Lines can overlap in very large diagrams, so split them up',
     '`classDef`, `style` and `linkStyle` only set colours. Mermaid themes and `click` links are not applied',
     'Icons, bold and italics in labels are not shown',
@@ -215,7 +215,7 @@ const ja: typeof zh = {
   limits: '今の制限',
   limitList: [
     '手描き版はまだ下書きで よく使う書き方だけに対応しています',
-    '平行四辺形や六角形などの絵はまだないため 四角で表示されます',
+    '台形などの絵はまだないため 四角で表示されます',
     '大きな図では線が重なることがあるので 分けてください',
     '`classDef` `style` `linkStyle` で変わるのは色だけです　Mermaid のテーマと `click` のリンクは反映されません',
     'ラベル内のアイコン、太字、斜体は表示されません',
@@ -311,7 +311,7 @@ const ko: typeof zh = {
   limits: '지금의 제한',
   limitList: [
     '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
-    '평행사변형, 육각형 같은 모양은 아직 그림이 없어 네모로 나옵니다',
+    '사다리꼴 같은 드문 모양은 아직 그림이 없어 네모로 나옵니다',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
     '`classDef`, `style`, `linkStyle`은 색만 적용됩니다. Mermaid 테마와 `click` 링크는 적용되지 않습니다',
     '레이블의 아이콘, 굵게, 기울임은 표시되지 않습니다',

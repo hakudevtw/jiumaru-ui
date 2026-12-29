@@ -11,7 +11,8 @@
  *     + span.sk-flow__label
  *     + div.sk-flow__shape.sk-flow__diamond > span + 4 i  (the words, and one piece of the drawing per
  *                                                          tip), or .sk-flow__oval, .sk-flow__can > span
- *     + div.sk-card.sk-flow__node         (--round and --pill have another frame; or .sk-flow__actor,
+ *     + div.sk-card.sk-flow__node         (--round, --pill, --lean, --lean-back, --hexagon and
+ *                                          --document have another frame; or .sk-flow__actor,
  *                                          .sk-flow__dot, .sk-flow__bar, .sk-flow__bare)
  */
 .sk-flow {
@@ -105,6 +106,82 @@
     var(--sk-flow-pill-l) left / 25px 100% no-repeat,
     var(--sk-flow-pill-m) center / calc(100% - 48px) 100% no-repeat,
     var(--sk-flow-pill-r) right / 25px 100% no-repeat;
+}
+/* her parallelogram, hexagon and document: the ends as drawn, the middle as long as the words need */
+.sk-flow__node--lean.sk-card,
+.sk-flow__node--lean-back.sk-card {
+  --outline: polygon(
+    17px 4px,
+    calc(100% - 3px) 4px,
+    calc(100% - 17px) calc(100% - 5px),
+    4px calc(100% - 5px)
+  );
+  --line-l: var(--sk-flow-lean-l);
+  --line-m: var(--sk-flow-lean-m);
+  --line-r: var(--sk-flow-lean-r);
+  min-height: 56px;
+  padding-inline: 28px;
+}
+.sk-flow__node--hexagon.sk-card {
+  --outline: polygon(
+    3px 50%,
+    21px 4px,
+    calc(100% - 21px) 4px,
+    calc(100% - 3px) 50%,
+    calc(100% - 21px) calc(100% - 4px),
+    21px calc(100% - 4px)
+  );
+  --line-l: var(--sk-flow-hexagon-l);
+  --line-m: var(--sk-flow-hexagon-m);
+  --line-r: var(--sk-flow-hexagon-r);
+  min-height: 56px;
+  padding-inline: 30px;
+}
+.sk-flow__node--document.sk-card {
+  --cap: 14px;
+  --outline: polygon(
+    3px 3px,
+    calc(100% - 3px) 3px,
+    calc(100% - 3px) 90%,
+    calc(100% - 14px) 83%,
+    76% 76%,
+    60% 73%,
+    50% 76%,
+    40% 82%,
+    30% 89%,
+    22% 94%,
+    14px 96%,
+    3px 94%
+  );
+  --line-l: var(--sk-flow-document-l);
+  --line-m: var(--sk-flow-document-m);
+  --line-r: var(--sk-flow-document-r);
+  min-height: 60px;
+  padding-bottom: 22px;
+}
+.sk-card:is(
+    .sk-flow__node--lean,
+    .sk-flow__node--lean-back,
+    .sk-flow__node--hexagon,
+    .sk-flow__node--document
+  )::before {
+  inset: 0;
+  clip-path: var(--outline);
+}
+.sk-card:is(
+    .sk-flow__node--lean,
+    .sk-flow__node--lean-back,
+    .sk-flow__node--hexagon,
+    .sk-flow__node--document
+  )::after {
+  mask:
+    var(--line-l) left / var(--cap, 25px) 100% no-repeat,
+    var(--line-m) center / calc(100% - 2 * var(--cap, 25px) + 2px) 100% no-repeat,
+    var(--line-r) right / var(--cap, 25px) 100% no-repeat;
+}
+.sk-flow__node--lean-back.sk-card::before,
+.sk-flow__node--lean-back.sk-card::after {
+  transform: scaleX(-1);
 }
 .sk-flow__behind {
   border-radius: 6px;

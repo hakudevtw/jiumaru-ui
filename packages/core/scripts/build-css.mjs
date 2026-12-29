@@ -658,6 +658,8 @@ const flowArt = art({
 const flowFrames = [
   ...nine(read('button-1')).map(([k, svg]) => `--sk-flow-round-${k}:${uri(svg)};`),
   ...vars({ 'flow-pill': [read('pill-1')] }, 25),
+  ...vars({ 'flow-lean': [read('lean-1')], 'flow-hexagon': [read('hexagon-1')] }, 25),
+  ...vars({ 'flow-document': [read('document-1')] }, 14),
 ].join('');
 for (const dir of ['dist', 'dist/rough-1']) {
   const file = new URL(`${dir}/mermaid.css`, root);

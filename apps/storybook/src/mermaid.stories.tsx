@@ -25,6 +25,46 @@ export const Flowchart: Story = {
   },
 };
 
+// every shape a box can have, and lines that meet each from above, from below and from the sides
+const shapes = (way: string) => `flowchart ${way}
+  A([開始]) --> B[/輸入訂單/]
+  B --> C{有貨？}
+  C -->|有| D{{準備材料}}
+  C -->|沒有| E[\\通知補貨\\]
+  D --> F@{ shape: doc, label: "列印收據" }
+  F --> G[(存檔)]
+  E --> H(改天再來)
+  B --> I@{ shape: doc, label: "一張名字比較長的報告" }
+  I --> J{{長一點的準備步驟}}
+  class F success
+  class D info
+  class B warning`;
+
+export const Shapes: Story = {
+  name: '形狀',
+  render: () => (
+    <>
+      <Mermaid aria-label="由上往下" code={shapes('TD')} />
+      <Mermaid aria-label="由左往右" code={shapes('LR')} />
+      <Mermaid
+        aria-label="方塊圖"
+        code={`block-beta
+  columns 3
+  A[/"輸入"/] B{{"準備"}} C[\\"輸出"\\]
+  A --> B
+  B --> C`}
+      />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(canvasElement.querySelector('figure[aria-busy]')).toBeNull(), {
+      timeout: 20_000,
+    });
+    await expect(canvasElement.querySelectorAll('.sk-flow__node--document')).toHaveLength(4);
+    await expect(canvasElement.querySelectorAll('.sk-flow__node--hexagon')).toHaveLength(5);
+  },
+};
+
 export const EveryKind: Story = {
   // the pictures are drafts she has yet to go through, so only that each one draws is checked
   parameters: { a11y: { test: 'off' } },
