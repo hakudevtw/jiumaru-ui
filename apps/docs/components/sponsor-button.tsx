@@ -30,14 +30,7 @@ export function SponsorButton({ label }: { label: string }) {
     event.preventDefault();
   };
   return (
-    <ButtonLink
-      variant="outline"
-      size="sm"
-      className="site-footer__sponsor"
-      href={SPONSOR_URL}
-      newTab
-      onClick={open}
-    >
+    <ButtonLink variant="outline" rough={3} href={SPONSOR_URL} newTab onClick={open}>
       <CoffeeIcon />
       {label}
     </ButtonLink>

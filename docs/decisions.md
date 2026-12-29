@@ -176,8 +176,9 @@ Record:
 - [x] Progress is not redrawn, and no "Coming soon" on the site (12/29).
 - [x] GitGraph turns are all rounded; coloured diagrams use the theme's colours (12/29).
 - [x] The heatmap is framed squares, not highlighter strokes (12/29).
-- [x] Footer: her option C (12/28). The coffee button is in the sticky note, in the highlighter's
-      yellow; that note may have two yellow things (12/29).
+- [x] Footer: her option C (12/28). The sticky note has two buttons, drawn like the home page's:
+      coffee at the left, mail at the right in the highlighter's yellow; that note may have two yellow
+      things (12/29).
 - [x] Domain `jiumaru.com`, library at `ui.jiumaru.com` (bought 12/28).
 - [x] Launch date 2027/1/1 (12/28).
 

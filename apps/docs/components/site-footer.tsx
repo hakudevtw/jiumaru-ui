@@ -79,11 +79,16 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <strong>{f.work}</strong>
           <p>{f.workText}</p>
           <div className="site-footer__buttons">
-            <ButtonLink variant="outline" size="sm" href={`mailto:${CONTACT}`}>
+            <SponsorButton label={f.coffee} />
+            <ButtonLink
+              variant="outline"
+              rough={3}
+              className="site-footer__mail"
+              href={`mailto:${CONTACT}`}
+            >
               <MailIcon />
               {LICENSE_PAGE[lang].write}
             </ButtonLink>
-            <SponsorButton label={f.coffee} />
           </div>
         </StickyNote>
       </div>
