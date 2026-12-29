@@ -186,6 +186,9 @@ Record:
       stands still looks like a crash (12/29).
 - [x] Decoration: tape and sticky notes, one or two on a screen, never over content; one yellow
       highlighter. Tape keeps its size and corner at every width. No stamp will be drawn (12/29).
+- [x] The Checkbox's tick draws itself from her one stroke, uncovered left to right (12/29).
+- [x] A slider marks what is selected, a single one too, once she has drawn that line (12/29).
+- [x] No more illustrations on the site: it is rich enough (12/29).
 - [x] Domain `jiumaru.com`, library at `ui.jiumaru.com` (bought 12/28).
 - [x] Launch date 2027/1/1 (12/28).
 
