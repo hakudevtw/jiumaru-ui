@@ -1,13 +1,14 @@
-import { CoffeeIcon, MailIcon } from '@jiumaru-ui/icons';
+import { MailIcon } from '@jiumaru-ui/icons';
 import { Separator, StickyNote, Tape } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { FOOTER } from '../lib/footer';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { CONTACT, LICENSE_PAGE } from '../lib/license';
-import { REPO_URL, SPONSOR_URL } from '../lib/repo';
+import { REPO_URL } from '../lib/repo';
 import { ButtonLink } from './button-link';
 import { LanguageMenu } from './language-menu';
+import { SponsorDialog } from './sponsor-dialog';
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -51,16 +52,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             JIUMARU UI
           </strong>
           <span>{f.intro}</span>
-          <ButtonLink
-            variant="outline"
-            size="sm"
-            className="site-footer__sponsor"
-            href={SPONSOR_URL}
-            newTab
-          >
-            <CoffeeIcon />
-            {f.coffee}
-          </ButtonLink>
+          <SponsorDialog label={f.coffee} close={f.close} outside={f.outside} />
           <LanguageMenu lang={lang} named />
         </div>
         {lists.map(([title, links]) => (

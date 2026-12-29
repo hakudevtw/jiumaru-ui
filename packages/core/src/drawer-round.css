@@ -1,0 +1,40 @@
+/*
+ * Framework-free, on top of drawer.css: add .sk-drawer--round to a drawer from the bottom. The frame
+ * is the Button's line cut into nine, so its round corners and sides are one drawing.
+ */
+.sk-card.sk-dialog.sk-drawer.sk-drawer--round {
+  --sk-frame: 0 0 -30px;
+  border-radius: 14px 14px 0 0;
+  background: var(--sk-bg);
+}
+.sk-card.sk-dialog.sk-drawer.sk-drawer--round::before {
+  content: none;
+}
+.sk-card.sk-dialog.sk-drawer.sk-drawer--round::after {
+  mask-image:
+    var(--sk-round1-tl), var(--sk-round1-tc), var(--sk-round1-tr), var(--sk-round1-ml),
+    var(--sk-round1-mr), var(--sk-round2-tl), var(--sk-round2-tc), var(--sk-round2-tr),
+    var(--sk-round2-ml), var(--sk-round2-mr);
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left top,
+    center top,
+    right top,
+    left center,
+    right center;
+  mask-size:
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px,
+    16px calc(100% - 30px),
+    16px calc(100% - 30px),
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px,
+    16px calc(100% - 30px),
+    16px calc(100% - 30px);
+}

@@ -27,6 +27,7 @@
     "./field.css": "./dist/field.css",
     "./combobox.css": "./dist/combobox.css",
     "./drawer.css": "./dist/drawer.css",
+    "./drawer-round.css": "./dist/drawer-round.css",
     "./card.css": "./dist/card.css",
     "./separator.css": "./dist/separator.css",
     "./badge.css": "./dist/badge.css",
