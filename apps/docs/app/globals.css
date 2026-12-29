@@ -1122,60 +1122,37 @@ a.scroll-hint {
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 64px 80px;
 }
-/* the same two columns as the components above: the bars and dots under those, the donut under the
-   icons, and the diagram across both */
-.home__drawn {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 48px 80px;
-  align-items: center;
-  /* they load later: their room is kept */
-  min-height: 420px;
-}
 /* closer to the components than one section is to the next: it goes on from them */
 .home__body section.home__drawn {
   padding-top: 64px;
 }
-.home__drawn > *,
-.home__charts > * {
-  min-width: 0;
-}
-.home__charts {
+.home__drawn .home__banner {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-  gap: 32px;
-  align-items: start;
-}
-/* out to both sides of the icons' card above it */
-.home__drawn > .sk-pie {
-  justify-content: space-between;
-}
-/* the two small charts have one frame: the same numbers up the side and nothing else around it */
-.home__charts .sk-chart__title,
-.home__charts .sk-chart__axis[data-upright] {
-  display: none;
-}
-/* the room for the last number under the dots, and the taller marks over them, made the same */
-.home__charts .sk-chart.sk-chart {
-  padding-inline-end: 0;
-}
-.home__charts .sk-chart__legend {
-  height: 20px;
+  grid-template-columns: minmax(0, 520fr) minmax(0, 640fr);
+  gap: 32px 40px;
   align-items: center;
+  padding: 36px 40px;
 }
-/* many dots on a small chart: each drawn smaller, the same shape */
-.home__charts .sk-chart__spot > .sk-point {
-  scale: 0.65;
+.home__banner h2,
+.home__banner p {
+  margin: 0;
 }
-.home__drawn > .sk-flow {
-  grid-column: 1 / -1;
+.home__banner p {
+  margin-top: 8px;
 }
-/* a diagram keeps 40px of room around its boxes: across, the boxes themselves reach both sides */
-@media (min-width: 1100px) {
-  .home__drawn > .sk-flow {
-    width: auto;
-    margin-inline: -40px;
-  }
+.home__banner .home__actions {
+  justify-content: flex-end;
+}
+/* a drawing in the page's ink, whichever that is */
+.home__picture {
+  background: var(--sk-ink);
+  mask: center / contain no-repeat;
+}
+.home__picture--charts {
+  aspect-ratio: 520 / 250;
+}
+.home__picture--diagram {
+  aspect-ratio: 640 / 250;
 }
 .home__try {
   container-type: inline-size;
@@ -1322,11 +1299,6 @@ body:has(.theme-page) .to-top {
   font-size: 13px;
   opacity: 0.65;
 }
-@media (max-width: 960px) {
-  .home__drawn {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 760px) {
   .home__play {
     grid-template-columns: minmax(0, 1fr);
@@ -1336,6 +1308,16 @@ body:has(.theme-page) .to-top {
   }
   .home__body section.home__drawn {
     padding-top: 48px;
+  }
+  .home__drawn .home__banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 20px;
+  }
+  /* the pictures come before the links to them */
+  .home__banner .home__actions {
+    order: 1;
+    justify-content: flex-start;
   }
   .home__body > .sk-sep {
     margin-top: 72px;
@@ -3133,7 +3115,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   contain-intrinsic-block-size: auto 475px;
 }
 .home__drawn {
-  contain-intrinsic-block-size: auto 570px;
+  contain-intrinsic-block-size: auto 450px;
 }
 .home__end {
   contain-intrinsic-block-size: auto 250px;
@@ -3146,10 +3128,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     contain-intrinsic-block-size: auto 855px;
   }
   .home__drawn {
-    contain-intrinsic-block-size: auto 1950px;
-    /* room inside for the last number under the scatter chart: Safari has no clip margin */
-    margin-inline: -12px;
-    padding-inline: 12px;
+    contain-intrinsic-block-size: auto 550px;
   }
   .home__end {
     contain-intrinsic-block-size: auto 350px;

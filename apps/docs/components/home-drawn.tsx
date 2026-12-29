@@ -1,50 +1,39 @@
-'use client';
-import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { Card } from '@jiumaru-ui/react';
 import { say } from '../lib/demo-words';
 import { STRINGS, type Lang } from '../lib/i18n';
+import { ButtonLink } from './button-link';
 
-// their code and CSS wait until the reader is close, so the first screen does not pay for them
-const HomeCharts = dynamic(() => import('./home-charts').then((m) => m.HomeCharts), { ssr: false });
-const Mermaid = dynamic(() => import('@jiumaru-ui/mermaid').then((m) => m.Mermaid), { ssr: false });
-
-/** A few charts and a diagram on the home page, set down as loosely as the components above. */
+/** Says that there are charts and Mermaid diagrams too. The pictures are made from the real ones by
+ * apps/storybook/scripts/make-home-banner.mjs, so the page does not load the code that draws them. */
 export function HomeDrawn({ lang }: { lang: Lang }) {
-  const { steps, answers, label } = STRINGS[lang].flow;
-  const [near, setNear] = useState(false);
-  const section = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setNear(true);
-        watch.disconnect();
-      },
-      { rootMargin: '600px' },
-    );
-    watch.observe(section.current!);
-    return () => watch.disconnect();
-  }, []);
-  const [hungry, change, chicken, water, pepper, basil, sit, eat, happy] = steps;
+  const t = STRINGS[lang];
+  const w = say(lang);
+  const picture = (name: string, label: string) => (
+    <div
+      role="img"
+      aria-label={label}
+      className={`home__picture home__picture--${name}`}
+      style={{ maskImage: `url(/home/${name}-${lang}.webp)` }}
+    />
+  );
   return (
-    <section ref={section} className="home__drawn">
-      {near && (
-        <>
-          <HomeCharts w={say(lang)} />
-          <Mermaid
-            aria-label={label}
-            code={`flowchart LR
-  A[${hungry}] --> B{${change}}
-  B -->|${answers[0]}| C[${chicken}]
-  B -->|${answers[1]}| D[${water}]
-  C --> P[${pepper}]
-  P --> E[${basil}]
-  E --> S[${sit}]
-  S --> F[${eat}]
-  F ==> G[${happy}]`}
-          />
-        </>
-      )}
+    <section className="home__drawn">
+      <Card className="home__banner">
+        <div className="home__banner-words">
+          <h2>{t.drawn}</h2>
+          <p>{t.drawnText}</p>
+        </div>
+        <div className="home__actions">
+          <ButtonLink variant="outline" href={`/${lang}/charts`}>
+            {t.dataCharts}
+          </ButtonLink>
+          <ButtonLink variant="outline" href={`/${lang}/mermaid`}>
+            Mermaid
+          </ButtonLink>
+        </div>
+        {picture('charts', `${w('Cups sold each season')} / ${w('Spending this month')}`)}
+        {picture('diagram', t.flow.label)}
+      </Card>
     </section>
   );
 }
