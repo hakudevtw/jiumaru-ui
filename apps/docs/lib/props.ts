@@ -1158,6 +1158,18 @@ export const baseUiUrl = (slug: string) =>
   BASE_PAGES[slug] && `https://base-ui.com/react/components/${BASE_PAGES[slug]}`;
 
 export const PROP_TEXT: Record<string, Record<Lang, string>> = {
+  steps: d(
+    '每一步的標題和說明',
+    'The title and description of each step',
+    '各ステップの見出しと説明',
+    '각 단계의 제목과 설명',
+  ),
+  doneLabel: d(
+    '完成的步驟唸給看不到畫面的人聽的字',
+    'What screen readers say after a finished step',
+    '終わったステップでスクリーンリーダーが読む言葉',
+    '끝난 단계에서 스크린 리더가 읽는 말',
+  ),
   x: d(
     '下面的名稱用哪個欄位',
     'Which value names each place along the bottom',

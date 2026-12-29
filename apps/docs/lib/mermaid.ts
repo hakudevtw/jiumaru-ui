@@ -17,9 +17,9 @@ const zh = {
   limits: '目前的限制',
   limitList: [
     '手繪版目前是草稿 各圖種只做了常見寫法',
-    '圓形、藥丸等形狀還沒有專屬的圖 目前都是方框（菱形有）',
+    '平行四邊形、六角形等形狀還沒有圖 先畫成方框',
     '圖很大時 線可能重疊 請拆成幾張',
-    '顏色樣式（`classDef`、`style`、`linkStyle`、主題）和 `click` 連結不會套用',
+    '`classDef` `style` `linkStyle` 只會套用顏色 Mermaid 的主題設定和 `click` 連結不會套用',
     '標籤裡的圖示和粗體斜體不會顯示',
     '很多線連到分組時會繞得比較亂',
   ],
@@ -86,7 +86,7 @@ const zh = {
   writeList: [
     '方向固定一種 由上往下 `TD` 或由左往右 `LR`',
     '判斷的每一條出口都寫字 例如 `-->|有|`',
-    '目前所有框都長得一樣 開始和結束用文字寫明',
+    '開始和結束用藥丸 `A([開始])` 判斷用菱形 `B{有貨嗎？}`',
     '一張圖只畫一個層次 超過大約 15 個框就拆開',
     '文字有括號等符號時用引號包起來 `A["付款 (信用卡)"]` 換行用 `<br>`',
   ],
@@ -113,9 +113,9 @@ const en: typeof zh = {
   limits: 'Limits for now',
   limitList: [
     'The hand-drawn versions are drafts that cover the common syntax of each kind',
-    'Circles, pills and other shapes have no drawings yet, so they are boxes. Diamonds are drawn',
+    'Parallelograms, hexagons and some other shapes have no drawings yet, so they are boxes',
     'Lines can overlap in very large diagrams, so split them up',
-    'Colours and themes (`classDef`, `style`, `linkStyle`) and `click` links are not applied',
+    '`classDef`, `style` and `linkStyle` only set colours. Mermaid themes and `click` links are not applied',
     'Icons, bold and italics in labels are not shown',
     'Many lines into groups can take untidy routes',
   ],
@@ -188,7 +188,7 @@ const en: typeof zh = {
   writeList: [
     'Keep one direction: top to bottom `TD` or left to right `LR`',
     'Label every exit of a decision, such as `-->|Yes|`',
-    'Every node is a box for now, so write Start and End in words',
+    'Use a pill for the start and end, `A([Start])`, and a diamond for a decision, `B{In stock?}`',
     'Keep one level of detail, and split past about 15 nodes',
     'Quote text with brackets or symbols: `A["Pay (card)"]`. Break lines with `<br>`',
   ],
@@ -215,9 +215,9 @@ const ja: typeof zh = {
   limits: '今の制限',
   limitList: [
     '手描き版はまだ下書きで よく使う書き方だけに対応しています',
-    '円や角丸などの絵はまだないため 四角で表示されます（ひし形はあります）',
+    '平行四辺形や六角形などの絵はまだないため 四角で表示されます',
     '大きな図では線が重なることがあるので 分けてください',
-    '色やテーマ（`classDef`、`style`、`linkStyle`）と `click` のリンクは反映されません',
+    '`classDef` `style` `linkStyle` で変わるのは色だけです　Mermaid のテーマと `click` のリンクは反映されません',
     'ラベル内のアイコン、太字、斜体は表示されません',
     'グループにつながる線が多いと 経路が乱れることがあります',
   ],
@@ -284,7 +284,7 @@ const ja: typeof zh = {
   writeList: [
     '向きはひとつに決める　上から下の `TD` か左から右の `LR`',
     '判断の出口にはすべてラベルを付ける　例 `-->|はい|`',
-    '今はすべて四角なので 開始と終了は文字で書く',
+    '開始と終了はカプセル形 `A([開始])`　判断はひし形 `B{在庫あり？}`',
     '一枚は同じ細かさにそろえ 15 個ほどを超えたら分ける',
     'かっこや記号を含む文字は引用符で囲む `A["支払い (カード)"]`　改行は `<br>`',
   ],
@@ -311,9 +311,9 @@ const ko: typeof zh = {
   limits: '지금의 제한',
   limitList: [
     '손그림 버전은 아직 초안이며 자주 쓰는 문법만 지원합니다',
-    '원, 둥근 상자 같은 모양은 아직 그림이 없어 네모로 나옵니다 (마름모는 있습니다)',
+    '평행사변형, 육각형 같은 모양은 아직 그림이 없어 네모로 나옵니다',
     '아주 큰 그림은 선이 겹칠 수 있으니 나눠 주세요',
-    '색과 테마(`classDef`, `style`, `linkStyle`)와 `click` 링크는 적용되지 않습니다',
+    '`classDef`, `style`, `linkStyle`은 색만 적용됩니다. Mermaid 테마와 `click` 링크는 적용되지 않습니다',
     '레이블의 아이콘, 굵게, 기울임은 표시되지 않습니다',
     '그룹에 연결된 선이 많으면 경로가 어지러울 수 있습니다',
   ],
@@ -380,7 +380,7 @@ const ko: typeof zh = {
   writeList: [
     '방향은 하나로: 위에서 아래 `TD` 또는 왼쪽에서 오른쪽 `LR`',
     '판단에서 나가는 선마다 글자를 붙입니다. 예: `-->|예|`',
-    '지금은 모두 네모이므로 시작과 끝은 글자로 씁니다',
+    '시작과 끝은 알약 `A([시작])`, 판단은 마름모 `B{재고 있음?}`로 씁니다',
     '한 장은 같은 수준으로, 15개쯤 넘으면 나눕니다',
     '괄호나 기호가 있는 글은 따옴표로: `A["결제 (카드)"]`. 줄바꿈은 `<br>`',
   ],
