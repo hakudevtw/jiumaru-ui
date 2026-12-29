@@ -384,7 +384,7 @@ export const PROPS: Record<string, Prop[]> = {
   popover: [
     popoverContent('side', SIDE, "'bottom'"),
     popoverContent('align', ALIGN, "'center'"),
-    popoverContent('sideOffset', 'number', '8'),
+    popoverContent('sideOffset', 'number', '16'),
     popoverContent('rough', ROUGH),
   ],
   'hover-card': [

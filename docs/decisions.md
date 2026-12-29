@@ -192,6 +192,8 @@ Record:
 - [x] Sticky note: 1 is her open drawing, 2 and 3 are what 1 and 2 were (12/30).
 - [x] Kbd has its own frame: 1 the frame, 2 strokes on its side, 3 its top filled in black (12/30).
 - [x] The sets of a Venn diagram are her circle, the small gap at the top included (12/30).
+- [x] The Popover has an arrow pointing at its button. At her request it is made from her own
+      drawing: the right tip of `diamond-1`, turned (12/30).
 - [x] No more illustrations on the site: it is rich enough (12/29).
 - [x] Domain `jiumaru.com`, library at `ui.jiumaru.com` (bought 12/28).
 - [x] Launch date 2027/1/1 (12/28).
