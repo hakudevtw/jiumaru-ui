@@ -29,7 +29,8 @@ Take names and props from it, not from memory.
 - Show an ordinary error where it happens, not in a toast.
 - Keep the default backgrounds (`#f5f5f5` light, `#1a1a1a` dark).
 - Charts have one value axis.
-- Tape, sticky notes and stamps are decoration: one or two on a screen, never over content.
+- Tape and sticky notes are decoration: one or two on a screen, never over content. They keep their
+  size and their corner at every screen width.
 
 ## Licence
 
