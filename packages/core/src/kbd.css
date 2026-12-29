@@ -1,9 +1,115 @@
-.sk-btn.sk-kbd {
-  min-width: 34px;
-  height: 32px;
-  padding: 0 10px;
+/* Framework-free. DOM: kbd.sk-kbd */
+
+.sk-kbd {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 42px;
+  height: 36px;
+  /* centred on the top of the key: its side shows below */
+  padding: 0 13px 5px;
   vertical-align: middle;
-  cursor: auto;
-  /* not pressable, so none of the button's hover marks */
+  color: var(--sk-on-ink);
+  font: 400 var(--sk-control-text-sm) / 1 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+  white-space: nowrap;
+}
+.sk-kbd::before,
+.sk-kbd::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   pointer-events: none;
+  background: var(--sk-ink);
+  mask-repeat: no-repeat;
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom;
+  mask-size:
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px,
+    16px calc(100% - 30px),
+    16px calc(100% - 30px),
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px;
+}
+/* the top of the key, filled in; the ninth piece is its middle */
+.sk-kbd::before {
+  mask-position:
+    left top,
+    center top,
+    right top,
+    left center,
+    right center,
+    left bottom,
+    center bottom,
+    right bottom,
+    center;
+  mask-size:
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px,
+    16px calc(100% - 30px),
+    16px calc(100% - 30px),
+    16px 16px,
+    calc(100% - 30px) 16px,
+    16px 16px,
+    calc(100% - 30px) calc(100% - 30px);
+  mask-image:
+    var(--sk-kbd-fill-tl), var(--sk-kbd-fill-tc), var(--sk-kbd-fill-tr), var(--sk-kbd-fill-ml),
+    var(--sk-kbd-fill-mr), var(--sk-kbd-fill-bl), var(--sk-kbd-fill-bc), var(--sk-kbd-fill-br),
+    var(--sk-kbd-fill-mc);
+}
+/* the frame, and the strokes on its side */
+.sk-kbd::after {
+  mask-image:
+    var(--sk-kbd-line-tl), var(--sk-kbd-line-tc), var(--sk-kbd-line-tr), var(--sk-kbd-line-ml),
+    var(--sk-kbd-line-mr), var(--sk-kbd-line-bl), var(--sk-kbd-line-bc), var(--sk-kbd-line-br),
+    var(--hatch-tl, var(--sk-kbd-hatch-tl)), linear-gradient(#0000 0 0),
+    var(--hatch-tr, var(--sk-kbd-hatch-tr)), var(--hatch-ml, var(--sk-kbd-hatch-ml)),
+    var(--hatch-mr, var(--sk-kbd-hatch-mr)), var(--hatch-bl, var(--sk-kbd-hatch-bl)),
+    var(--hatch-bc, var(--sk-kbd-hatch-bc)), var(--hatch-br, var(--sk-kbd-hatch-br));
+}
+
+[data-rough='1'] .sk-kbd:not([data-rough]),
+[data-rough='2'] .sk-kbd:not([data-rough]),
+.sk-kbd[data-rough='1'],
+.sk-kbd[data-rough='2'] {
+  color: var(--sk-ink);
+}
+[data-rough='1'] .sk-kbd:not([data-rough])::before,
+[data-rough='2'] .sk-kbd:not([data-rough])::before,
+.sk-kbd[data-rough='1']::before,
+.sk-kbd[data-rough='2']::before {
+  content: none;
+}
+[data-rough='1'] .sk-kbd:not([data-rough]),
+.sk-kbd[data-rough='1'] {
+  --hatch-tl: linear-gradient(#0000 0 0);
+  --hatch-tr: linear-gradient(#0000 0 0);
+  --hatch-ml: linear-gradient(#0000 0 0);
+  --hatch-mr: linear-gradient(#0000 0 0);
+  --hatch-bl: linear-gradient(#0000 0 0);
+  --hatch-bc: linear-gradient(#0000 0 0);
+  --hatch-br: linear-gradient(#0000 0 0);
+}
+
+@media (forced-colors: active) {
+  .sk-kbd {
+    --sk-ink: CanvasText;
+    --sk-on-ink: Canvas;
+    forced-color-adjust: none;
+  }
 }

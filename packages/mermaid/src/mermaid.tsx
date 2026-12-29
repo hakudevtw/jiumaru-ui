@@ -217,7 +217,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
               {placed?.groups.map((group, i) => (
                 <div
                   key={i}
-                  className="sk-flow__group sk-card"
+                  className={group.circle ? 'sk-flow__circle' : 'sk-flow__group sk-card'}
                   style={{
                     left: group.x,
                     top: group.y,
@@ -229,7 +229,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                     } as CSSProperties),
                   }}
                 >
-                  <span>{group.title}</span>
+                  {!group.circle && <span>{group.title}</span>}
                 </div>
               ))}
               {placed?.fills

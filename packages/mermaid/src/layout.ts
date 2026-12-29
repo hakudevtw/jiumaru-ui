@@ -197,7 +197,7 @@ export type Placed = {
   width: number;
   height: number;
   nodes: Record<string, Box>;
-  groups: (Box & { title: string; color?: string; paper?: string })[];
+  groups: (Box & { title: string; color?: string; paper?: string; circle?: boolean })[];
   /** Plain colour behind everything: a stretch of a sequence, or the time someone is busy. */
   fills?: (Box & { color: string; over?: boolean })[];
   lines: Line[];

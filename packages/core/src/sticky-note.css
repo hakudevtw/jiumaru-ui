@@ -9,30 +9,30 @@
   color: var(--sk-ink);
   font-family: var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
-  --a-tl: var(--sk-note1-tl);
-  --a-tc: var(--sk-note1-tc);
-  --a-tr: var(--sk-note1-tr);
-  --a-ml: var(--sk-note1-ml);
-  --a-mr: var(--sk-note1-mr);
-  --a-bl: var(--sk-note1-bl);
-  --a-bc: var(--sk-note1-bc);
-  --a-br: var(--sk-note1-br);
-  --b-tl: var(--sk-note2-tl);
-  --b-tc: var(--sk-note2-tc);
-  --b-tr: var(--sk-note2-tr);
-  --b-ml: var(--sk-note2-ml);
-  --b-mr: var(--sk-note2-mr);
-  --b-bl: var(--sk-note2-bl);
-  --b-bc: var(--sk-note2-bc);
-  --b-br: var(--sk-note2-br);
-  --c-tl: var(--sk-note3-tl);
-  --c-tc: var(--sk-note3-tc);
-  --c-tr: var(--sk-note3-tr);
-  --c-ml: var(--sk-note3-ml);
-  --c-mr: var(--sk-note3-mr);
-  --c-bl: var(--sk-note3-bl);
-  --c-bc: var(--sk-note3-bc);
-  --c-br: var(--sk-note3-br);
+  --a-tl: var(--sk-note2-tl);
+  --a-tc: var(--sk-note2-tc);
+  --a-tr: var(--sk-note2-tr);
+  --a-ml: var(--sk-note2-ml);
+  --a-mr: var(--sk-note2-mr);
+  --a-bl: var(--sk-note2-bl);
+  --a-bc: var(--sk-note2-bc);
+  --a-br: var(--sk-note2-br);
+  --b-tl: var(--sk-note3-tl);
+  --b-tc: var(--sk-note3-tc);
+  --b-tr: var(--sk-note3-tr);
+  --b-ml: var(--sk-note3-ml);
+  --b-mr: var(--sk-note3-mr);
+  --b-bl: var(--sk-note3-bl);
+  --b-bc: var(--sk-note3-bc);
+  --b-br: var(--sk-note3-br);
+  --c-tl: var(--sk-note-fill-tl);
+  --c-tc: var(--sk-note-fill-tc);
+  --c-tr: var(--sk-note-fill-tr);
+  --c-ml: var(--sk-note-fill-ml);
+  --c-mr: var(--sk-note-fill-mr);
+  --c-bl: var(--sk-note-fill-bl);
+  --c-bc: var(--sk-note-fill-bc);
+  --c-br: var(--sk-note-fill-br);
 }
 .sk-note::after {
   content: '';
@@ -67,9 +67,36 @@
     20px 20px;
 }
 
-/* rough 3 has no drawing of its own, so 2 and 3 match; the solid details stay at every level */
-[data-rough='1'] .sk-note,
+/* 1 is a drawing of its own, all in line; 2 has the solid details, 3 a second pass over that */
+[data-rough='1'] .sk-note:not([data-rough]),
 .sk-note[data-rough='1'] {
+  --a-tl: var(--sk-note1-tl);
+  --a-tc: var(--sk-note1-tc);
+  --a-tr: var(--sk-note1-tr);
+  --a-ml: var(--sk-note1-ml);
+  --a-mr: var(--sk-note1-mr);
+  --a-bl: var(--sk-note1-bl);
+  --a-bc: var(--sk-note1-bc);
+  --a-br: var(--sk-note1-br);
+  --b-tl: none;
+  --b-tc: none;
+  --b-tr: none;
+  --b-ml: none;
+  --b-mr: none;
+  --b-bl: none;
+  --b-bc: none;
+  --b-br: none;
+  --c-tl: none;
+  --c-tc: none;
+  --c-tr: none;
+  --c-ml: none;
+  --c-mr: none;
+  --c-bl: none;
+  --c-bc: none;
+  --c-br: none;
+}
+[data-rough='2'] .sk-note:not([data-rough]),
+.sk-note[data-rough='2'] {
   --b-tl: none;
   --b-tc: none;
   --b-tr: none;

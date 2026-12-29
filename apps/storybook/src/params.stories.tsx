@@ -176,9 +176,7 @@ export const Rough: Story = {
         // the drawing sits on the element or one of its wrappers, so read from the match down
         seen.push(await mounted(node(rough), selector, drawing));
       }
-      // the sticky note has two outline drawings only, so 2 and 3 look alike
-      const levels = name === 'stickyNote' ? 2 : 3;
-      if (new Set(seen).size !== levels) same.push(`${name}: ${new Set(seen).size} of 3 differ`);
+      if (new Set(seen).size !== 3) same.push(`${name}: ${new Set(seen).size} of 3 differ`);
     }
     await expect(same).toEqual([]);
   },

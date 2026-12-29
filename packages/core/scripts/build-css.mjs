@@ -53,12 +53,12 @@ const FALLBACKS = [
   [/^--sk-avatar-(line|mask)[23]/, '--sk-avatar-$11'],
   [/^--sk-calendar[23]/, '--sk-calendar1'],
   [/^--sk-bar2/, '--sk-bar1'],
-  [/^--sk-note2/, '--sk-note1'],
+  [/^--sk-note[23]/, '--sk-note1'],
   [/^--sk-(dialog|toast|collapsible)-1[23]/, '--sk-$1-11'],
   [/^--sk-(arrow(-up)?)-[23]/, '--sk-$1'],
 ];
 // these have no rough 1 counterpart
-const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23]|bar-hatch|to-top-[23])/;
+const NOTHING = /^--sk-(badge[23]-inner|thumb-rough[23]|bar-hatch|to-top-[23]|note-fill|kbd-hatch)/;
 const plain = (declaration) => {
   const name = declaration.slice(0, declaration.indexOf(':'));
   if (NOTHING.test(name)) return `${name}:linear-gradient(#0000 0 0);`;
@@ -251,12 +251,45 @@ emit(
   [],
 );
 
-// 1 outline, 2 second pass, 3 the solid details (glue strip and folded corner)
+// 1 her plain outline; 2 the outline that goes with the solid details (glue strip and folded corner);
+// 3 its second pass
 emit(
   'sticky-note',
-  ['sticky-note-1', 'sticky-note-1-rough-1', 'sticky-note-1-fill'].flatMap((name, i) =>
-    nine(read(name)).map(([k, svg]) => `--sk-note${i + 1}-${k}:${uri(svg)};`),
+  Object.entries({
+    note1: 'sticky-note-1-open',
+    note2: 'sticky-note-1',
+    note3: 'sticky-note-1-rough-1',
+    'note-fill': 'sticky-note-1-fill',
+  }).flatMap(([name, file]) =>
+    nine(read(file)).map(([k, svg]) => `--sk-${name}-${k}:${uri(svg)};`),
   ),
+  [],
+);
+
+// The strokes down the side of a key keep their slant: an edge repeats them and is cut off, where
+// a frame's edge is stretched.
+const hatch = (art, capPx) => {
+  const cap = capPx * art.unitsPerPx;
+  const d = art.layers.map((l) => l.d).join('');
+  const across = art.width - 2 * cap;
+  const down = art.height - 2 * cap;
+  const edge = (x, y, w, h, times) =>
+    `<svg xmlns='http://www.w3.org/2000/svg'><g transform='scale(${1 / art.unitsPerPx})'><path id='a' transform='translate(${-x} ${-y})' d='${clip(d, x, y, w, h)}'/>${Array.from({ length: times - 1 }, (_, i) => `<use href='#a' x='${(i + 1) * w}'/>`).join('')}</g></svg>`;
+  return [
+    ...nine(art, capPx).filter(([k]) => 'tb'.includes(k[0]) && k[1] !== 'c'),
+    ['ml', edge(0, cap, cap, down, 1)],
+    ['mr', edge(art.width - cap, cap, cap, down, 1)],
+    ['bc', edge(cap, art.height - cap, across, cap, 8)],
+  ];
+};
+// the frame of a key, the strokes on its side, and its top filled in
+emit(
+  'kbd',
+  [
+    ...nine(read('kbd-1'), 16).map(([k, svg]) => `--sk-kbd-line-${k}:${uri(svg)};`),
+    ...hatch(read('kbd-1-rough-1'), 16).map(([k, svg]) => `--sk-kbd-hatch-${k}:${uri(svg)};`),
+    ...nine(read('kbd-1-fill'), 16, true).map(([k, svg]) => `--sk-kbd-fill-${k}:${uri(svg)};`),
+  ],
   [],
 );
 
@@ -304,7 +337,7 @@ emit(
 emit(
   'slider',
   [
-    ...vars({ slider: [read('slider-1')] }, 10),
+    ...vars({ slider: [read('slider-1')], 'slider-on': [read('slider-1-selected')] }, 10),
     ...['paper', 'ink'].map((k) => `--sk-thumb-${k}:${uri(toSvg(read('slider-1-thumb'), k))};`),
     `--sk-thumb-rough2:${uri(toSvg(read('slider-1-thumb-rough-1')))};`,
     `--sk-thumb-rough3:${uri(toSvg(read('slider-1-thumb-rough-2')))};`,
@@ -602,7 +635,6 @@ for (const name of [
   'meter',
   'spinner',
   'empty',
-  'kbd',
   'navigation-menu',
   'menubar',
   'toolbar',
@@ -646,6 +678,7 @@ const flowArt = art({
   // the arrowhead is the icon itself
   'flow-head': ['../../icons/assets/chevron-right'],
   'flow-cylinder': ['cylinder-1'],
+  'flow-circle': ['circle-1'],
   'flow-corner': ['button-1'],
   // and so are the other things a line can end in
   'flow-tail': ['../../icons/assets/chevron-left'],

@@ -31,10 +31,11 @@ export function Slider<Value extends number | readonly number[] = number>({
       {...(props as ComponentProps<typeof Base.Root>)}
       aria-label={count > 1 ? label : undefined}
       data-rough={rough}
-      className={cx('sk-slider', className)}
+      className={cx('sk-slider', count > 1 && 'sk-slider--range', className)}
     >
       <Base.Control className="sk-slider__control">
         <Base.Track className="sk-slider__track">
+          <Base.Indicator className="sk-slider__selected" />
           {Array.from({ length: count }, (_, index) => (
             <Base.Thumb
               key={index}
