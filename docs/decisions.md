@@ -181,6 +181,11 @@ Record:
 - [x] Footer: her option C (12/28). The sticky note has two buttons, drawn like the home page's:
       coffee at the left, mail at the right in the highlighter's yellow; that note may have two yellow
       things (12/29).
+- [x] The docs site's looks and the chart pages' text need no change before launch (12/29).
+- [x] With reduced motion, Progress's small drawing turns slowly and its pattern stops: a drawing that
+      stands still looks like a crash (12/29).
+- [x] Decoration: tape and sticky notes, one or two on a screen, never over content; one yellow
+      highlighter. Tape keeps its size and corner at every width. No stamp will be drawn (12/29).
 - [x] Domain `jiumaru.com`, library at `ui.jiumaru.com` (bought 12/28).
 - [x] Launch date 2027/1/1 (12/28).
 
