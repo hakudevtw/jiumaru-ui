@@ -29,7 +29,7 @@ export const Default: Story = {
     const box = canvas.getByRole('checkbox', { name: '寄通知給我' });
     await userEvent.click(canvas.getByText('寄通知給我'));
     await expect(box).toBeChecked();
-    await expect(getComputedStyle(box.firstElementChild!).maskImage).toContain('url(');
+    await expect(getComputedStyle(box.firstElementChild!, '::after').maskImage).toContain('url(');
   },
 };
 
