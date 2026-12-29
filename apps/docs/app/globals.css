@@ -3158,3 +3158,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     contain-intrinsic-block-size: auto 845px;
   }
 }
+
+/* the beige behind Ko-fi's cup, with dark words on it in both themes */
+.site-footer__sponsor {
+  --sk-ink: #e8d5c4;
+  --sk-bg: #111;
+}
