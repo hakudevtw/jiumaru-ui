@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Mermaid } from '@jiumaru-ui/mermaid';
 import type { Metadata } from 'next';
 import { Fragment } from 'react';
@@ -146,6 +147,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         <p>
           <a href={SYNTAX_URL} target="_blank" rel="noreferrer">
             {t.syntax}
+            <ExternalLinkIcon className="external" />
           </a>
         </p>
 

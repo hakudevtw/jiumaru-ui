@@ -1,3 +1,4 @@
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Separator } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -42,6 +43,7 @@ export default async function Page({ params }: PageProps<'/[lang]/license'>) {
         <p>
           <a href={`${REPO_URL}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
             {t.authoritative}
+            <ExternalLinkIcon className="external" />
           </a>
         </p>
         <Heading id="can">{t.can}</Heading>

@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon } from '@jiumaru-ui/icons';
+import { ArrowLeftIcon, ArrowRightIcon, ExternalLinkIcon } from '@jiumaru-ui/icons';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from './button-link';
@@ -117,6 +117,7 @@ export async function DocPage({ lang, slug }: { lang: Lang; slug: string }) {
                   <Fragment key={url}>
                     <a href={url} target="_blank" rel="noreferrer">
                       {name}
+                      <ExternalLinkIcon className="external" />
                     </a>{' '}
                   </Fragment>
                 ))}

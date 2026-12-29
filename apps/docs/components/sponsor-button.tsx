@@ -1,5 +1,5 @@
 'use client';
-import { CoffeeIcon } from '@jiumaru-ui/icons';
+import { CoffeeIcon, ExternalLinkIcon } from '@jiumaru-ui/icons';
 import type { MouseEvent } from 'react';
 import { SPONSOR_URL } from '../lib/repo';
 import { ButtonLink } from './button-link';
@@ -33,6 +33,7 @@ export function SponsorButton({ label }: { label: string }) {
     <ButtonLink variant="outline" rough={3} href={SPONSOR_URL} newTab onClick={open}>
       <CoffeeIcon />
       {label}
+      <ExternalLinkIcon className="external" />
     </ButtonLink>
   );
 }
