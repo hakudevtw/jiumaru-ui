@@ -280,7 +280,8 @@ const route = (a: Box, b: Box, aside = 0): Point[] => {
   }
   // a diamond is left and entered by its tips, with a bend early on when they are not in line
   const near = Math.abs(to.x - from.x) < a.width / 2 + 24;
-  if ((a.diamond || b.diamond) && b.y - a.y - a.height > 24 && near) {
+  const tips = a.diamond || b.diamond;
+  if (tips && b.y - a.y - a.height > 24 && near) {
     const inside = (x: number, box: Box) => x > box.x + 12 && x < box.x + box.width - 12;
     const out = a.diamond || !inside(to.x, a) ? from.x : to.x;
     const into = b.diamond || !inside(out, b) ? to.x : out;
@@ -289,11 +290,11 @@ const route = (a: Box, b: Box, aside = 0): Point[] => {
     if (Math.abs(into - out) < 1) return [start, end];
     return [start, { x: out, y: start.y + 16 }, { x: into, y: start.y + 16 }, end];
   }
-  // one above the other: straight down
+  // one above the other: straight down, unless that would only graze the side tip of a diamond
   const left = Math.max(a.x, b.x);
   const right = Math.min(a.x + a.width, b.x + b.width);
   // a dot is narrower than the overlap asked of two boxes: its own width is enough
-  if (right - left > 0 && right - left >= Math.min(24, a.width, b.width)) {
+  if ((near || !tips) && right - left > 0 && right - left >= Math.min(24, a.width, b.width)) {
     const inside = (x: number) => x > left + 12 && x < right - 12;
     const x = inside(to.x) ? to.x : inside(from.x) ? from.x : (left + right) / 2;
     return [
