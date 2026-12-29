@@ -1157,9 +1157,6 @@ a.scroll-hint {
   background: var(--sk-ink);
   mask: center / 100% 100% no-repeat;
 }
-.home__picture:hover > span {
-  opacity: 0.65;
-}
 .home__try {
   container-type: inline-size;
   display: grid;
@@ -2902,7 +2899,11 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 .site-footer__body {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.6fr;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) clamp(
+      300px,
+      34vw,
+      400px
+    );
   gap: 32px 40px;
   align-items: start;
   padding: 32px 0 36px;
@@ -2945,7 +2946,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   justify-content: center;
 }
 .sk-note.site-footer__work {
-  width: 270px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
   min-height: 0;
   margin-top: -84px;
   justify-self: end;
@@ -2971,12 +2974,16 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .site-footer__work > p {
   white-space: pre-line;
 }
-.site-footer__work .sk-btn {
-  margin-top: 4px;
+.site-footer__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
+  /* the note keeps more room at the right than a button needs */
+  margin: 4px -18px 0 0;
 }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .site-footer__body {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .site-footer__body > :not(nav) {
     grid-column: 1 / -1;
@@ -3147,10 +3154,13 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
 }
 
-/* filled with the beige behind Ko-fi's cup, inside the usual drawn lines */
+/* filled with the highlighter's yellow as it looks on the page, inside the usual drawn lines */
 .sk-btn.site-footer__sponsor {
-  --sk-fill: #e8d5c4;
-  color: #111;
+  --sk-fill: color-mix(
+    in srgb,
+    var(--sk-highlight) calc(var(--sk-highlight-opacity) * 100%),
+    var(--sk-bg)
+  );
 }
 .sk-btn.site-footer__sponsor::before {
   content: '';
