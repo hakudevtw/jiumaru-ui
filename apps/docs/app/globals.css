@@ -1139,6 +1139,7 @@ a.scroll-hint {
 }
 .home__banner p {
   margin-top: 8px;
+  text-wrap: balance;
 }
 .home__banner .home__actions {
   justify-content: flex-end;

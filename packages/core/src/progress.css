@@ -41,9 +41,23 @@
   top: 0;
   bottom: 0;
   left: 0;
+  overflow: hidden;
+  transition: width 0.3s ease-out;
+}
+/* the pattern runs to the right without end: one repeat longer than the bar, it moves by one repeat.
+   Only a layer moves, nothing is painted again */
+.sk-progress__indicator::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 -68.375px;
   background: var(--sk-ink);
   mask: var(--sk-progress-fill) 0 0 / 68.375px 100% repeat-x;
-  transition: width 0.3s ease-out;
+  animation: sk-progress-run 2s linear infinite;
+}
+@keyframes sk-progress-run {
+  to {
+    transform: translateX(68.375px);
+  }
 }
 /* the spiral rides the front edge of the fill */
 .sk-progress__spinner {
@@ -99,10 +113,13 @@
   .sk-progress__spinner {
     animation-duration: 3s;
   }
+  .sk-progress__indicator::before {
+    animation: none;
+  }
 }
 @media (forced-colors: active) {
   .sk-progress::after,
-  .sk-progress__indicator,
+  .sk-progress__indicator::before,
   .sk-progress__spinner::after {
     background: CanvasText;
     forced-color-adjust: none;
