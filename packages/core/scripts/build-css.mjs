@@ -576,14 +576,6 @@ emit(
 );
 
 emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
-// opt-in: the Button's line cut into nine, a whole drawer frame with round corners
-emit(
-  'drawer-round',
-  ['button-1', 'button-1-rough-1'].flatMap((name, i) =>
-    nine(read(name), 16).map(([k, svg]) => `--sk-round${i + 1}-${k}:${uri(svg)};`),
-  ),
-  [],
-);
 // the drawer's handle again, with fixed ends because a thumb can be any length
 emit('scroll-area', vars({ scroll: [read('drawer-handle-1')] }, 8), []);
 
