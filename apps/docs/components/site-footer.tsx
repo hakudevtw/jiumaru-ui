@@ -51,16 +51,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             JIUMARU UI
           </strong>
           <span>{f.intro}</span>
-          <ButtonLink
-            variant="outline"
-            size="sm"
-            className="site-footer__sponsor"
-            href={SPONSOR_URL}
-            newTab
-          >
-            <CoffeeIcon />
-            {f.coffee}
-          </ButtonLink>
           <LanguageMenu lang={lang} named />
         </div>
         {lists.map(([title, links]) => (
@@ -87,10 +77,22 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Tape position="top" />
           <strong>{f.work}</strong>
           <p>{f.workText}</p>
-          <ButtonLink variant="outline" size="sm" href={`mailto:${CONTACT}`}>
-            <MailIcon />
-            {LICENSE_PAGE[lang].write}
-          </ButtonLink>
+          <div className="site-footer__buttons">
+            <ButtonLink variant="outline" size="sm" href={`mailto:${CONTACT}`}>
+              <MailIcon />
+              {LICENSE_PAGE[lang].write}
+            </ButtonLink>
+            <ButtonLink
+              variant="outline"
+              size="sm"
+              className="site-footer__sponsor"
+              href={SPONSOR_URL}
+              newTab
+            >
+              <CoffeeIcon />
+              {f.coffee}
+            </ButtonLink>
+          </div>
         </StickyNote>
       </div>
       <div className="site-footer__end">
