@@ -5,9 +5,6 @@
 Hand-drawn React components, charts, icons and Mermaid diagrams. Every line is drawn by hand.
 Docs and live examples: <https://ui.jiumaru.com>
 
-The packages are not on npm yet; the first release is planned for 2027-01-01. Until then, clone
-the repo and use the [single file or the shadcn registry](docs/packaging.md).
-
 ## License
 
 Free for any use, commercial included, with this line where people who use your site or app can

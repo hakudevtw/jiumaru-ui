@@ -10,7 +10,6 @@ import { Toc } from '../../../../components/toc';
 import { InlineCode } from '../../../../components/inline-code';
 import { InstallCommand } from '../../../../components/install-command';
 import { say } from '../../../../lib/demo-words';
-import { Unpublished } from '../../../../components/unpublished';
 import { FrameworkLogo } from '../../../../components/framework-logo';
 import { FRAMEWORKS, GUIDE } from '../../../../lib/guide';
 import { isLang, STRINGS } from '../../../../lib/i18n';
@@ -39,7 +38,6 @@ export default function App() {
     <div className="doc">
       <article className="page">
         <h1>{t.start}</h1>
-        <Unpublished lang={lang} />
         <Heading id="install">{t.install}</Heading>
         <InstallCommand lang={lang} />
         <p>{t.installNote}</p>

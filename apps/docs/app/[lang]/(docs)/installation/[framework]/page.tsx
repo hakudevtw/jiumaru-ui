@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
 import { Heading } from '../../../../../components/heading';
 import { InstallCommand } from '../../../../../components/install-command';
-import { Unpublished } from '../../../../../components/unpublished';
 import { Toc } from '../../../../../components/toc';
 import { InlineCode } from '../../../../../components/inline-code';
 import { SetupNotes } from '../../../../../components/setup-notes';
@@ -51,7 +50,6 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
     <div className="doc">
       <article className="page">
         <h1>{found.name}</h1>
-        <Unpublished lang={lang} />
         <ol className="steps">
           {found.slug === 'laravel' && (
             <li>

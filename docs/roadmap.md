@@ -2,51 +2,6 @@
 
 What cannot be finished right away, with no date. Nothing here blocks a release.
 
-## Designer
-
-- [ ] Visual design of the docs site: tell Claude what to adjust.
-- [ ] Review the guidance text on the chart pages (when to use, labels, looks, habits by region).
-- [ ] With reduced motion on, should Progress's little drawing keep turning (now slower) or stop?
-- [ ] How to use the components well (when to add tape, how many decorations per screen, what not to
-      combine). A skill for AI assistants needs these words.
-- [ ] Tape and stickers on any component: how do position, count and size behave as the screen
-      resizes? Should users be able to turn them off?
-
-### Drawings that could be added (nothing depends on them)
-
-- [ ] A small arrow from a popup to its button.
-- [ ] A rough 3 frame for Sticky Note (now the same as 2).
-- [ ] The line marking the selected range between a range slider's two thumbs.
-- [ ] More spinners, for instance frame by frame (the mascot running, a pencil circling). All frames
-      in one row, each the same size.
-- [ ] Paper grain: a still paper texture.
-- [ ] Stamp and PaperClip.
-- [ ] Kbd: now borrows the small button's drawing.
-- [ ] "Drawing itself" animation for ticks and red pen marks: one layer per stroke, named in stroke
-      order (1, 2, 3), exported from Procreate with "Share layers → PNG".
-- [ ] Illustrations around the site (say a rabbit beside a component): few, never over content or
-      code, each as its own file with a transparent background.
-- [ ] Mermaid: Venn and quadrant points could use their own drawings.
-
-### Showing it off
-
-- [ ] Procreate time-lapses, "this is how the button was drawn". Before uploading her art anywhere,
-      check whether the service trains on it.
-- [ ] A 15–30 second promo: time-lapse, then screen recordings of real components assembling a page,
-      then mascot, name and URL. No AI-generated UI shots.
-
-## Features
-
-- [ ] Finish the AI skill (`skills/jiumaru-ui`, a draft): her advice on looks, and publishing it.
-- [ ] Lines that are "alive": a slight wobble on hover or while waiting.
-- [ ] A sticker board (404 or home): visitors arrange stickers and share a screenshot.
-- [ ] A "considering" section on the Icons page for votes (one GitHub issue per icon).
-- [ ] Publish `@jiumaru-ui/markdown` (a private draft): her look at it first, and at whether drawn
-      lines get noisy in long text.
-- [ ] Docs pages in four languages for the draft charts (histogram, Pareto, heatmap), once she has
-      seen them.
-- [ ] A complete Figma design system (needs Figma authorised).
-
 ## Known limits
 
 - Mermaid (`packages/mermaid`): common syntax only, `classDef`, `style` and
