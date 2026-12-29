@@ -17,16 +17,23 @@ export type PopoverContentProps = Omit<ComponentProps<typeof Base.Popup>, 'class
     className?: string;
   };
 
-export function PopoverContent({ sideOffset = 8, ...all }: PopoverContentProps) {
-  const [positioner, { rough, className, ...props }] = splitPositioner({ sideOffset, ...all });
+export function PopoverContent({ sideOffset = 16, ...all }: PopoverContentProps) {
+  const [positioner, { rough, className, children, ...props }] = splitPositioner({
+    sideOffset,
+    ...all,
+  });
   return (
     <Base.Portal>
-      <Base.Positioner {...positioner} className="sk-popup-positioner">
+      <Base.Positioner {...positioner} arrowPadding={8} className="sk-popup-positioner">
         <Base.Popup
           {...props}
           data-rough={rough}
           className={cx('sk-card', 'sk-popover', className)}
-        />
+        >
+          {/* first, so that the last thing inside is still the last child */}
+          <Base.Arrow className="sk-popover__arrow" />
+          {children}
+        </Base.Popup>
       </Base.Positioner>
     </Base.Portal>
   );

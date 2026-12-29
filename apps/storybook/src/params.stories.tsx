@@ -189,7 +189,8 @@ const popups: Record<string, [(p: Placement) => ReactNode, string, string]> = {
   popover: [
     (p) => (
       <ui.Popover open>
-        <ui.PopoverTrigger id="anchor">a</ui.PopoverTrigger>
+        {/* wide enough for the arrow to reach its middle: next to a narrower one the popover moves over */}
+        <ui.PopoverTrigger id="anchor">anchor text</ui.PopoverTrigger>
         <ui.PopoverContent {...p}>b</ui.PopoverContent>
       </ui.Popover>
     ),

@@ -1,4 +1,4 @@
-/* Framework-free. Needs card.css for the frame. DOM: div.sk-card.sk-popover */
+/* Framework-free. Needs card.css for the frame. DOM: div.sk-card.sk-popover > div.sk-popover__arrow[data-side] + ... */
 
 .sk-popup-positioner {
   z-index: 50;
@@ -23,6 +23,65 @@
 .sk-popover[data-starting-style],
 .sk-popover[data-ending-style] {
   opacity: 0;
+}
+/* drawn pointing down, open at the top where it meets the frame; Base UI places the box, CSS only
+   turns the drawing */
+/* under the frame, so its paper does not cover the frame's line */
+.sk-popover__arrow {
+  z-index: -1;
+  width: 20.5px;
+  height: 16px;
+}
+.sk-popover__arrow::before,
+.sk-popover__arrow::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20.5px;
+  height: 16px;
+  translate: -50% -50%;
+  background: var(--sk-ink);
+  mask: var(--sk-pop-arrow) 0 0 / 100% 100% no-repeat;
+}
+/* the paper between its two lines */
+.sk-popover__arrow::before {
+  background: var(--sk-bg);
+  mask: none;
+  clip-path: polygon(1px 0, 19.5px 0, 50% 15px);
+}
+.sk-popover__arrow[data-side='top'] {
+  top: calc(100% - 6px);
+}
+.sk-popover__arrow[data-side='bottom'] {
+  bottom: calc(100% - 6px);
+}
+.sk-popover__arrow[data-side='bottom']::before,
+.sk-popover__arrow[data-side='bottom']::after {
+  rotate: 180deg;
+}
+.sk-popover__arrow[data-side='left'],
+.sk-popover__arrow[data-side='right'] {
+  width: 16px;
+  height: 20.5px;
+}
+.sk-popover__arrow[data-side='left'] {
+  left: calc(100% - 6px);
+}
+.sk-popover__arrow[data-side='left']::before,
+.sk-popover__arrow[data-side='left']::after {
+  rotate: -90deg;
+}
+.sk-popover__arrow[data-side='right'] {
+  right: calc(100% - 6px);
+}
+.sk-popover__arrow[data-side='right']::before,
+.sk-popover__arrow[data-side='right']::after {
+  rotate: 90deg;
+}
+/* a calendar brings its own frame, which the arrow is not drawn to meet */
+.sk-popover:has(> .sk-calendar) > .sk-popover__arrow {
+  display: none;
 }
 /* opened or closed by keyboard, or swapped with a neighbour: no fade */
 .sk-popover[data-instant] {

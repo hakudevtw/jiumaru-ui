@@ -612,10 +612,12 @@ emit('drawer', art({ 'drawer-handle': ['drawer-handle-1'] }), []);
 // the drawer's handle again, with fixed ends because a thumb can be any length
 emit('scroll-area', vars({ scroll: [read('drawer-handle-1')] }, 8), []);
 
+// the tip of her diamond, turned to point down
+emit('popover', [`--sk-pop-arrow:${uri(toSvg(read('popover-arrow-1')))};`], []);
+
 // these have no drawings of their own
 for (const name of [
   'tokens',
-  'popover',
   'breadcrumb',
   'field',
   'combobox',
