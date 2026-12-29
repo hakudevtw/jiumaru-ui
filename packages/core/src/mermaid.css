@@ -4,6 +4,7 @@
  *   figure.sk-flow > div.sk-flow__canvas >
  *       div.sk-flow__behind                     (plain colour, behind a stretch of a sequence)
  *     + div.sk-flow__group.sk-card > span       (a subgraph and its title)
+ *     + div.sk-flow__circle                    (a set)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
  *     + i.sk-flow__corner                     (a rounded turn)
  *     + i.sk-flow__head                       (or --many, --diamond, --diamond-fill, --triangle, --circle,
@@ -215,6 +216,11 @@
   font-size: 13px;
   /* not centred: a line coming down into the frame would run through it */
   text-align: start;
+}
+/* one set of a Venn diagram, at the size it was drawn */
+.sk-flow__circle {
+  background: var(--sk-ink);
+  mask: var(--sk-flow-circle) 0 0 / 100% 100% no-repeat;
 }
 /* a short run cuts the drawing off; squeezing it in makes it scratchy */
 .sk-flow__line.sk-sep {

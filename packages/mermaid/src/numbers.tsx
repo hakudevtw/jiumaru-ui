@@ -273,35 +273,64 @@ export const radar = (model: Radar): Diagram => {
 
 type Venn = { title?: string; subsets: { sets: string[]; label?: string }[] };
 
+// her circle is used at the size she drew it, so that its line is as thick as the others
+const SET = 234;
+/** How far the middles of two sets next to each other are apart. */
+const APART = 140;
+
 export const venn = (model: Venn): Diagram => {
   const sets = model.subsets.filter((s) => s.sets.length === 1);
   const overlaps = model.subsets.filter((s) => s.sets.length > 1 && s.label);
+  // two sets side by side, more of them around a middle, the first one on top
+  const reach = sets.length > 1 ? APART / 2 / Math.sin(Math.PI / sets.length) : 0;
+  const start = sets.length === 2 ? Math.PI : -Math.PI / 2;
+  const middles = sets.map((_, i) => {
+    const angle = start + (i / sets.length) * Math.PI * 2;
+    return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach, angle };
+  });
+  const left = Math.min(...middles.map((m) => m.x)) - SET / 2;
+  const top = Math.min(...middles.map((m) => m.y)) - SET / 2;
   return {
     title: model.title,
-    nodes: overlaps.map((s, i) => ({ id: `o${i}`, text: s.label, kind: 'bare' })),
+    nodes: [
+      ...sets.map((s, i) => ({ id: `s${i}`, text: s.label ?? s.sets[0], kind: 'bare' as const })),
+      ...overlaps.map((s, i) => ({ id: `o${i}`, text: s.label, kind: 'bare' as const })),
+    ],
     text: model.subsets.map((s) => `${s.sets.join(' ∩ ')}${s.label ? `: ${words(s.label)}` : ''}`),
     place: (sizes) => {
-      // no drawn circle large enough yet, so each set is a frame and they overlap
-      const placed = empty(200 + (sets.length - 1) * 140 + 24, 244 + (sets.length - 2) * 24);
-      sets.forEach((s, i) =>
-        placed.groups.push({
-          color: hue(i),
-          x: 12 + i * 140,
-          y: 12 + i * 24,
-          width: 200,
-          height: 180,
-          title: s.label ?? s.sets[0],
-        }),
+      const placed = empty(
+        Math.max(...middles.map((m) => m.x)) + SET / 2 - left,
+        Math.max(...middles.map((m) => m.y)) + SET / 2 - top,
       );
-      overlaps.forEach((s, i) => {
-        const size = sizes[`o${i}`];
-        const shared = s.sets.map((name) => sets.findIndex((set) => set.sets[0] === name));
-        const middle = shared.reduce((sum, at) => sum + at, 0) / shared.length;
-        placed.nodes[`o${i}`] = {
+      const write = (id: string, at: Point) => {
+        const size = sizes[id];
+        placed.nodes[id] = {
           ...size,
-          x: 112 + middle * 140 - size.width / 2,
-          y: 110 + middle * 24 + i * 4,
+          x: at.x - left - size.width / 2,
+          y: at.y - top - size.height / 2,
         };
+      };
+      middles.forEach((m, i) => {
+        placed.groups.push({
+          circle: true,
+          color: hue(i),
+          x: m.x - left - SET / 2,
+          y: m.y - top - SET / 2,
+          width: SET,
+          height: SET,
+          title: '',
+        });
+        // out where no other set reaches
+        const out = sets.length > 1 ? 46 : 0;
+        write(`s${i}`, { x: m.x + Math.cos(m.angle) * out, y: m.y + Math.sin(m.angle) * out });
+      });
+      overlaps.forEach((s, i) => {
+        const shared = middles.filter((_, at) => s.sets.includes(sets[at].sets[0]));
+        const mean = (of: (m: Point) => number) =>
+          shared.reduce((sum, m) => sum + of(m), 0) / (shared.length || 1);
+        // what only some sets share lies further out than halfway between them
+        const out = shared.length < sets.length ? 2 : 1;
+        write(`o${i}`, { x: mean((m) => m.x) * out, y: mean((m) => m.y) * out });
       });
       return placed;
     },

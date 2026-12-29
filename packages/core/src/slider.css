@@ -1,12 +1,13 @@
 /* Framework-free. DOM: div.sk-slider > div.sk-slider__control > div.sk-slider__track >
-   div.sk-slider__thumb > span.sk-slider__rough + span.sk-slider__ring + input[type=range] Needs focus.css. */
+   div.sk-slider__selected + div.sk-slider__thumb > span.sk-slider__rough + span.sk-slider__ring + input[type=range] Needs focus.css. */
 
 .sk-slider {
   position: relative;
   height: 36px;
 }
-/* the line, in three slices so the caps keep their shape */
-.sk-slider::before {
+/* the line, and the thicker one over what is selected, in three slices so the caps keep their shape */
+.sk-slider::before,
+.sk-slider__selected::before {
   content: '';
   position: absolute;
   top: 14px;
@@ -21,6 +22,17 @@
     10px 100%,
     calc(100% - 18px) 100%,
     10px 100%;
+}
+/* from the left end of the line to the thumb, or between the two thumbs of a range */
+.sk-slider__selected {
+  height: 100%;
+}
+.sk-slider__selected::before {
+  left: -25.5px;
+  mask-image: var(--sk-slider-on-l), var(--sk-slider-on-m), var(--sk-slider-on-r);
+}
+.sk-slider--range .sk-slider__selected::before {
+  left: 0;
 }
 /* the padding is where the thumb's centre can travel */
 .sk-slider__control {
@@ -90,6 +102,7 @@
 
 @media (forced-colors: active) {
   .sk-slider::before,
+  .sk-slider__selected::before,
   .sk-slider__thumb::after,
   .sk-slider__rough {
     background: CanvasText;
