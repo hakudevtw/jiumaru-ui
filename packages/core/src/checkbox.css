@@ -26,18 +26,37 @@
 .sk-checkbox__art::after {
   position: absolute;
   inset: 0;
+}
+.sk-checkbox__art::before,
+.sk-checkbox__art::after {
+  content: '';
   background: var(--sk-ink);
   mask-repeat: no-repeat;
   mask-size: 100% 100%;
 }
-.sk-checkbox__art {
-  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3);
+.sk-checkbox__art::before {
+  mask-image: var(--frame, var(--sk-checkbox-1), var(--r2), var(--r3));
 }
-.sk-checkbox[data-checked] .sk-checkbox__art {
-  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3), var(--sk-checkbox-tick);
+/* a tick or a dash is one stroke that only goes to the right, so uncovering it from the left draws
+   it. Taken off, it is gone at once */
+.sk-checkbox__art::after {
+  mask-image: var(--mark, linear-gradient(#0000 0 0));
+  clip-path: inset(0 85% 0 0);
 }
-.sk-checkbox[data-indeterminate] .sk-checkbox__art {
-  mask-image: var(--sk-checkbox-1), var(--r2), var(--r3), var(--sk-checkbox-dash);
+.sk-checkbox[data-checked] {
+  --mark: var(--sk-checkbox-tick);
+}
+.sk-checkbox[data-indeterminate] {
+  --mark: var(--sk-checkbox-dash);
+}
+.sk-checkbox:is([data-checked], [data-indeterminate]) .sk-checkbox__art::after {
+  clip-path: inset(0);
+  transition: clip-path 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-checkbox:is([data-checked], [data-indeterminate]) .sk-checkbox__art::after {
+    transition: none;
+  }
 }
 
 [data-rough='1'] .sk-checkbox,
@@ -49,42 +68,22 @@
 .sk-checkbox[data-rough='2'] {
   --r3: linear-gradient(#0000 0 0);
 }
-/* solid boxes are two-tone: paper underneath shows through the ink as the tick or dash */
-:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
-  [data-checked],
-  [data-indeterminate]
-) {
-  --ink: var(--sk-checkbox-on-ink);
-  --paper: var(--sk-checkbox-on-paper);
+/* a solid box in ink, and what its drawing leaves blank as the mark, in the colour of the paper */
+:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1'])[data-checked] {
+  --frame: var(--sk-checkbox-on-paper);
+  --mark: var(--sk-checkbox-on-paper), var(--sk-checkbox-on-ink);
 }
 :is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1'])[data-indeterminate] {
-  --ink: var(--sk-checkbox-mixed-ink);
-  --paper: var(--sk-checkbox-mixed-paper);
-}
-:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
-    [data-checked],
-    [data-indeterminate]
-  )
-  .sk-checkbox__art {
-  background: none;
-  mask-image: none;
-}
-:is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
-    [data-checked],
-    [data-indeterminate]
-  )
-  .sk-checkbox__art::before {
-  content: '';
-  background: var(--sk-bg);
-  mask-image: var(--paper);
+  --frame: var(--sk-checkbox-mixed-paper);
+  --mark: var(--sk-checkbox-mixed-paper), var(--sk-checkbox-mixed-ink);
 }
 :is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
     [data-checked],
     [data-indeterminate]
   )
   .sk-checkbox__art::after {
-  content: '';
-  mask-image: var(--ink);
+  background: var(--sk-bg);
+  mask-composite: subtract;
 }
 
 .sk-checkbox[data-disabled] {
@@ -92,9 +91,16 @@
   cursor: not-allowed;
 }
 @media (forced-colors: active) {
-  .sk-checkbox__art,
+  .sk-checkbox__art::before,
   .sk-checkbox__art::after {
     background: CanvasText;
     forced-color-adjust: none;
+  }
+  :is([data-rough='1'] .sk-checkbox, .sk-checkbox[data-rough='1']):is(
+      [data-checked],
+      [data-indeterminate]
+    )
+    .sk-checkbox__art::after {
+    background: Canvas;
   }
 }
