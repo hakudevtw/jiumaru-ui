@@ -1959,15 +1959,6 @@ html[lang='zh-Hant'] body {
 a.sk-btn {
   text-decoration: none;
 }
-/* the highlighter's yellow, kept inside the drawn frame */
-.sk-card.unpublished {
-  align-items: center;
-  margin-block: 20px 28px;
-  background: linear-gradient(color-mix(in srgb, var(--sk-highlight) 45%, transparent) 0 0) center /
-    calc(100% - 10px) calc(100% - 10px) no-repeat;
-  font-size: 17px;
-  font-weight: 700;
-}
 /* the command's own box is frame enough, so the tab panel draws none */
 .install .sk-card.sk-tabs__panel {
   padding: 0;

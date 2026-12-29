@@ -105,7 +105,6 @@ import Demo from '../components/Demo';
 const zh = {
   guides: '指南',
   frameworks: '選擇框架',
-  unpublished: '套件還沒有發布到 npm 下面是發布後的步驟',
   addPackages: '安裝套件',
   config: '加一行設定',
   configText:
@@ -178,7 +177,6 @@ const zh = {
 const en: typeof zh = {
   guides: 'Guides',
   frameworks: 'Pick your framework',
-  unpublished: 'The packages are not on npm yet. These steps will work once they are',
   addPackages: 'Install the packages',
   config: 'Add one setting',
   configText:
@@ -257,7 +255,6 @@ const en: typeof zh = {
 const ja: typeof zh = {
   guides: 'ガイド',
   frameworks: 'フレームワークを選ぶ',
-  unpublished: 'パッケージは npm にまだ公開していません　以下は公開後の手順です',
   addPackages: 'パッケージをインストール',
   config: '設定を一行追加',
   configText:
@@ -336,7 +333,6 @@ const ja: typeof zh = {
 const ko: typeof zh = {
   guides: '가이드',
   frameworks: '프레임워크 선택',
-  unpublished: '패키지는 아직 npm에 배포하지 않았습니다. 아래는 배포 후의 절차입니다',
   addPackages: '패키지 설치',
   config: '설정 한 줄 추가',
   configText:

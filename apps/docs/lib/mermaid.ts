@@ -24,7 +24,6 @@ const zh = {
     '很多線連到分組時會繞得比較亂',
   ],
   install: '安裝',
-  installNote: '套件還沒發到 npm',
   component: '當元件用',
   componentNote:
     '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人\n想強調的線寫 `==>` 會畫成雙線 想改用顏色就加 `emphasis="color"` 顏色用 CSS 的 `--sk-flow-emphasis` 換',
@@ -118,7 +117,6 @@ const en: typeof zh = {
     'Many lines into groups can take untidy routes',
   ],
   install: 'Install',
-  installNote: 'The package is not on npm yet',
   component: 'As a component',
   componentNote:
     'Use `aria-label` to say what the diagram shows to someone who cannot see it\nA line written `==>` stands out as a double line. Add `emphasis="color"` for a coloured one, and set the colour with `--sk-flow-emphasis` in CSS',
@@ -218,7 +216,6 @@ const ja: typeof zh = {
     'グループにつながる線が多いと 経路が乱れることがあります',
   ],
   install: 'インストール',
-  installNote: 'パッケージはまだ npm にありません',
   component: 'コンポーネントとして使う',
   componentNote:
     '`aria-label` には 画面が見えない人のために図の内容を書いてください\n目立たせたい線は `==>` と書くと二重線になります　色で目立たせるなら `emphasis="color"` を付け 色は CSS の `--sk-flow-emphasis` で変えます',
@@ -312,7 +309,6 @@ const ko: typeof zh = {
     '그룹에 연결된 선이 많으면 경로가 어지러울 수 있습니다',
   ],
   install: '설치',
-  installNote: '패키지는 아직 npm에 없습니다',
   component: '컴포넌트로 쓰기',
   componentNote:
     '`aria-label`에는 화면을 볼 수 없는 사람을 위해 그림의 내용을 적어 주세요\n강조할 선은 `==>`로 쓰면 이중선이 됩니다. 색으로 강조하려면 `emphasis="color"`를 넣고, 색은 CSS의 `--sk-flow-emphasis`로 바꿉니다',

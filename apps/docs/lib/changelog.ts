@@ -8,7 +8,18 @@ type Release = {
   notes?: Record<Lang, string[]>;
 };
 
-export const RELEASES: Release[] = [];
+export const RELEASES: Release[] = [
+  {
+    version: '0.1.0',
+    date: '2027-01-01',
+    notes: {
+      'zh-Hant': ['第一版：手繪風格的 React 元件、圖表、icon 和 Mermaid 圖'],
+      en: ['First release: hand-drawn React components, charts, icons and Mermaid diagrams'],
+      ja: ['最初のバージョン：手描き風の React コンポーネント、グラフ、アイコン、Mermaid 図'],
+      ko: ['첫 버전: 손그림 스타일의 React 컴포넌트, 차트, 아이콘, Mermaid 다이어그램'],
+    },
+  },
+];
 
 export const CHANGELOG: Record<
   Lang,
