@@ -197,16 +197,16 @@ export const samples = (lang: Lang, flowchart: string): Record<string, string> =
   @Actor A as "${guest}"
   B as "${shop}"
   A->B: ${order}
-  B.check() {
+  A->B.check() {
     ok = Stock.query()
+    new Receipt()
     return ok
   }
   if(ok) {
     B->A: ${ship}
   } else {
     B->A: ${sorry}
-  }
-  new Receipt()`,
+  }`,
     State: `stateDiagram-v2
   [*] --> ${id(unpaid)}
   ${id(unpaid)} --> ${id(paid)}: ${pay}

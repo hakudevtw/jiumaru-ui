@@ -20,6 +20,7 @@ import {
   diamondScale,
   isDiamond,
   shapeOf,
+  frameOf,
   words,
   type Emphasis,
   type FlowModel,
@@ -87,6 +88,8 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
         {text}
       </div>
     );
+  // a line across, where a state splits in several or they come together again
+  if (kind === 'bar') return <div {...shared} className="sk-flow__bar" />;
   if (kind === 'bare')
     return (
       <div {...shared} className="sk-flow__bare">
@@ -103,8 +106,9 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
         {(type === 'doublecircle' || type === 'dbl-circ') && <i />}
       </div>
     );
+  const look = kind ?? frameOf(node);
   return (
-    <div {...shared} className={`sk-card sk-flow__node${kind ? ` sk-flow__node--${kind}` : ''}`}>
+    <div {...shared} className={`sk-card sk-flow__node${look ? ` sk-flow__node--${look}` : ''}`}>
       {text}
       {rows && rows.length > 0 && (
         <>
@@ -216,12 +220,24 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                     top: group.y,
                     width: group.width,
                     height: group.height,
-                    ...(group.color && ({ '--sk-ink': group.color } as CSSProperties)),
+                    ...({
+                      '--sk-ink': group.color,
+                      '--sk-flow-fill': group.paper,
+                    } as CSSProperties),
                   }}
                 >
                   <span>{group.title}</span>
                 </div>
               ))}
+              {placed?.fills
+                ?.filter((fill) => !fill.over)
+                .map(({ x, y, width, height, color }, i) => (
+                  <div
+                    key={i}
+                    className="sk-flow__behind"
+                    style={{ left: x, top: y, width, height, background: color }}
+                  />
+                ))}
               {placed?.lines.map((line, i) => {
                 // a little past each end, so corners cross and lines reach into the boxes
                 const [before, after] = line.double ?? [3, 3];
@@ -242,6 +258,15 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                   />
                 );
               })}
+              {placed?.fills
+                ?.filter((fill) => fill.over)
+                .map(({ x, y, width, height, color }, i) => (
+                  <div
+                    key={i}
+                    className="sk-flow__behind"
+                    style={{ left: x, top: y, width, height, background: color }}
+                  />
+                ))}
               {placed?.corners?.map((corner, i) => (
                 <i
                   key={i}
@@ -272,7 +297,12 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                 />
               ))}
               {placed?.labels.map((label, i) => (
-                <span key={i} className="sk-flow__label" style={{ left: label.x, top: label.y }}>
+                <span
+                  key={i}
+                  className="sk-flow__label"
+                  data-clear={label.clear || undefined}
+                  style={{ left: label.x, top: label.y }}
+                >
                   {label.text}
                 </span>
               ))}
@@ -296,8 +326,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                         '--sk-ink': box.color,
                         color: node.kind === 'bare' ? box.color : 'inherit',
                       }),
-                      // a shape's drawing has no room for a fill behind it
-                      ...(node.fill && !shapeOf(node) && { background: node.fill }),
+                      ...(node.fill && { '--sk-flow-fill': node.fill }),
                       ...(node.ink && { color: node.ink }),
                     }}
                   />

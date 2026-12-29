@@ -23,7 +23,7 @@ export type FlowModel = {
     /** Lines under the name, for a table or a class. */
     rows?: string[];
     /** How it is drawn. A box without one. */
-    kind?: 'start' | 'end' | 'actor' | 'bare' | 'note';
+    kind?: 'start' | 'end' | 'actor' | 'bare' | 'note' | 'bar';
     /** Which of her characters stand for an actor, by `cast`. Jiumaru without it. */
     who?: number[];
     /** A dot's shape, for one that is not the plain kind: square, or hollow. */
@@ -43,10 +43,12 @@ export type FlowModel = {
     /** What is drawn at its two ends, when the type has no name for it. */
     marks?: Ends;
     color?: string;
+    /** Written beside its two ends, such as how many of each there are. */
+    counts?: [start?: string, end?: string];
     /** Says in words what the marks show. */
     alt?: string;
   }[];
-  subgraphs: { id: string; title?: string; nodes: string[]; color?: string }[];
+  subgraphs: { id: string; title?: string; nodes: string[]; color?: string; fill?: string }[];
   /** Lines turn with a rounded corner rather than crossing. */
   round?: boolean;
   /** Room between one rank and the next, for a diagram whose line ends carry much. */
@@ -92,6 +94,14 @@ export const shapeOf = (node: { type?: string; kind?: string }) =>
   node.kind
     ? undefined
     : (Object.keys(SHAPES) as Shape[]).find((shape) => SHAPES[shape].test(node.type ?? ''));
+// boxes with another frame: nothing else about them differs
+const FRAMES = { round: /^(round|rounded|event)$/, pill: /^(stadium|pill|terminal)$/ };
+export const frameOf = (node: { type?: string; kind?: string }) =>
+  node.kind
+    ? undefined
+    : (Object.keys(FRAMES) as (keyof typeof FRAMES)[]).find((frame) =>
+        FRAMES[frame].test(node.type ?? ''),
+      );
 export const isDiamond = (node: { type?: string; kind?: string }) => shapeOf(node) === 'diamond';
 
 // her drawing's size, the slope of its edges, and the room its line takes inside that size
@@ -99,6 +109,8 @@ const DIAMOND = { width: 137, height: 86, slope: 0.617, edge: 8 };
 
 /** The smallest diamond, never under the drawing's own size, that words this big fit inside. */
 export const diamondAround = (text: Size): Size => {
+  // a choice in a state diagram has no words, and a large empty diamond looks like some are missing
+  if (text.width < 8) return { width: 64, height: 64 * DIAMOND.slope };
   const across = text.width + 8 + (text.height + 4) / DIAMOND.slope + DIAMOND.edge;
   const width = Math.max(DIAMOND.width, Math.ceil(across));
   return { width, height: DIAMOND.height + (width - DIAMOND.width) * DIAMOND.slope };
@@ -139,6 +151,7 @@ export type HeadKind =
   | 'diamond'
   | 'diamond-fill'
   | 'triangle'
+  | 'triangle-fill'
   | 'cross'
   | 'circle'
   | 'plus';
@@ -152,10 +165,13 @@ export type Placed = {
   width: number;
   height: number;
   nodes: Record<string, Box>;
-  groups: (Box & { title: string; color?: string })[];
+  groups: (Box & { title: string; color?: string; paper?: string })[];
+  /** Plain colour behind everything: a stretch of a sequence, or the time someone is busy. */
+  fills?: (Box & { color: string; over?: boolean })[];
   lines: Line[];
   heads: Head[];
-  labels: (Point & { text: string })[];
+  /** `clear` has no line behind it to hide. */
+  labels: (Point & { text: string; clear?: boolean })[];
   corners?: Corner[];
 };
 /** A turn in a line, drawn with the corner of her button. `angle` is in degrees. */
@@ -215,7 +231,7 @@ export const words = (text = '', type?: string) => {
 const center = (box: Box) => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
 /** Right angles from one box to another, for a chart that reads downwards. */
-const route = (a: Box, b: Box): Point[] => {
+const route = (a: Box, b: Box, aside = 0): Point[] => {
   const from = center(a);
   const to = center(b);
   // back up the chart: round the outside, clear of the lines going down
@@ -257,8 +273,8 @@ const route = (a: Box, b: Box): Point[] => {
   const side = to.x > from.x ? a.x + a.width : a.x;
   return [
     { x: side, y: from.y },
-    { x: to.x, y: from.y },
-    { x: to.x, y: b.y },
+    { x: to.x + aside, y: from.y },
+    { x: to.x + aside, y: b.y },
   ];
 };
 
@@ -504,7 +520,7 @@ const arrange = (model: FlowModel, sizes: Record<string, Size>) => {
       height: Math.max(...inside.map((box) => box.y + box.height)) + PAD - y,
     };
     boxes[group.id] = frame;
-    groups.push({ ...frame, title: words(group.title), color: group.color });
+    groups.push({ ...frame, title: words(group.title), color: group.color, paper: group.fill });
   }
   const { width = 0, height = 0 } = graph.graph();
   return { nodes, boxes, groups, width, height };
@@ -619,14 +635,26 @@ const inLanes = (model: FlowModel, sizes: Record<string, Size>) => {
   };
 };
 
+/** The bar where a state splits in several, or they come together again: long enough to reach them. */
+const barSize = (model: FlowModel, id: string, sideways: boolean): Size => {
+  const count = (side: 'start' | 'end') => model.edges.filter((edge) => edge[side] === id).length;
+  const long = Math.max(96, Math.max(count('start'), count('end')) * (sideways ? 80 : 130));
+  return sideways ? { width: 12, height: long } : { width: long, height: 12 };
+};
+
 export function place(
   model: FlowModel,
-  sizes: Record<string, Size>,
+  measured: Record<string, Size>,
   emphasis: Emphasis = 'double',
 ): Placed {
   const sideways = model.direction === 'LR' || model.direction === 'RL';
   const reversed = model.direction === 'BT' || model.direction === 'RL';
   const groupIds = new Set(model.subgraphs.map((group) => group.id));
+  const bars = model.vertices.filter((vertex) => vertex.kind === 'bar');
+  const sizes = {
+    ...measured,
+    ...Object.fromEntries(bars.map(({ id }) => [id, barSize(model, id, sideways)])),
+  };
   const { nodes, boxes, groups, width, height } = (model.lanes ? inLanes : arrange)(model, sizes);
 
   // route as if the chart read downwards, then turn the result back
@@ -655,6 +683,23 @@ export function place(
     (edge) => boxes[edge.start] && boxes[edge.end] && edge.stroke !== 'invisible',
   );
   const pair = (edge: FlowModel['edges'][number]) => `${edge.start}\n${edge.end}`;
+  // lines that come in from the side share their last stretch. When they do not look alike, or each
+  // has words, one would be written over the other, so they come in beside each other
+  const aside = (edge: FlowModel['edges'][number]) => {
+    const b = turned(edge.end);
+    if (b.diamond) return 0;
+    const all = drawn
+      .filter((other) => other.end === edge.end && other.start !== other.end)
+      .filter((other) => route(turned(other.start), b).length === 3);
+    const alike =
+      all.filter((other) => other.text).length < 2 &&
+      new Set(all.map((other) => `${other.stroke} ${other.color}`)).size < 2;
+    if (alike) return 0;
+    const at = (other: typeof edge) => center(turned(other.start)).x;
+    const order = [...new Set(all.map(at))].sort((one, two) => one - two).indexOf(at(edge));
+    const gap = Math.min(32, (b.width - 24) / all.length);
+    return (order - (all.length - 1) / 2) * gap;
+  };
   for (const [index, edge] of drawn.entries()) {
     const a = turned(edge.start);
     const b = turned(edge.end);
@@ -666,7 +711,7 @@ export function place(
       .map(([, box]) => turnBox(box))
       // what sits inside a frame the line starts or ends at is not in its way
       .filter((box) => !within(box, a) && !within(box, b));
-    let path = edge.start === edge.end ? loop(a) : route(a, b);
+    let path = edge.start === edge.end ? loop(a) : route(a, b, aside(edge));
     if (edge.start !== edge.end && crosses(path, others))
       path = around(a, b, [a, b, ...others], taken);
     else if (path.length === 2 && twins.length > 1) {
@@ -694,6 +739,14 @@ export function place(
     }
     lines.push(...drawing.lines);
     heads.push(...drawing.heads);
+    edge.counts?.forEach((text, last) => {
+      if (!text) return;
+      const [end, next] = last ? [points.at(-1)!, points.at(-2)!] : points;
+      const near = shorten(end, next, 24);
+      const upright = Math.abs(next.x - end.x) < 1;
+      const wide = text.length * 4.5 + 14;
+      labels.push({ x: near.x + (upright ? wide : 0), y: near.y - (upright ? 0 : 14), text });
+    });
     if (edge.text) {
       // after the bend below a diamond, so that each way out has its words to itself
       const bent = (a.diamond || b.diamond) && path.length === 4 && path[3].y > path[0].y;
@@ -722,6 +775,7 @@ export function place(
     const full = Number.isFinite(dagreSize) ? dagreSize : 0;
     return { shift, length: Math.max(full, ...values.map((value) => value + 12)) + shift };
   };
+  for (const { id } of bars) if (nodes[id]) nodes[id] = { ...nodes[id], stretch: true, fill: true };
   for (const vertex of model.vertices)
     if (vertex.color && nodes[vertex.id])
       nodes[vertex.id] = { ...nodes[vertex.id], color: vertex.color };

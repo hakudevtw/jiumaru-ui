@@ -1,5 +1,6 @@
 /** The rest: mostly boxes joined by lines, or boxes set out on a grid. */
 import { flow, type Diagram } from './diagram';
+import { painter, type ClassDef, type Styled } from './styles';
 import {
   cast,
   connect,
@@ -179,7 +180,8 @@ export const git = (model: Git): Diagram => {
           .slice(0, i)
           .map((other, j) => (other.branch === c.branch ? at[j].x + half(j) + half(i) + 10 : 0));
         // a line turns beside a tag rather than through it
-        const merge = c.type === 'MERGE' && notes[i] ? at[i - 1].x + half(i) + 28 : 0;
+        // and has room for both its rounded corners
+        const merge = c.type === 'MERGE' && notes[i] ? at[i - 1].x + half(i) + 34 : 0;
         const forks = c.parents.map((id) => {
           const j = model.commits.findIndex((other) => other.id === id);
           return at[j] && model.commits[j].branch !== c.branch && c.type !== 'MERGE'
@@ -244,6 +246,12 @@ export const git = (model: Git): Diagram => {
 
 type Gantt = {
   title?: string;
+  dateFormat?: string;
+  /** `off`, or how the line for today looks. */
+  todayMarker?: string;
+  /** Days nobody works: `weekends`, a day's name, or a date. */
+  excludes?: string[];
+  weekend?: string;
   tasks: {
     id: string;
     text: string;
@@ -255,9 +263,46 @@ type Gantt = {
   sections: { text: string }[];
 };
 const DAY = 86_400_000;
-const LENGTH: Record<string, number> = { d: 1, w: 7, M: 30, y: 365, h: 1 / 24 };
+const LENGTH: Record<string, number> = { d: 1, w: 7, M: 30, y: 365, h: 1 / 24, m: 1 / 1440 };
+const WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+/** The day a date stands for, counted from 1970, read as the diagram's `dateFormat` says. */
+const dayOf = (text = '', format = 'YYYY-MM-DD') => {
+  const parts: string[] = format.match(/YYYY|MM|DD|HH|mm/g) ?? [];
+  const pattern = format
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/YYYY/, '(\\d{4})')
+    .replace(/MM|DD|HH|mm/g, '(\\d{1,2})');
+  const found = new RegExp(`^${pattern}`).exec(text.trim());
+  if (!found) return Date.parse(text) / DAY;
+  const at = (part: string, none: number) => {
+    const i = parts.indexOf(part);
+    return i < 0 ? none : Number(found[i + 1]);
+  };
+  const [year, month, day] = [at('YYYY', 1970), at('MM', 1), at('DD', 1)];
+  return Date.UTC(year, month - 1, day, at('HH', 0), at('mm', 0)) / DAY;
+};
 export const gantt = (model: Gantt): Diagram => {
-  // dates written as YYYY-MM-DD, lengths as 3d or 1w, and "after id"
+  const excludes = (model.excludes ?? []).map((day) => day.toLowerCase());
+  const weekend = model.weekend === 'friday' ? ['friday', 'saturday'] : ['saturday', 'sunday'];
+  const off = (day: number) => {
+    const date = new Date(day * DAY);
+    const name = WEEK[date.getUTCDay()];
+    return (
+      excludes.includes(name) ||
+      excludes.includes(date.toISOString().slice(0, 10)) ||
+      (excludes.includes('weekends') && weekend.includes(name))
+    );
+  };
+  /** The end of work this long, which the days off put off. */
+  const until = (from: number, length: number) => {
+    let to = from + length;
+    // a year of days off in a row is a mistake in the diagram, not a plan
+    for (let day = Math.floor(from), last = day + 3660; day < to && day < last; day++)
+      if (off(day)) to++;
+    return to;
+  };
+  // dates, lengths as 3d or 1w, and "after id"
   const spans: { from: number; to: number }[] = [];
   model.tasks.forEach((task, i) => {
     const after = /^after\s+(.+)$/.exec(task.start)?.[1].split(/\s+/);
@@ -266,11 +311,11 @@ export const gantt = (model: Gantt): Diagram => {
       ? Math.max(
           ...after.map((id) => spans[model.tasks.findIndex((t) => t.id === id)]?.to ?? before),
         )
-      : Date.parse(task.start) / DAY || before;
-    const long = /^([\d.]+)([dwMyh])$/.exec(task.end);
+      : dayOf(task.start, model.dateFormat) || before;
+    const long = /^([\d.]+)([dwMyhm])$/.exec(task.end);
     const to = long
-      ? from + Number(long[1]) * LENGTH[long[2]]
-      : Date.parse(task.end) / DAY || from + 1;
+      ? until(from, Number(long[1]) * LENGTH[long[2]])
+      : dayOf(task.end, model.dateFormat) || from + 1;
     spans.push({ from, to });
   });
   const first = Math.min(...spans.map((s) => s.from));
@@ -281,6 +326,17 @@ export const gantt = (model: Gantt): Diagram => {
       ? model.sections[task(i).section]?.text
       : undefined;
   const task = (i: number) => model.tasks[i];
+  const today = Date.now() / DAY - new Date().getTimezoneOffset() / 1440;
+  const marked = model.todayMarker !== 'off' && today >= first && today <= first + days;
+  // done is filled in grey, under way in blue, and what must not be late has a red frame
+  const looks = (tags: string[]) => ({
+    color: tags.includes('crit') ? 'var(--sk-bad)' : undefined,
+    fill: tags.includes('done')
+      ? 'var(--sk-fill)'
+      : tags.includes('active')
+        ? 'color-mix(in oklab, var(--sk-info) 30%, var(--sk-bg))'
+        : undefined,
+  });
   return {
     title: model.title,
     nodes: [
@@ -291,7 +347,7 @@ export const gantt = (model: Gantt): Diagram => {
         { id: `t${i}`, text: t.text.trim(), kind: 'bare' as const },
         ...(t.tags.includes('milestone')
           ? []
-          : [{ id: `bar${i}`, text: ' ', kind: 'note' as const }]),
+          : [{ id: `bar${i}`, text: ' ', kind: 'note' as const, ...looks(t.tags) }]),
       ]),
     ],
     text: model.tasks.map(
@@ -316,12 +372,25 @@ export const gantt = (model: Gantt): Diagram => {
         // the diamond's middle on the day
         if (t.tags.includes('milestone'))
           placed.heads.push({ x: x + 7.5, y: y + 16, angle: 0, kind: 'diamond-fill' });
-        else placed.nodes[`bar${i}`] = { x, y, width, height: 32, stretch: true, fill: true };
+        else
+          placed.nodes[`bar${i}`] = {
+            x,
+            y,
+            width,
+            height: 32,
+            stretch: true,
+            fill: true,
+            color: looks(t.tags).color,
+          };
         y += 44;
       });
       placed.nodes.from = { ...sizes.from, x: left, y: 0 };
       placed.nodes.to = { ...sizes.to, x: left + wide - sizes.to.width, y: 0 };
       placed.lines.push(across(left, 22, left + wide, 'dotted'));
+      if (marked) {
+        const x = left + ((today - first) / days) * wide;
+        placed.lines.push({ ...down(x, 24, y), color: 'var(--sk-bad)' });
+      }
       placed.height = y + 8;
       return placed;
     },
@@ -335,11 +404,12 @@ type Cell = {
   span: number;
   children: Cell[];
   columns?: number;
-};
+} & Styled;
 export const block = (model: {
   title?: string;
   blocks: Cell[];
   columns: number;
+  classDefs?: ClassDef[];
   edges: {
     start: string;
     end: string;
@@ -352,16 +422,25 @@ export const block = (model: {
 }): Diagram => {
   const shown = (cells: Cell[]): Cell[] =>
     cells.flatMap((c) => (c.children.length ? shown(c.children) : c.type === 'space' ? [] : [c]));
+  const paint = painter(model.classDefs);
   return {
     title: model.title,
-    nodes: shown(model.blocks).map((c) => ({ id: c.id, text: c.label, type: c.type })),
+    nodes: shown(model.blocks).map((c) => ({
+      id: c.id,
+      text: c.label,
+      type: c.type,
+      ...paint(c),
+    })),
     text: model.edges.map((e) => `${e.start} → ${e.end}`),
     place: (sizes, _, emphasis) => {
       // from the words, not the measured boxes: those are stretched to the grid and would grow it
       const longest = Math.max(...shown(model.blocks).map((c) => c.label.length));
       // a diamond is measured by its words, so it can be asked
       const shaped = shown(model.blocks).filter(shapeOf);
-      const step = Math.max(96, longest * 15 + 32, ...shaped.map((c) => sizes[c.id].width)) + 40;
+      // room between two columns, for the words on a line that crosses it
+      const between = Math.max(40, ...model.edges.map((e) => (e.label?.length ?? 0) * 14 + 44));
+      const step =
+        Math.max(96, longest * 15 + 32, ...shaped.map((c) => sizes[c.id].width)) + between;
       const placed = empty();
       // rows of the asked number of columns; a block of blocks is a frame round its own grid
       const grid = (cells: Cell[], columns: number, left: number, top: number) => {
@@ -384,7 +463,7 @@ export const block = (model: {
             tall = 48;
           }
           const x = left + column * step;
-          let width = cell.span * step - 40;
+          let width = cell.span * step - between;
           if (cell.children.length) {
             const inner = grid(cell.children, cell.columns ?? -1, x + 12, y + 24);
             const height = inner.bottom - y + 12;
@@ -439,6 +518,16 @@ export const block = (model: {
         );
         placed.lines.push(...drawing.lines);
         placed.heads.push(...drawing.heads);
+        if (edge.label)
+          placed.labels.push({
+            x: level ? (side(a, from, way).x + side(b, to, -way).x) / 2 : (from.x + to.x) / 2,
+            y: level ? from.y : (side(a, from, way).y + side(b, to, -way).y) / 2,
+            text: words(edge.label),
+          });
+      }
+      for (const cell of shown(model.blocks)) {
+        const { color } = paint(cell);
+        if (color) placed.nodes[cell.id].color = color;
       }
       placed.width = size.right + 12;
       placed.height = size.bottom + 12;
@@ -449,25 +538,48 @@ export const block = (model: {
 
 type C4 = {
   title?: string;
-  elements: { alias: string; kind: string; label: string; descr: string; parent: number }[];
+  elements: {
+    alias: string;
+    kind: string;
+    label: string;
+    descr: string;
+    techn?: string;
+    parent: number;
+    bgColor?: string;
+    fontColor?: string;
+    borderColor?: string;
+  }[];
   boundaries: { label: string; parent: number }[];
-  relations: { kind?: string; from: string; to: string; label: string }[];
+  relations: { kind?: string; from: string; to: string; label: string; techn?: string }[];
 };
 export const c4 = (model: C4): Diagram => {
-  const who = cast(model.elements.filter((e) => e.kind === 'person').map((e) => e.alias));
+  const person = (kind: string) => kind.endsWith('person');
+  const who = cast(model.elements.filter((e) => person(e.kind)).map((e) => e.alias));
+  const paint = painter();
+  const own = (key: string, value?: string) => (value ? [`${key}:${value}`] : []);
   return graph(
     model.title,
     model.elements.map((e) => ({
       id: e.alias,
       text: e.label,
-      kind: e.kind === 'person' ? 'actor' : undefined,
+      kind: person(e.kind) ? 'actor' : undefined,
+      type: e.kind.endsWith('_db') ? 'cylinder' : undefined,
       who: [who(e.alias)],
-      rows: e.kind !== 'person' && e.descr ? [e.descr] : undefined,
-    })),
+      rows: person(e.kind) ? undefined : [e.techn && `[${e.techn}]`, e.descr].filter((r) => !!r),
+      // what belongs to someone else is grey
+      ...paint({
+        styles: [
+          ...(e.kind.startsWith('external') ? ['fill:var(--sk-fill)', 'color:var(--sk-ink)'] : []),
+          ...own('fill', e.bgColor),
+          ...own('color', e.fontColor),
+          ...own('stroke', e.borderColor),
+        ],
+      }),
+    })) as Vertex[],
     model.relations.map((r) => ({
       start: r.from,
       end: r.to,
-      text: r.label,
+      text: r.techn ? `${r.label} [${r.techn}]` : r.label,
       type: r.kind === 'birel' ? 'double_arrow_point' : 'arrow_point',
     })),
     model.boundaries
@@ -483,20 +595,35 @@ export const c4 = (model: C4): Diagram => {
 type Requirements = {
   title?: string;
   direction?: string;
-  requirements: { name: string; kind: string; requirementId: string; text: string }[];
-  elements: { name: string; type: string }[];
+  requirements: ({
+    name: string;
+    kind: string;
+    requirementId: string;
+    text: string;
+    risk?: string;
+    verifyMethod?: string;
+  } & Styled)[];
+  elements: ({ name: string; type: string } & Styled)[];
+  classes?: ClassDef[];
   relations: { kind: string; src: string; dst: string }[];
 };
-export const requirement = (model: Requirements): Diagram =>
-  graph(
+export const requirement = (model: Requirements): Diagram => {
+  const paint = painter(model.classes);
+  return graph(
     model.title,
     [
       ...model.requirements.map((r) => ({
         id: r.name,
         text: `«${r.kind}»\n${r.name}`,
-        rows: [`id: ${r.requirementId}`, r.text],
+        rows: [
+          `id: ${r.requirementId}`,
+          r.text,
+          ...(r.risk ? [`risk: ${r.risk}`] : []),
+          ...(r.verifyMethod ? [`verify: ${r.verifyMethod}`] : []),
+        ],
+        ...paint(r),
       })),
-      ...model.elements.map((e) => ({ id: e.name, text: e.name, rows: [e.type] })),
+      ...model.elements.map((e) => ({ id: e.name, text: e.name, rows: [e.type], ...paint(e) })),
     ],
     model.relations.map((r) => ({
       start: r.src,
@@ -510,6 +637,7 @@ export const requirement = (model: Requirements): Diagram =>
     [],
     model.direction,
   );
+};
 
 type Architecture = {
   title?: string;
@@ -545,8 +673,10 @@ export const architecture = (model: Architecture): Diagram =>
 type UseCase = {
   title?: string;
   direction?: string;
-  actors: { id: string; label: string }[];
-  useCases: { id: string; label: string }[];
+  actors: ({ id: string; label: string } & Styled)[];
+  useCases: ({ id: string; label: string } & Styled)[];
+  boundaries?: { id: string; label: string; members: string[] }[];
+  classDefs?: ClassDef[];
   relationships: {
     source: string;
     target: string;
@@ -557,6 +687,7 @@ type UseCase = {
 };
 export const useCase = (model: UseCase): Diagram => {
   const who = cast(model.actors.map((a) => a.id));
+  const paint = painter(model.classDefs);
   return graph(
     model.title,
     [
@@ -565,8 +696,9 @@ export const useCase = (model: UseCase): Diagram => {
         text: a.label,
         kind: 'actor' as const,
         who: [who(a.id)],
+        ...paint(a),
       })),
-      ...model.useCases.map((u) => ({ id: u.id, text: u.label, type: 'ellipse' })),
+      ...model.useCases.map((u) => ({ id: u.id, text: u.label, type: 'ellipse', ...paint(u) })),
     ],
     model.relationships.map((r) => ({
       start: r.source,
@@ -575,7 +707,11 @@ export const useCase = (model: UseCase): Diagram => {
       type: r.arrowType === 'line' ? 'arrow_open' : `arrow_${r.arrowType ?? 'point'}`,
       text: r.label,
     })),
-    [],
+    (model.boundaries ?? []).map(({ id, label, members }) => ({
+      id,
+      title: label,
+      nodes: members,
+    })),
     model.direction,
   );
 };

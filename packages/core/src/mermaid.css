@@ -2,7 +2,8 @@
  * Needs tokens.css, card.css, separator.css and chart.css, and JavaScript that places the pieces
  * (the mermaid package does). DOM:
  *   figure.sk-flow > div.sk-flow__canvas >
- *       div.sk-flow__group.sk-card > span       (a subgraph and its title)
+ *       div.sk-flow__behind                     (plain colour, behind a stretch of a sequence)
+ *     + div.sk-flow__group.sk-card > span       (a subgraph and its title)
  *     + div.sk-sep.sk-flow__line[data-stroke]   (one straight piece of a connection)
  *     + i.sk-flow__corner                     (a rounded turn)
  *     + i.sk-flow__head                       (or --many, --diamond, --diamond-fill, --triangle, --circle,
@@ -10,7 +11,8 @@
  *     + span.sk-flow__label
  *     + div.sk-flow__shape.sk-flow__diamond > span + 4 i  (the words, and one piece of the drawing per
  *                                                          tip), or .sk-flow__oval, .sk-flow__can > span
- *     + div.sk-card.sk-flow__node         (or .sk-flow__actor, .sk-flow__dot, .sk-flow__bare)
+ *     + div.sk-card.sk-flow__node         (--round and --pill have another frame; or .sk-flow__actor,
+ *                                          .sk-flow__dot, .sk-flow__bar, .sk-flow__bare)
  */
 .sk-flow {
   /* a line that stands out, when that is done with a colour */
@@ -56,9 +58,76 @@
   min-width: 88px;
   min-height: 48px;
   padding: 10px 18px;
-  background: var(--sk-bg);
   text-align: center;
   white-space: pre-line;
+}
+/* the paper stops at the drawn line, which runs a little inside the box */
+.sk-flow__node.sk-card,
+.sk-flow__group.sk-card {
+  isolation: isolate;
+}
+.sk-flow__node.sk-card::before,
+.sk-flow__group.sk-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border-radius: var(--sk-flow-turn, 0);
+  background: var(--sk-flow-fill, var(--sk-bg));
+}
+.sk-flow__group.sk-card::before {
+  background: var(--sk-flow-fill, none);
+}
+.sk-flow__node--round.sk-card {
+  --sk-flow-turn: 9px;
+  --a-tl: var(--sk-flow-round-tl);
+  --a-tc: var(--sk-flow-round-tc);
+  --a-tr: var(--sk-flow-round-tr);
+  --a-ml: var(--sk-flow-round-ml);
+  --a-mr: var(--sk-flow-round-mr);
+  --a-bl: var(--sk-flow-round-bl);
+  --a-bc: var(--sk-flow-round-bc);
+  --a-br: var(--sk-flow-round-br);
+}
+.sk-flow__node--round.sk-card::before {
+  inset: 4px 6px 6px 4px;
+}
+.sk-flow__node--pill.sk-card {
+  --sk-flow-turn: 999px;
+  min-height: 49px;
+  padding-inline: 26px;
+}
+.sk-flow__node--pill.sk-card::before {
+  inset: 3px;
+}
+.sk-flow__node--pill.sk-card::after {
+  mask:
+    var(--sk-flow-pill-l) left / 25px 100% no-repeat,
+    var(--sk-flow-pill-m) center / calc(100% - 48px) 100% no-repeat,
+    var(--sk-flow-pill-r) right / 25px 100% no-repeat;
+}
+.sk-flow__behind {
+  border-radius: 6px;
+}
+/* her thick line: along the bar, whichever way that runs */
+.sk-flow__bar {
+  container-type: size;
+}
+.sk-flow__bar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh);
+  height: 12px;
+  translate: -50% -50%;
+  background: var(--sk-ink);
+  mask: var(--sk-flow-bar) center / 100% 100% no-repeat;
+}
+@container (max-width: 40px) {
+  .sk-flow__bar::before {
+    rotate: 90deg;
+  }
 }
 .sk-flow__group.sk-card {
   padding: 0;
@@ -111,6 +180,7 @@
 .sk-flow__head--plus,
 .sk-flow__head--circle,
 .sk-flow__head--triangle,
+.sk-flow__head--triangle-fill,
 .sk-flow__head--diamond,
 .sk-flow__head--diamond-fill {
   background: none;
@@ -125,6 +195,7 @@
 .sk-flow__head--plus::before,
 .sk-flow__head--circle::before,
 .sk-flow__head--triangle::before,
+.sk-flow__head--triangle-fill::before,
 .sk-flow__head--diamond::before,
 .sk-flow__head--diamond-fill::before {
   content: '';
@@ -167,10 +238,15 @@
 }
 /* drawn pointing up */
 .sk-flow__head--triangle::before,
+.sk-flow__head--triangle-fill::before,
 .sk-flow__head--triangle::after {
   rotate: 90deg;
 }
-.sk-flow__head--triangle::before {
+.sk-flow__head--triangle-fill::before {
+  background: var(--sk-ink);
+}
+.sk-flow__head--triangle::before,
+.sk-flow__head--triangle-fill::before {
   mask: var(--sk-point-triangle-lg-fill) center 6px / 16px 16px no-repeat;
 }
 .sk-flow__head--triangle::after {
@@ -191,8 +267,8 @@
 .sk-flow__diamond::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: var(--sk-bg);
+  inset: 3px 5px;
+  background: var(--sk-flow-fill, var(--sk-bg));
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 .sk-flow__diamond > span {
@@ -257,7 +333,7 @@
 }
 .sk-flow__oval::before,
 .sk-flow__can::before {
-  background: var(--sk-bg);
+  background: var(--sk-flow-fill, var(--sk-bg));
   border-radius: 50%;
 }
 .sk-flow__oval::after,
@@ -288,6 +364,9 @@
   background: var(--sk-bg);
   font-size: 14px;
   white-space: nowrap;
+}
+.sk-flow__label[data-clear] {
+  background: none;
 }
 .sk-flow__node .sk-sep {
   display: block;
