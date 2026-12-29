@@ -94,7 +94,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
         {GROUPS.map((kinds, group) => (
           <Fragment key={t.groups[group]}>
             <h3>{t.groups[group]}</h3>
-            <div className="props kinds" tabIndex={0}>
+            <div className="props kinds">
               <table>
                 <thead>
                   <tr>
