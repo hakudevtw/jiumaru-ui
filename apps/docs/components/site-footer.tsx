@@ -1,4 +1,4 @@
-import { MailIcon } from '@jiumaru-ui/icons';
+import { ExternalLinkIcon, MailIcon } from '@jiumaru-ui/icons';
 import { Separator, StickyNote, Tape } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { FOOTER } from '../lib/footer';
@@ -68,6 +68,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                 <li>
                   <a href={REPO_URL} target="_blank" rel="noreferrer">
                     GitHub
+                    <ExternalLinkIcon className="external" />
                   </a>
                 </li>
               )}

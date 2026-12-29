@@ -1,4 +1,5 @@
 'use client';
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Mermaid, preloadMermaid } from '@jiumaru-ui/mermaid';
 import {
   Button,
@@ -116,7 +117,8 @@ export function DiagramDialog({
             nativeButton={false}
             render={<a href={url} target="_blank" rel="noreferrer" />}
           >
-            {labels.official} ↗
+            {labels.official}
+            <ExternalLinkIcon className="external" />
           </Button>
         </DialogFooter>
       </DialogContent>

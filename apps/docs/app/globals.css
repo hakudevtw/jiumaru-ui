@@ -2437,6 +2437,10 @@ strong code {
   margin-inline-start: 4px;
   vertical-align: -0.2em;
 }
+/* a button keeps its own distance */
+.sk-btn .external {
+  margin-inline-start: -2px;
+}
 .sidebar__body a:has(> .external) {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -3003,7 +3007,8 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 @media (max-width: 430px) {
   .site-footer__buttons .sk-btn {
     height: var(--sk-control-height-sm);
-    padding: 0 18px 3px 17px;
+    padding: 0 13px 3px 12px;
+    gap: 6px;
     font-size: var(--sk-control-text-sm);
     --sk-cap: 16.5px;
   }
