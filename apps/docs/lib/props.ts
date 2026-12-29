@@ -133,6 +133,7 @@ const pAutocompleteContent = of<P<'AutocompleteContent'>>('AutocompleteContent')
 const pAlert = of<P<'Alert'>>('Alert');
 const pCollapsible = of<P<'Collapsible'>>('Collapsible');
 const pMeter = of<P<'Meter'>>('Meter');
+const pStepper = of<P<'Stepper'>>('Stepper');
 const pSpinner = of<P<'Spinner'>>('Spinner');
 const pKbd = of<P<'Kbd'>>('Kbd');
 const pEmpty = of<P<'Empty'>>('Empty');
@@ -345,6 +346,14 @@ export const PROPS: Record<string, Prop[]> = {
     accordion('rough', ROUGH),
   ],
   breadcrumb: [breadcrumbLink('href', 'string'), breadcrumbLink('render', 'ReactElement')],
+  stepper: [
+    pStepper('steps', '{ title: ReactNode; description?: ReactNode }[]'),
+    pStepper('value', 'number'),
+    pStepper('onValueChange', '(value: number) => void'),
+    pStepper('orientation', "'horizontal' | 'vertical'", "'horizontal'"),
+    pStepper('doneLabel', 'string', "'done'"),
+    pStepper('rough', ROUGH),
+  ],
   pagination: [
     pageLink('href', 'string'),
     pageLink('isActive', 'boolean', 'false'),

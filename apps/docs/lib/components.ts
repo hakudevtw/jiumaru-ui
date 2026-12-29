@@ -376,6 +376,17 @@ export const COMPONENTS: Component[] = [
     },
   },
   {
+    slug: 'stepper',
+    name: 'Stepper',
+    group: 'navigation',
+    text: {
+      'zh-Hant': '步驟條 看走到第幾步',
+      en: 'Which of a few steps someone is on',
+      ja: 'いくつかの手順の今どこか',
+      ko: '여러 단계 중 지금 어디인지',
+    },
+  },
+  {
     slug: 'dialog',
     name: 'Dialog',
     group: 'overlays',
