@@ -21,7 +21,6 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
       in one row, each the same size.
 - [ ] Paper grain: a still paper texture.
 - [ ] Stamp and PaperClip.
-- [ ] Shapes for Mermaid, the most used first: parallelogram (input and output), hexagon, document.
 - [ ] Kbd: now borrows the small button's drawing.
 - [ ] "Drawing itself" animation for ticks and red pen marks: one layer per stroke, named in stroke
       order (1, 2, 3), exported from Procreate with "Share layers → PNG".

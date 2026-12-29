@@ -95,13 +95,45 @@ export const shapeOf = (node: { type?: string; kind?: string }) =>
     ? undefined
     : (Object.keys(SHAPES) as Shape[]).find((shape) => SHAPES[shape].test(node.type ?? ''));
 // boxes with another frame: nothing else about them differs
-const FRAMES = { round: /^(round|rounded|event)$/, pill: /^(stadium|pill|terminal)$/ };
+const FRAMES = {
+  round: /^(round|rounded|event)$/,
+  pill: /^(stadium|pill|terminal)$/,
+  lean: /^(lean_right|lean-right|lean-r|in-out)$/,
+  'lean-back': /^(lean_left|lean-left|lean-l|out-in)$/,
+  hexagon: /^(hexagon|hex|prepare)$/,
+  document: /^(doc|document)$/,
+};
+type Frame = keyof typeof FRAMES;
 export const frameOf = (node: { type?: string; kind?: string }) =>
   node.kind
     ? undefined
-    : (Object.keys(FRAMES) as (keyof typeof FRAMES)[]).find((frame) =>
-        FRAMES[frame].test(node.type ?? ''),
-      );
+    : (Object.keys(FRAMES) as Frame[]).find((frame) => FRAMES[frame].test(node.type ?? ''));
+// in her drawings: how far the slanted sides and the points reach in, and how far above its box the
+// bottom of the document runs, from left to right
+const LEAN = 14;
+const TIP = 19;
+const WAVE = { height: 60, depths: [2, 2, 3.5, 7, 10.5, 14, 16, 16, 15, 13, 10, 6] };
+
+/** How far inside its box the outline of a frame is, where a line meets the box. */
+export const insetOf = (frame: Frame | undefined, box: Box, at: Point, upright: boolean) => {
+  const x = at.x - box.x;
+  const y = (at.y - box.y) / box.height;
+  if (frame === 'document' && upright && y > 0.5) {
+    const along = Math.max(0, Math.min(1, x / box.width)) * (WAVE.depths.length - 1);
+    const i = Math.min(Math.floor(along), WAVE.depths.length - 2);
+    const depth = WAVE.depths[i] + (WAVE.depths[i + 1] - WAVE.depths[i]) * (along - i);
+    return (depth * box.height) / WAVE.height;
+  }
+  if (frame === 'hexagon')
+    return upright
+      ? Math.max(0, 1 - Math.min(x, box.width - x) / TIP) * (box.height / 2)
+      : Math.abs(y - 0.5) * 2 * TIP;
+  if ((frame === 'lean' || frame === 'lean-back') && !upright) {
+    const down = frame === 'lean' ? y : 1 - y;
+    return LEAN * (x < box.width / 2 ? 1 - down : down);
+  }
+  return 0;
+};
 export const isDiamond = (node: { type?: string; kind?: string }) => shapeOf(node) === 'diamond';
 
 // her drawing's size, the slope of its edges, and the room its line takes inside that size
@@ -668,6 +700,18 @@ export function place(
   };
 
   const shapes = new Map(model.vertices.map((vertex) => [vertex.id, shapeOf(vertex)]));
+  const frames = new Map(model.vertices.map((vertex) => [vertex.id, frameOf(vertex)]));
+  /** Where a line meets the outline of a box: a shape's, or that of a frame with slanted sides. */
+  const meet = (id: string, end: Point, next: Point): Point => {
+    const frame = frames.get(id);
+    if (!frame) return ontoEdge(end, next, turned(id));
+    const down = Math.abs(next.x - end.x) < 0.01;
+    const depth = insetOf(frame, boxes[id], turnBack(end), down !== sideways);
+    const middle = center(turned(id));
+    return down
+      ? { x: end.x, y: end.y + Math.sign(middle.y - end.y) * depth }
+      : { x: end.x + Math.sign(middle.x - end.x) * depth, y: end.y };
+  };
   const turned = (id: string): Box => ({
     ...turnBox(boxes[id]),
     diamond: shapes.get(id) === 'diamond',
@@ -719,9 +763,9 @@ export function place(
       path = path.map((p) => ({ x: p.x + shift, y: p.y }));
     }
     path = [
-      ontoEdge(path[0], path[1], a),
+      meet(edge.start, path[0], path[1]),
       ...path.slice(1, -1),
-      ontoEdge(path.at(-1)!, path.at(-2)!, b),
+      meet(edge.end, path.at(-1)!, path.at(-2)!),
     ];
     const points = path.map(turnBack);
     const drawing = connect(

@@ -47,8 +47,8 @@ const zh: Record<string, Note> = {
   Flowchart: [
     '要看步驟順序和每個判斷往哪走',
     '重點是角色之間的來回 用 Sequence　沒有分支的三五步 寫清單就好',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線、`--o` 圓圈和 `--x` 叉叉線頭、圓角、藥丸、菱形、圓、橢圓、圓柱　用 `classDef` `style` `linkStyle` 上色，或直接寫 `:::success` `:::warning` `:::error` `:::info` 用網站的顏色',
-    '平行四邊形、六角形等其他形狀還沒有圖 先畫成方框',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` 雙線或顏色、線上文字、`subgraph` 分組（可巢狀）、`~~~` 隱形線、`--o` 圓圈和 `--x` 叉叉線頭、圓角、藥丸、菱形、圓、橢圓、圓柱、平行四邊形、六角形、文件　用 `classDef` `style` `linkStyle` 上色，或直接寫 `:::success` `:::warning` `:::error` `:::info` 用網站的顏色',
+    '梯形、多張文件等少見的形狀還沒有圖 先畫成方框',
   ],
   Sequence: [
     '兩個以上的角色照時間來回傳東西 例如 API 呼叫、客人和店員',
@@ -107,8 +107,8 @@ const zh: Record<string, Note> = {
   Block: [
     '版面位置有意義 想自己決定誰在哪一格',
     '希望自動排版 用 Flowchart',
-    '`columns`、跨欄 `:2`、`space`、巢狀 `block`、菱形 `{ }`、`-->` `---` `-.->` `<-->` 連線、`==>` 雙線或顏色、連線上的文字、圓角、藥丸、圓、圓柱、上色',
-    '平行四邊形、六角形等其他形狀還沒有圖 先畫成方框',
+    '`columns`、跨欄 `:2`、`space`、巢狀 `block`、菱形 `{ }`、`-->` `---` `-.->` `<-->` 連線、`==>` 雙線或顏色、連線上的文字、圓角、藥丸、圓、圓柱、平行四邊形、六角形、上色',
+    '梯形、多張文件等少見的形狀還沒有圖 先畫成方框',
   ],
   C4: [
     '向不同讀者分層說明系統：人、系統、容器、元件',
@@ -254,8 +254,8 @@ const en: Record<string, Note> = {
   Flowchart: [
     'Showing the order of steps and where each decision leads',
     'For back and forth between parties use Sequence. Three to five steps with no branch: write a list',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`, circle `--o` and cross `--x` ends. Rounded boxes, pills, diamonds, circles, ovals and cylinders. Colours from `classDef` `style` `linkStyle`, or the theme’s own with `:::success` `:::warning` `:::error` `:::info`',
-    'Parallelograms, hexagons and other shapes have no drawing yet, so they are boxes',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>` as a double or coloured line, text on lines, nested `subgraph`, invisible `~~~`, circle `--o` and cross `--x` ends. Rounded boxes, pills, diamonds, circles, ovals, cylinders, parallelograms, hexagons and documents. Colours from `classDef` `style` `linkStyle`, or the theme’s own with `:::success` `:::warning` `:::error` `:::info`',
+    'Trapezoids, stacked documents and other rare shapes have no drawing yet, so they are boxes',
   ],
   Sequence: [
     'Two or more parties passing things in time order, such as API calls',
@@ -314,8 +314,8 @@ const en: Record<string, Note> = {
   Block: [
     'Position carries meaning and you want to choose each cell',
     'You want automatic layout: use Flowchart',
-    '`columns`, spans `:2`, `space`, nested `block`, `{ }` diamonds, `-->` `---` `-.->` `<-->` lines, `==>` as a double or coloured line, text on lines, rounded boxes, pills, circles, cylinders, colours',
-    'Parallelograms, hexagons and other shapes have no drawing yet, so they are boxes',
+    '`columns`, spans `:2`, `space`, nested `block`, `{ }` diamonds, `-->` `---` `-.->` `<-->` lines, `==>` as a double or coloured line, text on lines, rounded boxes, pills, circles, cylinders, parallelograms, hexagons, colours',
+    'Trapezoids, stacked documents and other rare shapes have no drawing yet, so they are boxes',
   ],
   C4: [
     'A system explained in levels: people, systems, containers, components',
@@ -461,8 +461,8 @@ const ja: Record<string, Note> = {
   Flowchart: [
     '手順の順番と 各分岐の行き先を見せたいとき',
     '相手とのやり取りが中心なら Sequence　分岐のない 3〜5 ステップは箇条書きで十分',
-    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`、丸 `--o` と×印 `--x` の線端、角丸、カプセル形、ひし形、円、楕円、円柱　色は `classDef` `style` `linkStyle`、または `:::success` `:::warning` `:::error` `:::info` でサイトの色',
-    '平行四辺形や六角形などはまだ絵がなく 四角になります',
+    '`TD` `LR` `BT` `RL`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、入れ子の `subgraph`、見えない線 `~~~`、丸 `--o` と×印 `--x` の線端、角丸、カプセル形、ひし形、円、楕円、円柱、平行四辺形、六角形、書類　色は `classDef` `style` `linkStyle`、または `:::success` `:::warning` `:::error` `:::info` でサイトの色',
+    '台形や重なった書類などはまだ絵がなく 四角になります',
   ],
   Sequence: [
     '二者以上が時間順にやり取りするとき 例 API 呼び出し',
@@ -521,8 +521,8 @@ const ja: Record<string, Note> = {
   Block: [
     '位置に意味があり 自分でマスを決めたいとき',
     '自動配置でよければ Flowchart',
-    '`columns`、列またぎ `:2`、`space`、入れ子の `block`、ひし形 `{ }`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、角丸、カプセル形、円、円柱、色',
-    '平行四辺形や六角形などはまだ絵がなく 四角になります',
+    '`columns`、列またぎ `:2`、`space`、入れ子の `block`、ひし形 `{ }`、`-->` `---` `-.->` `<-->`、`==>` は二重線か色付き、線の文字、角丸、カプセル形、円、円柱、平行四辺形、六角形、色',
+    '台形や重なった書類などはまだ絵がなく 四角になります',
   ],
   C4: [
     '人、システム、コンテナ、部品の段階で説明するとき',
@@ -668,8 +668,8 @@ const ko: Record<string, Note> = {
   Flowchart: [
     '단계의 순서와 각 판단이 어디로 가는지 보여 줄 때',
     '주고받는 것이 핵심이면 Sequence, 갈림길 없는 3~5단계는 목록이면 충분',
-    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`, 원 `--o`과 X `--x` 선끝, 둥근 상자, 알약, 마름모, 원, 타원, 원기둥. 색은 `classDef` `style` `linkStyle` 또는 `:::success` `:::warning` `:::error` `:::info`로 테마 색',
-    '평행사변형, 육각형 등은 아직 그림이 없어 네모로 나옵니다',
+    '`TD` `LR` `BT` `RL`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 중첩 `subgraph`, 보이지 않는 선 `~~~`, 원 `--o`과 X `--x` 선끝, 둥근 상자, 알약, 마름모, 원, 타원, 원기둥, 평행사변형, 육각형, 문서. 색은 `classDef` `style` `linkStyle` 또는 `:::success` `:::warning` `:::error` `:::info`로 테마 색',
+    '사다리꼴, 겹친 문서 등은 아직 그림이 없어 네모로 나옵니다',
   ],
   Sequence: [
     '둘 이상이 시간 순서로 주고받을 때 (예: API 호출)',
@@ -728,8 +728,8 @@ const ko: Record<string, Note> = {
   Block: [
     '위치에 의미가 있어 칸을 직접 정하고 싶을 때',
     '자동 배치면 Flowchart',
-    '`columns`, 칸 합치기 `:2`, `space`, 중첩 `block`, 마름모 `{ }`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 둥근 상자, 알약, 원, 원기둥, 색',
-    '평행사변형, 육각형 등은 아직 그림이 없어 네모로 나옵니다',
+    '`columns`, 칸 합치기 `:2`, `space`, 중첩 `block`, 마름모 `{ }`, `-->` `---` `-.->` `<-->`, `==>`는 이중선이나 색, 선 위의 글, 둥근 상자, 알약, 원, 원기둥, 평행사변형, 육각형, 색',
+    '사다리꼴, 겹친 문서 등은 아직 그림이 없어 네모로 나옵니다',
   ],
   C4: [
     '사람, 시스템, 컨테이너, 구성 요소 단계로 설명할 때',

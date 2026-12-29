@@ -4,7 +4,9 @@ import { painter, type ClassDef, type Styled } from './styles';
 import {
   cast,
   connect,
+  frameOf,
   hue,
+  insetOf,
   endsOf,
   round,
   shapeOf,
@@ -481,7 +483,14 @@ export const block = (model: {
             const { width: w, height: h } = sizes[cell.id];
             placed.nodes[cell.id] = shapeOf(cell)
               ? { x: x + (width - w) / 2, y, width: w, height: h }
-              : { x, y, width, height: 48, stretch: true, fill: true };
+              : {
+                  x,
+                  y,
+                  width,
+                  height: frameOf(cell) ? Math.max(48, h) : 48,
+                  stretch: true,
+                  fill: true,
+                };
             tall = Math.max(tall, placed.nodes[cell.id].height);
             row.push(cell.id);
           }
@@ -492,6 +501,7 @@ export const block = (model: {
         return { right, bottom: y + tall };
       };
       const size = grid(model.blocks, model.columns, 12, 12);
+      const cells = shown(model.blocks);
       for (const edge of model.edges) {
         const a = placed.nodes[edge.start];
         const b = placed.nodes[edge.end];
@@ -501,10 +511,14 @@ export const block = (model: {
         // out of the side that faces the other box
         const level = Math.abs(from.y - to.y) < 1;
         const way = Math.sign(level ? to.x - from.x : to.y - from.y);
-        const side = (box: typeof a, middle: typeof from, by: number) =>
-          level
+        const side = (box: typeof a, middle: typeof from, by: number) => {
+          const at = level
             ? { x: middle.x + (by * box.width) / 2, y: middle.y }
             : { x: middle.x, y: middle.y + (by * box.height) / 2 };
+          const cell = cells.find((one) => one.id === (box === a ? edge.start : edge.end));
+          const depth = by * insetOf(cell && frameOf(cell), box, at, !level);
+          return level ? { x: at.x - depth, y: at.y } : { x: at.x, y: at.y - depth };
+        };
         const stroke =
           edge.thickness === 'thick' ? 'thick' : edge.pattern === 'dotted' ? 'dotted' : 'normal';
         const drawing = connect(
