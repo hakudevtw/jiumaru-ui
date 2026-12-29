@@ -10,6 +10,7 @@ export function ButtonLink({
   newTab,
   sparkLeft,
   className,
+  rough,
   onClick,
   children,
 }: {
@@ -23,6 +24,7 @@ export function ButtonLink({
   /** For a link that points left. */
   sparkLeft?: boolean;
   className?: string;
+  rough?: 1 | 2 | 3;
   /** Only from a client component. */
   onClick?: MouseEventHandler;
   children: ReactNode;
@@ -33,6 +35,7 @@ export function ButtonLink({
       href={href}
       aria-label={label}
       onClick={onClick}
+      data-rough={rough}
       data-spark={sparkLeft ? 'left' : undefined}
       {...(newTab && { target: '_blank', rel: 'noreferrer' })}
     >
