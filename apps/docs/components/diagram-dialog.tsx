@@ -16,12 +16,10 @@ import { CodeBlock } from './code-block';
 import { InlineCode } from './inline-code';
 import { ScrollHint } from './scroll-hint';
 
-/** A diagram kind's sample, drawn with its code, without lengthening the page. Yellow while a draft. */
+/** A diagram kind's sample, drawn with its code, without lengthening the page. */
 export function DiagramDialog({
   name,
   code,
-  done,
-  draft,
   see,
   close,
   copy,
@@ -32,8 +30,6 @@ export function DiagramDialog({
 }: {
   name: string;
   code: string;
-  done: boolean;
-  draft: string;
   see: string;
   close: string;
   copy: string;
@@ -91,14 +87,13 @@ export function DiagramDialog({
           <Button
             variant="outline"
             size="sm"
-            className={done ? undefined : 'diagram-draft'}
-            aria-label={`${done ? see : draft}: ${name}`}
+            aria-label={`${see}: ${name}`}
             onPointerEnter={() => preloadMermaid(code)}
             onFocus={() => preloadMermaid(code)}
           />
         }
       >
-        {done ? see : draft}
+        {see}
       </DialogTrigger>
       <DialogContent closeLabel={close} className="diagram-dialog">
         <DialogTitle>{name}</DialogTitle>

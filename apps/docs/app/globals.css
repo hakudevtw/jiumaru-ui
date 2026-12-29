@@ -1585,17 +1585,21 @@ h2.group-title {
   text-align: start;
   vertical-align: top;
 }
-/* one table a group: the same columns in each */
-.kinds th:nth-child(2) {
-  width: 11em;
+/* one table a group: the same three equal columns in each */
+.kinds table {
+  table-layout: fixed;
 }
-.kinds th:nth-child(3) {
-  width: 7em;
+/* a phone gives the words what the button does not need */
+@media (max-width: 600px) {
+  .kinds th:nth-child(2) {
+    width: 34%;
+  }
+  .kinds th:nth-child(3) {
+    width: 98px;
+  }
 }
-/* the button and its heading: one centred column at the right edge */
-.kinds :is(th, td):nth-child(3) {
+.kinds td:nth-child(3) {
   padding-inline-end: 0;
-  text-align: center;
 }
 .kinds td {
   vertical-align: middle;
@@ -3020,11 +3024,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
 }
 
-/* the line round it is drawn in the ink too */
-.sk-btn.diagram-draft {
-  --sk-ink: var(--sk-warning);
-  color: var(--sk-warning);
-}
 .sk-card.sk-dialog.diagram-dialog {
   width: min(760px, calc(100vw - 24px));
   max-width: none;

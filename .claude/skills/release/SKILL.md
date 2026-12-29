@@ -17,9 +17,6 @@ opening the site to the public, making the repo public. Pushing `main` deploys.
   under 「要再看的畫面」 she has not seen. At the first release it is deleted: move what is left to
   [roadmap](../../../docs/roadmap.md) and remove the links to it in the README and `CLAUDE.md`.
 
-- No yellow 「草稿」 button may be left on the Mermaid page: each kind is in `FINISHED`
-  (`apps/docs/lib/mermaid-samples.ts`) once she has passed it. Ask the user about any she has not.
-
 ## 2. New components and changelog
 
 - Compare with the previous tag and list added components and charts. The first release marks none.

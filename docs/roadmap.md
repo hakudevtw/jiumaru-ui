@@ -26,9 +26,7 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
       order (1, 2, 3), exported from Procreate with "Share layers → PNG".
 - [ ] Illustrations around the site (say a rabbit beside a component): few, never over content or
       code, each as its own file with a transparent background.
-- [ ] Mermaid diagrams: on the docs site, Guides → Mermaid, press each yellow "Draft" button. Once a
-      kind looks right, have Claude add its name to `FINISHED` in
-      `apps/docs/lib/mermaid-samples.ts`. Venn and quadrant points could use their own drawings.
+- [ ] Mermaid: Venn and quadrant points could use their own drawings.
 
 ### Showing it off
 
@@ -51,7 +49,7 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
 
 ## Known limits
 
-- Mermaid (`packages/mermaid`) is a draft: common syntax only, `classDef`, `style` and
+- Mermaid (`packages/mermaid`): common syntax only, `classDef`, `style` and
   `linkStyle` set colours and nothing else, no CDN script build. Lines are our own right angles and can cross
   or run along each other in large diagrams (100 boxes draw quickly, 12/29).
 - The rough-1-only CSS (`@jiumaru-ui/core/rough-1/`) is verified with Vite, not yet with Next.js.
