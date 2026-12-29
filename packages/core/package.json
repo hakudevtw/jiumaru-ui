@@ -40,6 +40,7 @@
     "./popover.css": "./dist/popover.css",
     "./dropdown-menu.css": "./dist/dropdown-menu.css",
     "./breadcrumb.css": "./dist/breadcrumb.css",
+    "./stepper.css": "./dist/stepper.css",
     "./pagination.css": "./dist/pagination.css",
     "./toggle.css": "./dist/toggle.css",
     "./table.css": "./dist/table.css",

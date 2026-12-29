@@ -1,0 +1,133 @@
+/*
+ * Framework-free. Needs separator.css, and focus.css when steps can be pressed. DOM:
+ *   ol.sk-stepper[data-orientation] >
+ *     li.sk-stepper__step[data-state=todo|current|done][aria-current=step] >
+ *       span|button.sk-stepper__mark (the number, or a tick)
+ *     + span.sk-stepper__text > span.sk-stepper__title + span.sk-stepper__description
+ *     + span.sk-sep.sk-stepper__line (not in the last one; dashed until its step is done)
+ */
+.sk-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--sk-ink);
+  font: 400 15px/1.4 var(--sk-font);
+  letter-spacing: var(--sk-letter-spacing);
+}
+.sk-stepper__step {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+/* her circle is 43px of the 48, its shadow the rest: what is inside stands in the middle of the circle */
+.sk-stepper__mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 0 3px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  isolation: isolate;
+  --a: var(--sk-stepper-1);
+  --b: var(--sk-stepper-2);
+  --c: var(--sk-stepper-3);
+  --d: linear-gradient(#0000 0 0);
+}
+.sk-stepper__mark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sk-ink);
+  mask: var(--a) 0 0 / 100% 100% no-repeat;
+  mask-image: var(--a), var(--b), var(--c), var(--d);
+}
+.sk-stepper__mark > svg {
+  width: 24px;
+  height: 24px;
+}
+button.sk-stepper__mark {
+  cursor: pointer;
+}
+.sk-stepper__step[data-state='current'] .sk-stepper__mark {
+  --d: var(--sk-stepper-current);
+  color: var(--sk-on-ink);
+}
+.sk-stepper__title {
+  display: block;
+}
+.sk-stepper__step[data-state='current'] .sk-stepper__title {
+  font-weight: bold;
+}
+.sk-stepper__description {
+  display: block;
+  font-size: 13px;
+  opacity: 0.7;
+}
+.sk-stepper__line.sk-sep {
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 28px);
+  width: calc(100% - 58px);
+}
+/* a short stretch of her line cut off reads better than all of it squeezed in */
+.sk-stepper__line.sk-sep:not(.sk-sep--dashed) {
+  --sk-line-size: max(100%, 176px) 8px;
+}
+.sk-stepper__line.sk-sep--dashed {
+  --sk-line-repeat: repeat no-repeat;
+}
+
+.sk-stepper[data-orientation='vertical'] {
+  flex-direction: column;
+}
+.sk-stepper[data-orientation='vertical'] > .sk-stepper__step {
+  flex: none;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: start;
+}
+.sk-stepper[data-orientation='vertical'] > .sk-stepper__step:not(:last-child) {
+  min-height: 92px;
+  padding-bottom: 16px;
+}
+.sk-stepper[data-orientation='vertical'] .sk-stepper__text {
+  padding-top: 13px;
+}
+.sk-stepper[data-orientation='vertical'] .sk-stepper__line.sk-sep {
+  top: 48px;
+  bottom: 0;
+  left: 19px;
+  width: 8px;
+  height: auto;
+}
+
+[data-rough='1'] .sk-stepper__mark {
+  --b: none;
+  --c: none;
+}
+[data-rough='2'] .sk-stepper__mark {
+  --c: none;
+}
+@media (forced-colors: active) {
+  .sk-stepper__mark::before {
+    background: CanvasText;
+  }
+  .sk-stepper__step[data-state='current'] .sk-stepper__mark {
+    color: Canvas;
+  }
+}

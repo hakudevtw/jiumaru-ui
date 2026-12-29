@@ -202,6 +202,7 @@ export {
   CollapsiblePanel,
   type CollapsibleProps,
 } from './collapsible';
+export { Stepper, type StepperProps } from './stepper';
 export { Meter, type MeterProps } from './meter';
 export { Spinner, type SpinnerProps } from './spinner';
 export { Kbd, type KbdProps } from './kbd';

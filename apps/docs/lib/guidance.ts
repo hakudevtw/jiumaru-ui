@@ -536,6 +536,20 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '누구나 읽어야 하는 내용은 숨기지 마세요',
     },
   },
+  stepper: {
+    use: {
+      'zh-Hant': '結帳、註冊這類要照順序走的三到五步',
+      en: 'Three to five steps in order, such as checkout or sign-up',
+      ja: '購入や登録など、順番に進む 3〜5 の手順',
+      ko: '결제나 가입처럼 순서대로 하는 3~5단계',
+    },
+    avoid: {
+      'zh-Hant': '可以隨意切換的內容用 Tabs',
+      en: 'Use Tabs for parts people open in any order',
+      ja: '自由に切り替える内容は Tabs',
+      ko: '순서 없이 오가는 내용은 Tabs를 사용합니다',
+    },
+  },
   breadcrumb: {
     use: {
       'zh-Hant': '層級很深 使用者需要知道自己在哪',

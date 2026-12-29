@@ -65,6 +65,7 @@ export const EXAMPLES: Record<string, string[]> = {
   accordion: ['basic', 'open', 'disabled'],
   breadcrumb: ['basic', 'ellipsis'],
   pagination: ['basic', 'ellipsis'],
+  stepper: ['basic'],
   dialog: ['basic', 'form', 'noclose'],
   'alert-dialog': ['basic'],
   sheet: ['basic', 'left', 'footer'],

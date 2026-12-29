@@ -228,6 +228,18 @@ emit(
   [],
 );
 
+// a ring, its shadow twice, and the scribble that fills the step someone is on
+emit(
+  'stepper',
+  art({
+    'stepper-1': ['stepper-1'],
+    'stepper-2': ['stepper-1-rough-1'],
+    'stepper-3': ['stepper-1-rough-2'],
+    'stepper-current': ['stepper-1-current'],
+  }),
+  [],
+);
+
 // the circle, the line of its shadow, and the strokes in the shadow
 emit(
   'back-to-top',
