@@ -14,3 +14,9 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
   the diagram there became two pictures (12/29); measure again. Numbers come from the `Lighthouse` workflow (`/zh-Hant`,
   median of three).
 - Versions: add Changesets once releases are frequent or outside pull requests arrive.
+
+## Drawings for after the launch
+
+Hers, sizes given 12/29; she moved them here on 12/30.
+
+- A paper clip, a paper texture, more spinners (one row of frames, all the same size).
