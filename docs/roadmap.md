@@ -15,14 +15,13 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
 ### Drawings that could be added (nothing depends on them)
 
 - [ ] A small arrow from a popup to its button.
-- [ ] Redraw Progress (her request, 12/28; the current one stays until then).
 - [ ] A rough 3 frame for Sticky Note (now the same as 2).
 - [ ] The line marking the selected range between a range slider's two thumbs.
 - [ ] More spinners, for instance frame by frame (the mascot running, a pencil circling). All frames
       in one row, each the same size.
 - [ ] Paper grain: a still paper texture.
 - [ ] Stamp and PaperClip.
-- [ ] Stepper: numbered circles (to do, current, done) and the connecting line.
+- [ ] Shapes for Mermaid, the most used first: parallelogram (input and output), hexagon, document.
 - [ ] Kbd: now borrows the small button's drawing.
 - [ ] "Drawing itself" animation for ticks and red pen marks: one layer per stroke, named in stroke
       order (1, 2, 3), exported from Procreate with "Share layers → PNG".
@@ -30,8 +29,7 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
       code, each as its own file with a transparent background.
 - [ ] Mermaid diagrams: on the docs site, Guides → Mermaid, press each yellow "Draft" button. Once a
       kind looks right, have Claude add its name to `FINISHED` in
-      `apps/docs/lib/mermaid-samples.ts`. Venn, quadrant points, pill and rounded boxes could use
-      their own drawings.
+      `apps/docs/lib/mermaid-samples.ts`. Venn and quadrant points could use their own drawings.
 
 ### Showing it off
 
@@ -54,13 +52,13 @@ What cannot be finished right away, with no date. Nothing here blocks a release.
 
 ## Known limits
 
-- Mermaid (`packages/mermaid`) is a draft: common syntax only, colours from `classDef`, `style` and
-  `linkStyle` in flowcharts alone, no CDN script build. Lines are our own right angles and can cross
+- Mermaid (`packages/mermaid`) is a draft: common syntax only, `classDef`, `style` and
+  `linkStyle` set colours and nothing else, no CDN script build. Lines are our own right angles and can cross
   or run along each other in large diagrams (100 boxes draw quickly, 12/29).
 - The rough-1-only CSS (`@jiumaru-ui/core/rough-1/`) is verified with Vite, not yet with Next.js.
 - The home page on a simulated slow phone: LCP about 7 s (3.1 s at best), slower since `4659c7a`,
   though it also reached 8–10 s before. Lower sections already use `content-visibility`; letting the
-  font sheet load later was not adopted (the fallback font shows first). Going further means a
-  simpler home page, which is her call. Numbers come from the `Lighthouse` workflow (`/zh-Hant`,
+  font sheet load later was not adopted (the fallback font shows first). The charts and
+  the diagram there became two pictures (12/29); measure again. Numbers come from the `Lighthouse` workflow (`/zh-Hant`,
   median of three).
 - Versions: add Changesets once releases are frequent or outside pull requests arrive.
