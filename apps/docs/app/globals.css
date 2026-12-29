@@ -1127,11 +1127,9 @@ a.scroll-hint {
   padding-top: 64px;
 }
 .home__drawn .home__banner {
-  display: grid;
-  grid-template-columns: minmax(0, 520fr) minmax(0, 640fr);
-  gap: 32px 40px;
-  align-items: center;
-  padding: 36px 40px;
+  display: block;
+  position: relative;
+  padding: 36px 40px 40px;
 }
 .home__banner h2,
 .home__banner p {
@@ -1141,19 +1139,26 @@ a.scroll-hint {
   margin-top: 8px;
   text-wrap: balance;
 }
-.home__banner .home__actions {
-  justify-content: flex-end;
+.home__pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px 56px;
+  margin-top: 32px;
+}
+.home__picture {
+  flex: 1 1 0;
+  min-width: 0;
 }
 /* a drawing in the page's ink, whichever that is */
-.home__picture {
+.home__picture > span {
+  display: block;
+  height: 100%;
   background: var(--sk-ink);
-  mask: center / contain no-repeat;
+  mask: center / 100% 100% no-repeat;
 }
-.home__picture--charts {
-  aspect-ratio: 520 / 250;
-}
-.home__picture--diagram {
-  aspect-ratio: 640 / 250;
+.home__picture:hover > span {
+  opacity: 0.65;
 }
 .home__try {
   container-type: inline-size;
@@ -1311,14 +1316,17 @@ body:has(.theme-page) .to-top {
     padding-top: 48px;
   }
   .home__drawn .home__banner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
     padding: 28px 20px;
+    /* the tape stays on the screen */
+    --sk-tape-size: 60px;
   }
-  /* the pictures come before the links to them */
-  .home__banner .home__actions {
-    order: 1;
-    justify-content: flex-start;
+  .home__pictures {
+    gap: 32px;
+    margin-top: 24px;
+  }
+  /* on a line of its own, under the two charts */
+  .home__pictures > .home__picture--diagram {
+    flex: 0 0 100%;
   }
   .home__body > .sk-sep {
     margin-top: 72px;

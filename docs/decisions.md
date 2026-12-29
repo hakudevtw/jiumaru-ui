@@ -169,7 +169,8 @@ Record:
       (12/25).
 - [x] The scrollbar stays light grey whatever the theme background (12/25).
 - [x] The home page's magic animation plays once per visit, again after a reload (12/24, engineer).
-- [x] Charts and Mermaid on the home page: one banner that says they exist, no scatter chart
+- [x] Charts and Mermaid on the home page: one banner that says they exist, no scatter chart, no
+      buttons (each picture is the link), the same room between the three
       (`home-drawn.tsx`, 12/29; replaces the loose drawings of 12/28). Its pictures come from
       `apps/storybook/scripts/make-home-banner.mjs`, so the page does not load the code for them.
 - [x] Progress is not redrawn, and no "Coming soon" on the site (12/29).
