@@ -1330,6 +1330,10 @@ body:has(.theme-page) .to-top {
   .home__body section.home__drawn {
     padding-top: 48px;
   }
+  /* the components follow the arrow that points down to them */
+  .home__body section.home__play {
+    padding-top: 32px;
+  }
   .home__drawn .home__banner {
     padding: 28px 20px;
     /* the tape stays on the screen */
