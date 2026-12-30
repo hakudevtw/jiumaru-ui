@@ -117,7 +117,7 @@ export function SiteMenu({
             )}
             <ButtonLink
               className="site-menu__github"
-              variant="outline"
+              variant="ghost"
               size="sm"
               href={REPO_URL}
               label="GitHub"
