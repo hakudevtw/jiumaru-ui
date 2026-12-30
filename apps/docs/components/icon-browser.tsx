@@ -82,7 +82,11 @@ export function IconBrowser({ lang }: { lang: Lang }) {
   };
   // tabs and not framed buttons: it swaps what is shown, where a button does something
   const tabs = (
-    <Tabs value={weight} onValueChange={(next) => setWeight(next as Weight)} className="switcher">
+    <Tabs
+      value={weight}
+      onValueChange={(next) => setWeight(next as Weight)}
+      className="switcher weights"
+    >
       <TabsList aria-label={t.weight}>
         {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
           <TabsTrigger key={key} value={key}>

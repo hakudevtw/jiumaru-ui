@@ -1556,6 +1556,15 @@ h2.group-title {
 .switcher .sk-tabs__list {
   margin-bottom: 0;
 }
+/* a phone: the three weights share the whole width, under the search */
+@media (max-width: 600px) {
+  .row > .weights {
+    width: 100%;
+  }
+  .row > .weights .sk-tabs__tab {
+    flex: 1;
+  }
+}
 .chart-wall__ask {
   display: flex;
   flex-wrap: wrap;
