@@ -9,7 +9,7 @@ import {
   ScatterChart,
   Sparkline,
 } from '@jiumaru-ui/chart';
-import { Card, CardDescription, CardTitle, Toggle, ToggleGroup } from '@jiumaru-ui/react';
+import { Card, CardDescription, CardTitle, Tabs, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { useState, type ReactNode } from 'react';
 import { CHARTS } from '../lib/components';
@@ -152,17 +152,15 @@ export function ChartWall({ lang }: { lang: Lang }) {
     <>
       <div className="chart-wall__ask">
         <span id="chart-ask">{chartsWant}</span>
-        <ToggleGroup
-          aria-labelledby="chart-ask"
-          value={[ask]}
-          onValueChange={([next]) => setAsk((next as Ask) ?? 'all')}
-        >
-          {(Object.keys(chartsAsk) as Ask[]).map((key) => (
-            <Toggle key={key} value={key}>
-              {chartsAsk[key]}
-            </Toggle>
-          ))}
-        </ToggleGroup>
+        <Tabs value={ask} onValueChange={(next) => setAsk(next as Ask)} className="switcher">
+          <TabsList aria-labelledby="chart-ask">
+            {(Object.keys(chartsAsk) as Ask[]).map((key) => (
+              <TabsTrigger key={key} value={key}>
+                {chartsAsk[key]}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       </div>
       <ul className="component-grid chart-wall">
         {CHARTS.filter(({ slug }) => ask === 'all' || WALL[slug].ask === ask).map((chart) => (

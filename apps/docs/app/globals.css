@@ -1528,17 +1528,15 @@ h2.group-title {
     text-align: center;
   }
   /* one row, slid sideways: the one cut off at the edge says there are more */
-  .chart-wall__ask .sk-toggle-group {
-    display: flex;
+  .chart-wall__ask .sk-tabs__list {
     flex-wrap: nowrap;
-    gap: 12px;
     overflow: auto hidden;
-    /* out to the screen's edges, with room for the sparks and the shadow */
+    /* out to the screen's edges */
     margin-inline: calc(-1 * var(--page-side));
-    padding: 10px var(--page-side);
+    padding: 4px var(--page-side);
     scrollbar-width: none;
   }
-  .chart-wall__ask .sk-toggle {
+  .chart-wall__ask .sk-tabs__tab {
     flex: none;
   }
   .chart-wall__ask.chart-wall__ask {
@@ -1549,6 +1547,10 @@ h2.group-title {
     gap: 0;
     margin-bottom: 18px;
   }
+}
+/* a choice of what to show, with no panel of its own under it */
+.switcher .sk-tabs__list {
+  margin-bottom: 0;
 }
 .chart-wall__ask {
   display: flex;

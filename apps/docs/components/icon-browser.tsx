@@ -2,7 +2,7 @@
 import * as regular from '@jiumaru-ui/icons';
 import * as thick from '@jiumaru-ui/icons/thick';
 import * as thin from '@jiumaru-ui/icons/thin';
-import { Button, Input, Toggle, ToggleGroup } from '@jiumaru-ui/react';
+import { Button, Input, Tabs, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -80,19 +80,17 @@ export function IconBrowser({ lang }: { lang: Lang }) {
       </li>
     );
   };
+  // tabs and not framed buttons: it swaps what is shown, where a button does something
   const tabs = (
-    <ToggleGroup
-      aria-label={t.weight}
-      value={[weight]}
-      // pressing the one that is on again must not leave none
-      onValueChange={([next]) => next && setWeight(next as Weight)}
-    >
-      {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
-        <Toggle key={key} value={key}>
-          {t.weights[key]}
-        </Toggle>
-      ))}
-    </ToggleGroup>
+    <Tabs value={weight} onValueChange={(next) => setWeight(next as Weight)} className="switcher">
+      <TabsList aria-label={t.weight}>
+        {(Object.keys(WEIGHTS) as Weight[]).map((key) => (
+          <TabsTrigger key={key} value={key}>
+            {t.weights[key]}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 
   return (
