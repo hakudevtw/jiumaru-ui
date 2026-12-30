@@ -20,39 +20,41 @@ export function ComponentBrowser({ lang }: { lang: Lang }) {
   );
   return (
     <>
-      <div className="site-search search component-search">
-        <Input
-          type="search"
-          autoComplete="off"
-          aria-label={t.componentSearchLabel}
-          placeholder={t.componentSearch}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <SearchIcon className="site-search__icon" />
+      <div className="component-tools">
+        <div className="site-search search component-search">
+          <Input
+            type="search"
+            autoComplete="off"
+            aria-label={t.componentSearchLabel}
+            placeholder={t.componentSearch}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <SearchIcon className="site-search__icon" />
+        </div>
+        {/* the kinds, to jump to: the page is long */}
+        {!typed && (
+          <nav className="group-jump" aria-label={t.components}>
+            {GROUPS.map((group) => (
+              <ButtonLink
+                key={group}
+                variant="outline"
+                size="sm"
+                href={`#${group}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  document
+                    .getElementById(group)
+                    ?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+                }}
+              >
+                {t.groups[group]}
+              </ButtonLink>
+            ))}
+          </nav>
+        )}
       </div>
-      {/* a phone only: the kinds in a row to jump to, as the page is long there */}
-      {!typed && (
-        <nav className="group-jump" aria-label={t.components}>
-          {GROUPS.map((group) => (
-            <ButtonLink
-              key={group}
-              variant="outline"
-              size="sm"
-              href={`#${group}`}
-              onClick={(event) => {
-                event.preventDefault();
-                const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                document
-                  .getElementById(group)
-                  ?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-              }}
-            >
-              {t.groups[group]}
-            </ButtonLink>
-          ))}
-        </nav>
-      )}
       {found.length === 0 && (
         <div className="icons-none">
           <div role="status">

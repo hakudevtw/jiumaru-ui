@@ -1450,11 +1450,38 @@ h2.group-title {
 .component-grid a:hover .sk-card::before {
   background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
 }
-.group-jump {
-  display: none;
-}
-.component-search {
+.component-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
   margin-block: 12px 8px;
+}
+.group-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .group-jump {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+  .group-jump > .sk-btn {
+    padding-inline: 2px;
+  }
+  /* Japanese has the longest names: smaller, so each still fits its quarter */
+  .group-jump:lang(ja) {
+    gap: 8px;
+  }
+  .group-jump:lang(ja) > .sk-btn {
+    font-size: 10px;
+  }
+  .group-jump:is(:lang(en), :lang(ko)) > .sk-btn {
+    font-size: 12px;
+  }
 }
 /* a kind jumped to stops below the sticky header */
 .page section[id] {
@@ -1497,7 +1524,6 @@ h2.group-title {
     text-align: center;
   }
   /* one row, slid sideways: the one cut off at the edge says there are more */
-  .group-jump,
   .chart-wall__ask .sk-toggle-group {
     display: flex;
     flex-wrap: nowrap;
@@ -1508,7 +1534,6 @@ h2.group-title {
     padding: 10px var(--page-side);
     scrollbar-width: none;
   }
-  .group-jump > *,
   .chart-wall__ask .sk-toggle {
     flex: none;
   }
@@ -1686,6 +1711,11 @@ h2.group-title {
   /* three columns of one width, each in its middle: the space between them is then the same */
   padding-inline: 6px;
   text-align: center;
+}
+/* what each is for is a sentence: it starts at the left like the rest of the page */
+.kinds :is(th, td):first-child {
+  padding-inline-start: 0;
+  text-align: start;
 }
 .kinds td {
   vertical-align: middle;
