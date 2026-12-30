@@ -3489,6 +3489,10 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   height: 49px;
   padding: 0 28px 2px;
 }
+/* white while its note is out */
+.sk-btn.work-pill[data-popup-open] {
+  --sk-fill: var(--sk-bg);
+}
 .sk-flow.work-pill-art {
   display: contents;
 }
