@@ -24,10 +24,10 @@ export const guidePages = (lang: Lang) => [
   ['license', LICENSE_PAGE[lang].title],
 ];
 
-export function ComponentLinks({ lang }: { lang: Lang }) {
+/** The pages of the section being read: the components, or the charts. */
+export function PageList({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const path = usePathname();
-  const guides = guidePages(lang);
   // each section lists its own pages; the header goes between them
   const charts = chartPages(lang).some(([page]) => path.startsWith(`/${lang}/${page}`));
   const lists: [string, Component[]][] = charts
@@ -50,10 +50,30 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
     </Fragment>
   ));
   return (
+    <div>
+      <h2>{charts ? t.charts : t.components}</h2>
+      {components}
+      {charts && (
+        <span>
+          <Link
+            href={`/${lang}/mermaid`}
+            aria-current={path === `/${lang}/mermaid` ? 'page' : undefined}
+          >
+            Mermaid
+          </Link>
+        </span>
+      )}
+    </div>
+  );
+}
+
+function ComponentLinks({ lang }: { lang: Lang }) {
+  const path = usePathname();
+  return (
     <>
       <div>
         <h2>{GUIDE[lang].guides}</h2>
-        {guides.map(([section, label]) => {
+        {guidePages(lang).map(([section, label]) => {
           const href = `/${lang}/${section}`;
           return (
             <span key={section}>
@@ -64,20 +84,7 @@ export function ComponentLinks({ lang }: { lang: Lang }) {
           );
         })}
       </div>
-      <div>
-        <h2>{charts ? t.charts : t.components}</h2>
-        {components}
-        {charts && (
-          <span>
-            <Link
-              href={`/${lang}/mermaid`}
-              aria-current={path === `/${lang}/mermaid` ? 'page' : undefined}
-            >
-              Mermaid
-            </Link>
-          </span>
-        )}
-      </div>
+      <PageList lang={lang} />
     </>
   );
 }

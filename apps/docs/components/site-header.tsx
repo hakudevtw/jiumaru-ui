@@ -132,10 +132,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <ModeSwitch dark={dark} onChange={change} label={t.dark} />
           </>
         )}
-        <SiteMenu
-          lang={lang}
-          sections={[...sections.slice(0, 1), ...chartPages(lang), ...sections.slice(1)]}
-        />
+        <SiteMenu lang={lang} dark={dark} onDarkChange={change} />
       </div>
     </header>
   );
