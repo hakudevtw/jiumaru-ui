@@ -882,7 +882,7 @@ export const GUIDE_LABELS: Record<
     avoid: '什麼時候別用',
     draws: '手繪版畫得出',
     missing: '畫不出或不一樣',
-    official: 'Mermaid 官方語法',
+    official: '官方語法',
     expand: '展開全部',
   },
   en: {
@@ -890,7 +890,7 @@ export const GUIDE_LABELS: Record<
     avoid: 'Not for',
     draws: 'Drawn by hand',
     missing: 'Missing or different',
-    official: 'Mermaid’s official syntax',
+    official: 'Official syntax',
     expand: 'Show all',
   },
   ja: {
@@ -898,7 +898,7 @@ export const GUIDE_LABELS: Record<
     avoid: '向かないとき',
     draws: '手描きで対応',
     missing: '未対応・違い',
-    official: 'Mermaid 公式の構文',
+    official: '公式の構文',
     expand: 'すべて表示',
   },
   ko: {
@@ -906,7 +906,7 @@ export const GUIDE_LABELS: Record<
     avoid: '맞지 않을 때',
     draws: '손그림에서 지원하는 것',
     missing: '지원하지 않거나 다른 점',
-    official: 'Mermaid 공식 문법',
+    official: '공식 문법',
     expand: '모두 펼치기',
   },
 };

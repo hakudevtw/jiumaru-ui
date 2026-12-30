@@ -204,7 +204,7 @@ export const PROPS: Record<string, Prop[]> = {
   'navigation-menu': [
     pNavigationMenu('value', 'any'),
     pNavigationMenu('onValueChange', '(value) => void'),
-    pNavigationMenu('align', ALIGN, "'start'"),
+    pNavigationMenu('align', ALIGN, "'center'"),
     pNavigationMenu('rough', '1 | 2 | 3'),
   ],
   menubar: [

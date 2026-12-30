@@ -22,7 +22,7 @@ export default function Example() {
           ? [range.from, range.to].map((day) => day && format.format(day)).join(' – ')
           : 'Pick the days'}
       </PopoverTrigger>
-      <PopoverContent align="start">
+      <PopoverContent>
         <Calendar mode="range" numberOfMonths={2} selected={range} onSelect={setRange} />
       </PopoverContent>
     </Popover>

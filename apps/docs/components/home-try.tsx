@@ -64,7 +64,7 @@ function Buttons({ lang }: { lang: Lang }) {
         <DropdownMenuTrigger render={<Button variant="secondary" />}>
           {w('Menu')}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
+        <DropdownMenuContent>
           <DropdownMenuItem>
             <PencilIcon /> {w('Rename')}
           </DropdownMenuItem>

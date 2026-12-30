@@ -74,7 +74,7 @@ export function DatePicker({
             : placeholder}
         </span>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={10} rough={rough} className="sk-date-popover">
+      <PopoverContent sideOffset={10} rough={rough} className="sk-date-popover">
         <Calendar
           {...{ captionLayout, startMonth, endMonth }}
           mode="single"

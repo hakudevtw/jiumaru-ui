@@ -1137,6 +1137,10 @@ a.scroll-hint {
   position: relative;
   padding: 36px 40px 40px;
 }
+/* inside the section: Safari cuts off whatever sticks out of one that waits to be painted */
+.home__drawn .home__banner > .sk-tape {
+  translate: -30px 0;
+}
 .home__banner h2,
 .home__banner p {
   margin: 0;
@@ -3193,6 +3197,50 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     margin-top: 12px;
     justify-self: start;
   }
+}
+/* a phone: the note is behind a round yellow button above the one to the top */
+.sk-btn.sk-to-top.work-button {
+  display: none;
+  font-size: 22px;
+}
+.sk-btn.sk-to-top.work-button::before {
+  background: color-mix(
+    in srgb,
+    var(--sk-highlight) calc(var(--sk-highlight-opacity) * 100%),
+    var(--sk-bg)
+  );
+}
+@media (max-width: 760px) {
+  .sk-btn.sk-to-top.work-button {
+    display: inline-flex;
+    bottom: calc(32px + 49px + 18px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer__body > .site-footer__work {
+    display: none;
+  }
+}
+/* the note is its own paper: the popover round it draws nothing */
+.sk-card.sk-popover.work-pop {
+  width: min(344px, var(--available-width));
+  padding: 14px 0 0;
+}
+.sk-card.sk-popover.work-pop::before,
+.sk-card.sk-popover.work-pop::after,
+.work-pop > .sk-popover__arrow {
+  display: none;
+}
+.work-pop > .sk-note.site-footer__work {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: none;
+  margin: 0;
+  font-size: 14px;
+}
+.work-pop .site-footer__work > p {
+  margin: 0;
+  line-height: 1.7;
 }
 /* the small button's size, so that both still fit in one row on a phone */
 @media (max-width: 430px) {

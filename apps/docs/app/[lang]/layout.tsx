@@ -6,6 +6,7 @@ import { InlineScript } from '../../components/inline-script';
 import { Magic } from '../../components/magic';
 import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
+import { WorkButton } from '../../components/work-button';
 import { SiteToaster } from '../../components/site-toaster';
 import { BackToTop } from '@jiumaru-ui/react';
 import { fontSheet } from '../../lib/fonts';
@@ -50,6 +51,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         {children}
         <SiteFooter lang={lang} />
         <Magic lang={lang} />
+        <WorkButton lang={lang} />
         <BackToTop className="to-top" label={STRINGS[lang].toTop} />
         <SiteToaster />
         {/* nobody who reads Korean natively has seen it yet */}

@@ -47,7 +47,7 @@ export default function Example() {
                   >
                     <EllipsisIcon />
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
+                  <DropdownMenuContent>
                     <DropdownMenuItem>Edit</DropdownMenuItem>
                     <DropdownMenuItem variant="destructive">Cancel order</DropdownMenuItem>
                   </DropdownMenuContent>

@@ -12,7 +12,7 @@ export default function Example() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button />}>Sort</DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent>
         <DropdownMenuRadioGroup defaultValue="date">
           <DropdownMenuRadioItem value="date">By date</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="name">By name</DropdownMenuRadioItem>

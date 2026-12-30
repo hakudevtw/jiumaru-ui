@@ -13,7 +13,7 @@ export default function Example() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button />}>Menu</DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent>
         <DropdownMenuItem>
           <PencilIcon /> Rename
         </DropdownMenuItem>

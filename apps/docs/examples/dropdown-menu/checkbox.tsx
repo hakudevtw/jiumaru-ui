@@ -11,7 +11,7 @@ export default function Example() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button />}>View</DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent>
         <DropdownMenuCheckboxItem defaultChecked>Show prices</DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem>Show stock</DropdownMenuCheckboxItem>
       </DropdownMenuContent>

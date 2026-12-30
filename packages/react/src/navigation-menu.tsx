@@ -16,7 +16,7 @@ export function NavigationMenu({
   className,
   children,
   rough,
-  align = 'start',
+  align = 'center',
   ...props
 }: Styled<ComponentProps<typeof Base.Root>> & {
   rough?: 1 | 2 | 3;

@@ -1,14 +1,13 @@
-import { ExternalLinkIcon, MailIcon } from '@jiumaru-ui/icons';
-import { Separator, StickyNote, Tape } from '@jiumaru-ui/react';
+import { ExternalLinkIcon } from '@jiumaru-ui/icons';
+import { Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { FOOTER } from '../lib/footer';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
-import { CONTACT, LICENSE_PAGE } from '../lib/license';
+import { LICENSE_PAGE } from '../lib/license';
 import { REPO_URL } from '../lib/repo';
-import { ButtonLink } from './button-link';
 import { LanguageMenu } from './language-menu';
-import { SponsorButton } from './sponsor-button';
+import { WorkNote } from './work-note';
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -75,23 +74,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </ul>
           </nav>
         ))}
-        <StickyNote className="site-footer__work" rough={1}>
-          <Tape position="top" />
-          <strong>{f.work}</strong>
-          <p>{f.workText}</p>
-          <div className="site-footer__buttons">
-            <SponsorButton label={f.coffee} />
-            <ButtonLink
-              variant="outline"
-              rough={3}
-              className="site-footer__mail"
-              href={`mailto:${CONTACT}`}
-            >
-              <MailIcon />
-              {LICENSE_PAGE[lang].write}
-            </ButtonLink>
-          </div>
-        </StickyNote>
+        <WorkNote lang={lang} />
       </div>
       <div className="site-footer__end">
         <span>© 2026</span>
