@@ -39,6 +39,7 @@ export function WorkButton({ lang }: { lang: Lang }) {
         <span className="sk-flow work-pill-art">
           <PopoverTrigger render={<Button className="work-pill" />}>
             {FOOTER[lang].pill}
+            <span className="work-pill__shade" aria-hidden="true" />
           </PopoverTrigger>
         </span>
         <PopoverContent className="work-pop" side="top" align="end">

@@ -3212,9 +3212,11 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
 }
 /* the note is its own paper: the dialog round it draws nothing */
+/* no wider than what is written on it */
 .sk-card.sk-dialog.work-pop,
 .sk-card.sk-popover.work-pop {
-  width: min(344px, calc(100vw - 32px));
+  width: max-content;
+  max-width: calc(100vw - 32px);
   padding: 14px 0 0;
 }
 .sk-card.sk-dialog.work-pop::before,
@@ -3487,17 +3489,35 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   border-radius: 999px;
   mask: none;
 }
-.sk-btn.work-pill::after {
+.work-pill__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+/* her line twice more, a little down and to the right: the shadow the button to the top has */
+.work-pill__shade::before,
+.work-pill__shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: 1.1px 1.3px;
+  background: var(--sk-ink);
+}
+.work-pill__shade::after {
+  translate: 2.3px 2.7px;
+}
+.sk-btn.work-pill:active .work-pill__shade {
+  display: none;
+}
+.sk-btn.work-pill::after,
+.work-pill__shade::before,
+.work-pill__shade::after {
   mask:
     var(--sk-flow-pill-l) left / 25px 100% no-repeat,
     var(--sk-flow-pill-m) center / calc(100% - 48px) 100% no-repeat,
     var(--sk-flow-pill-r) right / 25px 100% no-repeat;
 }
 @media (min-width: 761px) {
-  /* the two buttons of the note in one row, as in the footer */
-  .sk-card.sk-popover.work-pop {
-    width: min(420px, var(--available-width));
-  }
   /* the button to the top comes above it */
   body:has(.work-pill) .sk-btn.sk-to-top.to-top {
     right: 24px;

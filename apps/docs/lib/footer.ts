@@ -5,7 +5,7 @@ const zh = {
   explore: '逛逛',
   work: '喜歡我們的作品嗎？',
   pill: '一起做點酷東西？',
-  workText: '我們是工程師和 UI/UX 設計師\n網站設計、插畫等需求 歡迎寫信詢問',
+  workText: '我們是工程師和 UI/UX 設計師\n網站設計、插畫等任何需求 歡迎寫信詢問',
   thanks: '請我們喝杯咖啡 支持我們！',
   copy: '複製信箱',
   copied: '已複製',
