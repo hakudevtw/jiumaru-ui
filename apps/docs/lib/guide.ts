@@ -1,6 +1,6 @@
 import type { Lang } from './i18n';
 
-/** In the order shadcn lists them. */
+/** Two to a row on a phone: names of two lines beside each other. */
 export const FRAMEWORKS = [
   {
     slug: 'next',
@@ -39,21 +39,6 @@ export default defineConfig({
     },
   },
   {
-    slug: 'laravel',
-    head: 'resources/views/app.blade.php',
-    tested: 'laravel-vite-plugin 3.2.1',
-    docs: 'https://laravel.com/docs/vite',
-    name: 'Laravel',
-    file: 'resources/js/pages/welcome.tsx',
-    config: {
-      file: 'vite.config.ts',
-      code: `export default defineConfig({
-  // keep your plugins
-  ssr: { noExternal: [/^@jiumaru-ui\\//] },
-});`,
-    },
-  },
-  {
     slug: 'react-router',
     head: 'app/root.tsx',
     tested: 'React Router 8.5.5',
@@ -67,6 +52,21 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [reactRouter()],
+  ssr: { noExternal: [/^@jiumaru-ui\\//] },
+});`,
+    },
+  },
+  {
+    slug: 'laravel',
+    head: 'resources/views/app.blade.php',
+    tested: 'laravel-vite-plugin 3.2.1',
+    docs: 'https://laravel.com/docs/vite',
+    name: 'Laravel',
+    file: 'resources/js/pages/welcome.tsx',
+    config: {
+      file: 'vite.config.ts',
+      code: `export default defineConfig({
+  // keep your plugins
   ssr: { noExternal: [/^@jiumaru-ui\\//] },
 });`,
     },

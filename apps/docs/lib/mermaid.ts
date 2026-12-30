@@ -32,7 +32,7 @@ const zh = {
     '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 沒有手繪版的圖照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
   later: '之後才加進畫面的區塊 再呼叫一次 `drawMermaid()`',
   choose: '該用哪一種圖',
-  want: '想讓人看懂什麼',
+  want: '用於',
   kind: '用哪一種',
   see: '看範例',
   close: '關閉',

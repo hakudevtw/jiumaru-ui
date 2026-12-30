@@ -1453,6 +1453,18 @@ h2.group-title {
 .group-jump {
   display: none;
 }
+.component-search {
+  margin-block: 12px 8px;
+}
+/* one height in every kind: as tall as the longest description, three lines but in Chinese */
+@media (min-width: 601px) {
+  .component-grid:not(.chart-wall, .frameworks) .sk-card {
+    min-height: 164px;
+  }
+  .component-grid:not(.chart-wall, .frameworks) .sk-card:lang(zh) {
+    min-height: 139px;
+  }
+}
 /* a phone: two cards a row with their names only, or the page is a dozen screens long */
 @media (max-width: 600px) {
   .component-grid:not(.chart-wall) {
@@ -1460,9 +1472,18 @@ h2.group-title {
     gap: 12px;
   }
   .component-grid:not(.chart-wall, .frameworks) .sk-card {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     padding-block: 16px;
     padding-inline: 14px;
+  }
+  .site-search.component-search {
+    width: 100%;
+  }
+  /* all as tall as one with a name of two lines */
+  .component-grid:not(.chart-wall, .frameworks) .sk-card {
+    min-height: 101px;
   }
   .component-grid:not(.chart-wall) .sk-card__description {
     display: none;
@@ -1489,6 +1510,8 @@ h2.group-title {
   }
   .chart-wall__ask.chart-wall__ask {
     flex-direction: column;
+    /* wrapping, the row would be as wide as its buttons and take the page with it */
+    flex-wrap: nowrap;
     align-items: stretch;
     gap: 0;
     margin-bottom: 18px;
@@ -1669,15 +1692,12 @@ h2.group-title {
   .kinds th:first-child {
     width: auto;
   }
-  /* the three headings as far from each other: the names in the middle of their column */
+  /* the three headings as far from each other */
   .kinds th:first-child {
-    width: 36%;
+    width: 38%;
   }
   .kinds th:nth-child(3) {
     width: 80px;
-  }
-  .kinds :is(th, td):nth-child(2) {
-    text-align: center;
   }
 }
 .kinds td {
