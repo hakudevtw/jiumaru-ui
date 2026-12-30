@@ -14,7 +14,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="en">
       <head>
-        <meta name="color-scheme" content="light dark" />
+        <meta name="color-scheme" content="light" />
         <script dangerouslySetInnerHTML={{ __html: GO }} />
       </head>
       <body>
