@@ -1461,35 +1461,28 @@ h2.group-title {
   gap: 16px 32px;
   margin-block: 12px 8px;
 }
-.group-jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
+/* a phone: across the whole width, in equal parts where the names are short */
 @media (max-width: 600px) {
-  .group-jump {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+  .kinds-tabs {
     width: 100%;
   }
-  .group-jump > .sk-btn {
+  .kinds-tabs .sk-tabs__list {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .kinds-tabs .sk-tabs__tab {
+    flex: 1 1 0;
     padding-inline: 2px;
+    white-space: nowrap;
   }
-  /* Japanese has the longest names: smaller, so each still fits its quarter */
-  .group-jump:lang(ja) {
-    gap: 8px;
+  /* the others are of very different lengths: each as wide as it needs, and then a share */
+  .kinds-tabs .sk-tabs__tab:not(:lang(zh)) {
+    flex: 1 1 auto;
+    font-size: 13px;
   }
-  .group-jump:lang(ja) > .sk-btn {
-    font-size: 10px;
+  .kinds-tabs .sk-tabs__tab:lang(ja) {
+    font-size: 11px;
   }
-  .group-jump:is(:lang(en), :lang(ko)) > .sk-btn {
-    font-size: 12px;
-  }
-}
-/* a kind jumped to stops below the sticky header */
-.page section[id] {
-  scroll-margin-top: 68px;
 }
 /* one height in every kind: as tall as the longest description, three lines but in Chinese */
 @media (min-width: 601px) {

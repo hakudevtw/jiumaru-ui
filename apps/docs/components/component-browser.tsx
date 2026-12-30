@@ -1,23 +1,31 @@
 'use client';
 import { SearchIcon } from '@jiumaru-ui/icons';
-import { Button, Input } from '@jiumaru-ui/react';
+import { Button, Input, Tabs, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 import { useState } from 'react';
-import { COMPONENTS, GROUPS } from '../lib/components';
+import { COMPONENTS, GROUPS, type Group } from '../lib/components';
 import { STRINGS, type Lang } from '../lib/i18n';
-import { ButtonLink } from './button-link';
 import { ComponentGrid } from './component-grid';
 import { MascotSays } from './lost';
 
-/** Every component by kind, and a box that leaves the ones typed: by name or by what is said of it. */
+/** Every component by kind, tabs that leave one kind, and a box that leaves the ones typed: by name
+ * or by what is said of it. */
 export function ComponentBrowser({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
   const [query, setQuery] = useState('');
+  const [kind, setKind] = useState<Group | 'all'>('all');
   // spaces and hyphens aside, so `alertdialog` finds Alert Dialog
   const plain = (words: string) => words.toLowerCase().replace(/[\s/-]+/g, '');
   const typed = plain(query);
-  const found = COMPONENTS.filter((c) =>
-    plain([c.name, c.slug, ...Object.values(c.text)].join('|')).includes(typed),
+  const found = COMPONENTS.filter(
+    (c) =>
+      (kind === 'all' || c.group === kind) &&
+      plain([c.name, c.slug, ...Object.values(c.text)].join('|')).includes(typed),
   );
+  // what is typed is looked for in every kind
+  const search = (words: string) => {
+    setQuery(words);
+    setKind('all');
+  };
   return (
     <>
       <div className="component-tools">
@@ -28,46 +36,37 @@ export function ComponentBrowser({ lang }: { lang: Lang }) {
             aria-label={t.componentSearchLabel}
             placeholder={t.componentSearch}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => search(e.target.value)}
           />
           <SearchIcon className="site-search__icon" />
         </div>
-        {/* the kinds, to jump to: the page is long */}
-        {!typed && (
-          <nav className="group-jump" aria-label={t.components}>
-            {GROUPS.map((group) => (
-              <ButtonLink
-                key={group}
-                variant="outline"
-                size="sm"
-                href={`#${group}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-                  document
-                    .getElementById(group)
-                    ?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
-                }}
-              >
-                {t.groups[group]}
-              </ButtonLink>
+        <Tabs
+          value={kind}
+          onValueChange={(next) => setKind(next as Group | 'all')}
+          className="switcher kinds-tabs"
+        >
+          <TabsList aria-label={t.components}>
+            {(['all', ...GROUPS] as const).map((key) => (
+              <TabsTrigger key={key} value={key}>
+                {key === 'all' ? t.allKinds : t.groups[key]}
+              </TabsTrigger>
             ))}
-          </nav>
-        )}
+          </TabsList>
+        </Tabs>
       </div>
       {found.length === 0 && (
         <div className="icons-none">
           <div role="status">
             <MascotSays title={t.noComponent} text={t.componentSuggest} />
           </div>
-          <Button onClick={() => setQuery('')}>{t.allIcons}</Button>
+          <Button onClick={() => search('')}>{t.allIcons}</Button>
         </div>
       )}
       {GROUPS.map((group) => {
         const items = found.filter((c) => c.group === group);
         return (
           items.length > 0 && (
-            <section key={group} id={group}>
+            <section key={group}>
               <h2 className="group-title">{t.groups[group]}</h2>
               <ComponentGrid lang={lang} items={items} />
             </section>
