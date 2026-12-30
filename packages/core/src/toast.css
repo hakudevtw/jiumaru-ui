@@ -11,7 +11,9 @@
   z-index: 60;
   top: 24px;
   left: 50%;
-  width: min(380px, 100% - 32px);
+  /* under 90% of a phone: from there on Safari on iOS 26 takes a fixed box at an edge for a bar, and
+     paints its own the toast's black as one is swiped away */
+  width: min(380px, 86%);
   translate: -50% 0;
   outline: none;
 }

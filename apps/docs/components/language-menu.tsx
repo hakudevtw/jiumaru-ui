@@ -47,7 +47,7 @@ export function LanguageMenu({ lang, named }: { lang: Lang; named?: boolean }) {
           </>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align={named ? 'start' : 'center'}>
+      <DropdownMenuContent align="center">
         {LANGS.map((other) => (
           <DropdownMenuLinkItem
             key={other}
