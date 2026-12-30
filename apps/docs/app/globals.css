@@ -2073,6 +2073,12 @@ a.sk-btn {
 .install .sk-card.sk-tabs__panel::after {
   display: none;
 }
+/* the menu leaves enough of the page beside it on a phone to press on and close it */
+@media (max-width: 760px) {
+  .sk-card.sk-dialog.sk-sheet:has(.site-menu__tools) {
+    width: min(360px, 78%);
+  }
+}
 /* the menu sheet reuses the sidebar's list */
 .sk-sheet .site-search {
   width: 100%;
@@ -2129,13 +2135,16 @@ a.sk-btn {
   justify-content: center;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 14px;
+  gap: 8px;
+  /* wider than the words above, or a narrow menu squeezes the last of the three */
+  margin-inline: -20px;
 }
 /* the three as tall as each other: the switch is drawn 31px high, the buttons 40 */
 .sk-sheet .site-menu__tools .mode-switch {
   zoom: 1.29;
 }
 .sk-sheet .site-menu__tools .sk-btn.site-menu__github {
+  flex: none;
   width: var(--sk-control-height-sm);
   padding: 0;
 }
