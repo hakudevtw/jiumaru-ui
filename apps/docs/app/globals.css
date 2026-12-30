@@ -1712,8 +1712,9 @@ h2.group-title {
   padding-inline: 6px;
   text-align: center;
 }
-/* what each is for is a sentence: it starts at the left like the rest of the page */
-.kinds :is(th, td):first-child {
+/* what each is for is a sentence: it starts at the left like the rest of the page. Its heading
+   stays in the middle, so that the three headings are evenly spaced */
+.kinds td:first-child {
   padding-inline-start: 0;
   text-align: start;
 }
