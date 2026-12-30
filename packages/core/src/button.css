@@ -111,10 +111,11 @@
   --c-r: var(--s3-r);
 }
 
-.sk-btn:active:not(:disabled, [aria-disabled='true']) {
+/* a toggle has its own, in toggle.css */
+.sk-btn:active:not(.sk-toggle, :disabled, [aria-disabled='true']) {
   transform: translate(2px, 3px);
 }
-.sk-btn.sk-btn:active:not(:disabled, [aria-disabled='true']) {
+.sk-btn.sk-btn:active:not(.sk-toggle, :disabled, [aria-disabled='true']) {
   --b-l: none;
   --b-m: none;
   --b-r: none;

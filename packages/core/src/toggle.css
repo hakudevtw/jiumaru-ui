@@ -18,6 +18,19 @@
   --c-m: none;
   --c-r: none;
 }
+/* Held down with a mouse it goes down like a button. Not on touch: a tap lets go before the toggle
+   turns on, so it went down, up and down again */
+@media (hover: hover) {
+  .sk-btn.sk-toggle:active:not(:disabled, [aria-disabled='true']) {
+    transform: translate(2px, 3px);
+    --b-l: none;
+    --b-m: none;
+    --b-r: none;
+    --c-l: none;
+    --c-m: none;
+    --c-r: none;
+  }
+}
 /* hover hints at the pressed grey; a pressed one is already grey */
 @media (hover: hover) {
   .sk-toggle.sk-btn--outline:hover:not(:disabled, [aria-disabled='true'])::before {
