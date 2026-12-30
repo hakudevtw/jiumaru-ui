@@ -98,7 +98,7 @@ export const sequence = (model: Sequence): Diagram => {
         xs[last] + heads[last].width / 2 + pad + 32,
         ...all.map((s) =>
           s.kind === 'message' && s.from === s.to
-            ? xs[column(s.from)] + 56 + wide(words(s.text))
+            ? xs[column(s.from)] + 76 + wide(words(s.text))
             : 0,
         ),
       );
@@ -221,8 +221,12 @@ export const sequence = (model: Sequence): Diagram => {
             numbered = s.visible === false ? undefined : { at: s.start ?? 1, step: s.step ?? 1 };
           } else if (s.kind === 'note') {
             const id = `n:${noted++}`;
-            const size = sizes[id];
             const over = s.participants.map((p) => xs[column(p)]);
+            // over several people, it reaches a little past the lines of the outer two
+            const reach = Math.max(...over) - Math.min(...over);
+            const size = reach
+              ? { ...sizes[id], width: Math.max(sizes[id].width, reach + 40), stretch: true }
+              : sizes[id];
             const middle = (Math.min(...over) + Math.max(...over)) / 2;
             const aside = { left: -size.width / 2 - 12, right: size.width / 2 + 12 };
             const x = middle - size.width / 2 + (aside[s.placement as 'left'] ?? 0);
