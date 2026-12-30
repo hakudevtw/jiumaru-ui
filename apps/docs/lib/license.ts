@@ -7,7 +7,7 @@ export const CONTACT = 'kiarao13945@gmail.com';
 const zh = {
   title: '授權',
   intro: '免費使用 商用也可以 只要寫上署名',
-  authoritative: '這一頁是白話說明 以英文的 LICENSE 全文為準',
+  authoritative: '這頁為白話說明 以英文 LICENSE 為準',
   can: '可以',
   canList: [
     '個人網站、作品集、課堂作業',

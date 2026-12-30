@@ -1450,6 +1450,50 @@ h2.group-title {
 .component-grid a:hover .sk-card::before {
   background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
 }
+.group-jump {
+  display: none;
+}
+/* a phone: two cards a row with their names only, or the page is a dozen screens long */
+@media (max-width: 600px) {
+  .component-grid:not(.chart-wall) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .component-grid:not(.chart-wall, .frameworks) .sk-card {
+    justify-content: center;
+    padding-block: 16px;
+    padding-inline: 14px;
+  }
+  .component-grid:not(.chart-wall) .sk-card__description {
+    display: none;
+  }
+  /* TanStack Start takes two lines */
+  .frameworks .sk-card__title {
+    text-align: center;
+  }
+  /* one row, slid sideways: the one cut off at the edge says there are more */
+  .group-jump,
+  .chart-wall__ask .sk-toggle-group {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow: auto hidden;
+    /* out to the screen's edges, with room for the sparks and the shadow */
+    margin-inline: calc(-1 * var(--page-side));
+    padding: 10px var(--page-side);
+    scrollbar-width: none;
+  }
+  .group-jump > *,
+  .chart-wall__ask .sk-toggle {
+    flex: none;
+  }
+  .chart-wall__ask.chart-wall__ask {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 18px;
+  }
+}
 .chart-wall__ask {
   display: flex;
   flex-wrap: wrap;
@@ -1625,8 +1669,15 @@ h2.group-title {
   .kinds th:first-child {
     width: auto;
   }
-  .kinds th:nth-child(2) {
-    width: 34%;
+  /* the three headings as far from each other: the names in the middle of their column */
+  .kinds th:first-child {
+    width: 36%;
+  }
+  .kinds th:nth-child(3) {
+    width: 80px;
+  }
+  .kinds :is(th, td):nth-child(2) {
+    text-align: center;
   }
 }
 .kinds td {
@@ -2037,9 +2088,21 @@ a.sk-btn {
 }
 /* stays at the foot of the menu while the pages scroll */
 .sk-sheet .site-menu__tools {
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   flex-wrap: nowrap;
+  gap: 14px;
+}
+/* the three as tall as each other: the switch is drawn 31px high, the buttons 40 */
+.sk-sheet .site-menu__tools .mode-switch {
+  zoom: 1.29;
+}
+.sk-sheet .site-menu__tools .sk-btn.site-menu__github {
+  width: var(--sk-control-height-sm);
+  padding: 0;
+}
+.sk-sheet .site-menu__tools .site-menu__github svg {
+  font-size: 22px;
 }
 /* a wider screen still has these two in the header */
 @media (min-width: 761px) {
@@ -2485,6 +2548,11 @@ strong code {
   }
   .theme .theme__group > span:first-child {
     display: none;
+  }
+  /* the colours stop halfway down a row, so that it shows there are more: a row and its gap are
+     49.59px, and half a row is the 12px here with the padding */
+  .theme__group[data-open]:has(.theme__colors) {
+    max-height: calc(round(down, 40dvh - 12px, 49.59px) + 12px);
   }
 }
 .theme__langs {
@@ -3099,6 +3167,9 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
   .site-footer strong.site-footer__name {
     font-size: 23px;
+  }
+  .site-footer__chicks {
+    justify-content: center;
   }
   .site-footer__body > .site-footer__brand {
     align-items: center;

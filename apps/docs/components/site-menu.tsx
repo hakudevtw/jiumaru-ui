@@ -115,7 +115,14 @@ export function SiteMenu({
             {path !== `/${lang}/theme` && (
               <ModeSwitch dark={dark} onChange={onDarkChange} label={t.dark} />
             )}
-            <ButtonLink variant="ghost" size="sm" href={REPO_URL} label="GitHub" newTab>
+            <ButtonLink
+              className="site-menu__github"
+              variant="outline"
+              size="sm"
+              href={REPO_URL}
+              label="GitHub"
+              newTab
+            >
               <GitHubMark />
             </ButtonLink>
           </SheetFooter>

@@ -337,6 +337,15 @@ export function ThemePanel({
   const colors = palettes[mode];
   // narrow screens: which group of settings is unfolded
   const [open, setOpen] = useState('');
+  // a press anywhere else folds it back; a choice list opened from it lies outside, in a portal
+  useEffect(() => {
+    if (!open) return;
+    const press = (event: MouseEvent) => {
+      if (!(event.target as Element).closest('.theme__dock, [data-base-ui-portal]')) setOpen('');
+    };
+    document.addEventListener('click', press);
+    return () => document.removeEventListener('click', press);
+  }, [open]);
   const [langs, setLangs] = useState<Lang[]>([lang]);
   // only the languages given another face than tokens.css gives them
   const [fonts, setFonts] = useState<Partial<Record<Lang, Font>>>({});

@@ -1,6 +1,7 @@
 import { Heading } from '../../../../components/heading';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ButtonLink } from '../../../../components/button-link';
 import { ComponentGrid } from '../../../../components/component-grid';
 import { COMPONENTS, GROUPS } from '../../../../lib/components';
 import { isLang, STRINGS } from '../../../../lib/i18n';
@@ -22,8 +23,16 @@ export default async function Page({ params }: PageProps<'/[lang]/components'>) 
   return (
     <div className="page">
       <h1>{t.components}</h1>
+      {/* a phone only: the kinds in a row to jump to, as the page is long there */}
+      <nav className="group-jump" aria-label={t.components}>
+        {GROUPS.map((group) => (
+          <ButtonLink key={group} variant="outline" size="sm" href={`#${group}`}>
+            {t.groups[group]}
+          </ButtonLink>
+        ))}
+      </nav>
       {GROUPS.map((group) => (
-        <section key={group}>
+        <section key={group} id={group}>
           <h2 className="group-title">{t.groups[group]}</h2>
           <ComponentGrid lang={lang} items={COMPONENTS.filter((c) => c.group === group)} />
         </section>
