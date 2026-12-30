@@ -3216,32 +3216,24 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   .sk-btn.sk-to-top.work-button {
     display: inline-flex;
   }
+  .sk-btn.sk-to-top.work-button {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
   body:has(.work-button) .sk-btn.sk-to-top.to-top {
-    bottom: calc(32px + 49px + 10px + env(safe-area-inset-bottom, 0px));
-  }
-  /* the page steps back while the note is out, and a tap on it puts the note away */
-  body:has(.work-pop[data-open])::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 45;
-    background: rgb(0 0 0 / 0.45);
-  }
-  .sk-popup-positioner:has(> .work-pop) {
-    z-index: 46;
+    bottom: calc(18px + 49px + 10px + env(safe-area-inset-bottom, 0px));
   }
   .site-footer__body > .site-footer__work {
     display: none;
   }
 }
-/* the note is its own paper: the popover round it draws nothing */
-.sk-card.sk-popover.work-pop {
-  width: min(344px, var(--available-width));
+/* the note is its own paper: the dialog round it draws nothing */
+.sk-card.sk-dialog.work-pop {
+  width: min(344px, calc(100vw - 32px));
   padding: 14px 0 0;
 }
-.sk-card.sk-popover.work-pop::before,
-.sk-card.sk-popover.work-pop::after,
-.work-pop > .sk-popover__arrow {
+.sk-card.sk-dialog.work-pop::before,
+.sk-card.sk-dialog.work-pop::after,
+.work-pop > .sk-dialog__pin {
   display: none;
 }
 .work-pop > .sk-note.site-footer__work {
@@ -3262,8 +3254,17 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 6px;
+  inset: 6px 6px 5px;
   background: var(--sk-bg);
+  /* the bottom right corner curls up: no paper outside the curl */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 11px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 10px) 100%,
+    0 100%
+  );
 }
 .work-pop .site-footer__work > p {
   margin: 0;
@@ -3282,7 +3283,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 @media (max-width: 760px) {
   .site-footer {
     /* level with the floating button, which the last lines are narrow enough to stand beside */
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
   .site-footer__end {
     flex-direction: column;

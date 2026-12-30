@@ -1,7 +1,7 @@
 'use client';
 import '@jiumaru-ui/core/back-to-top.css';
 import { MailIcon } from '@jiumaru-ui/icons';
-import { Button, Popover, PopoverContent, PopoverTrigger } from '@jiumaru-ui/react';
+import { Button, Dialog, DialogContent, DialogTrigger } from '@jiumaru-ui/react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FOOTER } from '../lib/footer';
@@ -16,17 +16,18 @@ export function WorkButton({ lang }: { lang: Lang }) {
   // the theme editor has its own bar down there
   if (path === `/${lang}/theme`) return null;
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
         render={
           <Button className="sk-to-top work-button" aria-label={FOOTER[lang].work} data-shown />
         }
       >
         <MailIcon aria-hidden="true" />
-      </PopoverTrigger>
-      <PopoverContent className="work-pop" side="top" align="end">
+      </DialogTrigger>
+      {/* the note is all there is to see: no frame and no ×, a tap round it puts it away */}
+      <DialogContent className="work-pop" showClose={false} aria-label={FOOTER[lang].work}>
         <WorkNote lang={lang} />
-      </PopoverContent>
-    </Popover>
+      </DialogContent>
+    </Dialog>
   );
 }
