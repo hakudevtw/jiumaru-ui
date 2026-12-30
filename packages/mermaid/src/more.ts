@@ -266,6 +266,8 @@ type Gantt = {
   sections: { text: string }[];
 };
 const DAY = 86_400_000;
+/** How tall a bar is: enough for the words on it. */
+const BAR = 30;
 // how far apart the dates are written, in days: the first that leaves room for them
 const STEPS = [1, 2, 3, 7, 14, 30, 61, 91, 183, 365];
 const LENGTH: Record<string, number> = { d: 1, w: 7, M: 30, y: 365, h: 1 / 24, m: 1 / 1440 };
@@ -338,8 +340,9 @@ export const gantt = (model: Gantt): Diagram => {
   // done is filled in grey, under way in blue, and what must not be late has a red frame
   const looks = (tags: string[]) => ({
     color: tags.includes('crit') ? 'var(--sk-bad)' : undefined,
+    // darker than the band it may lie on
     fill: tags.includes('done')
-      ? 'var(--sk-fill)'
+      ? 'color-mix(in oklab, var(--sk-ink) 24%, var(--sk-bg))'
       : tags.includes('active')
         ? 'color-mix(in oklab, var(--sk-info) 30%, var(--sk-bg))'
         : undefined,
@@ -352,60 +355,73 @@ export const gantt = (model: Gantt): Diagram => {
         ...(heading(i)
           ? [{ id: `s${i}`, text: heading(i), kind: 'bare' as const, heading: true }]
           : []),
-        { id: `t${i}`, text: t.text.trim(), kind: 'bare' as const },
         ...(t.tags.includes('milestone')
           ? []
           : [{ id: `bar${i}`, text: ' ', kind: 'note' as const, ...looks(t.tags) }]),
+        // after its bar, to be written on it
+        { id: `t${i}`, text: t.text.trim(), kind: 'bare' as const },
       ]),
     ],
     text: model.tasks.map(
       (t, i) => `${t.text.trim()}: ${date(spans[i].from)} – ${date(spans[i].to)}`,
     ),
     place: (sizes) => {
-      const left =
-        Math.max(
-          ...Object.keys(sizes).flatMap((id) => (/^[ts]\d/.test(id) ? [sizes[id].width] : [])),
-        ) + 44;
-      const wide = 400;
+      const headings = model.tasks.flatMap((_, i) => sizes[`s${i}`]?.width ?? []);
+      const left = Math.max(28, ...headings.map((width) => width + 40));
+      const wide = 440;
       const placed = empty(left + wide + 28, 0);
-      // every other section lies on a band of light grey, so a bar is easy to follow to its name
+      // every other section lies on a band of light grey, with its name at the middle of it
       const bands: NonNullable<Placed['fills']> = [];
+      let name: string | undefined;
       let y = 28;
       model.tasks.forEach((t, i) => {
         if (i === 0 || t.section !== model.tasks[i - 1].section) {
-          bands.push({
-            x: 0,
-            y,
-            width: placed.width,
-            height: 8,
-            color: bands.length % 2 ? 'transparent' : 'var(--sk-flow-band)',
-          });
+          name = heading(i) ? `s${i}` : undefined;
+          const color =
+            bands.length % 2 || !headings.length ? 'transparent' : 'var(--sk-flow-band)';
+          bands.push({ x: 0, y, width: placed.width, height: 0, color });
           y += 6;
-          if (heading(i)) {
-            placed.nodes[`s${i}`] = { ...sizes[`s${i}`], x: 12, y };
-            y += 24;
-          }
         }
         const x = left + ((spans[i].from - first) / days) * wide;
         // the line runs 3px inside the frame's box, and it is the line that stands on the days
         const width = Math.max(24, ((spans[i].to - spans[i].from) / days) * wide + 6);
-        placed.nodes[`t${i}`] = { ...sizes[`t${i}`], x: 28, y: y + 3 };
+        const milestone = t.tags.includes('milestone');
         // the diamond's middle on the day
-        if (t.tags.includes('milestone'))
-          placed.heads.push({ x: x + 7.5, y: y + 12, angle: 0, kind: 'diamond-fill' });
+        if (milestone)
+          placed.heads.push({ x: x + 7.5, y: y + BAR / 2, angle: 0, kind: 'diamond-fill' });
         else
           placed.nodes[`bar${i}`] = {
             x: x - 3,
             y,
             width,
-            height: 24,
+            height: BAR,
             stretch: true,
             fill: true,
             color: looks(t.tags).color,
           };
-        y += 30;
-        if (t.section !== model.tasks[i + 1]?.section) y += 2;
-        bands[bands.length - 1].height = y - bands[bands.length - 1].y;
+        // in the middle of its bar, or beside one too short for it, on the side with room
+        const size = sizes[`t${i}`];
+        const [start, end] = milestone ? [x - 8, x + 8] : [x - 3, x - 3 + width];
+        const inside = !milestone && size.width + 16 <= width;
+        const after = end + 6 + size.width <= placed.width;
+        placed.nodes[`t${i}`] = {
+          ...size,
+          x: inside
+            ? (start + end - size.width) / 2
+            : after
+              ? end + 6
+              : Math.max(0, start - 6 - size.width),
+          y: y + (BAR - size.height) / 2,
+        };
+        y += BAR + 6;
+        const band = bands[bands.length - 1];
+        band.height = y - band.y;
+        if (name)
+          placed.nodes[name] = {
+            ...sizes[name],
+            x: (left - 16 - sizes[name].width) / 2 + 4,
+            y: band.y + (band.height - sizes[name].height) / 2,
+          };
       });
       ticks.forEach((day, i) => {
         const x = left + ((day - first) / days) * wide;
