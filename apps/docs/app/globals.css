@@ -3285,10 +3285,17 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     /* level with the floating button, which the last lines are narrow enough to stand beside */
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
+  /* one row, small enough to stop short of the floating button */
   .site-footer__end {
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+    flex-wrap: nowrap;
+    gap: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  /* longer in these two */
+  .site-footer__end:is(:lang(en), :lang(ja)) {
+    gap: 8px;
+    font-size: 11px;
   }
   .site-footer:has(~ .machine-note) {
     padding-bottom: 24px;

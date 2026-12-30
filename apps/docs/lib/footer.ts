@@ -20,7 +20,7 @@ export const FOOTER: Record<Lang, typeof zh> = {
     workText:
       'We are an engineer and a UI/UX designer\nWeb design or illustration? Email us\nOr buy us a coffee to support us!',
     coffee: 'Buy us a coffee',
-    drawings: 'Drawings by',
+    drawings: 'Art by',
     code: 'Code by',
   },
   ja: {
@@ -30,7 +30,7 @@ export const FOOTER: Record<Lang, typeof zh> = {
     workText:
       'エンジニアと UI/UX デザイナーの二人組です\nWeb デザインやイラストのご依頼はメールで\nコーヒー一杯の応援もうれしいです！',
     coffee: 'コーヒーをおごる',
-    drawings: 'イラスト',
+    drawings: '絵',
     code: 'コード',
   },
   ko: {
