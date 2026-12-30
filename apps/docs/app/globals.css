@@ -1838,6 +1838,10 @@ h2.group-title {
 .page h1:not(:has(+ .lead)) {
   margin-bottom: 28px;
 }
+/* beside its buttons: the room for what follows would push the title up, out of line with them */
+.page .doc-head h1 {
+  margin-bottom: 4px;
+}
 .doc h2,
 .page h2 {
   margin: 48px 0 12px;
