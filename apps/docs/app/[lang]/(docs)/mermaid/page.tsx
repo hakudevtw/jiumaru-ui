@@ -78,7 +78,7 @@ const EXTRAS = {
   },
 } as const;
 
-const coloured = ([a, b, c, d, e]: readonly string[]) => `flowchart TD
+const coloured = ([a, b, c, d, e]: readonly string[]) => `flowchart LR
   A([${a}]):::info --> B[${b}]:::success --> C{${c}}:::warning --> D(${d}):::error
   D --> E[${e}]
   style E fill:#e8dcf5,stroke:#7a5aa8`;

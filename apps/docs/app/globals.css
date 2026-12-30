@@ -1455,7 +1455,8 @@ h2.group-title {
   inset: 5px;
   transition: background-color 0.12s;
 }
-.component-grid a:hover .sk-card::before {
+/* the card itself only: a heatmap's squares are cards too, and keep their fill */
+.component-grid a:hover > .sk-card::before {
   background-color: color-mix(in srgb, var(--sk-ink) 5%, transparent);
 }
 .component-tools {
