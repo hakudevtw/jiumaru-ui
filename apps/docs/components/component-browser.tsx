@@ -35,7 +35,19 @@ export function ComponentBrowser({ lang }: { lang: Lang }) {
       {!typed && (
         <nav className="group-jump" aria-label={t.components}>
           {GROUPS.map((group) => (
-            <ButtonLink key={group} variant="outline" size="sm" href={`#${group}`}>
+            <ButtonLink
+              key={group}
+              variant="outline"
+              size="sm"
+              href={`#${group}`}
+              onClick={(event) => {
+                event.preventDefault();
+                const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document
+                  .getElementById(group)
+                  ?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+              }}
+            >
               {t.groups[group]}
             </ButtonLink>
           ))}

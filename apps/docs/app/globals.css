@@ -1456,6 +1456,10 @@ h2.group-title {
 .component-search {
   margin-block: 12px 8px;
 }
+/* a kind jumped to stops below the sticky header */
+.page section[id] {
+  scroll-margin-top: 68px;
+}
 /* one height in every kind: as tall as the longest description, three lines but in Chinese */
 @media (min-width: 601px) {
   .component-grid:not(.chart-wall, .frameworks) .sk-card {
@@ -1678,27 +1682,10 @@ h2.group-title {
 .kinds table {
   table-layout: fixed;
 }
-.kinds th:first-child {
-  width: 47%;
-}
-.kinds th:nth-child(3) {
-  width: 98px;
-}
-.kinds :is(th, td):nth-child(3) {
-  padding-inline-end: 0;
+.kinds :is(th, td) {
+  /* three columns of one width, each in its middle: the space between them is then the same */
+  padding-inline: 6px;
   text-align: center;
-}
-@media (max-width: 600px) {
-  .kinds th:first-child {
-    width: auto;
-  }
-  /* the three headings as far from each other */
-  .kinds th:first-child {
-    width: 38%;
-  }
-  .kinds th:nth-child(3) {
-    width: 80px;
-  }
 }
 .kinds td {
   vertical-align: middle;
