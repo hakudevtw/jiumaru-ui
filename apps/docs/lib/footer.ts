@@ -5,7 +5,7 @@ const zh = {
   explore: '逛逛',
   work: '喜歡我們的作品嗎？',
   workText:
-    '我們是工程師和 UI/UX 設計師\n網站、設計、插畫等任何需求歡迎寫信詢問\n或是請我們喝杯咖啡 支持我們！',
+    '我們是工程師和 UI/UX 設計師\n網站設計、插畫等需求 歡迎寫信詢問\n或是請我們喝杯咖啡 支持我們！',
   coffee: '請我們喝杯咖啡',
   drawings: '圖',
   code: '程式',
@@ -18,7 +18,7 @@ export const FOOTER: Record<Lang, typeof zh> = {
     explore: 'Explore',
     work: 'Like our work?',
     workText:
-      'We are an engineer and a UI/UX designer\nFor websites, design, illustration or anything else, email us\nOr buy us a coffee to support us!',
+      'We are an engineer and a UI/UX designer\nWeb design or illustration? Email us\nOr buy us a coffee to support us!',
     coffee: 'Buy us a coffee',
     drawings: 'Drawings by',
     code: 'Code by',
@@ -28,7 +28,7 @@ export const FOOTER: Record<Lang, typeof zh> = {
     explore: '見てまわる',
     work: '作品を気に入りましたか？',
     workText:
-      'エンジニアと UI/UX デザイナーの二人組です\nサイト、デザイン、イラストなど、ご相談はメールで\nコーヒー一杯の応援もうれしいです！',
+      'エンジニアと UI/UX デザイナーの二人組です\nWeb デザインやイラストのご依頼はメールで\nコーヒー一杯の応援もうれしいです！',
     coffee: 'コーヒーをおごる',
     drawings: 'イラスト',
     code: 'コード',
@@ -38,7 +38,7 @@ export const FOOTER: Record<Lang, typeof zh> = {
     explore: '둘러보기',
     work: '작품이 마음에 드시나요?',
     workText:
-      '개발자와 UI/UX 디자이너 두 사람이에요\n웹사이트, 디자인, 일러스트 등 무엇이든 메일로 문의해 주세요\n커피 한 잔으로 응원해 주셔도 좋아요!',
+      '개발자와 UI/UX 디자이너 두 사람이에요\n웹 디자인, 일러스트 의뢰는 메일로 주세요\n커피 한 잔으로 응원해 주셔도 좋아요!',
     coffee: '커피 한 잔 사주기',
     drawings: '그림',
     code: '코드',

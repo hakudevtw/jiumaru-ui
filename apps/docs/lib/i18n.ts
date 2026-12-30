@@ -76,8 +76,8 @@ const zh = {
   chartsWant: '我想',
   chartsAsk: {
     all: '全部看',
-    size: '比大小',
     change: '看變化',
+    size: '比大小',
     share: '看佔多少',
     relation: '看關係',
   },
@@ -215,8 +215,8 @@ const en: Strings = {
   chartsWant: 'I want to',
   chartsAsk: {
     all: 'See them all',
-    size: 'Compare sizes',
     change: 'See a change',
+    size: 'Compare sizes',
     share: 'See a share',
     relation: 'See a relation',
   },
@@ -358,7 +358,7 @@ const ja: Strings = {
   charts: 'グラフ',
   dataCharts: 'データグラフ',
   chartsWant: '見たいのは',
-  chartsAsk: { all: 'ぜんぶ', size: '大小', change: '変化', share: '割合', relation: '関係' },
+  chartsAsk: { all: 'ぜんぶ', change: '変化', size: '大小', share: '割合', relation: '関係' },
   /** The banner on the home page. */
   drawn: 'グラフも手描き',
   drawnText: 'いろいろなデータグラフ、Mermaid で書くフローチャートも',
@@ -494,7 +494,7 @@ const ko: Strings = {
   charts: '차트',
   dataCharts: '데이터 차트',
   chartsWant: '보고 싶은 것',
-  chartsAsk: { all: '전체', size: '크기', change: '변화', share: '비율', relation: '관계' },
+  chartsAsk: { all: '전체', change: '변화', size: '크기', share: '비율', relation: '관계' },
   /** The banner on the home page. */
   drawn: '차트도 손그림으로',
   drawnText: '다양한 데이터 차트와 Mermaid로 쓰는 순서도까지',

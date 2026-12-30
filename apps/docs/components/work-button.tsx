@@ -8,7 +8,7 @@ import { FOOTER } from '../lib/footer';
 import type { Lang } from '../lib/i18n';
 import { WorkNote } from './work-note';
 
-/** A phone only: the footer's note is a long way down, so it floats above the button to the top. */
+/** A phone only: the footer's note is a long way down, so it floats in the corner. */
 export function WorkButton({ lang }: { lang: Lang }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);

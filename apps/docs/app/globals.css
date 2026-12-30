@@ -1532,6 +1532,12 @@ h2.group-title {
   .chart-wall__ask .sk-tabs__tab {
     flex: none;
   }
+}
+/* three and a half to a screen: the fourth is cut off, so the row is seen to go on */
+@media (max-width: 600px) {
+  .chart-wall__ask .sk-tabs__tab {
+    min-width: calc((100vw - 38px) / 3.5);
+  }
   .chart-wall__ask.chart-wall__ask {
     flex-direction: column;
     /* wrapping, the row would be as wide as its buttons and take the page with it */
@@ -3193,7 +3199,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     justify-self: start;
   }
 }
-/* a phone: the note is behind a round yellow button above the one to the top */
+/* a phone: the note is behind a round yellow button under the one to the top */
 .sk-btn.sk-to-top.work-button {
   display: none;
   font-size: 22px;
@@ -3206,9 +3212,23 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   );
 }
 @media (max-width: 760px) {
+  /* in the corner, and the button to the top comes above it */
   .sk-btn.sk-to-top.work-button {
     display: inline-flex;
-    bottom: calc(32px + 49px + 18px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.work-button) .sk-btn.sk-to-top.to-top {
+    bottom: calc(32px + 49px + 10px + env(safe-area-inset-bottom, 0px));
+  }
+  /* the page steps back while the note is out, and a tap on it puts the note away */
+  body:has(.work-pop[data-open])::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgb(0 0 0 / 0.45);
+  }
+  .sk-popup-positioner:has(> .work-pop) {
+    z-index: 46;
   }
   .site-footer__body > .site-footer__work {
     display: none;
@@ -3233,6 +3253,18 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   margin: 0;
   font-size: 14px;
 }
+/* paper inside the drawn line only: a filled box would show round it on the darkened page */
+.work-pop > .sk-note.site-footer__work {
+  isolation: isolate;
+  background: none;
+}
+.work-pop > .sk-note.site-footer__work::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  background: var(--sk-bg);
+}
 .work-pop .site-footer__work > p {
   margin: 0;
   line-height: 1.7;
@@ -3249,8 +3281,13 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 @media (max-width: 760px) {
   .site-footer {
-    /* the last line ends clear of the button to the top */
-    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    /* level with the floating button, which the last lines are narrow enough to stand beside */
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer__end {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
   }
   .site-footer:has(~ .machine-note) {
     padding-bottom: 24px;
