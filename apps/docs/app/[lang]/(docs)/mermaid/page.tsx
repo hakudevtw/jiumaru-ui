@@ -38,6 +38,58 @@ const COMPONENT = `import { Mermaid } from '@jiumaru-ui/mermaid';
   A[Order] --> B[Ship]\`}
 />`;
 
+/** Two things the list of syntax only names, drawn: colours, and a heavy line for the slowest way. */
+const EXTRAS = {
+  'zh-Hant': {
+    colour: ['上色', ['開始', '通過', '待確認', '退回', '自己指定的顏色'], '上色的流程圖'],
+    path: ['箭線圖（要徑）', ['天', '要徑用 `==>` 畫成不一樣的線'], '箭線圖 要徑用不一樣的線'],
+  },
+  en: {
+    colour: [
+      'Colours',
+      ['Start', 'Passed', 'To check', 'Sent back', 'A colour of your own'],
+      'A coloured flowchart',
+    ],
+    path: [
+      'Arrow diagram (critical path)',
+      ['d', 'Draw the critical path with `==>`, so that it stands out'],
+      'An arrow diagram with its critical path marked',
+    ],
+  },
+  ja: {
+    colour: [
+      '色を付ける',
+      ['開始', '合格', '確認待ち', '差し戻し', '自分で決めた色'],
+      '色を付けたフローチャート',
+    ],
+    path: [
+      'アロー・ダイアグラム（クリティカルパス）',
+      ['日', 'クリティカルパスは `==>` で描くと目立つ'],
+      'クリティカルパスを示したアロー・ダイアグラム',
+    ],
+  },
+  ko: {
+    colour: ['색 넣기', ['시작', '통과', '확인 대기', '반려', '직접 정한 색'], '색을 넣은 순서도'],
+    path: [
+      '화살표 다이어그램 (주 경로)',
+      ['일', '주 경로는 `==>`로 그려 눈에 띄게 합니다'],
+      '주 경로를 표시한 화살표 다이어그램',
+    ],
+  },
+} as const;
+
+const coloured = ([a, b, c, d, e]: readonly string[]) => `flowchart TD
+  A([${a}]):::info --> B[${b}]:::success --> C{${c}}:::warning --> D(${d}):::error
+  D --> E[${e}]
+  style E fill:#e8dcf5,stroke:#7a5aa8`;
+
+const arrows = (day: string) => `flowchart LR
+  S((1)) ==>|A 3${day}| B((2))
+  S -->|B 2${day}| C((3))
+  B ==>|C 4${day}| D((4))
+  C -->|D 1${day}| D
+  D ==>|E 2${day}| E((5))`;
+
 const AUTO = `import '@jiumaru-ui/mermaid/auto';
 
 // <pre class="mermaid">
@@ -49,6 +101,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = MERMAID_PAGE[lang];
+  const extra = EXTRAS[lang];
   const { copy, copied, copyPage, copyPageHint } = STRINGS[lang];
   const drawn = samples(lang, DIAGRAMS[lang].across);
   const labels = { ...GUIDE_LABELS[lang], badFor: STRINGS[lang].badFor };
@@ -150,6 +203,18 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
             <ExternalLinkIcon className="external" />
           </a>
         </p>
+
+        <h3>{extra.colour[0]}</h3>
+        <Demo code={coloured(extra.colour[1])} label="mermaid" lang={lang} t={STRINGS[lang]}>
+          <Mermaid code={coloured(extra.colour[1])} aria-label={extra.colour[2]} />
+        </Demo>
+        <h3>{extra.path[0]}</h3>
+        <p>
+          <InlineCode text={extra.path[1][1]} />
+        </p>
+        <Demo code={arrows(extra.path[1][0])} label="mermaid" lang={lang} t={STRINGS[lang]}>
+          <Mermaid code={arrows(extra.path[1][0])} aria-label={extra.path[2]} />
+        </Demo>
 
         <Heading id="mistakes">{t.mistakes}</Heading>
         <ul>

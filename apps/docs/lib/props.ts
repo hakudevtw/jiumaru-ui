@@ -7,6 +7,9 @@ import type {
   RadialChartProps,
   ScatterChartProps,
   SparklineProps,
+  HistogramProps,
+  ParetoChartProps,
+  HeatmapProps,
 } from '@jiumaru-ui/chart';
 import type * as ui from '@jiumaru-ui/react';
 import type { ComponentProps } from 'react';
@@ -71,6 +74,9 @@ const pieChart = of<PieChartProps<any>>('PieChart');
 const donutChart = of<DonutChartProps<any>>('DonutChart');
 const radialChart = of<RadialChartProps>('RadialChart');
 const sparkline = of<SparklineProps>('Sparkline');
+const histogram = of<HistogramProps>('Histogram');
+const paretoChart = of<ParetoChartProps<any>>('ParetoChart');
+const heatmap = of<HeatmapProps<any>>('Heatmap');
 const chartLocale = d(
   '數字用哪種語言寫',
   'Language the numbers are written in',
@@ -1108,6 +1114,159 @@ export const PROPS: Record<string, Prop[]> = {
       d('圓環的寬度 px', 'Width of the ring in px', '輪の幅（px）', '고리의 너비(px)'),
     ),
     radialChart('locale', 'Intl.LocalesArgument', "'en-US'", chartLocale),
+  ],
+  histogram: [
+    histogram(
+      'data',
+      'number[]',
+      undefined,
+      d(
+        '量到的數字 順序不拘',
+        'The measurements, in any order',
+        '測定値（順不同）',
+        '측정값 (순서 상관없음)',
+      ),
+    ),
+    histogram(
+      'label',
+      'string',
+      undefined,
+      d(
+        '數量叫什麼 寫在提示框',
+        'What the count is called, in the tooltip',
+        '件数の呼び方（ツールチップ）',
+        '개수의 이름 (툴팁)',
+      ),
+    ),
+    histogram(
+      'bins',
+      'number',
+      undefined,
+      d(
+        '分成幾段 不填會自己算',
+        'How many equal ranges; worked out without it',
+        '区間の数\u3000省略すると自動',
+        '구간 수. 생략하면 자동',
+      ),
+    ),
+    histogram(
+      'aria-label',
+      'string',
+      undefined,
+      d(
+        '這張圖在講什麼 給看不到的人',
+        'What the chart shows, to someone who cannot see it',
+        'グラフが示す内容（見えない人向け）',
+        '차트가 보여 주는 내용 (볼 수 없는 사람용)',
+      ),
+    ),
+  ],
+  'pareto-chart': [
+    paretoChart(
+      'data',
+      'Row[]',
+      undefined,
+      d('每個原因一列', 'One row for each cause', '原因ごとに 1 行', '원인마다 한 행'),
+    ),
+    paretoChart(
+      'x',
+      'keyof Row',
+      undefined,
+      d('原因名稱的欄位', 'The value that names the cause', '原因の名前の項目', '원인 이름 항목'),
+    ),
+    paretoChart(
+      'value',
+      'keyof Row',
+      undefined,
+      d('件數的欄位', 'The value to count', '件数の項目', '개수 항목'),
+    ),
+    paretoChart(
+      'labels',
+      '[string, string]',
+      undefined,
+      d(
+        '長條和累積線的名字',
+        'What the bars and the running total are called',
+        '棒と累計線の名前',
+        '막대와 누적선의 이름',
+      ),
+    ),
+    paretoChart(
+      'aria-label',
+      'string',
+      undefined,
+      d(
+        '這張圖在講什麼 給看不到的人',
+        'What the chart shows, to someone who cannot see it',
+        'グラフが示す内容（見えない人向け）',
+        '차트가 보여 주는 내용 (볼 수 없는 사람용)',
+      ),
+    ),
+  ],
+  heatmap: [
+    heatmap(
+      'data',
+      'Row[]',
+      undefined,
+      d('每一格一列', 'One row for each square', 'マスごとに 1 行', '칸마다 한 행'),
+    ),
+    heatmap(
+      'x',
+      'keyof Row',
+      undefined,
+      d('直欄名稱的欄位', 'The value that names the column', '列の名前の項目', '열 이름 항목'),
+    ),
+    heatmap(
+      'y',
+      'keyof Row',
+      undefined,
+      d('橫列名稱的欄位', 'The value that names the row', '行の名前の項目', '행 이름 항목'),
+    ),
+    heatmap(
+      'value',
+      'keyof Row',
+      undefined,
+      d('填格子的數字', 'The number that fills the square', 'マスを塗る数字', '칸을 채우는 숫자'),
+    ),
+    heatmap(
+      'color',
+      'string',
+      undefined,
+      d('任何 CSS 顏色', 'Any CSS colour', 'CSS の色', 'CSS 색'),
+    ),
+    heatmap(
+      'values',
+      'boolean',
+      'true',
+      d(
+        '格子裡寫不寫數字',
+        'Writes the number in each square',
+        'マスに数字を書くか',
+        '칸에 숫자를 쓸지',
+      ),
+    ),
+    heatmap(
+      'ends',
+      '[string, string]',
+      "['Less', 'More']",
+      d(
+        '圖例兩端的字',
+        'The words at the two ends of the key',
+        '凡例の両端の言葉',
+        '범례 양 끝의 글자',
+      ),
+    ),
+    heatmap(
+      'aria-label',
+      'string',
+      undefined,
+      d(
+        '這張圖在講什麼 給看不到的人',
+        'What the chart shows, to someone who cannot see it',
+        'グラフが示す内容（見えない人向け）',
+        '차트가 보여 주는 내용 (볼 수 없는 사람용)',
+      ),
+    ),
   ],
   sparkline: [
     sparkline(

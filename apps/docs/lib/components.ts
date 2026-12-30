@@ -95,6 +95,39 @@ export const CHARTS: Component[] = [
       ko: '숫자 옆에 두는 작은 추세선',
     },
   },
+  {
+    slug: 'histogram',
+    name: 'Histogram',
+    group: 'display',
+    text: {
+      'zh-Hant': '直方圖 看數字集中在哪一段',
+      en: 'Shows how measurements are spread',
+      ja: 'ヒストグラム　数値がどこに集まるかを見る',
+      ko: '히스토그램. 수치가 어디에 몰리는지 보여 줍니다',
+    },
+  },
+  {
+    slug: 'pareto-chart',
+    name: 'Pareto Chart',
+    group: 'display',
+    text: {
+      'zh-Hant': '柏拉圖 找出最主要的幾個原因',
+      en: 'Finds the few causes that matter most',
+      ja: 'パレート図　主な原因を見つける',
+      ko: '파레토 차트. 주요 원인을 찾습니다',
+    },
+  },
+  {
+    slug: 'heatmap',
+    name: 'Heatmap',
+    group: 'display',
+    text: {
+      'zh-Hant': '熱力圖 顏色越深數字越大',
+      en: 'Darker squares for larger numbers',
+      ja: 'ヒートマップ　数が大きいほど濃くなる',
+      ko: '히트맵. 숫자가 클수록 진합니다',
+    },
+  },
 ];
 
 /** The part of the site a page is in. */

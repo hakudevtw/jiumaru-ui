@@ -8,6 +8,9 @@ import {
   RadialChart,
   ScatterChart,
   Sparkline,
+  Heatmap,
+  Histogram,
+  ParetoChart,
 } from '@jiumaru-ui/chart';
 import { Card, CardDescription, CardTitle, Tabs, TabsList, TabsTrigger } from '@jiumaru-ui/react';
 import Link from 'next/link';
@@ -128,6 +131,52 @@ const WALL: Record<string, { ask: Exclude<Ask, 'all'>; draw: (t: Say) => ReactNo
     ask: 'share',
     // its ring is then as wide across as the pie and the donut beside it
     draw: (t) => <RadialChart value={72} label={t('Savings goal')} size={178} />,
+  },
+  histogram: {
+    ask: 'share',
+    draw: (t) => (
+      <Histogram
+        aria-label={t('How the scores are spread')}
+        label={t('People')}
+        bins={5}
+        data={[31, 42, 45, 52, 55, 58, 61, 63, 64, 66, 68, 71, 74, 79, 83, 92]}
+      />
+    ),
+  },
+  'pareto-chart': {
+    ask: 'size',
+    draw: (t) => (
+      <ParetoChart
+        aria-label={t('Why people complained')}
+        data={[
+          { cause: t('Late'), n: 12 },
+          { cause: t('Broken'), n: 30 },
+          { cause: t('Wrong item'), n: 7 },
+          { cause: t('Other'), n: 3 },
+        ]}
+        x="cause"
+        value="n"
+        labels={[t('Count'), t('Running total')]}
+      />
+    ),
+  },
+  heatmap: {
+    ask: 'relation',
+    draw: (t) => (
+      <Heatmap
+        aria-label={t('Risk matrix')}
+        data={['High', 'Middle', 'Low'].flatMap((chance, i) =>
+          ['Small', 'Medium', 'Large'].map((harm, j) => ({
+            chance: t(chance),
+            harm: t(harm),
+            score: (3 - i) * (j + 1),
+          })),
+        )}
+        x="harm"
+        y="chance"
+        value="score"
+      />
+    ),
   },
   sparkline: {
     ask: 'change',

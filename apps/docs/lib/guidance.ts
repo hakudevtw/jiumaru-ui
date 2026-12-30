@@ -858,6 +858,48 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
       ko: '여러 선을 서로 비교하려면 Line Chart를 사용합니다',
     },
   },
+  histogram: {
+    use: {
+      'zh-Hant': '一堆量出來的數字 想看大多落在哪裡',
+      en: 'Many measurements, to see where most of them fall',
+      ja: 'たくさんの測定値がどこに集まるかを見る',
+      ko: '많은 측정값이 어디에 몰리는지 볼 때',
+    },
+    avoid: {
+      'zh-Hant': '比幾個項目的大小用 Bar Chart',
+      en: 'To compare separate things, use Bar Chart',
+      ja: '項目どうしを比べるなら Bar Chart',
+      ko: '항목끼리 비교하려면 Bar Chart를 사용합니다',
+    },
+  },
+  'pareto-chart': {
+    use: {
+      'zh-Hant': '原因很多 想先處理影響最大的幾個',
+      en: 'Many causes, to deal with the largest ones first',
+      ja: '原因が多いとき、大きいものから手をつける',
+      ko: '원인이 많을 때 큰 것부터 다루고 싶을 때',
+    },
+    avoid: {
+      'zh-Hant': '有時間順序的資料用 Line Chart',
+      en: 'For data in time order, use Line Chart',
+      ja: '時間順のデータは Line Chart',
+      ko: '시간 순서가 있는 자료는 Line Chart를 사용합니다',
+    },
+  },
+  heatmap: {
+    use: {
+      'zh-Hant': '兩個方向交叉的數字 像風險矩陣或一週的人潮',
+      en: 'Numbers that cross two ways, like a risk matrix or a busy week',
+      ja: '2 つの軸が交わる数字　リスク表や曜日ごとの混み具合',
+      ko: '두 방향이 만나는 숫자. 위험 매트릭스나 요일별 혼잡도',
+    },
+    avoid: {
+      'zh-Hant': '要精準比大小用 Bar Chart',
+      en: 'To compare numbers exactly, use Bar Chart',
+      ja: '正確に比べるなら Bar Chart',
+      ko: '정확히 비교하려면 Bar Chart를 사용합니다',
+    },
+  },
   sparkline: {
     use: {
       'zh-Hant': '數字旁邊或表格裡 只看往上還是往下',

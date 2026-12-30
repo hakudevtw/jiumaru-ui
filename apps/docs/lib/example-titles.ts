@@ -454,6 +454,47 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '`color`와 `target`은 Line Chart와 같습니다',
       },
     },
+    'heatmap-key': {
+      title: { 'zh-Hant': '不寫數字', en: 'Without numbers', ja: '数字なし', ko: '숫자 없이' },
+      note: {
+        'zh-Hant': '`values={false}` 改用一排深淺當圖例',
+        en: '`values={false}` gives a key from less to more instead',
+        ja: '`values={false}` にすると濃淡の凡例になる',
+        ko: '`values={false}`로 하면 농도 범례가 나옵니다',
+      },
+    },
+    'bar-mirrored': {
+      title: { 'zh-Hant': '背對背', en: 'Back to back', ja: '左右に並べる', ko: '마주 보기' },
+      note: {
+        'zh-Hant': '一邊寫負數 用 `stacked horizontal` 再把負號藏起來',
+        en: 'Give one side negative numbers, stack them sideways and hide the sign',
+        ja: '片側を負の数にして横に積み、符号を隠す',
+        ko: '한쪽을 음수로 주고 가로로 쌓은 뒤 부호를 숨깁니다',
+      },
+    },
+    'bar-table': {
+      title: { 'zh-Hant': '附資料表', en: 'With its table', ja: '表と一緒に', ko: '표와 함께' },
+      note: {
+        'zh-Hant': '要讀出確切數字時 把表格放在圖下面',
+        en: 'Put a table under the chart when the exact numbers matter',
+        ja: '正確な数字が必要なら下に表を置く',
+        ko: '정확한 숫자가 필요하면 아래에 표를 둡니다',
+      },
+    },
+    'line-limits': {
+      title: {
+        'zh-Hant': '上下限（管理圖）',
+        en: 'Limits (control chart)',
+        ja: '上限と下限（管理図）',
+        ko: '상한과 하한 (관리도)',
+      },
+      note: {
+        'zh-Hant': '上下限各畫一條虛線 超出去的點一眼看得到',
+        en: 'Two dashed lines for the limits, so a point outside them stands out',
+        ja: '上限と下限を破線で引くと、外れた点がすぐ分かる',
+        ko: '상한과 하한을 점선으로 그으면 벗어난 점이 바로 보입니다',
+      },
+    },
     'sparkline-table': {
       title: { 'zh-Hant': '放在表格裡', en: 'In a table', ja: '表の中に', ko: '표 안에 넣기' },
       note: {
