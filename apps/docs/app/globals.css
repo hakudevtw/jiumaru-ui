@@ -1730,6 +1730,11 @@ h2.group-title {
 .kinds td {
   vertical-align: middle;
 }
+/* the examples and their heading end at the right edge; 3px is the button's shadow */
+.kinds :is(th, td):last-child {
+  padding-inline-end: 3px;
+  text-align: end;
+}
 .props th {
   font-weight: 400;
   opacity: 0.65;
