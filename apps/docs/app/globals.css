@@ -1581,6 +1581,14 @@ h2.group-title {
 .chart-wall__chart > * {
   min-width: 0;
 }
+/* the column of names only as wide as a name, so the whole sits in the middle of the card */
+.chart-wall .sk-heatmap {
+  /* as much room after the squares as the names take before them */
+  width: calc(100% - 24px);
+}
+.chart-wall .sk-heatmap thead tr > :first-child {
+  width: 48px;
+}
 .chart-wall__number {
   justify-self: center;
   font-size: 30px;

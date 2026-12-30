@@ -200,9 +200,8 @@ export function ChartWall({ lang }: { lang: Lang }) {
   return (
     <>
       <div className="chart-wall__ask">
-        <span id="chart-ask">{chartsWant}</span>
         <Tabs value={ask} onValueChange={(next) => setAsk(next as Ask)} className="switcher">
-          <TabsList aria-labelledby="chart-ask">
+          <TabsList aria-label={chartsWant}>
             {(Object.keys(chartsAsk) as Ask[]).map((key) => (
               <TabsTrigger key={key} value={key}>
                 {chartsAsk[key]}
