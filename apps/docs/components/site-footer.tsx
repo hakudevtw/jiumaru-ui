@@ -7,7 +7,7 @@ import { STRINGS, type Lang } from '../lib/i18n';
 import { LICENSE_PAGE } from '../lib/license';
 import { REPO_URL } from '../lib/repo';
 import { LanguageMenu } from './language-menu';
-import { WorkNote } from './work-note';
+import { SponsorButton } from './sponsor-button';
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = STRINGS[lang];
@@ -74,7 +74,12 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </ul>
           </nav>
         ))}
-        <WorkNote lang={lang} />
+        <div className="site-footer__support">
+          <strong>{f.work}</strong>
+          <Separator aria-hidden="true" />
+          <span>{f.thanks}</span>
+          <SponsorButton label={f.coffee} />
+        </div>
       </div>
       <div className="site-footer__end">
         <span>© 2026</span>

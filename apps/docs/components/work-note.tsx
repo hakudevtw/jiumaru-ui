@@ -1,27 +1,42 @@
-import { MailIcon } from '@jiumaru-ui/icons';
-import { StickyNote, Tape } from '@jiumaru-ui/react';
+'use client';
+import { CheckIcon, CopyIcon, MailIcon } from '@jiumaru-ui/icons';
+import { Button, StickyNote, Tape } from '@jiumaru-ui/react';
+import { useRef, useState } from 'react';
 import { FOOTER } from '../lib/footer';
 import type { Lang } from '../lib/i18n';
 import { CONTACT, LICENSE_PAGE } from '../lib/license';
 import { ButtonLink } from './button-link';
-import { SponsorButton } from './sponsor-button';
 
-/** The note that asks for work: in the footer of a wide screen, behind a button on a phone. */
+/** The note that asks for work, behind the button in the corner. */
 export function WorkNote({ lang }: { lang: Lang }) {
   const f = FOOTER[lang];
+  const [copied, setCopied] = useState(false);
+  const address = useRef<HTMLParagraphElement>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT);
+      setCopied(true);
+    } catch {
+      // not allowed: the address is selected, ready for the keyboard
+      if (address.current) getSelection()?.selectAllChildren(address.current);
+    }
+  };
+  // the few lines the mail starts with: enough to answer them by
+  const mail = `mailto:${CONTACT}?subject=${encodeURIComponent(f.mailSubject)}&body=${encodeURIComponent(f.mailBody)}`;
   return (
-    <StickyNote className="site-footer__work" rough={1}>
+    <StickyNote className="work-note" rough={1}>
       <Tape position="top" />
-      <strong>{f.work}</strong>
+      <strong>{f.pill}</strong>
       <p>{f.workText}</p>
-      <div className="site-footer__buttons">
-        <SponsorButton label={f.coffee} />
-        <ButtonLink
-          variant="outline"
-          rough={3}
-          className="site-footer__mail"
-          href={`mailto:${CONTACT}`}
-        >
+      <p ref={address} className="work-note__address" lang="en">
+        {CONTACT}
+      </p>
+      <div className="work-note__buttons">
+        <Button rough={3} onClick={copy}>
+          {copied ? <CheckIcon /> : <CopyIcon />}
+          {copied ? f.copied : f.copy}
+        </Button>
+        <ButtonLink variant="outline" rough={3} className="work-note__mail" href={mail}>
           <MailIcon />
           {LICENSE_PAGE[lang].write}
         </ButtonLink>

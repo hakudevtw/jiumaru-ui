@@ -944,7 +944,7 @@ a.scroll-hint {
   /* halfway between the body and the corner; smaller when there is less room */
   --side: calc(50vw - var(--mascot) * 0.49);
   width: clamp(77px, var(--side) - 24px, 96px);
-  right: max(16px, var(--side) / 2 - 30px);
+  left: max(16px, var(--side) / 2 - 30px);
 }
 /* no room beside the body: the hint goes below it, still on the first screen */
 @media (max-width: 999px) {
@@ -971,7 +971,7 @@ a.scroll-hint {
   a.scroll-hint {
     position: relative;
     bottom: auto;
-    right: auto;
+    left: auto;
     display: block;
     width: 77px;
     margin: 24px auto 0;
@@ -3109,11 +3109,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 .site-footer__body {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) clamp(
-      300px,
-      38vw,
-      420px
-    );
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
   gap: 32px 40px;
   align-items: start;
   padding: 32px 0 36px;
@@ -3125,12 +3121,13 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   align-items: flex-start;
 }
 .site-footer__brand > span,
-.site-footer__work > p {
+.site-footer__support > span {
   margin: 0;
   line-height: 1.7;
   text-wrap: pretty;
 }
 .site-footer__brand > span,
+.site-footer__support > span,
 .site-footer__end {
   color: var(--muted);
 }
@@ -3143,7 +3140,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .site-footer__brand .sk-btn {
   margin-top: 4px;
 }
-.site-footer nav .sk-sep {
+.site-footer :is(nav, .site-footer__support) .sk-sep {
   --sk-ink: var(--drawn-line);
   width: 100%;
   max-width: none;
@@ -3155,23 +3152,14 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   gap: 8px 20px;
   justify-content: center;
 }
-.sk-note.site-footer__work {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 420px;
-  min-height: 0;
-  margin-top: -84px;
-  justify-self: end;
-  background-color: var(--sk-bg);
-}
 /* the header's highlighter, always on: under the lower half of the words and a little below them */
-.site-footer__work > strong {
+.work-note > strong {
   position: relative;
   isolation: isolate;
   padding-inline: 6px;
   margin-left: -6px;
 }
-.site-footer__work > strong::before {
+.work-note > strong::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -3181,10 +3169,10 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   mask: var(--sk-selected) 0 0 / 100% 100% no-repeat;
   opacity: var(--sk-highlight-opacity);
 }
-.site-footer__work > p {
+.work-note > p {
   white-space: pre-line;
 }
-.site-footer__buttons {
+.work-note__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 6px;
@@ -3197,10 +3185,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
   .site-footer__body > :not(nav) {
     grid-column: 1 / -1;
-  }
-  .sk-note.site-footer__work {
-    margin-top: 12px;
-    justify-self: start;
   }
 }
 /* a phone: the note is behind a round yellow button under the one to the top */
@@ -3226,9 +3210,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   body:has(.work-button) .sk-btn.sk-to-top.to-top {
     bottom: calc(18px + 49px + 10px + env(safe-area-inset-bottom, 0px));
   }
-  .site-footer__body > .site-footer__work {
-    display: none;
-  }
 }
 /* the note is its own paper: the dialog round it draws nothing */
 .sk-card.sk-dialog.work-pop,
@@ -3244,21 +3225,24 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 .work-pop > .sk-dialog__pin {
   display: none;
 }
-.work-pop > .sk-note.site-footer__work {
+.work-pop > .sk-note.work-note {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: flex-start;
+  width: 100%;
+  min-height: 0;
   max-width: none;
   margin: 0;
   font-size: 14px;
 }
 /* paper inside the drawn line only: a filled box would show round it on the darkened page */
-.work-pop > .sk-note.site-footer__work {
+.work-pop > .sk-note.work-note {
   isolation: isolate;
   background: none;
 }
-.work-pop > .sk-note.site-footer__work::before {
+.work-pop > .sk-note.work-note::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -3274,13 +3258,17 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     0 100%
   );
 }
-.work-pop .site-footer__work > p {
+.work-pop .work-note > p {
   margin: 0;
   line-height: 1.7;
 }
+.work-pop .work-note > p.work-note__address {
+  margin-top: -6px;
+  user-select: all;
+}
 /* the small button's size, so that both still fit in one row on a phone */
 @media (max-width: 430px) {
-  .site-footer__buttons .sk-btn {
+  .work-note__buttons .sk-btn {
     height: var(--sk-control-height-sm);
     padding: 0 13px 3px 12px;
     gap: 6px;
@@ -3314,7 +3302,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   .site-footer__chicks {
     justify-content: center;
   }
-  .site-footer__body > .site-footer__brand {
+  .site-footer__body > :is(.site-footer__brand, .site-footer__support) {
     align-items: center;
     text-align: center;
   }
@@ -3464,14 +3452,14 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 
 /* filled with the highlighter's yellow as it looks on the page, inside the usual drawn lines */
-.sk-btn.site-footer__mail {
+.sk-btn.work-note__mail {
   --sk-fill: color-mix(
     in srgb,
     var(--sk-highlight) calc(var(--sk-highlight-opacity) * 100%),
     var(--sk-bg)
   );
 }
-.sk-btn.site-footer__mail::before {
+.sk-btn.work-note__mail::before {
   content: '';
 }
 /* the note's button, always in the corner of a wide screen, in the same yellow */
@@ -3485,9 +3473,25 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   z-index: 30;
   right: 24px;
   bottom: 20px;
+  /* as tall as the button to the top */
+  height: 49px;
+  padding: 0 28px 2px;
 }
+.sk-flow.work-pill-art {
+  display: contents;
+}
+/* her pill round it, the yellow inside the line */
 .sk-btn.work-pill::before {
   content: '';
+  inset: 3px;
+  border-radius: 999px;
+  mask: none;
+}
+.sk-btn.work-pill::after {
+  mask:
+    var(--sk-flow-pill-l) left / 25px 100% no-repeat,
+    var(--sk-flow-pill-m) center / calc(100% - 48px) 100% no-repeat,
+    var(--sk-flow-pill-r) right / 25px 100% no-repeat;
 }
 @media (min-width: 761px) {
   /* the two buttons of the note in one row, as in the footer */
@@ -3497,11 +3501,11 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   /* the button to the top comes above it */
   body:has(.work-pill) .sk-btn.sk-to-top.to-top {
     right: 24px;
-    bottom: 76px;
+    bottom: 79px;
   }
   /* and the page ends above it */
   .site-footer {
-    padding-bottom: 76px;
+    padding-bottom: 79px;
   }
 }
 @media (max-width: 760px) {

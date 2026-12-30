@@ -1,5 +1,7 @@
 'use client';
 import '@jiumaru-ui/core/back-to-top.css';
+// her pill, drawn for a diagram's start and end
+import '@jiumaru-ui/core/mermaid.css';
 import { MailIcon } from '@jiumaru-ui/icons';
 import {
   Button,
@@ -17,9 +19,8 @@ import type { Lang } from '../lib/i18n';
 import { WorkNote } from './work-note';
 
 /**
- * The footer's note is a long way down, so it also floats in the corner: a round envelope on a
- * phone, with the note in the middle of the screen, and elsewhere a button with words, with the
- * note beside it.
+ * Asking for work, always in the corner: a round envelope on a phone, with the note in the middle of
+ * the screen, and elsewhere a pill with words, with the note beside it.
  */
 export function WorkButton({ lang }: { lang: Lang }) {
   const path = usePathname();
@@ -34,10 +35,12 @@ export function WorkButton({ lang }: { lang: Lang }) {
   return (
     <>
       <Popover open={beside} onOpenChange={setBeside}>
-        <PopoverTrigger render={<Button className="work-pill" />}>
-          <MailIcon aria-hidden="true" />
-          {FOOTER[lang].pill}
-        </PopoverTrigger>
+        {/* the diagram's drawings are only given inside one */}
+        <span className="sk-flow work-pill-art">
+          <PopoverTrigger render={<Button className="work-pill" />}>
+            {FOOTER[lang].pill}
+          </PopoverTrigger>
+        </span>
         <PopoverContent className="work-pop" side="top" align="end">
           <WorkNote lang={lang} />
         </PopoverContent>
@@ -45,13 +48,13 @@ export function WorkButton({ lang }: { lang: Lang }) {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger
           render={
-            <Button className="sk-to-top work-button" aria-label={FOOTER[lang].work} data-shown />
+            <Button className="sk-to-top work-button" aria-label={FOOTER[lang].pill} data-shown />
           }
         >
           <MailIcon aria-hidden="true" />
         </DialogTrigger>
         {/* the note is all there is to see: no frame and no ×, a tap round it puts it away */}
-        <DialogContent className="work-pop" showClose={false} aria-label={FOOTER[lang].work}>
+        <DialogContent className="work-pop" showClose={false} aria-label={FOOTER[lang].pill}>
           <WorkNote lang={lang} />
         </DialogContent>
       </Dialog>
