@@ -18,6 +18,7 @@ import { drawer } from './kinds';
 import {
   shapeSize,
   diamondScale,
+  PAST,
   isDiamond,
   shapeOf,
   frameOf,
@@ -242,12 +243,12 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                   />
                 ))}
               {placed?.lines.map((line, i) => {
-                // a little past each end, so corners cross and lines reach into the boxes
-                const [before, after] = line.double ?? [3, 3];
+                // a little past each end, so that lines reach into the boxes and corners close
+                const [before, after] = line.joint ?? [PAST, PAST];
                 return (
                   <div
                     key={i}
-                    className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}${line.double ? ' sk-flow__line--double' : ''}`}
+                    className={`sk-sep sk-flow__line${line.stroke === 'dotted' ? ' sk-sep--dashed' : ''}${line.joint && line.stroke !== 'dotted' ? ' sk-flow__line--level' : ''}`}
                     data-stroke={line.stroke}
                     style={
                       {

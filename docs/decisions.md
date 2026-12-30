@@ -174,6 +174,8 @@ Record:
       (`home-drawn.tsx`, 12/29; replaces the loose drawings of 12/28). Its pictures come from
       `apps/storybook/scripts/make-home-banner.mjs`, so the page does not load the code for them.
 - [x] Progress is not redrawn, and no "Coming soon" on the site (12/29).
+- [x] In diagrams, lines that turn at a right angle meet exactly, without crossing. Rounded turns are for
+      Mindmap and GitGraph only (12/30).
 - [x] GitGraph turns are all rounded; coloured diagrams use the theme's colours (12/29).
 - [x] She has been through every Mermaid kind: none is a draft, their buttons say "see an example" in
       black, and the tables have even gaps, the button at the right edge (12/29).
