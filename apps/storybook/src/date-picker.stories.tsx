@@ -28,6 +28,8 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     const field = canvas.getByRole('button', { name: '擺攤日期' });
     await expect(field).toHaveAccessibleDescription('選擇日期');
+    // a font that arrives in between would move the field too
+    await document.fonts.ready;
     const top = field.getBoundingClientRect().top;
     await userEvent.click(field);
     await screen.findByRole('grid');

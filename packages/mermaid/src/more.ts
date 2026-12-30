@@ -8,6 +8,7 @@ import {
   hue,
   insetOf,
   endsOf,
+  joints,
   round,
   shapeOf,
   words,
@@ -776,7 +777,10 @@ export const wardley = (model: Wardley): Diagram => ({
     STAGES.forEach((_, i) => {
       placed.nodes[`stage${i}`] = { ...sizes[`stage${i}`], x: 20 + i * 135, y: 384 };
     });
-    placed.lines.push(down(16, 8, 376), across(16, 376, 552));
+    placed.lines.push(
+      { ...down(16, 8, 376), joint: joints(0, 2) },
+      { ...across(16, 376, 552), joint: joints(1, 2) },
+    );
     return placed;
   },
 });

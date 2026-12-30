@@ -1,8 +1,14 @@
 import dagre from '@dagrejs/dagre';
 
-// a stroke of a double line runs past a corner by half its own width, which closes the corner
+// a line runs past a corner by half its own width, which closes the corner without crossing it, and
+// past its two ends by enough to reach into the boxes
 const CLOSE = 0.75;
-const PAST = 3;
+export const PAST = 3;
+/** The `joint` of piece `at` of a line in `count` pieces. */
+export const joints = (at: number, count: number): [number, number] => [
+  at ? CLOSE : PAST,
+  at < count - 1 ? CLOSE : PAST,
+];
 
 // half the gap between a double line's two, and how far they stop before the tip
 const APART = 1.75;
@@ -173,8 +179,8 @@ export type Line = Point & {
   angle: number;
   stroke: string;
   color?: string;
-  /** One of the two strokes of a double line: how far it runs on past its start and its end. */
-  double?: [number, number];
+  /** How far it runs on past its start and its end, for a line that meets another at a corner. */
+  joint?: [number, number];
 };
 /** What a line can end in. `many` is the arrowhead turned round: the crow's foot. */
 export type HeadKind =
@@ -215,7 +221,7 @@ const OVER = -1;
 
 /** Pieces of one line that follow on at right angles, with the corners rounded where there is room. */
 export const round = (pieces: Line[]) => {
-  const lines = pieces.map((piece) => ({ ...piece }));
+  const lines = pieces.map((piece, i) => ({ ...piece, joint: joints(i, pieces.length) }));
   const corners: Corner[] = [];
   const step = TURNED + OVER;
   for (let i = 1; i < lines.length; i++) {
@@ -232,6 +238,8 @@ export const round = (pieces: Line[]) => {
       angle: y > 0 ? (x > 0 ? 0 : 90) : x < 0 ? 180 : 270,
       color: a.color,
     });
+    a.joint[1] = PAST;
+    b.joint[0] = PAST;
     a.length -= step;
     b.x += Math.cos(b.angle) * step;
     b.y += Math.sin(b.angle) * step;
@@ -394,6 +402,7 @@ export const connect = (
     route.slice(1).map((to, i) => {
       const from = route[i];
       return {
+        ...(route.length > 2 && { joint: joints(i, route.length - 1) }),
         x: from.x,
         y: from.y,
         length: Math.hypot(to.x - from.x, to.y - from.y),
@@ -409,10 +418,7 @@ export const connect = (
     if (marks.start) short[0] = shorten(points[0], points[1], SHORT);
     if (marks.end) short[short.length - 1] = shorten(points.at(-1)!, points.at(-2)!, SHORT);
     lines = [APART, -APART].flatMap((by) =>
-      straight(beside(short, by)).map((piece, i, all) => ({
-        ...piece,
-        double: [i ? CLOSE : PAST, i < all.length - 1 ? CLOSE : PAST] as [number, number],
-      })),
+      straight(beside(short, by)).map((piece) => ({ joint: joints(0, 1), ...piece })),
     );
   }
   const heads: Head[] = [];
