@@ -444,6 +444,7 @@ main {
   display: inline-block;
 }
 :is(.sidebar__body, .toc, .pager) a::before,
+.site-menu__group::before,
 .example summary::before {
   content: '';
   position: absolute;
@@ -458,6 +459,7 @@ main {
 }
 @media (hover: hover) {
   :is(.sidebar__body, .toc, .pager) a:hover::before,
+  .site-menu__group:hover::before,
   .example summary:hover::before {
     opacity: 0.05;
   }
@@ -1104,6 +1106,10 @@ a.scroll-hint {
   line-height: 2;
   white-space: pre-line;
 }
+/* the licence in a line, after the last words */
+.home__principles + .home__status {
+  margin: 8px 0 0;
+}
 /* the last button on the page, half as large again as lg */
 .home__end > .sk-btn {
   flex: none;
@@ -1214,6 +1220,15 @@ a.scroll-hint {
     rotate: 0deg;
   }
 }
+/* a phone: narrower toggles, so that they and the number stay on one row */
+@container (max-width: 380px) {
+  .home__try .sk-btn.sk-toggle {
+    padding-inline: 14px;
+  }
+  .home__try > .row {
+    column-gap: 12px;
+  }
+}
 /* only where it fits in the gap between the toggles and the number */
 @container (max-width: 570px) {
   .home__tapes {
@@ -1298,7 +1313,6 @@ body:has(.theme-page) .to-top {
   opacity: 0.65;
 }
 .home__status {
-  margin: 80px 0 0;
   font-size: 13px;
   opacity: 0.65;
 }
@@ -1336,6 +1350,9 @@ body:has(.theme-page) .to-top {
   }
   .home__body .home__end h2 {
     margin-bottom: -16px;
+  }
+  .home__end > .sk-btn {
+    justify-self: center;
   }
   .home__principles {
     font-size: 17px;
@@ -1483,7 +1500,7 @@ h2.group-title {
     padding-block: 4px;
   }
   .site-header > nav,
-  .site-header__tools > :is(.site-search, .sk-sep.sk-sep),
+  .site-header__tools > :is(.site-search, .sk-sep.sk-sep, .mode-switch, [aria-haspopup='menu']),
   .sidebar {
     display: none;
   }
@@ -1981,6 +1998,57 @@ a.sk-btn {
 }
 .sk-sheet .sidebar__body > span > a::before {
   inset-inline: -8px;
+}
+/* a row of the menu that opens the pages under it: it reads like the links around it */
+.site-menu__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.site-menu__group::before {
+  inset-inline: -8px;
+}
+.site-menu__group[data-here] {
+  font-weight: 700;
+}
+.site-menu__group svg {
+  transition: rotate 0.15s ease-out;
+}
+.site-menu__group[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+/* the pages under a row belong to it: no line and no air above them, unlike a list's own block */
+.sk-sheet .sidebar__body > .site-menu__pages {
+  margin-top: 0;
+  padding-top: 0;
+}
+.sk-sheet .sidebar__body > .site-menu__pages::before {
+  content: none;
+}
+.sk-sheet .sidebar__body .site-menu__pages > span {
+  padding-inline-start: 26px;
+}
+/* stays at the foot of the menu while the pages scroll */
+.sk-sheet .site-menu__tools {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+/* a wider screen still has these two in the header */
+@media (min-width: 761px) {
+  .sk-sheet .site-menu__tools > :is([aria-haspopup='menu'], .mode-switch) {
+    display: none;
+  }
+  .sk-sheet .site-menu__tools {
+    justify-content: flex-end;
+  }
 }
 /* the note under the props table is not one of its rows */
 .doc .props + p {
@@ -2681,6 +2749,14 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
       scale(0.7);
   }
 }
+/* smaller pieces on a phone, thrown as far */
+@media (max-width: 760px) {
+  .magic__spark svg,
+  .magic__gather svg {
+    width: 0.75em;
+    height: 0.75em;
+  }
+}
 .magic__words {
   margin: 0;
   font-size: clamp(16px, 4.6vw, 18px);
@@ -3023,6 +3099,10 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   }
   .site-footer strong.site-footer__name {
     font-size: 23px;
+  }
+  .site-footer__body > .site-footer__brand {
+    align-items: center;
+    text-align: center;
   }
 }
 @media (max-width: 359px) {

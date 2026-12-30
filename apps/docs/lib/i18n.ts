@@ -83,7 +83,7 @@ const zh = {
   },
   /** The banner on the home page. */
   drawn: '圖表也是手繪的',
-  drawnText: '長條圖、圓餅圖 還有用 Mermaid 寫的流程圖',
+  drawnText: '各種數據圖表 還有用 Mermaid 寫的流程圖',
   /** The diagram on the home page. */
   flow: {
     steps: ['肚子餓', '有零錢嗎？', '買鹹酥雞', '喝口水', '好滿足'],
@@ -217,7 +217,7 @@ const en: Strings = {
   },
   /** The banner on the home page. */
   drawn: 'Charts, drawn by hand too',
-  drawnText: 'Bars, donuts, and flowcharts written in Mermaid',
+  drawnText: 'All kinds of data charts, and flowcharts written in Mermaid',
   flow: {
     steps: ['Hungry', 'Got change?', 'Fried chicken', 'Water', 'Happy'],
     answers: ['Yes', 'No'],
@@ -351,7 +351,7 @@ const ja: Strings = {
   chartsAsk: { all: 'ぜんぶ', size: '大小', change: '変化', share: '割合', relation: '関係' },
   /** The banner on the home page. */
   drawn: 'グラフも手描き',
-  drawnText: '棒グラフ、円グラフ、Mermaid で書くフローチャートも',
+  drawnText: 'いろいろなデータグラフ、Mermaid で書くフローチャートも',
   flow: {
     steps: ['おなかすいた', '小銭ある？', 'からあげ', 'お水', 'しあわせ'],
     answers: ['ある', 'ない'],
@@ -482,7 +482,7 @@ const ko: Strings = {
   chartsAsk: { all: '전체', size: '크기', change: '변화', share: '비율', relation: '관계' },
   /** The banner on the home page. */
   drawn: '차트도 손그림으로',
-  drawnText: '막대, 도넛 차트와 Mermaid로 쓰는 순서도까지',
+  drawnText: '다양한 데이터 차트와 Mermaid로 쓰는 순서도까지',
   flow: {
     steps: ['배고파', '잔돈 있어?', '치킨', '물', '행복해'],
     answers: ['있어', '없어'],

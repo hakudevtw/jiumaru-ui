@@ -63,13 +63,15 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <Separator />
         <section className="home__end">
           <h2>{t.principles}</h2>
-          <p className="home__principles">{t.principlesText}</p>
+          <div>
+            <p className="home__principles">{t.principlesText}</p>
+            <p className="home__status">{t.status}</p>
+          </div>
           <ButtonLink variant="primary" size="lg" href={`/${lang}/installation`}>
             {t.start}
             <PlayIcon />
           </ButtonLink>
         </section>
-        <p className="home__status">{t.status}</p>
       </div>
     </main>
   );
