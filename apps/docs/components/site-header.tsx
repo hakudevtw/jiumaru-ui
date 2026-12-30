@@ -31,9 +31,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const stars = useStars();
   // switching language renders a new <html>, so the choice has to be put back
   useEffect(() => {
-    // nothing stored until the switch is used: the system's setting until then
+    // light until the switch is used
     const stored = readStored('theme');
-    const on = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const on = stored === 'dark';
     setDark(on);
     document.documentElement.classList.toggle('dark', on);
   }, [lang]);
