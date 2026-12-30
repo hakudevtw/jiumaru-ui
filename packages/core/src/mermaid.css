@@ -19,6 +19,9 @@
 .sk-flow {
   /* a line that stands out, when that is done with a colour */
   --sk-flow-emphasis: var(--sk-info);
+  /* behind every other section of a plan, and the lines its dates stand on */
+  --sk-flow-band: color-mix(in oklab, var(--sk-ink) 7%, transparent);
+  --sk-flow-tick: color-mix(in oklab, var(--sk-ink) 22%, var(--sk-bg));
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -526,6 +529,9 @@
   width: max-content;
   font-size: 13px;
   text-align: center;
+}
+.sk-flow__bare--heading {
+  font-size: 15px;
 }
 .sk-flow__text {
   position: absolute;

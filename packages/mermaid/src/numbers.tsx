@@ -62,8 +62,12 @@ export const xy = (model: Xy): Diagram => {
   return ready(
     model.title,
     <>
-      {bars.length > 0 && <BarChart data={data} x="x" series={bars} aria-label={label} />}
-      {lines.length > 0 && <LineChart data={data} x="x" series={lines} aria-label={label} />}
+      {bars.length > 0 && (
+        <BarChart data={data} x="x" series={bars} lines={lines} aria-label={label} />
+      )}
+      {!bars.length && lines.length > 0 && (
+        <LineChart data={data} x="x" series={lines} aria-label={label} />
+      )}
     </>,
     data.map((row) => Object.values(row).join(', ')),
   );

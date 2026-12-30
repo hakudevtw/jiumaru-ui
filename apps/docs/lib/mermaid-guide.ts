@@ -239,8 +239,8 @@ const zh: Record<string, Note> = {
   'XY Chart': [
     '比較各類別的數量或看趨勢',
     '看佔比 用 Pie',
-    '`bar` `line`、類別名稱、標題（用本庫的圖表）',
-    'y 軸範圍和軸名、`horizontal`　長條和折線會分成兩張',
+    '`bar` `line` 可以只用一種 也可以畫在同一張、類別名稱、標題（用本庫的圖表）',
+    'y 軸範圍和軸名、`horizontal`',
   ],
   ZenUML: [
     '用像程式碼的寫法寫呼叫順序 例如方法裡面再呼叫別人',
@@ -446,8 +446,8 @@ const en: Record<string, Note> = {
   'XY Chart': [
     'Comparing amounts by category, or seeing a trend',
     'Shares of a whole: use Pie',
-    '`bar` `line`, category names, title (with this library’s charts)',
-    'y-axis range and titles, `horizontal`. Bars and lines become two charts',
+    '`bar` `line`, alone or in one chart, category names, title (with this library’s charts)',
+    'y-axis range and titles, `horizontal`',
   ],
   ZenUML: [
     'Writing a call order the way code reads, with calls inside calls',
@@ -653,8 +653,8 @@ const ja: Record<string, Note> = {
   'XY Chart': [
     '項目ごとの量の比較や推移',
     '割合を見るなら Pie',
-    '`bar` `line`、項目名、タイトル（このライブラリのグラフ）',
-    'y 軸の範囲と軸名、`horizontal`　棒と折れ線は別々のグラフになります',
+    '`bar` `line`（片方だけでも 1つのグラフに重ねても）、項目名、タイトル（このライブラリのグラフ）',
+    'y 軸の範囲と軸名、`horizontal`',
   ],
   ZenUML: [
     'コードのような書き方で呼び出し順を書くとき 呼び出しの中の呼び出しも',
@@ -860,8 +860,8 @@ const ko: Record<string, Note> = {
   'XY Chart': [
     '항목별 양 비교나 추세',
     '비율은 Pie',
-    '`bar` `line`, 항목 이름, 제목(이 라이브러리의 차트)',
-    'y축 범위와 이름, `horizontal`. 막대와 선은 차트 두 개가 됩니다',
+    '`bar` `line`(하나만 쓰거나 한 차트에 함께), 항목 이름, 제목(이 라이브러리의 차트)',
+    'y축 범위와 이름, `horizontal`',
   ],
   ZenUML: [
     '코드처럼 호출 순서를 쓸 때. 호출 안의 호출까지',

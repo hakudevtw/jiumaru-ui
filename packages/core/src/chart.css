@@ -357,6 +357,14 @@
   background: var(--sk-series, var(--sk-mark));
   mask: var(--sk-chart-line-1) var(--from, 0px) 0 / auto 8px repeat-x;
 }
+/* lines over bars go in front of them, and their points in front of the lines */
+.sk-chart[data-mixed] .sk-chart__line {
+  z-index: 1;
+  pointer-events: none;
+}
+.sk-chart[data-mixed] .sk-chart__band > .sk-point {
+  z-index: 2;
+}
 /* without points over them, the corners of a line have to meet */
 .sk-chart__line[data-bare] {
   mask-image: var(--sk-chart-line-1-straight);

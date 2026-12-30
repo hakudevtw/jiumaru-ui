@@ -1,7 +1,13 @@
 'use client';
+import { amount } from './scale';
+import { Line } from './line';
 import { Chart, seriesColor, vars, type ChartProps, type ChartSeries } from './chart';
 
 const LOOKS = ['plain', 'solid', 'dots', 'grid'] as const;
+/** Under lines the bars stay light as long as they can: a black one hides the line. */
+const UNDER_LINES = ['plain', 'dots', 'grid', 'solid'] as const;
+const LINES = ['solid', 'dashed', 'dotted'] as const;
+const SHAPES = ['circle', 'square', 'triangle'] as const;
 /** The highlight needs room above it and below it; a shorter bar takes a shorter one. */
 const SHINE_FROM = 60;
 const SHORT_SHINE_FROM = 34;
@@ -13,6 +19,8 @@ export type BarSeries<Row> = ChartSeries<Row> & {
 export type BarChartProps<Row> = ChartProps<Row> & {
   /** One bar for each, side by side. Up to four can be told apart. */
   series: BarSeries<Row>[];
+  /** Drawn as lines over the bars, on the same scale. Only over bars that stand side by side. */
+  lines?: ChartSeries<Row>[];
   /** The widest a bar gets, in px; they narrow when there is less room. Default 40. */
   barWidth?: number;
   /** Line roughness, how many strokes are drawn. Default 3. */
@@ -33,23 +41,64 @@ export function BarChart<Row>({
   values: written,
   highlight,
   style,
+  series: bars,
+  lines: over = [],
   ...props
 }: BarChartProps<Row>) {
+  const lines = props.stacked || props.horizontal ? [] : over;
   const look = (series: BarSeries<Row>, index: number) =>
-    series.look ?? LOOKS[index % LOOKS.length];
+    series.look ?? (lines.length ? UNDER_LINES : LOOKS)[index % LOOKS.length];
   return (
     <Chart
       {...props}
+      series={[...bars, ...lines]}
+      behind={({ at, height }) =>
+        lines.map((line, i) => (
+          <Line
+            key={line.key}
+            spots={props.data.map((row, place) => {
+              const value = amount(row[line.key]);
+              return value === null ? null : { x: (place + 0.5) / props.data.length, y: at(value) };
+            })}
+            height={height}
+            look={LINES[i % LINES.length]}
+            color={seriesColor(line.color, bars.length + i)}
+          />
+        ))
+      }
+      data-mixed={lines.length ? '' : undefined}
       data-values={written || undefined}
       style={{ ...vars({ '--sk-bar-width': barWidth && `${barWidth}px` }), ...style }}
-      swatch={(series, index) => (
-        <span className="sk-chart__swatch sk-chart__swatch--bar">
-          <span className="sk-bar" data-look={look(series, index)}>
-            <i />
+      swatch={(series, index) =>
+        index < bars.length ? (
+          <span className="sk-chart__swatch sk-chart__swatch--bar">
+            <span className="sk-bar" data-look={look(series, index)}>
+              <i />
+            </span>
           </span>
-        </span>
-      )}
+        ) : (
+          <span
+            className="sk-chart__swatch"
+            data-look={LINES[(index - bars.length) % LINES.length]}
+          >
+            <span className="sk-point" data-shape={SHAPES[(index - bars.length) % SHAPES.length]} />
+          </span>
+        )
+      }
       mark={(value, series, index, { at, height }, { row, values, write }) => {
+        if (index >= bars.length)
+          return (
+            value !== null && (
+              <div
+                className="sk-point"
+                data-shape={SHAPES[(index - bars.length) % SHAPES.length]}
+                style={vars({
+                  '--sk-series': seriesColor(series.color, index),
+                  '--y': `${at(value)}%`,
+                })}
+              />
+            )
+          );
         // stacked, a bar starts where those before it on the same side of 0 end
         const base = props.stacked
           ? values

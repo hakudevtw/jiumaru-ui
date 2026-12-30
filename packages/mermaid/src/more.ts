@@ -266,6 +266,8 @@ type Gantt = {
   sections: { text: string }[];
 };
 const DAY = 86_400_000;
+// how far apart the dates are written, in days: the first that leaves room for them
+const STEPS = [1, 2, 3, 7, 14, 30, 61, 91, 183, 365];
 const LENGTH: Record<string, number> = { d: 1, w: 7, M: 30, y: 365, h: 1 / 24, m: 1 / 1440 };
 const WEEK = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
@@ -323,6 +325,8 @@ export const gantt = (model: Gantt): Diagram => {
   });
   const first = Math.min(...spans.map((s) => s.from));
   const days = Math.max(1, Math.max(...spans.map((s) => s.to)) - first);
+  const step = STEPS.find((each) => days / each <= 6) ?? Math.ceil(days / 6);
+  const ticks = Array.from({ length: Math.floor(days / step) + 1 }, (_, i) => first + i * step);
   const date = (day: number) => new Date(day * DAY).toISOString().slice(5, 10);
   const heading = (i: number) =>
     task(i).section !== model.tasks[i - 1]?.section
@@ -343,10 +347,11 @@ export const gantt = (model: Gantt): Diagram => {
   return {
     title: model.title,
     nodes: [
-      { id: 'from', text: date(first), kind: 'bare' },
-      { id: 'to', text: date(first + days), kind: 'bare' },
+      ...ticks.map((day, i) => ({ id: `d${i}`, text: date(day), kind: 'bare' as const })),
       ...model.tasks.flatMap((t, i) => [
-        ...(heading(i) ? [{ id: `s${i}`, text: heading(i), kind: 'bare' as const }] : []),
+        ...(heading(i)
+          ? [{ id: `s${i}`, text: heading(i), kind: 'bare' as const, heading: true }]
+          : []),
         { id: `t${i}`, text: t.text.trim(), kind: 'bare' as const },
         ...(t.tags.includes('milestone')
           ? []
@@ -360,36 +365,55 @@ export const gantt = (model: Gantt): Diagram => {
       const left =
         Math.max(
           ...Object.keys(sizes).flatMap((id) => (/^[ts]\d/.test(id) ? [sizes[id].width] : [])),
-        ) + 16;
+        ) + 44;
       const wide = 400;
-      const placed = empty(left + wide + 40, 0);
+      const placed = empty(left + wide + 28, 0);
+      // every other section lies on a band of light grey, so a bar is easy to follow to its name
+      const bands: NonNullable<Placed['fills']> = [];
       let y = 28;
       model.tasks.forEach((t, i) => {
-        if (heading(i)) {
-          placed.nodes[`s${i}`] = { ...sizes[`s${i}`], x: 0, y };
-          y += 24;
+        if (i === 0 || t.section !== model.tasks[i - 1].section) {
+          bands.push({
+            x: 0,
+            y,
+            width: placed.width,
+            height: 8,
+            color: bands.length % 2 ? 'transparent' : 'var(--sk-flow-band)',
+          });
+          y += 6;
+          if (heading(i)) {
+            placed.nodes[`s${i}`] = { ...sizes[`s${i}`], x: 12, y };
+            y += 24;
+          }
         }
         const x = left + ((spans[i].from - first) / days) * wide;
-        const width = Math.max(12, ((spans[i].to - spans[i].from) / days) * wide - 4);
-        placed.nodes[`t${i}`] = { ...sizes[`t${i}`], x: 0, y: y + 6 };
+        // the line runs 3px inside the frame's box, and it is the line that stands on the days
+        const width = Math.max(24, ((spans[i].to - spans[i].from) / days) * wide + 6);
+        placed.nodes[`t${i}`] = { ...sizes[`t${i}`], x: 28, y: y + 3 };
         // the diamond's middle on the day
         if (t.tags.includes('milestone'))
-          placed.heads.push({ x: x + 7.5, y: y + 16, angle: 0, kind: 'diamond-fill' });
+          placed.heads.push({ x: x + 7.5, y: y + 12, angle: 0, kind: 'diamond-fill' });
         else
           placed.nodes[`bar${i}`] = {
-            x,
+            x: x - 3,
             y,
             width,
-            height: 32,
+            height: 24,
             stretch: true,
             fill: true,
             color: looks(t.tags).color,
           };
-        y += 44;
+        y += 30;
+        if (t.section !== model.tasks[i + 1]?.section) y += 2;
+        bands[bands.length - 1].height = y - bands[bands.length - 1].y;
       });
-      placed.nodes.from = { ...sizes.from, x: left, y: 0 };
-      placed.nodes.to = { ...sizes.to, x: left + wide - sizes.to.width, y: 0 };
-      placed.lines.push(across(left, 22, left + wide, 'dotted'));
+      ticks.forEach((day, i) => {
+        const x = left + ((day - first) / days) * wide;
+        const size = sizes[`d${i}`];
+        placed.nodes[`d${i}`] = { ...size, x: x - size.width / 2, y: 0 };
+        placed.lines.push({ ...down(x, 26, y), color: 'var(--sk-flow-tick)' });
+      });
+      placed.fills = bands;
       if (marked) {
         const x = left + ((today - first) / days) * wide;
         placed.lines.push({ ...down(x, 24, y), color: 'var(--sk-bad)' });

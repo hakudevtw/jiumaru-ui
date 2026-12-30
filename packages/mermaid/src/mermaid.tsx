@@ -96,7 +96,10 @@ function Node({ node, style }: { node: FlowModel['vertices'][number]; style: CSS
   if (kind === 'bar') return <div {...shared} className="sk-flow__bar" />;
   if (kind === 'bare')
     return (
-      <div {...shared} className="sk-flow__bare">
+      <div
+        {...shared}
+        className={node.heading ? 'sk-flow__bare sk-flow__bare--heading' : 'sk-flow__bare'}
+      >
         {text}
       </div>
     );
@@ -320,7 +323,12 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                       left: box?.x ?? 0,
                       top: box?.y ?? 0,
                       ...(box?.stretch && { width: box.width, maxWidth: box.width }),
-                      ...(box?.fill && { height: box.height }),
+                      ...(box?.fill && {
+                        height: box.height,
+                        minHeight: 0,
+                        minWidth: 0,
+                        padding: 0,
+                      }),
                       ...(box && shapeOf(node) && { width: box.width, height: box.height }),
                       ...(box && isDiamond(node) && { '--sk-flow-scale': diamondScale(box.width) }),
                       // how much larger than drawn the cylinder is

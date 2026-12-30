@@ -30,6 +30,8 @@ export type FlowModel = {
     rows?: string[];
     /** How it is drawn. A box without one. */
     kind?: 'start' | 'end' | 'actor' | 'bare' | 'note' | 'bar';
+    /** Words without a box that stand over others: a little larger. */
+    heading?: boolean;
     /** Which of her characters stand for an actor, by `cast`. Jiumaru without it. */
     who?: number[];
     /** A dot's shape, for one that is not the plain kind: square, or hollow. */

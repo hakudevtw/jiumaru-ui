@@ -636,6 +636,17 @@ export const PROPS: Record<string, Prop[]> = {
         '데이터 묶음. look은 plain, solid, dots, grid',
       ),
     ),
+    barChart(
+      'lines',
+      '{ key, label, color? }[]',
+      undefined,
+      d(
+        '疊在長條上的折線 用同一個刻度 堆疊和橫的長條不能用',
+        'Lines over the bars, on the same scale. Not for stacked or horizontal bars',
+        '棒に重ねる折れ線　目盛りは同じ　積み上げと横向きでは使えません',
+        '막대 위에 겹치는 선. 같은 눈금을 씁니다. 누적과 가로 막대에서는 쓸 수 없습니다',
+      ),
+    ),
     barChart('aria-label', 'string'),
     barChart('target', '{ value, label, color? }'),
     barChart('height', 'number', '240'),
