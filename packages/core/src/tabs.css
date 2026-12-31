@@ -24,6 +24,8 @@
   margin-bottom: 0;
 }
 .sk-tabs__tab {
+  /* a phone's own grey flash looks like picking a tab, also on one that is disabled */
+  -webkit-tap-highlight-color: transparent;
   min-height: 40px;
   padding: 6px 14px;
   border: 0;

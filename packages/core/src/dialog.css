@@ -53,6 +53,15 @@
   overflow: auto;
   padding: 30px 34px 28px;
 }
+/* the drawn line stands some 6px in from its edge: the other side gets that much less, so what is
+   inside looks centred */
+.sk-sheet > .sk-scroll > .sk-sheet__body {
+  padding-right: 28px;
+}
+.sk-sheet[data-side='left'] > .sk-scroll > .sk-sheet__body {
+  padding-right: 34px;
+  padding-left: 28px;
+}
 .sk-sheet > .sk-close ~ .sk-scroll .sk-card__title {
   padding-inline-end: 36px;
 }

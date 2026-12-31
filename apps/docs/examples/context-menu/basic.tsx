@@ -12,7 +12,7 @@ export default function Example() {
       <ContextMenuTrigger
         style={{ display: 'inline-block', padding: '24px 40px', border: '1px dashed' }}
       >
-        Right-click here
+        Right-click or long-press
       </ContextMenuTrigger>
       <ContextMenuContent>
         <DropdownMenuItem>Rename</DropdownMenuItem>

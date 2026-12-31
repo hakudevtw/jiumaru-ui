@@ -88,3 +88,13 @@
     outline: 2px solid Highlight;
   }
 }
+/* on a phone a long press opens the context menu: without this it also selects text and brings up
+   the system's copy bar */
+@media (pointer: coarse) {
+  .sk-context-trigger,
+  :root:has(.sk-context-trigger[data-popup-open]) body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}

@@ -63,6 +63,11 @@
     calc(100% - 38px) 20px,
     20px 20px;
 }
+/* a width set on a card counts its padding, so `width: 100%` stays inside what holds it; Mermaid's
+   nodes and the heatmap's squares are sized by what is inside */
+:where(.sk-card:not(.sk-flow__node, .sk-heatmap__square)) {
+  box-sizing: border-box;
+}
 .sk-card__title {
   margin: 0 0 4px;
   font-family: var(--sk-font-heading, var(--sk-font));

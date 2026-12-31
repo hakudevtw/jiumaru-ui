@@ -1,4 +1,7 @@
-/* Framework-free. DOM: span.sk-avatar[role=img] > (img|span).sk-avatar__content. Size: --sk-avatar-size */
+/*
+ * Framework-free. DOM: span.sk-avatar[role=img] > (img|span).sk-avatar__content. Size: --sk-avatar-size
+ * A circle of 1 to 3 strokes; .sk-avatar--sticker is the square with a folded corner, drawn once.
+ */
 
 .sk-avatar {
   position: relative;
@@ -9,9 +12,21 @@
   color: var(--sk-ink);
   font: 400 calc(var(--sk-avatar-size, 48px) * 0.35) / 1 var(--sk-font);
   letter-spacing: var(--sk-letter-spacing);
-  --a: var(--sk-avatar-line3);
-  --b: none;
-  --clip: var(--sk-avatar-mask3);
+  --a: var(--sk-avatar-line1);
+  --b: var(--sk-avatar-line2);
+  --c: var(--sk-avatar-line2);
+  --clip: var(--sk-avatar-mask1);
+}
+/* the third stroke is the second one again, turned half way round */
+.sk-avatar::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  rotate: 180deg;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask: var(--c) center / 100% 100% no-repeat;
 }
 .sk-avatar__content {
   position: absolute;
@@ -36,26 +51,32 @@
   mask-image: var(--a), var(--b);
 }
 
+/* an empty gradient, not `none`: with no mask the whole square would be painted */
 [data-rough='1'] .sk-avatar,
 .sk-avatar[data-rough='1'] {
-  --a: var(--sk-avatar-line1);
   --b: none;
-  --clip: var(--sk-avatar-mask1);
+  --c: linear-gradient(#0000 0 0);
 }
 [data-rough='2'] .sk-avatar,
 .sk-avatar[data-rough='2'] {
-  --a: var(--sk-avatar-line1);
   --b: var(--sk-avatar-line2);
-  --clip: var(--sk-avatar-mask1);
+  --c: linear-gradient(#0000 0 0);
 }
 .sk-avatar[data-rough='3'] {
-  --a: var(--sk-avatar-line3);
+  --b: var(--sk-avatar-line2);
+  --c: var(--sk-avatar-line2);
+}
+.sk-avatar.sk-avatar--sticker {
+  --a: var(--sk-avatar-sticker);
   --b: none;
-  --clip: var(--sk-avatar-mask3);
+  --c: linear-gradient(#0000 0 0);
+  --clip: var(--sk-avatar-sticker-mask);
 }
 
 @media (forced-colors: active) {
+  .sk-avatar::before,
   .sk-avatar::after {
     background: CanvasText;
+    forced-color-adjust: none;
   }
 }

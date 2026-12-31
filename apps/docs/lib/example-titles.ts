@@ -70,6 +70,20 @@ export const TITLES: Record<string, { title: Record<Lang, string>; note?: Record
         ko: '무엇이 얼마나 진행됐는지 표시',
       },
     },
+    shapes: {
+      title: {
+        'zh-Hant': '形狀',
+        en: 'Shapes',
+        ja: '形',
+        ko: '모양',
+      },
+      note: {
+        'zh-Hant': '圓形有三種粗糙度 貼紙只有一種',
+        en: 'The circle has three roughness levels, the sticker has one',
+        ja: '丸は粗さが 3 段階　ステッカーは 1 種類',
+        ko: '원은 거칠기가 세 단계, 스티커는 한 가지',
+      },
+    },
     user: {
       title: {
         'zh-Hant': '顯示使用者',

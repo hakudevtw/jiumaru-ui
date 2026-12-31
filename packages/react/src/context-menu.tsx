@@ -5,6 +5,7 @@ import '@jiumaru-ui/core/selected.css';
 import '@jiumaru-ui/core/dropdown-menu.css';
 import { ContextMenu as Base } from '@base-ui/react/context-menu';
 import type { ComponentProps } from 'react';
+import { cx } from './cx';
 import { DropdownMenuContent, type DropdownMenuContentProps } from './dropdown-menu';
 
 export const ContextMenu = Base.Root;
@@ -14,11 +15,17 @@ let opener: HTMLElement | null = null;
 
 export function ContextMenuTrigger({
   onContextMenu,
+  className,
   ...props
 }: ComponentProps<typeof Base.Trigger>) {
   return (
     <Base.Trigger
       {...props}
+      className={
+        typeof className === 'function'
+          ? (state) => cx('sk-context-trigger', className(state))
+          : cx('sk-context-trigger', className)
+      }
       onContextMenu={(event) => {
         const focused = document.activeElement;
         opener =

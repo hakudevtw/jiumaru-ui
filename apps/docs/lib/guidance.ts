@@ -692,10 +692,10 @@ export const GUIDANCE: Record<string, { use: Text; avoid: Text }> = {
   },
   'context-menu': {
     use: {
-      'zh-Hant': '右鍵選單 給熟手的捷徑',
-      en: 'Right-click shortcuts for frequent users',
-      ja: '慣れた人向けの右クリック操作',
-      ko: '자주 쓰는 사람을 위한 오른쪽 클릭 단축 메뉴',
+      'zh-Hant': '按右鍵或長按的選單 給熟手的捷徑',
+      en: 'Right-click or long-press shortcuts for frequent users',
+      ja: '慣れた人向けの右クリックや長押しの操作',
+      ko: '자주 쓰는 사람을 위한 오른쪽 클릭이나 길게 누르기 단축 메뉴',
     },
     avoid: {
       'zh-Hant': '這裡的動作要在別處也找得到',

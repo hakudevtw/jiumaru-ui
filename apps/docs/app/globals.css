@@ -2256,6 +2256,14 @@ a.sk-btn {
   width: -webkit-fill-available;
   width: stretch;
 }
+/* a card counts its own padding, and Safari's fill-available does not take it off */
+.example .preview-box > .sk-card {
+  width: 100%;
+}
+/* a list of choices lines its boxes up: the list sits in the middle, not each line of it */
+.example .preview-box .sk-field-group > .row {
+  justify-content: flex-start;
+}
 .example
   .preview-box
   :is(.row, .sk-breadcrumb ol, .sk-pagination, .sk-pagination ul, div[style*='display: flex']) {
