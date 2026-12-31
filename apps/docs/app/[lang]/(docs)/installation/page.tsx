@@ -39,6 +39,7 @@ export default function App() {
       <article className="page">
         <h1>{t.start}</h1>
         <Heading id="install">{t.install}</Heading>
+        <p>{t.requirements}</p>
         <InstallCommand lang={lang} />
         <p>{t.installNote}</p>
         <CodeBlock code={usage} copy={t.copy} copied={t.copied} />
