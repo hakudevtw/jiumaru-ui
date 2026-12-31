@@ -604,7 +604,10 @@ ${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}
   command: {
     controls: [rough],
     render: (v, t) => (
-      <ui.Card {...v} style={{ width: 'min(420px, 100%)', padding: '24px 20px 20px' }}>
+      <ui.Card
+        {...v}
+        style={{ boxSizing: 'border-box', width: 'min(460px, 100%)', padding: '24px 20px 20px' }}
+      >
         <ui.Command
           {...v}
           placeholder={t('Search for a command')}
