@@ -1,6 +1,8 @@
 /* Framework-free. Needs focus.css. DOM: button.sk-btn.sk-btn--{outline|primary|secondary} > span.sk-btn__ring + text */
 
 .sk-btn {
+  /* a link dressed as a button is as tall as a button */
+  box-sizing: border-box;
   white-space: nowrap;
   position: relative;
   isolation: isolate;
