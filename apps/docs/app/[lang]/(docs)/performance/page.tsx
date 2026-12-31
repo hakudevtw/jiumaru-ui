@@ -52,29 +52,12 @@ export default async function Page({ params }: PageProps<'/[lang]/performance'>)
             </tbody>
           </table>
         </div>
-        <Heading id="drawings">{g.drawings}</Heading>
-        <p>{g.drawingsText}</p>
-        <ul>
-          {g.drawingsList.map((item) => (
-            <li key={item}>
-              <InlineCode text={item} />
-            </li>
-          ))}
-        </ul>
         <Heading id="art">{g.art}</Heading>
         <p>{g.artText}</p>
         <Heading id="fonts">{g.fonts}</Heading>
         <p>{g.fontsText}</p>
         <ul>
           {g.fontsList.map((item) => (
-            <li key={item}>
-              <InlineCode text={item} />
-            </li>
-          ))}
-        </ul>
-        <Heading id="tradeoffs">{g.tradeoffs}</Heading>
-        <ul>
-          {g.tradeoffsList.map((item) => (
             <li key={item}>
               <InlineCode text={item} />
             </li>
@@ -93,10 +76,8 @@ export default async function Page({ params }: PageProps<'/[lang]/performance'>)
         lang={lang}
         items={[
           { id: 'sizes', label: g.sizes },
-          { id: 'drawings', label: g.drawings },
           { id: 'art', label: g.art },
           { id: 'fonts', label: g.fonts },
-          { id: 'tradeoffs', label: g.tradeoffs },
           { id: 'limits', label: g.limits },
         ]}
       />

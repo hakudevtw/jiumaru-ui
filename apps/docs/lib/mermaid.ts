@@ -7,14 +7,14 @@ export { GROUPS };
 
 const zh = {
   title: 'Mermaid',
-  intro: '用 Mermaid 語法寫圖 畫出來是手繪的',
+  intro: '用 Mermaid 語法繪製手繪風格圖表',
   when: '什麼時候用',
   whenList: [
-    '文件或部落格裡的流程、決策、系統之間的關係',
-    '原本就在用 Mermaid 想換成手繪的樣子',
-    '圖的內容常改 改文字比改圖檔快',
+    '文件或部落格中的流程、決策與系統關係',
+    '將現有 Mermaid 圖改為手繪風格',
+    '常修改的圖 改文字比改圖檔快',
   ],
-  limits: '目前的限制',
+  limits: '限制',
   limitList: [
     '各圖種只做了常見的寫法',
     '梯形等少見的形狀還沒有圖 先畫成方框',
@@ -26,12 +26,12 @@ const zh = {
   install: '安裝',
   component: '當元件用',
   componentNote:
-    '`aria-label` 要寫這張圖在說什麼 給看不到畫面的人\n想強調的線寫 `==>` 會畫成雙線 想改用顏色就加 `emphasis="color"` 顏色用 CSS 的 `--sk-flow-emphasis` 換',
+    '以 `aria-label` 描述圖的內容\n`==>` 呈現雙線 加 `emphasis="color"` 改用顏色 由 `--sk-flow-emphasis` 設定',
   auto: '原本就在用 Mermaid',
   autoNote:
-    '加一行 import 頁面上的 `.mermaid` 區塊就會換成手繪版 沒有手繪版的圖照舊用 Mermaid 原本的畫法\n需要打包工具和 React 目前不能只用 CDN 的 script 標籤',
-  later: '之後才加進畫面的區塊 再呼叫一次 `drawMermaid()`',
-  choose: '該用哪一種圖',
+    '加一行 import 即可將 `.mermaid` 區塊改為手繪版 未支援的圖維持原樣\n需打包工具與 React 不支援 CDN script',
+  later: '動態新增的區塊需再呼叫 `drawMermaid()`',
+  choose: '圖種選擇',
   want: '用於',
   kind: '用哪一種',
   see: '看範例',
@@ -75,10 +75,11 @@ const zh = {
     ['用程式碼的寫法寫呼叫順序', 'ZenUML'],
   ],
   chooseNotes: [
-    '三到五步又沒有分支 寫成編號清單就好',
-    '兩個以上的角色來回溝通 用 Sequence 不要硬畫成流程圖',
-    '想講現在是什麼狀態 用 State　想講接下來做什麼 用流程圖',
+    '三到五步且無分支 用編號清單',
+    '多角色往返用 Sequence',
+    '呈現狀態用 State 呈現步驟用流程圖',
   ],
+  more: '進階範例',
   write: '流程圖怎麼寫得清楚',
   writeList: [
     '方向固定一種 由上往下 `TD` 或由左往右 `LR`',
@@ -107,7 +108,7 @@ const en: typeof zh = {
     'You already use Mermaid and want a hand-drawn look',
     'The diagram changes often, and editing text beats editing an image',
   ],
-  limits: 'Limits for now',
+  limits: 'Limits',
   limitList: [
     'Each kind covers its common syntax only',
     'Trapezoids and other rare shapes have no drawings yet, so they are boxes',
@@ -178,6 +179,7 @@ const en: typeof zh = {
     'Two or more parties going back and forth: use Sequence, not a flowchart',
     'Use State when the point is what it is now, a flowchart when the point is what happens next',
   ],
+  more: 'More examples',
   write: 'Writing a clear flowchart',
   writeList: [
     'Keep one direction: top to bottom `TD` or left to right `LR`',
@@ -271,6 +273,7 @@ const ja: typeof zh = {
     '二者以上がやり取りするなら フローチャートではなく Sequence',
     '今どの状態かが大事なら State　次に何をするかが大事ならフローチャート',
   ],
+  more: '応用例',
   write: 'わかりやすいフローチャートの書き方',
   writeList: [
     '向きはひとつに決める　上から下の `TD` か左から右の `LR`',
@@ -364,6 +367,7 @@ const ko: typeof zh = {
     '둘 이상이 주고받는다면 순서도 말고 Sequence를 쓰세요',
     '지금 어떤 상태인지가 중요하면 State, 다음에 할 일이 중요하면 순서도',
   ],
+  more: '고급 예제',
   write: '알아보기 쉬운 순서도 쓰기',
   writeList: [
     '방향은 하나로: 위에서 아래 `TD` 또는 왼쪽에서 오른쪽 `LR`',

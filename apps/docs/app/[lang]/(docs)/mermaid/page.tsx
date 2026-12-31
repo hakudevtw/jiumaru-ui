@@ -189,14 +189,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
           ))}
         </ul>
 
-        <Heading id="write">{t.write}</Heading>
-        <ul>
-          {t.writeList.map((item) => (
-            <li key={item}>
-              <InlineCode text={item} />
-            </li>
-          ))}
-        </ul>
+        <Heading id="write">{t.more}</Heading>
         <p>
           <a href={SYNTAX_URL} target="_blank" rel="noreferrer">
             {t.syntax}
@@ -216,14 +209,6 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
           <Mermaid code={arrows(extra.path[1][0])} aria-label={extra.path[2]} />
         </Demo>
 
-        <Heading id="mistakes">{t.mistakes}</Heading>
-        <ul>
-          {t.mistakeList.map((item) => (
-            <li key={item}>
-              <InlineCode text={item} />
-            </li>
-          ))}
-        </ul>
         <Heading id="limits">{t.limits}</Heading>
         <ul>
           {t.limitList.map((item) => (
@@ -239,8 +224,7 @@ export default async function Page({ params }: PageProps<'/[lang]/mermaid'>) {
           { id: 'when', label: t.when },
           { id: 'install', label: t.install },
           { id: 'choose', label: t.choose },
-          { id: 'write', label: t.write },
-          { id: 'mistakes', label: t.mistakes },
+          { id: 'write', label: t.more },
           { id: 'limits', label: t.limits },
         ]}
       />

@@ -2,7 +2,6 @@ import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CodeBlock } from '../../../../../components/code-block';
-import { Heading } from '../../../../../components/heading';
 import { InstallCommand } from '../../../../../components/install-command';
 import { Toc } from '../../../../../components/toc';
 import { InlineCode } from '../../../../../components/inline-code';
@@ -103,18 +102,6 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
           </li>
         </ol>
         <SetupNotes lang={lang} head={found.head} />
-        <Heading id="optimize">{g.optimize}</Heading>
-        <p>
-          <InlineCode
-            text={
-              found.slug === 'next'
-                ? g.optimizeNext
-                : found.slug === 'vite'
-                  ? g.optimizeVite
-                  : g.optimizeRest
-            }
-          />
-        </p>
         <p className="checked">
           {g.updated} {CHECKED} · {g.testedWith} {found.tested} ·{' '}
           <a href={found.docs} target="_blank" rel="noreferrer">
@@ -130,7 +117,6 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
           { id: 'fonts', label: t.fonts },
           { id: 'theme', label: g.customize },
           { id: 'ai', label: t.ai },
-          { id: 'optimize', label: g.optimize },
         ]}
       />
     </div>

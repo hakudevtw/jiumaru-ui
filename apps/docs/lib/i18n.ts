@@ -14,7 +14,7 @@ const short = (text: string) => (text.length > 20 ? `${text.slice(0, 20)}…` : 
 
 const zh = {
   themeOpen: '打開主題編輯器',
-  installNote: '引入元件就好 需要的 CSS 會一起載入',
+  installNote: '引入元件即可 CSS 自動載入',
   requirements: '需要 React 19 Mermaid 套件另外需要 Node 20 以上',
   language: '切換語言',
   goodFor: '適合用在',
@@ -43,7 +43,7 @@ const zh = {
   principlesText:
     '我們喜歡手畫的東西 線會歪、會抖 偶爾還會斷掉但看起來就是比較親切\n希望你用的時候覺得有點好玩也真的好用<3',
   ai: '給 AI 助手',
-  aiText: '把 /llms.txt 給你的 AI 助手 裡面有全部元件的用法和範例',
+  aiText: '將 /llms.txt 提供給 AI 助手 內含所有元件的用法與範例',
   seoHome: '手繪（草圖、塗鴉）風格的 React UI 元件庫與 icon 建立在 Base UI 上',
   seoComponents: '手繪風格 React 元件',
   seoIcons: '手繪風格 icon（React、SVG）',

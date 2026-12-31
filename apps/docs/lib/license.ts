@@ -6,36 +6,35 @@ export const CONTACT = 'kiarao13945@gmail.com';
 
 const zh = {
   title: '授權',
-  intro: '免費使用 商用也可以 只要寫上署名',
-  authoritative: '這頁為白話說明 以英文 LICENSE 為準',
+  intro: '免費使用 含商用 需署名',
+  authoritative: '本頁為摘要 以英文 LICENSE 為準',
   can: '可以',
   canList: [
     '個人網站、作品集、課堂作業',
     '公司的網站、產品和內部工具',
-    '接案幫客戶做的網站',
-    '改程式和樣式',
+    '為客戶製作的網站',
+    '修改程式與樣式',
   ],
   cannot: '不可以',
   cannotList: [
-    '把這套元件庫拿去賣',
-    '把圖拿出來單獨用（素材包、貼紙、周邊、字型、icon 包、別的元件庫）',
-    '把吉祥物當自己的角色、標誌或品牌',
-    '拿圖訓練 AI',
+    '販售本元件庫',
+    '單獨使用圖檔（素材包、貼紙、周邊、字型、icon 包、其他元件庫）',
+    '將吉祥物用作自有角色、標誌或品牌',
+    '用圖訓練 AI',
   ],
-  credit: '署名怎麼放',
-  creditText:
-    '放在使用你網站或 app 的人看得到的地方 下面三種擇一就好\n沒有網站的公開專案才能只寫在 README',
+  credit: '署名位置',
+  creditText: '放在使用者看得到的位置 以下三種擇一\n僅無網站的公開專案可只寫在 README',
   footer: '頁尾',
   about: '關於頁',
   aboutLead: '關於這個 app',
-  buy: '不想署名',
-  buyText: '一次付清買斷就可以拿掉署名 其他條款一樣要遵守\n價格請來信詢問',
+  buy: '免署名授權',
+  buyText: '一次性付費可免署名 其他條款不變\n價格請來信詢問',
   write: '寫信給我們',
 };
 
 const en: typeof zh = {
   title: 'License',
-  intro: 'Free to use, commercially too, as long as you show the credit line',
+  intro: 'Free for any use, commercial included, with the credit line',
   authoritative: 'This page is a summary. The full LICENSE text is what applies',
   can: 'You can',
   canList: [
