@@ -45,7 +45,7 @@
 }
 /* starts under the × */
 .sk-sheet > .sk-scroll > .sk-scroll__bar {
-  margin-block: 56px 6px;
+  margin-block: 44px 6px;
 }
 .sk-sheet__body {
   box-sizing: border-box;
@@ -65,9 +65,8 @@
 .sk-sheet > .sk-close ~ .sk-scroll .sk-card__title {
   padding-inline-end: 36px;
 }
-/* level with the title, and over a header that slides under it */
+/* over a header that slides under it */
 .sk-sheet > .sk-close {
-  top: 30px;
   z-index: 2;
 }
 /* header and footer stick inside the scrolling body; their negative margins cover its padding */
