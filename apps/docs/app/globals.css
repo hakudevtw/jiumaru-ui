@@ -1615,6 +1615,18 @@ h2.group-title {
 .chart-wall .sk-heatmap thead tr > :first-child {
   width: 48px;
 }
+/* on a chart's own page, the square with numbers: the column of names only as wide as they are, so
+   the whole sits in the middle. Its three columns stay equal */
+.example .preview-box .sk-heatmap:not(:has(.sk-heatmap__said)) {
+  table-layout: auto;
+}
+.example .preview-box .sk-heatmap:not(:has(.sk-heatmap__said)) tbody th {
+  width: 1%;
+  white-space: nowrap;
+}
+.example .preview-box .sk-heatmap:not(:has(.sk-heatmap__said)) thead th {
+  width: 33%;
+}
 .chart-wall__number {
   justify-self: center;
   font-size: 30px;
