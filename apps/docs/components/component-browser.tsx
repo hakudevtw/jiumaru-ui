@@ -7,6 +7,13 @@ import { STRINGS, type Lang } from '../lib/i18n';
 import { ComponentGrid } from './component-grid';
 import { MascotSays } from './lost';
 
+/** Not the order on the page: the first kind there looks the same as all of them, so its tab is not
+ * the one next to that. */
+const TABS = ['all', 'display', 'forms', 'navigation', 'overlays'] as const satisfies (
+  | Group
+  | 'all'
+)[];
+
 /** Every component by kind, tabs that leave one kind, and a box that leaves the ones typed: by name
  * or by what is said of it. */
 export function ComponentBrowser({ lang }: { lang: Lang }) {
@@ -46,7 +53,7 @@ export function ComponentBrowser({ lang }: { lang: Lang }) {
           className="switcher kinds-tabs"
         >
           <TabsList aria-label={t.components}>
-            {(['all', ...GROUPS] as const).map((key) => (
+            {TABS.map((key) => (
               <TabsTrigger key={key} value={key}>
                 {key === 'all' ? t.allKinds : t.groups[key]}
               </TabsTrigger>
