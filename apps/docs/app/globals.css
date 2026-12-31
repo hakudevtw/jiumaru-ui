@@ -2381,18 +2381,13 @@ strong code {
   /* the settings widen for a long title */
   grid-template-columns: minmax(340px, max-content) minmax(0, 1fr);
   min-height: calc(100vh - 60px);
-  /* a very light grey: sets the fixed bar off from the settings */
+  /* a very light grey: sets the bar of a narrow screen off from the preview */
   --theme-bar: var(--under);
 }
 .theme__side {
   grid-area: 1 / 1;
 }
-.theme__side > .sk-scroll > .sk-scroll__viewport {
-  height: auto;
-  /* past the end, the page scrolls on */
-  overscroll-behavior: auto;
-}
-.theme__side > .sk-scroll > .sk-scroll__viewport > .sk-scroll__content {
+.theme__settings {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2565,18 +2560,9 @@ strong code {
     grid-area: auto;
   }
 }
-/* stays at the foot of the settings however far they scroll */
 .theme__bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  order: 1;
-  /* out to the panel's edges */
-  margin-inline: -20px;
-  padding: 12px 20px 16px;
-  background: var(--theme-bar);
 }
 .sk-card.sk-dialog.theme__code {
   display: flex;
@@ -2609,35 +2595,8 @@ strong code {
 .theme .theme__tabs {
   display: none;
 }
-@media (min-width: 761px) {
-  /* the settings stay put and scroll on their own while the page moves */
-  .theme__side {
-    position: sticky;
-    top: 60px;
-    align-self: start;
-  }
-  .theme__side > .sk-scroll > .sk-scroll__viewport {
-    max-height: calc(100vh - 60px);
-  }
-  .theme__side > .sk-scroll > .sk-scroll__viewport > .sk-scroll__content {
-    /* the button's bar brings its own space below */
-    padding-bottom: 0;
-  }
-  /* beside the settings, ending above the button's bar and clear of the panel's edge */
-  .theme__side > .sk-scroll > .sk-scroll__bar {
-    padding-bottom: 92px;
-    translate: -5px;
-  }
-  /* out of sight until the pointer is over the settings or they scroll */
-  .theme__side > .sk-scroll > .sk-scroll__bar:not([data-hovering], [data-scrolling]) {
-    opacity: 0;
-    pointer-events: none;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .theme__side > .sk-scroll > .sk-scroll__bar {
-      transition: opacity 0.2s ease-out;
-    }
-  }
+.theme .theme__reset--narrow {
+  display: none;
 }
 /* no room to widen here: the longest title, the Japanese one, still fits beside the switch */
 @media (max-width: 343px) {
@@ -2646,9 +2605,11 @@ strong code {
   }
 }
 @media (max-width: 760px) {
-  .theme__side > .sk-scroll > .sk-scroll__viewport {
-    /* over the inline style: the page scrolls here, not the panel */
-    overflow: visible !important;
+  .theme .theme__reset {
+    display: none;
+  }
+  .theme .theme__reset--narrow {
+    display: inline-flex;
   }
   .theme {
     /* a switched-on knob is a full-width layer moved right, past the edge of the screen */
@@ -2670,14 +2631,10 @@ strong code {
     background: var(--theme-bar);
   }
   .theme__bar {
-    position: static;
-    margin: 0;
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    order: 0;
-    padding: 0;
   }
   .theme .theme__tabs {
     display: flex;
