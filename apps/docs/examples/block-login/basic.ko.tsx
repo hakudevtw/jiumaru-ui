@@ -15,7 +15,7 @@ import {
 
 export default function Example() {
   return (
-    <Card style={{ width: '100%', maxWidth: 360 }}>
+    <Card style={{ maxWidth: 360 }}>
       <CardTitle>로그인</CardTitle>
       <Form onSubmit={(event) => event.preventDefault()}>
         <CardContent>

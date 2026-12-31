@@ -4,7 +4,9 @@ import { Card, Command } from '@jiumaru-ui/react';
 
 export default function Example() {
   return (
-    <Card style={{ width: 420, maxWidth: '100%', padding: '24px 20px 20px' }}>
+    <Card
+      style={{ boxSizing: 'border-box', width: 460, maxWidth: '100%', padding: '24px 20px 20px' }}
+    >
       <Command
         placeholder="Search for a command"
         emptyText="No results"
