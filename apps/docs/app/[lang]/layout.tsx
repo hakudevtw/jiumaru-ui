@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../globals.css';
 import '../title-font.css';
 import { notFound } from 'next/navigation';
+import { Countdown } from '../../components/countdown';
 import { InlineScript } from '../../components/inline-script';
 import { Magic } from '../../components/magic';
 import { SiteFooter } from '../../components/site-footer';
@@ -11,6 +12,7 @@ import { SiteToaster } from '../../components/site-toaster';
 import { BackToTop } from '@jiumaru-ui/react';
 import { fontSheet } from '../../lib/fonts';
 import { isLang, LANGS, STRINGS } from '../../lib/i18n';
+import { OPEN_SCRIPT } from '../../lib/launch';
 import { SITE_URL } from '../../lib/site';
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
@@ -40,6 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     <html lang={lang} suppressHydrationWarning>
       <head>
         <InlineScript html={THEME} />
+        <InlineScript html={OPEN_SCRIPT} />
         {/* by hand, to send cookies: the site is behind Cloudflare Access until launch */}
         <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
         {/* the site's choice of faces; the library itself loads no font */}
@@ -47,6 +50,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <link rel="stylesheet" href={fontSheet(lang)} />
       </head>
       <body>
+        <Countdown lang={lang} />
         <SiteHeader lang={lang} />
         {children}
         <SiteFooter lang={lang} />
