@@ -3751,6 +3751,10 @@ html.open .countdown {
   background: var(--sk-bg);
   pointer-events: none;
 }
+/* not `display: none`, which would leave the chick unfetched */
+.route-progress:not([data-waiting]) {
+  visibility: hidden;
+}
 /* Jiumaru walks along the top of it, over the front of the fill */
 .route-progress > i {
   display: block;

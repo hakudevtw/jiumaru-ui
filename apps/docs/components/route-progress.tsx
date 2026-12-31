@@ -45,11 +45,16 @@ export function RouteProgress({ lang }: { lang: Lang }) {
     };
   }, [target]);
 
-  if (value === undefined) return null;
+  // the chick is there from the start, out of sight: its drawing is fetched with the page, not when
+  // the network has already turned out slow
   return (
-    <div className="route-progress" style={{ '--v': value / 100 } as CSSProperties}>
+    <div
+      className="route-progress"
+      data-waiting={value === undefined ? undefined : ''}
+      style={{ '--v': (value ?? 0) / 100 } as CSSProperties}
+    >
       <i aria-hidden="true" />
-      <Progress aria-label={LOADING[lang]} value={value} />
+      {value !== undefined && <Progress aria-label={LOADING[lang]} value={value} />}
     </div>
   );
 }
