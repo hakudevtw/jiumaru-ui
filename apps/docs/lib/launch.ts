@@ -1,5 +1,5 @@
-// 1 am in Taiwan
-export const LAUNCH = Date.parse('2027-01-01T01:00:00+08:00');
+// Taiwan time
+export const LAUNCH = Date.parse('2026-12-31T23:59:00+08:00');
 
 /** Before the first paint, so that neither the cover nor the page under it flashes. `open` on
  * <html> takes the cover away: after the launch, or once `?peek=jiumaru` has been used. */

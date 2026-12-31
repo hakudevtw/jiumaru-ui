@@ -11,7 +11,7 @@ type Release = {
 export const RELEASES: Release[] = [
   {
     version: '0.1.0',
-    date: '2027-01-01',
+    date: '2026-12-31',
     notes: {
       'zh-Hant': ['第一版：手繪風格的 React 元件、圖表、icon 和 Mermaid 圖'],
       en: ['First release: hand-drawn React components, charts, icons and Mermaid diagrams'],

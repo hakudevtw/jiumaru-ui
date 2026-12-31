@@ -5,7 +5,7 @@ description: Release checklist for jiumaru-ui. Use when releasing a new version,
 
 # Release
 
-The first version (0.1.0) is planned for 2027-01-01. Work in order, move on only once a step has a
+The first version (0.1.0) is planned for 2026-12-31. Work in order, move on only once a step has a
 result, and end with a passed / failed / not done list.
 Stop and wait for the user's yes before anything outward-facing: npm publish, pushing `main`,
 opening the site to the public, making the repo public. Pushing `main` deploys.
