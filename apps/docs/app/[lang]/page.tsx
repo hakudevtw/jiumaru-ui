@@ -10,6 +10,9 @@ import { IconParade } from '../../components/icon-parade';
 import { IconTrail } from '../../components/icon-trail';
 import { MascotHello } from '../../components/mascot-hello';
 import { ScrollHint } from '../../components/scroll-hint';
+import { REPO_URL } from '../../lib/repo';
+import { SITE_URL } from '../../lib/site';
+import { JsonLd } from '../../components/json-ld';
 import { isLang, STRINGS } from '../../lib/i18n';
 import { pageMetadata } from '../../lib/seo';
 
@@ -25,6 +28,22 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
   const t = STRINGS[lang];
   return (
     <main className="home">
+      <JsonLd
+        data={{
+          '@type': 'SoftwareSourceCode',
+          name: 'JIUMARU UI',
+          description: t.seoHome,
+          url: `${SITE_URL}/${lang}`,
+          codeRepository: REPO_URL,
+          programmingLanguage: 'TypeScript',
+          runtimePlatform: 'React',
+          license: `${SITE_URL}/${lang}/license`,
+          author: [
+            { '@type': 'Person', name: 'Jiumaru' },
+            { '@type': 'Person', name: 'Maomaru' },
+          ],
+        }}
+      />
       {/* a mask in the CSS, so the browser would only ask for it once the CSS is in. A mask is
           fetched with CORS, and the preload has to match or it is downloaded twice */}
       <link

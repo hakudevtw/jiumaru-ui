@@ -1,0 +1,27 @@
+name: Show us what you made
+description: A site or app built with JIUMARU UI
+title: 'Showcase: '
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it?
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: May we feature it?
+      options:
+        - label: Yes, you may show this screenshot and link on the JIUMARU UI site

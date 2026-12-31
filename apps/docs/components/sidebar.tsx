@@ -4,6 +4,7 @@ import { Badge, Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
+import { WHEN } from '../lib/when';
 import { CHANGELOG } from '../lib/changelog';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
@@ -19,6 +20,7 @@ export const chartPages = (lang: Lang) => [
 /** The pages that are read, not looked up. */
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
+  ['when', WHEN[lang].title],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
   ['license', LICENSE_PAGE[lang].title],

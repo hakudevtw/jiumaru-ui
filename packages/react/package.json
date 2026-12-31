@@ -13,7 +13,18 @@
     "ui",
     "ui-kit"
   ],
+  "homepage": "https://ui.jiumaru.com",
+  "bugs": "https://github.com/hakudevtw/jiumaru-ui/issues",
   "license": "SEE LICENSE IN LICENSE",
+  "author": "Maomaru",
+  "contributors": [
+    "Jiumaru (drawings)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hakudevtw/jiumaru-ui.git",
+    "directory": "packages/react"
+  },
   "files": [
     "dist",
     "THIRD-PARTY-NOTICES.txt"

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DocPage } from '../../../../../components/doc-page';
+import { Breadcrumbs } from '../../../../../components/json-ld';
 import { COMPONENTS } from '../../../../../lib/components';
 import { isLang, STRINGS } from '../../../../../lib/i18n';
 import { pageMetadata } from '../../../../../lib/seo';
@@ -27,5 +28,17 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<'/[lang]/components/[slug]'>) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  return <DocPage lang={lang} slug={slug} />;
+  const name = COMPONENTS.find((c) => c.slug === slug)?.name ?? slug;
+  return (
+    <>
+      <Breadcrumbs
+        lang={lang}
+        trail={[
+          [STRINGS[lang].components, '/components'],
+          [name, `/components/${slug}`],
+        ]}
+      />
+      <DocPage lang={lang} slug={slug} />
+    </>
+  );
 }

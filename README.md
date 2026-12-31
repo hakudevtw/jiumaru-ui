@@ -17,7 +17,7 @@
 
 # JIUMARU UI
 
-React components that look hand-drawn, because they are: the lines come from an artist's brush, not
+React components with a hand-drawn, sketchy doodle look, because they are drawn: the lines come from an artist's brush, not
 a filter. Built on [Base UI](https://base-ui.com), so they stay accessible.
 
 - **Components, charts, icons and Mermaid diagrams** in one style
@@ -72,7 +72,7 @@ pnpm docs:dev   # or: pnpm storybook
 
 ## Show us what you made
 
-Built something with it? [Open an issue](https://github.com/hakudevtw/jiumaru-ui/issues/new) with
+Built something with it? [Open an issue](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=showcase.yml) with
 the link and a screenshot: we would love to see it, and may feature it later, asking you first.
 
 ## Supporters
@@ -81,6 +81,10 @@ JIUMARU UI is made by two people in their own time. If it helped, you can
 [buy us a coffee on Ko-fi](https://ko-fi.com/hakudevtw).
 
 No supporters yet: you could be the first.
+
+## Contributing
+
+See [CONTRIBUTING](CONTRIBUTING.md).
 
 ## License
 
