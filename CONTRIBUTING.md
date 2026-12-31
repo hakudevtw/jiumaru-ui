@@ -1,10 +1,11 @@
 # Contributing
 
-Found a bug? [Report it](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=bug.yml). Security
-problems go by email instead: see [SECURITY](SECURITY.md).
-Missing a component, icon, chart or something else? [Request it](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=request.yml).
-Built something with it? Use the
-[showcase form](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=showcase.yml).
+| You want to            | Where                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| Report a bug           | [Bug report](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=bug.yml)    |
+| Ask for something new  | [Request](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=request.yml)   |
+| Show what you made     | [Showcase](https://github.com/hakudevtw/jiumaru-ui/issues/new?template=showcase.yml) |
+| Report a security hole | By email, not in an issue: see [SECURITY](SECURITY.md)                               |
 
 ## Code
 
