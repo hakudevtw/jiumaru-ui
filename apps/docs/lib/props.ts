@@ -137,6 +137,7 @@ const pOTPField = of<P<'OTPField'>>('OTPField');
 const pAutocomplete = of<P<'Autocomplete'>>('Autocomplete');
 const pAutocompleteContent = of<P<'AutocompleteContent'>>('AutocompleteContent');
 const pAlert = of<P<'Alert'>>('Alert');
+const pInputGroup = of<P<'InputGroup'>>('InputGroup');
 const pCollapsible = of<P<'Collapsible'>>('Collapsible');
 const pMeter = of<P<'Meter'>>('Meter');
 const pStepper = of<P<'Stepper'>>('Stepper');
@@ -180,7 +181,7 @@ export const PROPS: Record<string, Prop[]> = {
     pAutocompleteContent('emptyText', 'string', "'No suggestions'"),
   ],
   'button-group': [],
-  'input-group': [],
+  'input-group': [pInputGroup('rough', '1 | 2 | 3')],
   alert: [
     pAlert('type', "'info' | 'success' | 'warning' | 'error'", "'info'"),
     pAlert('rich', 'boolean', 'false'),

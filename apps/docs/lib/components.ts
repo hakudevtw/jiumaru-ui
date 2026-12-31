@@ -589,10 +589,10 @@ export const COMPONENTS: Component[] = [
     name: 'Input Group',
     group: 'forms',
     text: {
-      'zh-Hant': '輸入框旁放單位、icon 或按鈕',
-      en: 'An input with a unit, icon or button beside it',
-      ja: '入力欄に単位やアイコン、ボタンを添える',
-      ko: '옆에 단위, 아이콘, 버튼이 붙은 입력란',
+      'zh-Hant': '單位、icon 或按鈕與輸入框在同一條線上',
+      en: 'An input with a unit, icon or button on its line',
+      ja: '単位、アイコン、ボタンを入力欄の中に添える',
+      ko: '단위, 아이콘, 버튼이 한 줄에 함께 놓인 입력란',
     },
   },
   {

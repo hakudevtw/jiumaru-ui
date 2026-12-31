@@ -1,16 +1,88 @@
-.sk-input-group {
+/*
+ * Addons stand on the input's own line, inside one focus frame. Needs input.css and focus.css. DOM:
+ *   div.sk-input.sk-input-group > span.sk-input-group__addon + span.sk-input > input
+ * With a textarea, the addon after it is a row under the ruled lines.
+ */
+.sk-input.sk-input-group {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 0 4px 6px;
 }
+/* the group draws the line and the frame: the field's own wrapper steps aside */
 .sk-input-group > .sk-input {
+  display: contents;
+}
+.sk-input-group > .sk-input::before,
+.sk-input-group > .sk-input::after,
+.sk-input-group > .sk-textarea::before {
+  content: none;
+}
+.sk-input-group > .sk-input > .sk-input__control {
+  position: static;
   flex: 1;
   min-width: 0;
+  width: auto;
 }
+.sk-input-group:has(> :is(.sk-input, .sk-textarea) > :focus-visible)::before {
+  --sk-sweep: 360deg;
+  transition: --sk-sweep 0.25s ease-out;
+}
+.sk-input-group:has(
+    > :is(.sk-input, .sk-textarea) > :is([aria-invalid='true'], [data-invalid])
+  )::before {
+  --sk-sweep: 360deg;
+  background: var(--sk-bad);
+  transition: --sk-sweep 0.35s ease-out;
+}
+.sk-input-group:has(> :is(.sk-input, .sk-textarea) > :disabled) {
+  opacity: 0.5;
+}
+
 .sk-input-group__addon {
   display: inline-flex;
   align-items: center;
   color: var(--sk-ink);
   font: 400 var(--sk-control-text) / 1 var(--sk-font);
   white-space: nowrap;
+}
+/* a key at half size, so that its lines shrink with it: as tall as the placeholder */
+.sk-input-group__addon .sk-kbd {
+  zoom: 0.5;
+  font-size: 24px;
+}
+
+/* a button on the line is only as big as what it says, and no strokes pop up over it */
+.sk-input.sk-input-group:not(:has(> .sk-textarea)) > .sk-input-group__addon .sk-btn {
+  position: relative;
+  top: -3px;
+  flex: none;
+  min-width: 22px;
+  height: 28px;
+  padding: 0;
+}
+.sk-input.sk-input-group:not(:has(> .sk-textarea)) > .sk-input-group__addon .sk-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.sk-input.sk-input-group > .sk-input-group__addon .sk-spark {
+  display: none;
+}
+
+/* several lines: the textarea keeps its ruled lines, the addon is a row below them */
+.sk-input.sk-input-group:has(> .sk-textarea) {
+  display: block;
+  height: auto;
+  padding: 0 0 8px;
+}
+.sk-input-group:has(> .sk-textarea)::after {
+  content: none;
+}
+.sk-input-group:has(> .sk-textarea) > .sk-input-group__addon {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 4px;
 }
