@@ -19,7 +19,7 @@ import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
 import { LanguageMenu } from './language-menu';
 import { ModeSwitch } from './mode-switch';
-import { chartPages, guidePages, PageList } from './sidebar';
+import { chartPages, examplePages, guidePages, PageList } from './sidebar';
 import { SiteSearch } from './site-search';
 
 /** Everything the header and sidebar hold, behind one button on narrow screens. */
@@ -36,10 +36,11 @@ export function SiteMenu({
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
-  // the two the header keeps in a menu, with what is under each
+  // the ones the header keeps in a menu, with what is under each
   const groups = [
     { id: 'guides', label: GUIDE[lang].guides, pages: guidePages(lang) },
     { id: 'charts', label: t.charts, pages: chartPages(lang) },
+    { id: 'examples', label: t.examples, pages: examplePages(lang) },
   ];
   const hereGroup = groups.find(({ pages }) => pages.some(([page]) => isHere(page)))?.id;
   // one at a time: opening one closes the other
@@ -103,6 +104,7 @@ export function SiteMenu({
             {group(groups[0])}
             {link('components', t.components)}
             {group(groups[1])}
+            {group(groups[2])}
             {link('icons', t.icons)}
             {link('theme', t.theme)}
             {(isHere('components') || chartPages(lang).some(([page]) => isHere(page))) && (
