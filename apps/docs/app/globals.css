@@ -2671,9 +2671,9 @@ strong code {
     /* a switched-on knob is a full-width layer moved right, past the edge of the screen */
     overflow-x: clip;
   }
-  /* room for the bar, so the end of the page can scroll clear of it */
-  .theme__main {
-    padding-bottom: 156px;
+  /* room for the bar under the footer, so the end of the page can scroll clear of it */
+  body:has(.theme-page) {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
   }
   .theme .theme__dock {
     position: fixed;
@@ -3159,10 +3159,8 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   font-size: 15px;
 }
 /* the theme editor ends on a line of its own, with less air under it */
-@media (min-width: 761px) {
-  .theme-page ~ .site-footer {
-    margin-top: 40px;
-  }
+.theme-page ~ .site-footer {
+  margin-top: 40px;
 }
 /* the header's brand, bigger; the head is the thinner drawing, for a line like the header's */
 .site-footer strong.site-footer__name {
