@@ -84,7 +84,8 @@ const zh = {
   },
   /** The banner on the home page. */
   drawn: '圖表也是手繪的',
-  drawnText: '各種數據圖表 還有用 Mermaid 寫的流程圖',
+  // joined, so a narrow screen cannot leave 圖 alone on the last line
+  drawnText: '各種數據圖表 還有用 Mermaid 寫的流\u2060程\u2060圖',
   /** The diagram on the home page. */
   flow: {
     steps: ['肚子餓', '有零錢嗎？', '買鹹酥雞', '喝口水', '好滿足'],

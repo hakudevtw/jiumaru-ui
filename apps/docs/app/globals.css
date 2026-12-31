@@ -1147,7 +1147,13 @@ a.scroll-hint {
 }
 .home__banner p {
   margin-top: 8px;
-  text-wrap: balance;
+}
+/* break between words, not inside one */
+.home__banner p:lang(ko) {
+  word-break: keep-all;
+}
+.home__banner p:lang(ja) {
+  word-break: auto-phrase;
 }
 .home__pictures {
   display: flex;
