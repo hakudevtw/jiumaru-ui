@@ -1733,9 +1733,32 @@ h2.group-title {
   }
 }
 /* the longest of them */
-@media (min-width: 900px) and (max-width: 939px) {
-  .site-header > nav:lang(ja) {
+@media (min-width: 900px) and (max-width: 1019px) {
+  .site-header > nav:is(:lang(en), :lang(ja)) {
     display: none;
+  }
+}
+/* with the search box back, they fit on one row only closer together */
+@media (min-width: 1280px) and (max-width: 1479px) {
+  .site-header:is(:lang(en), :lang(ja)) {
+    flex-wrap: nowrap;
+    column-gap: 16px;
+    white-space: nowrap;
+  }
+  .site-header:is(:lang(en), :lang(ja)) > nav {
+    flex-shrink: 0;
+  }
+  .site-header:is(:lang(en), :lang(ja)) > .site-header__tools {
+    gap: 10px;
+  }
+  .site-header:is(:lang(en), :lang(ja)) > .site-header__tools > .sk-sep.sk-sep {
+    display: none;
+  }
+  .site-header:is(:lang(en), :lang(ja)) > .site-header__tools > .site-search {
+    width: clamp(176px, 100vw - 1104px, 220px);
+  }
+  .site-header .site-search input {
+    text-overflow: ellipsis;
   }
 }
 /* wide type strings scroll inside the table's box */

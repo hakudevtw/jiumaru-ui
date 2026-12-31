@@ -1,11 +1,13 @@
 import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import { Separator } from '@jiumaru-ui/react';
 import Link from 'next/link';
+import { BLOCKS } from '../lib/blocks';
 import { FOOTER } from '../lib/footer';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { LICENSE_PAGE } from '../lib/license';
 import { REPO_URL } from '../lib/repo';
+import { SHOWCASE } from '../lib/showcase';
 import { LanguageMenu } from './language-menu';
 import { SponsorButton } from './sponsor-button';
 
@@ -21,6 +23,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
         ['components', t.components],
         ['charts', t.dataCharts],
         ['mermaid', 'Mermaid'],
+        ['examples', BLOCKS[lang].title],
+        ['showcase', SHOWCASE[lang].title],
         ['icons', t.icons],
         ['theme', t.theme],
       ],

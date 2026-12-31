@@ -9,7 +9,7 @@ import {
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
@@ -19,7 +19,7 @@ import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
 import { LanguageMenu } from './language-menu';
 import { ModeSwitch } from './mode-switch';
-import { chartPages, guidePages } from './sidebar';
+import { chartPages, examplePages, guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
@@ -48,11 +48,32 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     });
   };
   const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
-  const sections = [
-    ['components', t.components],
-    ['icons', t.icons],
-    ['theme', t.theme],
-  ];
+  const link = (page: string, label: string) => (
+    <NavigationMenuItem>
+      <NavigationMenuLink active={isHere(page)} render={<Link href={`/${lang}/${page}`} />}>
+        {label}
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  );
+  const menu = (label: string, pages: string[][]) => (
+    <NavigationMenuItem>
+      <NavigationMenuTrigger active={pages.some(([page]) => isHere(page))}>
+        {label}
+      </NavigationMenuTrigger>
+      <NavigationMenuContent className="site-header__guides">
+        {pages.map(([page, name]) => (
+          <NavigationMenuLink
+            key={page}
+            active={isHere(page)}
+            closeOnClick
+            render={<Link href={`/${lang}/${page}`} />}
+          >
+            {name}
+          </NavigationMenuLink>
+        ))}
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+  );
   return (
     <header className="site-header">
       <Link href={`/${lang}`} className="site-header__brand">
@@ -60,54 +81,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         JIUMARU UI
       </Link>
       <NavigationMenu aria-label="main" align="center">
-        <NavigationMenuItem>
-          <NavigationMenuTrigger active={guidePages(lang).some(([page]) => isHere(page))}>
-            {GUIDE[lang].guides}
-          </NavigationMenuTrigger>
-          <NavigationMenuContent className="site-header__guides">
-            {guidePages(lang).map(([page, label]) => (
-              <NavigationMenuLink
-                key={page}
-                active={isHere(page)}
-                closeOnClick
-                render={<Link href={`/${lang}/${page}`} />}
-              >
-                {label}
-              </NavigationMenuLink>
-            ))}
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-        {sections.map(([section, label]) => (
-          <Fragment key={section}>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                active={isHere(section)}
-                render={<Link href={`/${lang}/${section}`} />}
-              >
-                {label}
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            {section === 'components' && (
-              <NavigationMenuItem>
-                <NavigationMenuTrigger active={chartPages(lang).some(([page]) => isHere(page))}>
-                  {t.charts}
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="site-header__guides">
-                  {chartPages(lang).map(([page, name]) => (
-                    <NavigationMenuLink
-                      key={page}
-                      active={isHere(page)}
-                      closeOnClick
-                      render={<Link href={`/${lang}/${page}`} />}
-                    >
-                      {name}
-                    </NavigationMenuLink>
-                  ))}
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            )}
-          </Fragment>
-        ))}
+        {menu(GUIDE[lang].guides, guidePages(lang))}
+        {link('components', t.components)}
+        {menu(t.charts, chartPages(lang))}
+        {menu(t.examples, examplePages(lang))}
+        {link('icons', t.icons)}
+        {link('theme', t.theme)}
       </NavigationMenu>
       <div className="site-header__tools">
         <SiteSearch lang={lang} showKey />
