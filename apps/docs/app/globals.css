@@ -3221,10 +3221,20 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 .site-footer__body {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 1.1fr);
   gap: 32px 40px;
   align-items: start;
   padding: 32px 0 36px;
+}
+/* the longer list, in two columns under its one title */
+@media (min-width: 761px) {
+  .site-footer__body > nav:first-of-type ul {
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    column-gap: clamp(20px, 3vw, 44px);
+  }
 }
 .site-footer__body > * {
   display: flex;
