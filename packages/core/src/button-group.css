@@ -1,8 +1,102 @@
-/* Framework-free. Needs button.css. DOM: div.sk-button-group > button.sk-btn */
+/*
+ * Needs button.css and separator.css. DOM: div.sk-button-group > button.sk-btn
+ * Outline buttons are joined: one drawn box round them all, a drawn line between. Filled ones have
+ * no line of their own to share, so they only stand together.
+ */
 
 .sk-button-group {
   display: inline-flex;
   flex-wrap: wrap;
   /* the strokes of a hovered button reach 13px out */
   gap: 16px;
+}
+
+.sk-button-group:not(:has(> :not(.sk-btn--outline))) {
+  position: relative;
+  isolation: isolate;
+  flex-wrap: nowrap;
+  gap: 0;
+  --b-l: var(--sk-line2-l);
+  --b-m: var(--sk-line2-m);
+  --b-r: var(--sk-line2-r);
+  --c-l: var(--sk-line3-l);
+  --c-m: var(--sk-line3-m);
+  --c-r: var(--sk-line3-r);
+}
+[data-rough='1'] .sk-button-group,
+.sk-button-group[data-rough='1'] {
+  --b-l: none !important;
+  --b-m: none !important;
+  --b-r: none !important;
+  --c-l: none !important;
+  --c-m: none !important;
+  --c-r: none !important;
+}
+[data-rough='2'] .sk-button-group,
+.sk-button-group[data-rough='2'] {
+  --c-l: none !important;
+  --c-m: none !important;
+  --c-r: none !important;
+}
+.sk-button-group:not(:has(> :not(.sk-btn--outline)))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--sk-ink);
+  mask-image:
+    var(--sk-line-l), var(--sk-line-m), var(--sk-line-r), var(--b-l), var(--b-m), var(--b-r),
+    var(--c-l), var(--c-m), var(--c-r);
+  mask-repeat: no-repeat;
+  mask-position: left, center, right;
+  mask-size:
+    20px 100%,
+    calc(100% - 38px) 100%,
+    20px 100%;
+}
+
+/* inside the box a button has no line of its own, stays put, and fills in under the pointer */
+.sk-button-group:not(:has(> :not(.sk-btn--outline))) > .sk-btn.sk-btn {
+  transform: none;
+}
+.sk-button-group:not(:has(> :not(.sk-btn--outline))) > .sk-btn.sk-btn::after {
+  content: none;
+}
+.sk-button-group:not(:has(> :not(.sk-btn--outline))) > .sk-btn > .sk-spark {
+  display: none;
+}
+@media (hover: hover) {
+  .sk-button-group:not(:has(> :not(.sk-btn--outline)))
+    > .sk-btn:hover:not(:disabled, [aria-disabled='true'])::before {
+    content: '';
+    opacity: 0.5;
+  }
+}
+.sk-button-group:not(:has(> :not(.sk-btn--outline)))
+  > .sk-btn:active:not(:disabled, [aria-disabled='true'])::before {
+  content: '';
+  opacity: 1;
+}
+
+/* the separator's drawing, stood up between two neighbours */
+.sk-button-group:not(:has(> :not(.sk-btn--outline))) > .sk-btn.sk-btn + .sk-btn::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  z-index: 0;
+  left: 0;
+  top: 50%;
+  width: calc(var(--sk-control-height) - 12px);
+  height: 8px;
+  background: var(--sk-ink);
+  mask: var(--sk-sep1) center / 100% 100% no-repeat;
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+
+@media (forced-colors: active) {
+  .sk-button-group::after,
+  .sk-button-group > .sk-btn.sk-btn + .sk-btn::after {
+    background: CanvasText;
+  }
 }

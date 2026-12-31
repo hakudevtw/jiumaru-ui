@@ -1,4 +1,6 @@
 import '@jiumaru-ui/core/tokens.css';
+import '@jiumaru-ui/core/button.css';
+import '@jiumaru-ui/core/separator.css';
 import '@jiumaru-ui/core/button-group.css';
 import type { ComponentProps } from 'react';
 import { cx } from './cx';
