@@ -1,0 +1,35 @@
+name: Request a component, icon, chart or anything else
+description: Something you wish JIUMARU UI had
+title: 'Request: '
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind?
+      options:
+        - Component
+        - Icon
+        - Chart
+        - Theme or styling
+        - Framework support
+        - Docs or translation
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What would you use it for?
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: An example elsewhere
+      description: A link helps. Everything here is drawn by hand, so some things take a while

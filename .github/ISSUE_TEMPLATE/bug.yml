@@ -1,0 +1,41 @@
+name: Bug report
+description: Something looks or behaves wrong
+title: 'Bug: '
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which component, icon, chart or page?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The steps and, if you can, a small piece of code or a link
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari 18 on iPhone
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Package and React versions
+      placeholder: '@jiumaru-ui/react 0.1.0, React 19.3'
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drawn lines often go wrong in one browser or at one size, so a picture helps a lot
