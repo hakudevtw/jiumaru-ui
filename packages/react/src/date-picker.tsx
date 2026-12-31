@@ -8,7 +8,7 @@ import { useId, useState, type ComponentProps } from 'react';
 import type { DayPickerProps } from 'react-day-picker';
 import { Calendar } from './calendar';
 import { cx } from './cx';
-import { Popover, PopoverContent, PopoverTrigger } from './popover';
+import { Popover, PopoverContent, PopoverTrigger, type PopoverContentProps } from './popover';
 
 export type DatePickerProps = Omit<
   ComponentProps<typeof PopoverTrigger>,
@@ -28,6 +28,8 @@ export type DatePickerProps = Omit<
   /** The first and last month that can be shown. */
   startMonth?: Date;
   endMonth?: Date;
+  /** Where the calendar lines up with a field that is wider or narrower. Default `center`. */
+  align?: PopoverContentProps['align'];
   /** Line roughness, how many strokes are drawn. Default 3. */
   rough?: 1 | 2 | 3;
   /** Names of the calendar's two arrow buttons, for screen readers. */
@@ -47,6 +49,7 @@ export function DatePicker({
   captionLayout,
   startMonth,
   endMonth,
+  align,
   rough,
   previousLabel,
   nextLabel,
@@ -74,7 +77,7 @@ export function DatePicker({
             : placeholder}
         </span>
       </PopoverTrigger>
-      <PopoverContent sideOffset={10} rough={rough} className="sk-date-popover">
+      <PopoverContent align={align} sideOffset={10} rough={rough} className="sk-date-popover">
         <Calendar
           {...{ captionLayout, startMonth, endMonth }}
           mode="single"
