@@ -111,7 +111,7 @@ here.
   Only the preview changes, and settings survive a reload.
 - Korean is Claude's, checked with the language-audit skill.
 - A page that takes more than 0.3 s gives way, under the header, to the Progress bar in the middle
-  and a big Jiumaru stepping on the spot over it; a quick one shows nothing (12/31).
+  and Jiumaru stepping on the spot over it; a quick one shows nothing (12/31).
 - No "Coming soon". No collaboration page or merchandise yet; one note in the footer.
 - Domain `jiumaru.com`, the library at `ui.jiumaru.com`.
 

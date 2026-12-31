@@ -11,10 +11,11 @@ import {
 } from '@jiumaru-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
+import { showCurrent } from '../lib/show-current';
 import { ButtonLink } from './button-link';
 import { GitHubMark } from './github-mark';
 import { LanguageMenu } from './language-menu';
@@ -47,6 +48,16 @@ export function SiteMenu({
   const [shown, setShown] = useState<string>();
   // a picked link or search result changes the page, and the menu gets out of the way
   useEffect(() => setOpen(false), [path]);
+  // and at once, not under the wait for a slow one: a language is picked outside the list
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener('route-start', close);
+    return () => window.removeEventListener('route-start', close);
+  }, []);
+  // it opens scrolled to where you are, once the sheet has been laid out
+  const list = useCallback((node: HTMLElement | null) => {
+    if (node) requestAnimationFrame(() => showCurrent(node));
+  }, []);
 
   const link = (page: string, label: string) => (
     <span key={page}>
@@ -98,6 +109,7 @@ export function SiteMenu({
           </SheetHeader>
           {/* a link to the page already open changes no path, so a press on any link closes it */}
           <nav
+            ref={list}
             className="sidebar__body"
             onClick={(event) => (event.target as Element).closest('a') && setOpen(false)}
           >

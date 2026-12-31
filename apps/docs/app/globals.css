@@ -3767,9 +3767,9 @@ body:has(> .magic--on:not(.magic--skipped)) > .route-progress {
 .route-progress__chick {
   display: grid;
   justify-self: center;
-  width: 150px;
+  width: 96px;
   aspect-ratio: 1339 / 1734;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .route-progress__chick > i {
   grid-area: 1 / 1;
@@ -3788,13 +3788,13 @@ body:has(> .magic--on:not(.magic--skipped)) > .route-progress {
 }
 @keyframes route-bob {
   to {
-    translate: 0 -2px;
+    translate: 0 -1.5px;
   }
 }
 /* up and down in its half of the time, on the ground in the other */
 @keyframes route-step {
   25% {
-    translate: 0 -8px;
+    translate: 0 -5px;
   }
   50%,
   100% {
