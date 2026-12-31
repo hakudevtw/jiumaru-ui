@@ -8,14 +8,19 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@jiumaru-ui/react';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 
 const LAST = 10;
 
-/** The first, the last, and the ones around the current page. */
-const shown = (page: number) => {
-  const start = Math.min(Math.max(page - 1, 1), LAST - 2);
-  return [...new Set([1, start, start + 1, start + 2, LAST])];
+const range = (from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+/** Always seven places: the first and last pages, the current one with a neighbour on each side, and
+ * more numbers at either end where an ellipsis would hide nothing. `null` is an ellipsis. */
+const shown = (page: number): (number | null)[] => {
+  if (page <= 4) return [...range(1, 5), null, LAST];
+  if (page >= LAST - 3) return [1, null, ...range(LAST - 4, LAST)];
+  return [1, null, page - 1, page, page + 1, null, LAST];
 };
 
 export default function Example() {
@@ -27,19 +32,16 @@ export default function Example() {
         <PaginationItem>
           <PaginationPrevious {...go(page - 1)} disabled={page === 1} aria-label="Previous page" />
         </PaginationItem>
-        {shown(page).map((n, i, all) => (
-          <Fragment key={n}>
-            {i > 0 && n - all[i - 1] > 1 && (
-              <PaginationItem>
-                <PaginationEllipsis />
-              </PaginationItem>
-            )}
-            <PaginationItem>
+        {shown(page).map((n, i) => (
+          <PaginationItem key={n ?? `gap-${i}`}>
+            {n === null ? (
+              <PaginationEllipsis />
+            ) : (
               <PaginationLink {...go(n)} isActive={n === page}>
                 {n}
               </PaginationLink>
-            </PaginationItem>
-          </Fragment>
+            )}
+          </PaginationItem>
         ))}
         <PaginationItem>
           <PaginationNext {...go(page + 1)} disabled={page === LAST} aria-label="Next page" />

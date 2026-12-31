@@ -23,3 +23,16 @@
   padding: 0 8px;
   color: var(--sk-ink);
 }
+/* a phone: the first, the last and the ones between stay on one line */
+@media (max-width: 480px) {
+  .sk-pagination__list {
+    gap: 0;
+  }
+  .sk-btn.sk-pagination__link {
+    min-width: 32px;
+    padding-inline: 4px 6px;
+  }
+  .sk-pagination__ellipsis {
+    padding: 0 4px;
+  }
+}
