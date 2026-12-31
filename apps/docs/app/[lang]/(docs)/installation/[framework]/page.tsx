@@ -1,6 +1,7 @@
 import { ExternalLinkIcon } from '@jiumaru-ui/icons';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Breadcrumbs } from '../../../../../components/json-ld';
 import { CodeBlock } from '../../../../../components/code-block';
 import { InstallCommand } from '../../../../../components/install-command';
 import { Toc } from '../../../../../components/toc';
@@ -47,6 +48,13 @@ export default function ${found.slug === 'astro' ? 'Demo' : 'Page'}() {
 }`;
   return (
     <div className="doc">
+      <Breadcrumbs
+        lang={lang}
+        trail={[
+          [t.start, '/installation'],
+          [found.name, `/installation/${framework}`],
+        ]}
+      />
       <article className="page">
         <h1>{found.name}</h1>
         <ol className="steps">

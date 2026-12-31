@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../../../components/button-link';
+import { Breadcrumbs } from '../../../../components/json-ld';
 import { CodeBlock } from '../../../../components/code-block';
 import { Heading } from '../../../../components/heading';
 import { Toc } from '../../../../components/toc';
@@ -36,6 +37,7 @@ export default function App() {
 }`;
   return (
     <div className="doc">
+      <Breadcrumbs lang={lang} trail={[[t.start, '/installation']]} />
       <article className="page">
         <h1>{t.start}</h1>
         <Heading id="install">{t.install}</Heading>

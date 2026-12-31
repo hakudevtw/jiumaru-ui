@@ -14,7 +14,7 @@ const short = (text: string) => (text.length > 20 ? `${text.slice(0, 20)}…` : 
 
 const zh = {
   themeOpen: '打開主題編輯器',
-  installNote: '引入元件即可 CSS 自動載入',
+  installNote: '引入元件即可 CSS 會自動載入',
   requirements: '需要 React 19 Mermaid 套件另外需要 Node 20 以上',
   language: '切換語言',
   goodFor: '適合用在',
