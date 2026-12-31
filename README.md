@@ -2,7 +2,7 @@
 
 # jiumaru-ui
 
-Hand-drawn React components, charts, icons and Mermaid diagrams. Every line is drawn by hand.
+Hand-drawn React components, charts, icons and Mermaid diagrams. The component art is drawn by hand; the icons are in the same style.
 Docs and live examples: <https://ui.jiumaru.com>
 
 ## License
