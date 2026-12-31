@@ -15,6 +15,7 @@ const short = (text: string) => (text.length > 20 ? `${text.slice(0, 20)}…` : 
 const zh = {
   themeOpen: '打開主題編輯器',
   installNote: '引入元件就好 需要的 CSS 會一起載入',
+  requirements: '需要 React 19 Mermaid 套件另外需要 Node 20 以上',
   language: '切換語言',
   goodFor: '適合用在',
   badFor: '不適合用在',
@@ -153,6 +154,7 @@ export type Strings = typeof zh;
 const en: Strings = {
   themeOpen: 'Open the theme editor',
   installNote: 'Import the component; the CSS it needs comes with it',
+  requirements: 'Needs React 19, and the Mermaid package also needs Node 20 or later',
   language: 'Language',
   goodFor: 'Good fit',
   badFor: 'Keep in mind',
@@ -297,6 +299,7 @@ const en: Strings = {
 const ja: Strings = {
   themeOpen: 'テーマエディターを開く',
   installNote: 'コンポーネントを読み込むだけで、必要な CSS も一緒に入ります',
+  requirements: 'React 19 が必要で、Mermaid パッケージには Node 20 以上も必要です',
   language: '言語',
   goodFor: '向いている場面',
   badFor: '向いていない場面',
@@ -435,6 +438,7 @@ const ja: Strings = {
 const ko: Strings = {
   themeOpen: '테마 편집기 열기',
   installNote: '컴포넌트만 가져오면 필요한 CSS도 함께 들어옵니다',
+  requirements: 'React 19가 필요하며 Mermaid 패키지는 Node 20 이상도 필요합니다',
   language: '언어 변경',
   goodFor: '적합한 경우',
   badFor: '적합하지 않은 경우',

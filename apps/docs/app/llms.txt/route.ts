@@ -16,6 +16,7 @@ export async function GET() {
 Hand-drawn React components built on Base UI. Free with credit, commercial use included; using it without the credit line takes a one-time paid permission.
 The credit line, where people who use the site or app can see it: ${CREDIT}
 
+Needs React 19. The Mermaid package also needs Node 20 or later.
 Install: \`npm install @jiumaru-ui/react @jiumaru-ui/icons\` (or pnpm add). Add @jiumaru-ui/chart or @jiumaru-ui/mermaid when needed. A single component's source can also be copied in with \`npx shadcn@latest add ${SITE_URL}/r/button.json\`.
 
 - Import components from @jiumaru-ui/react and icons from @jiumaru-ui/icons (also /thin and /thick).

@@ -2,6 +2,8 @@
 
 Hand-drawn charts for React: bar, line, area, scatter, pie, donut, radial and sparkline.
 
+Needs React 19.
+
 ```tsx
 import { BarChart } from '@jiumaru-ui/chart';
 import '@jiumaru-ui/core/tokens.css';

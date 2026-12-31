@@ -45,16 +45,15 @@ pnpm build:registry     # shadcn registry, after build
 
 ## Documents
 
-| File                                           | For                                        |
-| ---------------------------------------------- | ------------------------------------------ |
-| [給設計師.md](給設計師.md)                     | What the designer does before launch       |
-| [docs/rules.md](docs/rules.md)                 | Design and working rules                   |
-| [docs/decisions.md](docs/decisions.md)         | Settled questions                          |
-| [docs/after-release.md](docs/after-release.md) | To do once the site is public              |
-| [docs/roadmap.md](docs/roadmap.md)             | Ideas and known limits                     |
-| [docs/packaging.md](docs/packaging.md)         | Single file, shadcn command, AI assistants |
+| File                                   | For                                        |
+| -------------------------------------- | ------------------------------------------ |
+| [上線清單.md](上線清單.md)             | What is left before the launch             |
+| [docs/rules.md](docs/rules.md)         | Rules and past decisions                   |
+| [docs/packaging.md](docs/packaging.md) | Single file, shadcn command, AI assistants |
 
 ## Using the packages in another app
+
+The packages need React 19; `@jiumaru-ui/mermaid` also needs Node 20 or later.
 
 The docs site has the [installation guide](https://ui.jiumaru.com/en/installation). Tested from packed tarballs with React 19: Next.js and Vite work as they are.
 Astro, React Router, TanStack Start and Laravel with SSR render on the server, where Node cannot

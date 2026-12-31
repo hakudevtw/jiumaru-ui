@@ -3,6 +3,8 @@
 Mermaid diagrams drawn by hand, for React. A draft: every Mermaid diagram
 type has a version, covering its common syntax.
 
+Needs React 19, and Node 20 or later (from `mermaid` itself).
+
 ```tsx
 import { Mermaid } from '@jiumaru-ui/mermaid';
 

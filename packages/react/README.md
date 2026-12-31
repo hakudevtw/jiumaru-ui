@@ -2,6 +2,8 @@
 
 Hand-drawn React components on Base UI.
 
+Needs React 19.
+
 ```bash
 npm install @jiumaru-ui/react
 ```

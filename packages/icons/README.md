@@ -2,6 +2,8 @@
 
 Hand-drawn React icons in three weights, from JIUMARU UI.
 
+Needs React 19.
+
 ```bash
 npm install @jiumaru-ui/icons
 ```
