@@ -3737,8 +3737,15 @@ html.open .countdown {
   height: 102px;
   mask-image: url('/mascot-small.svg');
 }
+/* her line laid over itself a pixel lower, as thick as the chick's; the chick stands on it */
 .showcase .lost__edge {
   width: 200px;
+  margin-top: -4px;
+}
+.showcase .lost__edge::before {
+  mask:
+    var(--sk-line) 0 -0.5px / var(--sk-line-size) no-repeat,
+    var(--sk-line) 0 0.5px / var(--sk-line-size) no-repeat;
 }
 .showcase .sk-tooltip.lost__says[data-rough] {
   position: relative;
