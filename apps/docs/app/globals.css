@@ -2521,13 +2521,19 @@ strong code {
   flex-direction: column;
   gap: 20px;
   padding: 24px;
+  container-type: inline-size;
 }
 /* columns, so cards of different heights pack without gaps */
 .theme__preview {
   columns: 280px;
   column-gap: 20px;
+  /* the last card's own margin */
+  margin-bottom: -20px;
 }
-.theme__preview > .sk-card {
+.theme__column {
+  display: contents;
+}
+.theme__column > .sk-card {
   display: grid;
   gap: 16px;
   margin-bottom: 20px;
@@ -2542,6 +2548,54 @@ strong code {
 }
 .theme__preview .sk-card .row {
   margin: 0;
+}
+/* room for all three: shared out so that they are about as long, and the cards take up the rest, so
+   that they end on one line */
+@container (min-width: 880px) {
+  .theme__preview {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 0;
+  }
+  .theme__column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-width: 0;
+  }
+  .theme__column > .sk-card {
+    flex: 1 0 auto;
+    /* between the parts, not in them: a taller textarea would leave its lines behind */
+    align-content: space-between;
+    margin-bottom: 0;
+  }
+  .theme__month {
+    margin-bottom: 0;
+  }
+}
+/* the colours spread out to end where the samples do; only beside three columns, as beside fewer, which
+   are far longer, they would drift apart */
+@media (min-width: 1300px) {
+  .theme {
+    align-content: start;
+  }
+  .theme__settings {
+    box-sizing: border-box;
+    height: 100%;
+  }
+  .theme .theme__dock,
+  .theme__group:has(> .theme__colors) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .theme__colors {
+    flex: 1;
+    align-content: space-between;
+  }
 }
 /* the field takes what the avatar leaves; in a row it would otherwise shrink to nothing */
 .theme__preview .row > .sk-avatar ~ * {
