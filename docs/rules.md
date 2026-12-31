@@ -110,6 +110,8 @@ here.
 - Theme editor: six colours and no preset palettes; fonts per language, roughness and control height.
   Only the preview changes, and settings survive a reload.
 - Korean is Claude's, checked with the language-audit skill.
+- A page that takes more than 0.3 s shows the Progress bar under the header with Jiumaru walking on
+  it; a quick one shows nothing (12/31).
 - No "Coming soon". No collaboration page or merchandise yet; one note in the footer.
 - Domain `jiumaru.com`, the library at `ui.jiumaru.com`.
 

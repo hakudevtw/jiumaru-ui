@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { Countdown } from '../../components/countdown';
 import { InlineScript } from '../../components/inline-script';
 import { Magic } from '../../components/magic';
+import { RouteProgress } from '../../components/route-progress';
 import { SiteFooter } from '../../components/site-footer';
 import { SiteHeader } from '../../components/site-header';
 import { WorkButton } from '../../components/work-button';
@@ -52,6 +53,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <Countdown lang={lang} />
         <SiteHeader lang={lang} />
+        <RouteProgress lang={lang} />
         {children}
         <SiteFooter lang={lang} />
         <Magic lang={lang} />

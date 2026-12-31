@@ -3736,3 +3736,31 @@ html.open .countdown {
 .showcase .showcase__send {
   text-align: center;
 }
+/* the next page is on its way: the bar hangs under the header, on paper of its own so that it reads
+   over what is there */
+.route-progress {
+  position: fixed;
+  z-index: 60;
+  top: 68px;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(320px, 100% - 48px);
+  padding: 6px 8px;
+  translate: -50% 0;
+  border-radius: 14px;
+  background: var(--sk-bg);
+  pointer-events: none;
+}
+/* Jiumaru walks along the top of it, over the front of the fill */
+.route-progress > i {
+  display: block;
+  position: relative;
+  left: calc(10.5px + (100% - 23.25px) * var(--v));
+  width: 44px;
+  aspect-ratio: 770 / 754;
+  margin-bottom: -2px;
+  translate: -50%;
+  background: var(--sk-ink);
+  mask: url('/chick-1.svg') center / 100% auto no-repeat;
+  transition: left 0.3s ease-out;
+}
