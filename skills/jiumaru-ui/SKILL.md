@@ -15,8 +15,8 @@ Take names and props from it, not from memory.
 ## Setup
 
 - Install `@jiumaru-ui/react` (and `@jiumaru-ui/chart`, `@jiumaru-ui/icons`, `@jiumaru-ui/mermaid`
-  as needed). The components import their own CSS, so a bundler is needed.
-- Import `@jiumaru-ui/core/tokens.css` once.
+  as needed). The components import their own CSS, so a bundler is needed and there is no stylesheet
+  to import.
 - Fonts are not loaded by the package.
 
 ## Looks

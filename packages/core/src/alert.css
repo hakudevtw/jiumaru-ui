@@ -5,7 +5,10 @@
 }
 .sk-alert__icon {
   flex: none;
-  font-size: 22px;
+  width: 22px;
+  height: 22px;
+  /* in the middle of the first line of text */
+  margin-top: calc((1lh - 22px) / 2);
 }
 .sk-alert .sk-alert__title,
 .sk-alert .sk-alert__description {

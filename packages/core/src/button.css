@@ -155,7 +155,7 @@
 /* busy is not the same as unavailable: full strength, and no press */
 .sk-btn.sk-btn[data-loading] {
   opacity: 1;
-  cursor: wait;
+  cursor: default;
 }
 @media (prefers-reduced-motion: reduce) {
   .sk-btn__spinner {

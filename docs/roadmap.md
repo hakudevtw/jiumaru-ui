@@ -2,6 +2,17 @@
 
 What cannot be finished right away, with no date. Nothing here blocks a release.
 
+## Waiting until after the launch
+
+- A Procreate time-lapse ("this is how the button was drawn") and a 15–30 second promo. Before
+  uploading her art anywhere, check whether the service trains on it.
+- Finish and publish the AI skill (`skills/jiumaru-ui`, a draft).
+- Lines that are "alive": a slight wobble on hover or while waiting.
+- A sticker board (404 or home): visitors arrange stickers and share a screenshot.
+- A "considering" section on the Icons page for votes (one GitHub issue per icon).
+- Publish `@jiumaru-ui/markdown` (a private draft), then put it on the site.
+- A complete Figma design system (needs Figma authorised).
+
 ## Known limits
 
 - Mermaid (`packages/mermaid`): common syntax only, `classDef`, `style` and

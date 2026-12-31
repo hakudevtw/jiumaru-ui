@@ -52,8 +52,7 @@ pnpm -r publish --dry-run
 
 ## 5. Go live (confirm each)
 
-- [ ] First release only: decide whether to publish this repo (its history and old notes become
-      visible) or a new clean one with just the code and drawings.
+- [ ] First release only: make this repo public, history and old notes included (decided 12/31).
 - [ ] npm: `npm login`, then `pnpm -r publish`. A version number cannot be reused. The `jiumaru-ui`
       organisation exists (12/28).
 - [ ] Tag `v<version>`.

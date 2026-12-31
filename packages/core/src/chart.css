@@ -218,6 +218,10 @@
   min-width: 0;
   max-width: var(--sk-bar-width, 40px);
 }
+/* one range runs into the next, so the bars of a histogram touch */
+.sk-chart--histogram .sk-chart__band:has(> .sk-chart__slot) {
+  padding-inline: 0;
+}
 /* The box is the value exactly; the drawing reaches a little past it, for its line and shadow.
    Below 23px wide the corners of the drawing shrink with it, and so does all that is lined up
    with them (--s). */
