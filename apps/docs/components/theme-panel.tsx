@@ -162,6 +162,7 @@ const OUTPUT = {
     '內文字型',
     '關閉',
     '不使用',
+    '分享這個主題',
   ],
   en: [
     'Which languages is your site in, and with what body font?',
@@ -173,6 +174,7 @@ const OUTPUT = {
     'Body font',
     'Close',
     'Not used',
+    'Share this theme',
   ],
   ja: [
     'サイトで使う言語と本文フォントは？',
@@ -184,6 +186,7 @@ const OUTPUT = {
     '本文フォント',
     '閉じる',
     '使わない',
+    'このテーマを共有',
   ],
   ko: [
     '사이트에서 쓰는 언어와 본문 글꼴은?',
@@ -195,6 +198,7 @@ const OUTPUT = {
     '본문 글꼴',
     '닫기',
     '사용 안 함',
+    '이 테마 공유',
   ],
 };
 const GROUPS = ['rough', 'fonts', 'colors'];
@@ -225,7 +229,7 @@ type Settings = {
 };
 
 /** Only what differs from the defaults, so a default changed later still reaches everyone. */
-function save({ palettes, langs, fonts, rough }: Settings, lang: Lang) {
+function pack({ palettes, langs, fonts, rough }: Settings, lang: Lang) {
   const changed = (now: typeof LIGHT, before: typeof LIGHT) =>
     Object.fromEntries(
       Object.entries(now).filter(([name, value]) => value !== before[name as keyof typeof LIGHT]),
@@ -239,7 +243,17 @@ function save({ palettes, langs, fonts, rough }: Settings, lang: Lang) {
     ...(Object.keys(fonts).length && { fonts }),
     ...(rough !== 3 && { rough }),
   };
-  store(SAVED, Object.keys(kept).length ? JSON.stringify(kept) : null);
+  return JSON.stringify(kept);
+}
+
+/** A shared link's settings become the saved ones, and leave the address. */
+function takeShared() {
+  const url = new URL(location.href);
+  const shared = url.searchParams.get('theme');
+  if (shared === null) return;
+  store(SAVED, shared);
+  url.searchParams.delete('theme');
+  history.replaceState(history.state, '', url);
 }
 
 /** What was saved, leaving out anything this version of the page does not know. */
@@ -254,7 +268,7 @@ function load(lang: Lang): Settings {
     ...before,
     ...Object.fromEntries(
       Object.entries(Object(own)).filter(
-        ([name, value]) => name in before && /^#[\da-f]{6}$/i.test(String(value)),
+        ([name, value]) => Object.hasOwn(before, name) && /^#[\da-f]{6}$/i.test(String(value)),
       ),
     ),
   });
@@ -353,6 +367,7 @@ export function ThemePanel({
   // what was set here last time; known only in the browser, so after the first render
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
+    takeShared();
     const last = load(lang);
     setPalettes(last.palettes);
     setLangs(last.langs);
@@ -361,12 +376,15 @@ export function ThemePanel({
     setLoaded(true);
   }, [lang]);
   useEffect(() => {
-    if (loaded) save({ palettes, langs, fonts, rough }, lang);
+    if (!loaded) return;
+    const packed = pack({ palettes, langs, fonts, rough }, lang);
+    store(SAVED, packed === '{}' ? null : packed);
   }, [loaded, palettes, langs, fonts, rough, lang]);
   const [colorsT, roughT, resetT, previewT] = TEXT[lang];
   const [resetTitleT, resetTextT, cancelT] = RESET[lang];
 
-  const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT, unusedT] = OUTPUT[lang];
+  const [askT, outputT, linkT, cssT, installT, getT, fontsT, closeT, unusedT, shareT] =
+    OUTPUT[lang];
   const faceOf = (l: Lang) => fonts[l] ?? DEFAULTS[l].font;
   // the colour inputs speak hex; what is shown and copied is OKLCH, as in tokens.css
   const tokens = Object.fromEntries(Object.entries(colors).map(([k, v]) => [k, oklch(v)]));
@@ -410,6 +428,13 @@ export function ThemePanel({
   const link = [families.length ? sheet : '', faces && `<style>\n${faces}\n</style>`]
     .filter(Boolean)
     .join('\n');
+
+  // in the browser only; the dialog that shows it opens after mount
+  const share = loaded
+    ? `${location.origin}${location.pathname}?${new URLSearchParams({
+        theme: pack({ palettes, langs, fonts, rough }, lang),
+      })}`
+    : '';
 
   return (
     <>
@@ -511,6 +536,8 @@ export function ThemePanel({
                         )}
                         <p>{cssT}</p>
                         <CodeBlock code={css} label="css" copy={copy} copied={copied} />
+                        <p>{shareT}</p>
+                        <CodeBlock code={share} label="url" copy={copy} copied={copied} />
                         <p>
                           <Link href={`/${lang}/installation`}>
                             {installT}

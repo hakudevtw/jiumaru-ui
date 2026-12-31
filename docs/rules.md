@@ -130,6 +130,9 @@ as someone's logo.
   font sheet load later was not adopted (the fallback font shows first). The charts and
   the diagram there became two pictures (12/29); measure again. Numbers come from the `Lighthouse` workflow (`/zh-Hant`,
   median of three).
+- Page prefetches are redirected once: Cloudflare answers a `$` in Next's file names with a 307 to
+  `%24` (about 0.1 s, in the background; measured 12/31). Clicking a link is not affected. Only a
+  Worker script in front of the assets would remove it.
 - Versions: add Changesets once releases are frequent or outside pull requests arrive.
 
 ## Running it and changing drawings

@@ -58,7 +58,12 @@ Server-rendered setups (Astro, React Router and others) need one line of config:
 ## AI assistants
 
 The docs site serves [`/llms.txt`](https://ui.jiumaru.com/llms.txt), and each component page has a
-button that copies it as Markdown.
+button that copies it as Markdown. For coding agents there is also a skill with the setup and the
+house rules for looks:
+
+```bash
+npx skills add hakudevtw/jiumaru-ui --skill jiumaru-ui
+```
 
 ## Development
 
