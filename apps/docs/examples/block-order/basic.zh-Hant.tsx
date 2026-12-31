@@ -15,7 +15,7 @@ import {
 
 export default function Example() {
   return (
-    <Card style={{ width: '100%', maxWidth: 420 }}>
+    <Card style={{ maxWidth: 420 }}>
       <CardTitle>你的訂單</CardTitle>
       <CardContent>
         <Table>
