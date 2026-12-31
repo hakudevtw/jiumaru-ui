@@ -17,6 +17,3 @@ apps/docs/public/r
 # copied in by each package's prepack
 packages/*/LICENSE
 packages/*/THIRD-PARTY-NOTICES.txt
-
-# state kept by the yomiyasu skill when it checks Japanese
-.yomiyasu/

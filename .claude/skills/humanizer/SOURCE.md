@@ -1,1 +1,0 @@
-From https://github.com/blader/humanizer, commit 772ddef05eaca885ea74a24eb3ff56c96a200a3b, MIT.
