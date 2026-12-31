@@ -2233,6 +2233,13 @@ a.sk-btn {
   display: grid;
   place-items: center;
 }
+/* six buttons take two rows on a phone, so the toolbar there shows its first group only */
+@media (max-width: 600px) {
+  .preview-box > .sk-toolbar > .sk-sep,
+  .preview-box > .sk-toolbar > .sk-sep ~ .sk-toggle-group {
+    display: none;
+  }
+}
 /* the examples under it too; what fills a line, or sets its own width, keeps it */
 .example .preview-box {
   display: flex;
