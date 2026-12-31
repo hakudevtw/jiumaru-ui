@@ -2580,6 +2580,8 @@ strong code {
 @media (min-width: 1300px) {
   .theme {
     align-content: start;
+    /* the footer comes right after, on a tall screen too */
+    min-height: 0;
   }
   .theme__settings {
     box-sizing: border-box;
@@ -3155,6 +3157,12 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
 }
 .site-footer strong {
   font-size: 15px;
+}
+/* the theme editor ends on a line of its own, with less air under it */
+@media (min-width: 761px) {
+  .theme-page ~ .site-footer {
+    margin-top: 40px;
+  }
 }
 /* the header's brand, bigger; the head is the thinner drawing, for a line like the header's */
 .site-footer strong.site-footer__name {
