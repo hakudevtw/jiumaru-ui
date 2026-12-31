@@ -72,8 +72,7 @@ pnpm install && pnpm build
 pnpm docs:dev   # or: pnpm storybook
 ```
 
-[Rules and decisions](docs/rules.md) · [Packaging](docs/packaging.md) ·
-[上線清單](上線清單.md), until the launch
+[Rules and decisions](docs/rules.md) · [Packaging](docs/packaging.md)
 
 ## Show us what you made
 

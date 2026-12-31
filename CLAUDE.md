@@ -17,7 +17,7 @@ the engineer (code) and the designer (art and design decisions). Pull before you
 - Commit only when asked. Publishing to npm, pushing `main` (it deploys) and making anything public
   each need the user's yes.
 - The repo will be public: no account, billing or personal details in files.
-- Write files in English, except 上線清單.md and the site's translations. Talk to users in
+- Write files in English, except the site's translations. Talk to users in
   Traditional Chinese; the designer is not an engineer, so use plain words and one command at a time.
 
 ## Gotchas
@@ -32,5 +32,4 @@ the engineer (code) and the designer (art and design decisions). Pull before you
 
 - Before changing how anything looks or behaves: [docs/rules.md](docs/rules.md), the rules and
   past decisions.
-- To-dos: [上線清單.md](上線清單.md) (both of us, in her language; deleted when the launch is announced,
-  what is left moves to `docs/roadmap.md`).
+- To-dos: [docs/roadmap.md](docs/roadmap.md).

@@ -13,8 +13,6 @@ opening the site to the public, making the repo public. Pushing `main` deploys.
 ## 1. State
 
 - Clean working tree, `git pull --rebase` done.
-- Read `上線清單.md` if it still exists and list the unticked items that block the release. When the
-  launch is announced, delete it and remove the links to it in the README, `CLAUDE.md` and here.
 
 ## 2. New components and changelog
 
@@ -61,4 +59,3 @@ pnpm -r publish --dry-run
       `/r/button.json` downloads.
 - [ ] Open the site to the public (remove Cloudflare Access) and submit `sitemap.xml` in Google Search Console.
 - [ ] Check the home page and one component page on a real phone.
-- [ ] Then the rest of the ordered list in `上線清單.md`.
