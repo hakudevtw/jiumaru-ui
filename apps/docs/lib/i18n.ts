@@ -71,6 +71,8 @@ const zh = {
   /** On the way in from the home page; three dots follow. */
   magic: '你即將看到的是世界上最可愛的元件庫',
   status: '商用也可以免費使用 要署名',
+  // the words in `status` that link to the licence
+  statusLink: '署名',
   components: '元件',
   charts: '圖表',
   dataCharts: '數據圖表',
@@ -212,6 +214,8 @@ const en: Strings = {
   reload: 'Reload',
   magic: 'You’re about to see the cutest UI library in the world',
   status: 'Free with credit, commercial use included',
+  // the words in `status` that link to the licence
+  statusLink: 'credit',
   components: 'Components',
   charts: 'Charts',
   dataCharts: 'Data charts',
@@ -358,6 +362,8 @@ const ja: Strings = {
   reload: '再読み込み',
   magic: 'これからお見せするのは、世界でいちばんかわいい UI ライブラリ',
   status: 'クレジットを表記すれば、商用利用も無料です',
+  // the words in `status` that link to the licence
+  statusLink: 'クレジット',
   components: 'コンポーネント',
   charts: 'グラフ',
   dataCharts: 'データグラフ',
@@ -495,6 +501,8 @@ const ko: Strings = {
   reload: '새로고침',
   magic: '이제 곧 만나게 될 건 세상에서 제일 귀여운 UI 라이브러리',
   status: '출처를 밝히면 상업적 이용도 무료입니다',
+  // the words in `status` that link to the licence
+  statusLink: '출처',
   components: '컴포넌트',
   charts: '차트',
   dataCharts: '데이터 차트',

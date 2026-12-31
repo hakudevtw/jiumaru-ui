@@ -1332,6 +1332,11 @@ body:has(.theme-page) .to-top {
   font-size: 13px;
   opacity: 0.65;
 }
+.home__status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 760px) {
   .home__play {
     grid-template-columns: minmax(0, 1fr);

@@ -1,6 +1,7 @@
 import { PlayIcon } from '@jiumaru-ui/icons';
 import { Separator } from '@jiumaru-ui/react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ButtonLink } from '../../components/button-link';
 import { HomeIcons } from '../../components/home-icons';
@@ -26,6 +27,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
+  const [beforeLink, afterLink] = t.status.split(t.statusLink);
   return (
     <main className="home">
       <JsonLd
@@ -84,7 +86,11 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
           <h2>{t.principles}</h2>
           <div>
             <p className="home__principles">{t.principlesText}</p>
-            <p className="home__status">{t.status}</p>
+            <p className="home__status">
+              {beforeLink}
+              <Link href={`/${lang}/license`}>{t.statusLink}</Link>
+              {afterLink}
+            </p>
           </div>
           <ButtonLink variant="primary" size="lg" href={`/${lang}/installation`}>
             {t.start}
