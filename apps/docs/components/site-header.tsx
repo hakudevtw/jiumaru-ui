@@ -10,6 +10,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { GUIDE } from '../lib/guide';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { REPO_URL } from '../lib/repo';
@@ -22,6 +23,7 @@ import { chartPages, guidePages } from './sidebar';
 import { SiteCommand } from './site-command';
 import { SiteMenu } from './site-menu';
 import { SiteSearch } from './site-search';
+import { spreadFrom } from './spread';
 import { useStars } from './use-stars';
 
 export function SiteHeader({ lang }: { lang: Lang }) {
@@ -38,9 +40,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     document.documentElement.classList.toggle('dark', on);
   }, [lang]);
   const change = (on: boolean) => {
-    setDark(on);
     store('theme', on ? 'dark' : 'light');
-    document.documentElement.classList.toggle('dark', on);
+    spreadFrom(document.activeElement, () => {
+      // the switch has moved by the time the new page is pictured
+      flushSync(() => setDark(on));
+      document.documentElement.classList.toggle('dark', on);
+    });
   };
   const isHere = (page: string) => path.startsWith(`/${lang}/${page}`);
   const sections = [

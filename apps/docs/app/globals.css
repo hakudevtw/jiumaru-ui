@@ -3582,3 +3582,10 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     display: none;
   }
 }
+
+/* the new light or dark only grows over the old (components/spread.ts): no cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
