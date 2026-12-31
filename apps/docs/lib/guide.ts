@@ -134,6 +134,7 @@ const zh = {
     '`Button` 樣式 gzip 約 44 KB 只用一種也全部載入',
     '列印預設不含背景 手繪線條不會出現',
     '大量元件同頁的效能尚未量測',
+    'Windows 高對比模式尚未逐一測試',
   ],
   art: '圖和樣式',
   artText: '圖包含在元件 CSS 中 只打包用到的元件\n建議啟用壓縮與長效快取',
@@ -181,6 +182,7 @@ const en: typeof zh = {
     '`Button` styles are about 44 KB gzipped, all loaded even if you use one',
     'Printing skips backgrounds by default, so the lines do not print',
     'Not measured with very many components on one page',
+    'Windows high contrast mode is not tested component by component',
   ],
   art: 'Drawings and styles',
   artText:
@@ -235,6 +237,7 @@ const ja: typeof zh = {
     '`Button` のスタイルは gzip で約 44 KB：三サイズ、三段階のラフさ、枠線と塗りがあり、一種類しか使わなくても全部読み込まれる',
     '印刷ではブラウザーが初期設定で背景を省くため、手描きの線は印刷されない',
     '大量のコンポーネントを一画面に置いたときの描画コストは未計測のため、ご自身のページで確認してください',
+    'Windows のハイコントラストは Chrome のエミュレーションでボタンを確認しただけで、全コンポーネントは未確認',
   ],
   art: '絵とスタイル',
   artText:
@@ -288,6 +291,7 @@ const ko: typeof zh = {
     '`Button`의 CSS는 gzip 기준 약 44 KB입니다: 세 가지 크기, 세 단계의 거칠기, 외곽선과 채움이 있으며 하나만 써도 전부 불러옵니다',
     '브라우저는 인쇄할 때 기본적으로 배경을 생략하므로 손그림 선이 인쇄되지 않습니다',
     '한 페이지에 아주 많은 컴포넌트를 둘 때의 렌더링 비용은 아직 측정하지 않았으니 직접 확인해 주세요',
+    'Windows 고대비 모드는 Chrome 에뮬레이션에서 버튼만 확인했고 모든 컴포넌트를 확인하지는 않았습니다',
   ],
   art: '그림과 스타일',
   artText:
