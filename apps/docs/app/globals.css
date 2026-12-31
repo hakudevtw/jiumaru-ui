@@ -3698,51 +3698,6 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   mix-blend-mode: normal;
 }
 
-/* the cover before the launch (components/countdown.tsx) */
-.countdown {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--sk-ink);
-  /* a halo of the page's colour, then a soft shadow, lift the letters off what is behind */
-  text-shadow:
-    0 0 16px var(--sk-bg),
-    0 4px 12px rgb(0 0 0 / 30%);
-  background: color-mix(in srgb, var(--sk-bg) 60%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.countdown p {
-  margin: 0;
-}
-
-.countdown__name {
-  font-size: 56px;
-}
-
-.countdown time {
-  min-height: 1em;
-  font-size: clamp(56px, 16vw, 144px);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-html:not(.open) {
-  overflow: hidden;
-}
-
-html.open .countdown {
-  display: none;
-}
-
 /* the showcase's chick sits in a text column, so its bubble goes above, as on a narrow screen */
 .showcase .lost__stage {
   display: flex;
