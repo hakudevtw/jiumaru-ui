@@ -5,6 +5,8 @@
  */
 .sk-input.sk-input-group {
   box-sizing: border-box;
+  /* Safari counts the field's own width into the group's smallest one */
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -23,7 +25,9 @@
   position: static;
   flex: 1;
   min-width: 0;
-  width: auto;
+  /* a field asks for twenty letters of room by itself, more than a narrow screen has: it starts
+     small and takes what is left */
+  width: 6em;
 }
 .sk-input-group:has(> :is(.sk-input, .sk-textarea) > :focus-visible)::before {
   --sk-sweep: 360deg;
