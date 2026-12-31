@@ -34,7 +34,7 @@ const zh = {
 
 const en: typeof zh = {
   title: 'License',
-  intro: 'Free for any use, commercial included, with the credit line',
+  intro: 'Free to use, commercial use included, with the credit line',
   authoritative: 'This page is a summary. The full LICENSE text is what applies',
   can: 'You can',
   canList: [
