@@ -50,3 +50,27 @@ export const Default: Story = {
     await waitFor(() => expect(field).toHaveFocus());
   },
 };
+
+export const AlignStart: Story = {
+  render: () => (
+    // narrower than the calendar, with room on both sides of it
+    <div style={{ width: 200, marginInlineStart: 80 }}>
+      <Label htmlFor="start">擺攤日期</Label>
+      <DatePicker id="start" align="start" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('button', { name: '擺攤日期' });
+    await userEvent.click(field);
+    await screen.findByRole('grid');
+    const calendar = document.querySelector('.sk-calendar')!;
+    await waitFor(() =>
+      expect(calendar.getBoundingClientRect().left).toBeCloseTo(
+        field.getBoundingClientRect().left,
+        0,
+      ),
+    );
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull());
+  },
+};

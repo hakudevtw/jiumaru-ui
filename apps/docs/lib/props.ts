@@ -454,6 +454,7 @@ export const PROPS: Record<string, Prop[]> = {
     datePicker('disabledDays', 'Date | { before } | { after } | …'),
     datePicker('previousLabel', 'string', "'Previous month'"),
     datePicker('nextLabel', 'string', "'Next month'"),
+    datePicker('align', ALIGN, "'center'"),
     datePicker('rough', ROUGH),
   ],
   'data-table': [
