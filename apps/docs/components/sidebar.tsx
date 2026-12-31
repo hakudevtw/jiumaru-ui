@@ -23,11 +23,15 @@ export const chartPages = (lang: Lang) => [
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
   ['when', WHEN[lang].title],
-  ['examples', BLOCKS[lang].title],
-  ['showcase', SHOWCASE[lang].title],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
   ['license', LICENSE_PAGE[lang].title],
+];
+
+/** The pages to look around in, under Examples in the header. */
+export const examplePages = (lang: Lang) => [
+  ['examples', BLOCKS[lang].title],
+  ['showcase', SHOWCASE[lang].title],
 ];
 
 /** The pages of the section being read: the components, or the charts. */
@@ -77,19 +81,24 @@ function ComponentLinks({ lang }: { lang: Lang }) {
   const path = usePathname();
   return (
     <>
-      <div>
-        <h2>{GUIDE[lang].guides}</h2>
-        {guidePages(lang).map(([section, label]) => {
-          const href = `/${lang}/${section}`;
-          return (
-            <span key={section}>
-              <Link href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
-                {label}
-              </Link>
-            </span>
-          );
-        })}
-      </div>
+      {[
+        { title: GUIDE[lang].guides, pages: guidePages(lang) },
+        { title: STRINGS[lang].examples, pages: examplePages(lang) },
+      ].map(({ title, pages }) => (
+        <div key={title}>
+          <h2>{title}</h2>
+          {pages.map(([section, label]) => {
+            const href = `/${lang}/${section}`;
+            return (
+              <span key={section}>
+                <Link href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+                  {label}
+                </Link>
+              </span>
+            );
+          })}
+        </div>
+      ))}
       <PageList lang={lang} />
     </>
   );
