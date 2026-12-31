@@ -259,6 +259,7 @@ export function Mermaid({ code, emphasis = 'double', className, ...props }: Merm
                         left: line.x - Math.cos(line.angle) * before,
                         top: line.y - 4 - Math.sin(line.angle) * before,
                         width: line.length + before + after,
+                        '--sk-flow-run': `${line.length + before + after}px`,
                         transform: `rotate(${line.angle}rad)`,
                       } as CSSProperties
                     }

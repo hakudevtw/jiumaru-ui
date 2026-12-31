@@ -238,13 +238,12 @@
 }
 /*
  * Lines that meet at a corner without crossing, and the two strokes of a double line, use the part of
- * the drawing that runs level: from 50 to 172 of its 176px, half a px above the middle.
+ * the drawing that runs level: from 50 to 172 of its 176px, half a px above the middle. How long the
+ * line is comes from --sk-flow-run: Safari gets 100cqw wrong inside a zoomed drawing, and cut long
+ * lines short.
  */
-.sk-flow__line--level.sk-sep {
-  container-type: inline-size;
-}
 .sk-flow__line--level.sk-sep::before {
-  --wide: max(176px, 100cqw * 1.443);
+  --wide: max(176px, var(--sk-flow-run) * 1.443);
   mask-size: var(--wide) 8px;
   mask-position: calc(var(--wide) * -0.284) 0.5px;
 }
