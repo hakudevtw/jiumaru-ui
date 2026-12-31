@@ -70,6 +70,11 @@ pnpm docs:dev   # or: pnpm storybook
 [Rules and decisions](docs/rules.md) · [Packaging](docs/packaging.md) ·
 [上線清單](上線清單.md), until the launch
 
+## Show us what you made
+
+Built something with it? [Open an issue](https://github.com/hakudevtw/jiumaru-ui/issues/new) with
+the link and a screenshot: we would love to see it, and may feature it later, asking you first.
+
 ## Supporters
 
 JIUMARU UI is made by two people in their own time. If it helped, you can
