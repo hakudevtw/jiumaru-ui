@@ -1,14 +1,14 @@
 'use client';
 import { Progress } from '@jiumaru-ui/react';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '../lib/i18n';
 
 const LOADING = { 'zh-Hant': '載入中', en: 'Loading', ja: '読み込み中', ko: '불러오는 중' };
 /** A page that comes sooner than this shows nothing. */
 const WAIT = 300;
 
-/** A bar under the header while the next page is slow to arrive. */
+/** Stands in for the page, under the header, while the next one is slow to arrive. */
 export function RouteProgress({ lang }: { lang: Lang }) {
   const path = usePathname();
   const shown = useRef(path);
@@ -45,15 +45,13 @@ export function RouteProgress({ lang }: { lang: Lang }) {
     };
   }, [target]);
 
-  // the chick is there from the start, out of sight: its drawing is fetched with the page, not when
-  // the network has already turned out slow
   return (
-    <div
-      className="route-progress"
-      data-waiting={value === undefined ? undefined : ''}
-      style={{ '--v': (value ?? 0) / 100 } as CSSProperties}
-    >
-      <i aria-hidden="true" />
+    <div className="route-progress" data-waiting={value === undefined ? undefined : ''}>
+      <span className="route-progress__chick" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
       {value !== undefined && <Progress aria-label={LOADING[lang]} value={value} />}
     </div>
   );

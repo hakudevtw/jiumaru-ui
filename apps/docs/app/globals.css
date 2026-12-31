@@ -3736,35 +3736,73 @@ html.open .countdown {
 .showcase .showcase__send {
   text-align: center;
 }
-/* the next page is on its way: the bar hangs under the header, on paper of its own so that it reads
-   over what is there */
+/* the next page is on its way: everything under the header gives way to the bar. It fades in, so
+   that a page arriving just after is no flash */
 .route-progress {
   position: fixed;
   z-index: 60;
-  top: 68px;
-  left: 50%;
-  box-sizing: border-box;
-  width: min(320px, 100% - 48px);
-  padding: 6px 8px;
-  translate: -50% 0;
-  border-radius: 14px;
+  inset: 60px 0 0;
+  display: grid;
+  place-content: center;
+  grid-template-columns: min(320px, 100% - 48px);
   background: var(--sk-bg);
-  pointer-events: none;
+  animation: route-in 0.2s ease-out;
 }
-/* not `display: none`, which would leave the chick unfetched */
+@keyframes route-in {
+  from {
+    opacity: 0;
+  }
+}
 .route-progress:not([data-waiting]) {
   visibility: hidden;
+  animation: none;
 }
-/* Jiumaru walks along the top of it, over the front of the fill */
-.route-progress > i {
-  display: block;
-  position: relative;
-  left: calc(10.5px + (100% - 23.25px) * var(--v));
-  width: 44px;
-  aspect-ratio: 770 / 754;
-  margin-bottom: -2px;
-  translate: -50%;
+/* the wand's own paper covers a slow page from the home page; only a skipped one leaves the wait to
+   the bar */
+body:has(> .magic--on:not(.magic--skipped)) > .route-progress {
+  visibility: hidden;
+}
+/* Jiumaru over it, stepping on the spot: her whole drawing three times, cut into the body and each
+   foot */
+.route-progress__chick {
+  display: grid;
+  justify-self: center;
+  width: 150px;
+  aspect-ratio: 1339 / 1734;
+  margin-bottom: 16px;
+}
+.route-progress__chick > i {
+  grid-area: 1 / 1;
   background: var(--sk-ink);
-  mask: url('/chick-1.svg') center / 100% auto no-repeat;
-  transition: left 0.3s ease-out;
+  mask: url('/mascot.svg') center / contain no-repeat;
+  clip-path: inset(0 0 17.2% 0);
+  animation: route-bob 0.3s ease-in-out infinite alternate;
+}
+.route-progress__chick > i + i {
+  clip-path: inset(82.8% 50% 0 0);
+  animation: route-step 0.6s ease-in-out infinite;
+}
+.route-progress__chick > i + i + i {
+  clip-path: inset(82.8% 0 0 50%);
+  animation-delay: 0.3s;
+}
+@keyframes route-bob {
+  to {
+    translate: 0 -2px;
+  }
+}
+/* up and down in its half of the time, on the ground in the other */
+@keyframes route-step {
+  25% {
+    translate: 0 -8px;
+  }
+  50%,
+  100% {
+    translate: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-progress__chick > i {
+    animation: none;
+  }
 }
