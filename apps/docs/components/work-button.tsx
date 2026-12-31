@@ -2,7 +2,7 @@
 import '@jiumaru-ui/core/back-to-top.css';
 // her pill, drawn for a diagram's start and end
 import '@jiumaru-ui/core/mermaid.css';
-import { MailIcon } from '@jiumaru-ui/icons';
+import { MailIcon, SparklesIcon } from '@jiumaru-ui/icons';
 import {
   Button,
   Dialog,
@@ -38,7 +38,8 @@ export function WorkButton({ lang }: { lang: Lang }) {
         {/* the diagram's drawings are only given inside one */}
         <span className="sk-flow work-pill-art">
           <PopoverTrigger render={<Button className="work-pill" />}>
-            {FOOTER[lang].pill}
+            <SparklesIcon aria-hidden="true" />
+            {FOOTER[lang].pillShort}
             <span className="work-pill__shade" aria-hidden="true" />
           </PopoverTrigger>
         </span>

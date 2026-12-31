@@ -3514,6 +3514,7 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
   /* as tall as the button to the top */
   height: 49px;
   padding: 0 28px 2px;
+  gap: 8px;
 }
 /* in the dark its lines and words are white through and through, not the page's soft grey */
 .dark :is(.work-pill, .work-button, .work-pop) {
