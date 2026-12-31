@@ -1,76 +1,88 @@
-![JIUMARU UI, hand-drawn React components](.github/banner.png)
+<p align="center">
+  <a href="https://ui.jiumaru.com"><img src=".github/banner.png" alt="JIUMARU UI, hand-drawn React components" /></a>
+</p>
 
-# jiumaru-ui
+<p align="center">
+  <a href="https://www.npmjs.com/package/@jiumaru-ui/react"><img src="https://img.shields.io/npm/v/@jiumaru-ui/react" alt="npm version" /></a>
+  <a href="https://github.com/hakudevtw/jiumaru-ui/actions/workflows/ci.yml"><img src="https://github.com/hakudevtw/jiumaru-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-free%20with%20credit-f5c542" alt="License: free with credit" /></a>
+</p>
 
-Hand-drawn React components, charts, icons and Mermaid diagrams. The component art is drawn by hand; the icons are in the same style.
-Docs and live examples: <https://ui.jiumaru.com>
+<p align="center">
+  <a href="https://ui.jiumaru.com/en">Documentation</a> ·
+  <a href="https://ui.jiumaru.com/en/components">Components</a> ·
+  <a href="https://ui.jiumaru.com/en/icons">Icons</a> ·
+  <a href="https://ui.jiumaru.com/en/theme">Theme editor</a>
+</p>
+
+# JIUMARU UI
+
+React components that look hand-drawn, because they are: the lines come from an artist's brush, not
+a filter. Built on [Base UI](https://base-ui.com), so they stay accessible.
+
+- **Components, charts, icons and Mermaid diagrams** in one style
+- **Drawn art** for every component; icons in three weights
+- **Themeable** with CSS variables: colours, fonts, roughness, size; light and dark
+- **Copy the source** with the shadcn command if you would rather own it
+
+## Getting started
+
+Needs React 19.
+
+```bash
+npm install @jiumaru-ui/react
+```
+
+```tsx
+import { Button } from '@jiumaru-ui/react';
+
+export default function App() {
+  return <Button variant="primary">Save</Button>;
+}
+```
+
+The CSS each component needs comes with it. No font is bundled: load the ones you use.
+Server-rendered setups (Astro, React Router and others) need one line of config: see the
+[installation guide](https://ui.jiumaru.com/en/installation).
+
+## Packages
+
+| Package               | What                                                    |
+| --------------------- | ------------------------------------------------------- |
+| `@jiumaru-ui/react`   | Components                                              |
+| `@jiumaru-ui/chart`   | Charts                                                  |
+| `@jiumaru-ui/icons`   | Icons                                                   |
+| `@jiumaru-ui/mermaid` | Mermaid diagrams (a draft; also needs Node 20 or later) |
+| `@jiumaru-ui/core`    | Framework-free CSS, tokens and the drawings             |
+
+## AI assistants
+
+The docs site serves [`/llms.txt`](https://ui.jiumaru.com/llms.txt), and each component page has a
+button that copies it as Markdown.
+
+## Development
+
+```bash
+pnpm install && pnpm build
+pnpm docs:dev   # or: pnpm storybook
+```
+
+[Rules and decisions](docs/rules.md) · [Packaging](docs/packaging.md) ·
+[上線清單](上線清單.md), until the launch
+
+## Supporters
+
+JIUMARU UI is made by two people in their own time. If it helped, you can
+[buy us a coffee on Ko-fi](https://ko-fi.com/hakudevtw).
+
+No supporters yet: you could be the first.
 
 ## License
 
-Free for any use, commercial included, with this line where people who use your site or app can
-see it (a public project with no site may put it in its README):
+Free for any use, commercial included, with this line where people who use your site or app can see
+it (a public project with no site may put it in its README):
 
 > JIUMARU UI, drawings by jiumaru, code by maomaru
 
 A one-time payment removes the line. The drawings may not be used apart from the components and
 icons: see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-
-## What is here
-
-| Path               | What                                                         |
-| ------------------ | ------------------------------------------------------------ |
-| `packages/core`    | Framework-free CSS, tokens and the drawings (`assets/`)      |
-| `packages/react`   | React components (Base UI + core)                            |
-| `packages/chart`   | Charts                                                       |
-| `packages/icons`   | Icons in three weights                                       |
-| `packages/mermaid` | Mermaid diagrams drawn by hand (a draft)                     |
-| `apps/docs`        | Docs site (Next.js), port 3457; `/zh-Hant` `/en` `/ja` `/ko` |
-| `apps/storybook`   | Stories and component tests, port 6006                       |
-
-## Development
-
-Needs Node 22.18+ or 24.11+, pnpm 12, and Google Chrome (story tests).
-With pnpm 10 on the machine, the automatic switch to 12 fails: upgrade pnpm, or prefix commands with `npx -y pnpm@12.30.1` instead of `pnpm`.
-
-```bash
-pnpm install
-pnpm build      # run once before dev or test
-pnpm docs:dev
-pnpm storybook
-pnpm test
-pnpm check
-pnpm build:standalone   # one jiumaru.js and jiumaru.css, after build
-pnpm build:registry     # shadcn registry, after build
-```
-
-## Documents
-
-| File                                   | For                                        |
-| -------------------------------------- | ------------------------------------------ |
-| [上線清單.md](上線清單.md)             | What is left before the launch             |
-| [docs/rules.md](docs/rules.md)         | Rules and past decisions                   |
-| [docs/packaging.md](docs/packaging.md) | Single file, shadcn command, AI assistants |
-
-## Using the packages in another app
-
-The packages need React 19; `@jiumaru-ui/mermaid` also needs Node 20 or later.
-
-The docs site has the [installation guide](https://ui.jiumaru.com/en/installation). Tested from packed tarballs with React 19: Next.js and Vite work as they are.
-Astro, React Router, TanStack Start and Laravel with SSR render on the server, where Node cannot
-load the CSS the components import. Add this to their Vite config
-(Astro wants `vite.resolve.noExternal` instead).:
-
-```js
-export default defineConfig({
-  ssr: { noExternal: [/^@jiumaru-ui\//] },
-});
-```
-
-## AI assistants
-
-The docs site serves `/llms.txt`, and each component page has a button that copies it as Markdown.
-With `pnpm storybook` running, Storybook also serves an MCP server:
-
-```bash
-claude mcp add --transport http jiumaru-storybook http://localhost:6006/mcp
-```
