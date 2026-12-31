@@ -14,7 +14,6 @@ import {
   DialogContent,
   DialogTitle,
   DialogTrigger,
-  ScrollArea,
   Select,
   SelectContent,
   SelectItem,
@@ -443,7 +442,7 @@ export function ThemePanel({
         <link rel="stylesheet" href={allFontsSheet} precedence="default" />
         <Separator orientation="vertical" className="theme__edge" aria-hidden="true" />
         <aside className="theme__side">
-          <ScrollArea>
+          <div className="theme__settings">
             <div className="theme__head">
               <h1>{title}</h1>
               <ModeSwitch dark={isDark ?? false} onChange={setDark} label={dark} />
@@ -468,7 +467,15 @@ export function ThemePanel({
                 </ToggleGroup>
                 <div className="theme__buttons">
                   <AlertDialog>
-                    <AlertDialogTrigger render={<Button variant="destructive" size="sm" />}>
+                    {/* red in the bar of a narrow screen; on top of the settings it would outshine the code */}
+                    <AlertDialogTrigger render={<Button size="sm" className="theme__reset" />}>
+                      {resetT}
+                    </AlertDialogTrigger>
+                    <AlertDialogTrigger
+                      render={
+                        <Button variant="destructive" size="sm" className="theme__reset--narrow" />
+                      }
+                    >
                       {resetT}
                     </AlertDialogTrigger>
                     <AlertDialogContent>
@@ -619,7 +626,7 @@ export function ThemePanel({
                 </div>
               </div>
             </div>
-          </ScrollArea>
+          </div>
         </aside>
         {/* only what is being looked at changes: the settings stay readable whatever is chosen */}
         <div
