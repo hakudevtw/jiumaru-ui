@@ -3677,6 +3677,15 @@ html.open .countdown {
   flex-direction: column;
   align-items: center;
 }
+/* smaller, with lines as thick as the bubble's: scripts/thicken-mascot.py */
+.showcase .lost__mascot {
+  width: 160px;
+  height: 102px;
+  mask-image: url('/mascot-small.svg');
+}
+.showcase .lost__edge {
+  width: 200px;
+}
 .showcase .sk-tooltip.lost__says[data-rough] {
   position: relative;
   top: 0;
@@ -3728,10 +3737,11 @@ body:has(> .magic--on:not(.magic--skipped)) > .route-progress {
   aspect-ratio: 1339 / 1734;
   margin-bottom: 12px;
 }
+/* its lines thickened for this size: scripts/thicken-mascot.py */
 .route-progress__chick > i {
   grid-area: 1 / 1;
   background: var(--sk-ink);
-  mask: url('/mascot.svg') center / contain no-repeat;
+  mask: url('/mascot-tiny.svg') center / contain no-repeat;
   clip-path: inset(0 0 17.2% 0);
   animation: route-bob 0.3s ease-in-out infinite alternate;
 }
