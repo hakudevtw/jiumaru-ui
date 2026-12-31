@@ -8,6 +8,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { STRINGS, type Lang } from '../lib/i18n';
 import { findIcons, guessIcons } from '../lib/icon-search';
 import { iconSlug as slug } from '../lib/icon-slug';
+import { iconRequestUrl } from '../lib/repo';
 import { IconDialog } from './icon-dialog';
 import { MascotSays } from './lost';
 
@@ -126,6 +127,12 @@ export function IconBrowser({ lang }: { lang: Lang }) {
           </div>
           <ul className="icons">{[...new Set([...guesses, ...COMMON])].slice(0, 3).map(tile)}</ul>
           <Button onClick={() => search('')}>{t.allIcons}</Button>
+          <p>
+            {t.iconWantNamed(query.trim())}{' '}
+            <a href={iconRequestUrl(query.trim())} target="_blank" rel="noreferrer">
+              {t.iconWantLink}
+            </a>
+          </p>
         </div>
       )}
       <ul className="icons">{shown.map(tile)}</ul>
