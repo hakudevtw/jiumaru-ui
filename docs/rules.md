@@ -1,6 +1,6 @@
 # Rules and decisions
 
-What is settled. "She" is the designer, jiumaru; dates are month/day of 2026. To-dos are not kept
+What is settled. "She" is the designer, Jiumaru; dates are month/day of 2026. To-dos are not kept
 here.
 
 ## Art
@@ -9,7 +9,7 @@ here.
 - She reviewed every component and icon on 12/23. Ask her to look only at new and changed ones.
 - The character's rights are hers. No stamp will be drawn, Progress is not redrawn, and the site
   needs no more illustrations (12/29).
-- **Names**: the library is JIUMARU UI, her mascot is jiumaru, a second character is maomaru (also
+- **Names**: the library is JIUMARU UI, her mascot is Jiumaru, a second character is Maomaru (also
   the engineer's credit).
 
 ## Looks and behaviour
@@ -115,7 +115,7 @@ here.
 ## License
 
 [LICENSE](../LICENSE) is the text. In short: free, commercial use included, with the visible credit
-"JIUMARU UI, drawings by jiumaru, code by maomaru"; a one-time payment removes the credit (by email).
+"JIUMARU UI, drawings by Jiumaru, code by Maomaru"; a one-time payment removes the credit (by email).
 The set may not be sold, the drawings not used on their own or for AI training, the mascot not used
 as someone's logo.
 

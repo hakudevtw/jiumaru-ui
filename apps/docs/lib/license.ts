@@ -1,7 +1,7 @@
 import type { Lang } from './i18n';
 
 /** The one line LICENSE asks for, in English in every language. */
-export const CREDIT = 'JIUMARU UI, drawings by jiumaru, code by maomaru';
+export const CREDIT = 'JIUMARU UI, drawings by Jiumaru, code by Maomaru';
 export const CONTACT = 'kiarao13945@gmail.com';
 
 const zh = {

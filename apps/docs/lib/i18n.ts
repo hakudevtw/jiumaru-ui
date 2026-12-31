@@ -199,9 +199,9 @@ const en: Strings = {
     'Hand-drawn React buttons, forms, dialogs, calendars, carousels and more, with examples and props',
   tagline: 'UI, drawn by hand',
   mascotIntros: [
-    'Hi I’m jiumaru!\nThe shades hide my tiny eyes',
-    'Chirp! I’m jiumaru\nThe lines here wobble like me',
-    'I’m jiumaru and I’m round\nMy job is looking cute',
+    'Hi I’m Jiumaru!\nThe shades hide my tiny eyes',
+    'Chirp! I’m Jiumaru\nThe lines here wobble like me',
+    'I’m Jiumaru and I’m round\nMy job is looking cute',
   ],
   lost: 'Can’t find this page',
   lostText: 'Chirp! Check the address',

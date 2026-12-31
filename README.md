@@ -87,7 +87,7 @@ No supporters yet: you could be the first.
 Free for any use, commercial included, with this line where people who use your site or app can see
 it (a public project with no site may put it in its README):
 
-> JIUMARU UI, drawings by jiumaru, code by maomaru
+> JIUMARU UI, drawings by Jiumaru, code by Maomaru
 
 A one-time payment removes the line. The drawings may not be used apart from the components and
 icons: see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

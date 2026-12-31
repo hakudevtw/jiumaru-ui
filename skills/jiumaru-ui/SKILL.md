@@ -34,5 +34,5 @@ Take names and props from it, not from memory.
 
 ## Licence
 
-Free with the credit "JIUMARU UI, drawings by jiumaru, code by maomaru" visible to the people using
+Free with the credit "JIUMARU UI, drawings by Jiumaru, code by Maomaru" visible to the people using
 the site or app. Do not use the drawings on their own.

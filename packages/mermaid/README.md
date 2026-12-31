@@ -22,4 +22,4 @@ Mermaid's own look. It needs a bundler and React.
 import '@jiumaru-ui/mermaid/auto';
 ```
 
-Free for any use with the credit line "JIUMARU UI, drawings by jiumaru, code by maomaru". See LICENSE.
+Free for any use with the credit line "JIUMARU UI, drawings by Jiumaru, code by Maomaru". See LICENSE.

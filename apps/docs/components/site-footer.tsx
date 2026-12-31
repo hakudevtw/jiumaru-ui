@@ -84,10 +84,10 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className="site-footer__end">
         <span>© 2026</span>
         <span>
-          {f.drawings} <span lang="en">jiumaru</span>
+          {f.drawings} <span lang="en">Jiumaru</span>
         </span>
         <span>
-          {f.code} <span lang="en">maomaru</span>
+          {f.code} <span lang="en">Maomaru</span>
         </span>
       </div>
     </footer>

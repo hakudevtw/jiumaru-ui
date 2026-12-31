@@ -19,5 +19,5 @@ Each component brings its own CSS. No font is bundled; load the ones you use.
 ## License
 
 Free, commercial use included, with this line shown on your site or app:
-"JIUMARU UI, drawings by jiumaru, code by maomaru". To use it without the line,
+"JIUMARU UI, drawings by Jiumaru, code by Maomaru". To use it without the line,
 see `LICENSE`.
