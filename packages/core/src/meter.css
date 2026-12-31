@@ -18,9 +18,24 @@
   margin-inline-start: auto;
 }
 /* an amount that is measured, not a task under way: the pattern stands still and the fill ends round */
-.sk-meter .sk-progress__indicator {
-  clip-path: inset(2.5px 0 6px round 0 9px 9px 0);
-}
 .sk-meter .sk-progress__indicator::before {
+  clip-path: inset(2.5px 4px 6px 0 round 0 9px 9px 0);
   animation: none;
+}
+/* the line of that end: the bar's own right end, drawn again where the fill stops */
+.sk-meter .sk-progress__indicator::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--sk-ink);
+  mask: var(--a-r) 0 0 / 100% 100% no-repeat;
+}
+@media (forced-colors: active) {
+  .sk-meter .sk-progress__indicator::after {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
 }
