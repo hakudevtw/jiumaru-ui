@@ -1,1 +1,4 @@
 /icons /zh-Hant/icons 302
+# the two guides now sit at the end of Getting started
+/:lang/when /:lang/installation#when 301
+/:lang/performance /:lang/installation#performance 301

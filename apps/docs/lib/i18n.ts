@@ -99,7 +99,6 @@ const zh = {
     '手繪風格的 React 圖表：長條、折線、面積、散佈、圓餅、甜甜圈、環形進度、迷你折線、直方圖、パレート圖和熱力圖 附範例和參數',
   seoMermaid: '手繪風格 Mermaid 圖表（React）',
   seoMermaidText: '用 Mermaid 語法在 React 畫手繪風格的流程圖、時序圖等圖解',
-  seoPerformance: '手繪風格 React 元件庫的大小與效能',
   seoLicense: 'JIUMARU UI 授權：免費、可商用、需署名',
   icons: 'Icon',
   groups: { forms: '表單', display: '顯示', navigation: '導覽', overlays: '彈出' },
@@ -244,7 +243,6 @@ const en: Strings = {
   seoMermaid: 'Hand-drawn Mermaid diagrams for React',
   seoMermaidText:
     'Draw flowcharts, sequence diagrams and more in a hand-drawn style from Mermaid syntax, in React',
-  seoPerformance: 'Size and performance of a hand-drawn React library',
   seoLicense: 'License: free, commercial use with credit',
   icons: 'Icons',
   groups: {
@@ -388,7 +386,6 @@ const ja: Strings = {
     '手描き風の React グラフ：棒、折れ線、面、散布図、円、ドーナツ、円形の進み具合、小さな折れ線、ヒストグラム、パレート図、ヒートマップ　サンプルと props 付き',
   seoMermaid: '手描き風 Mermaid 図（React）',
   seoMermaidText: 'Mermaid の書き方で、フローチャートやシーケンス図を React に手描き風で表示',
-  seoPerformance: '手描き風 React ライブラリのサイズとパフォーマンス',
   seoLicense: 'ライセンス：無料、クレジット表記で商用利用可',
   icons: 'アイコン',
   groups: {
@@ -530,7 +527,6 @@ const ko: Strings = {
     '손그림 스타일 React 차트: 막대, 꺾은선, 영역, 산점도, 원, 도넛, 원형 진행률, 작은 추세선, 히스토그램, 파레토 차트, 히트맵. 예제와 props 포함',
   seoMermaid: '손그림 스타일 Mermaid 다이어그램(React)',
   seoMermaidText: 'Mermaid 문법으로 순서도, 시퀀스 다이어그램 등을 React에서 손그림으로 그립니다',
-  seoPerformance: '손그림 스타일 React 라이브러리의 크기와 성능',
   seoLicense: '라이선스: 무료, 출처 표기 시 상업적 이용 가능',
   icons: '아이콘',
   groups: {

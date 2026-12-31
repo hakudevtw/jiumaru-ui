@@ -9,7 +9,6 @@ import { STRINGS, type Lang } from '../lib/i18n';
 import { LICENSE_PAGE } from '../lib/license';
 import { REPO_URL } from '../lib/repo';
 import { SHOWCASE } from '../lib/showcase';
-import { WHEN } from '../lib/when';
 import { LanguageMenu } from './language-menu';
 import { SponsorButton } from './sponsor-button';
 
@@ -35,8 +34,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       GUIDE[lang].guides,
       [
         ['installation', t.start],
-        ['when', WHEN[lang].title],
-        ['performance', GUIDE[lang].performance],
         ['changelog', CHANGELOG[lang].title],
         ['license', LICENSE_PAGE[lang].title],
       ],

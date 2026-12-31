@@ -15,8 +15,6 @@ const PATHS = [
   ...CHARTS.map(({ slug }) => `/charts/${slug}`),
   '/icons',
   '/theme',
-  '/performance',
-  '/when',
   '/examples',
   '/showcase',
   // an empty page until something is released

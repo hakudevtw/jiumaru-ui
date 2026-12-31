@@ -76,7 +76,11 @@ export function siteGroups(lang: Lang): Group[] {
           words: `${STRINGS[lang].seoMermaid} ${STRINGS[lang].seoMermaidText} ${GROUPS.flat().join(' ')} ${KIND_NAMES}`,
         },
         { name: LICENSE_PAGE[lang].title, path: '/license', words: 'license credit commercial' },
-        { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
+        {
+          name: GUIDE[lang].performance,
+          path: '/installation#performance',
+          words: 'performance cdn size',
+        },
         { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
         { name: BLOCKS[lang].title, path: '/examples', words: 'examples templates blocks' },
         { name: SHOWCASE[lang].title, path: '/showcase', words: 'showcase made with' },

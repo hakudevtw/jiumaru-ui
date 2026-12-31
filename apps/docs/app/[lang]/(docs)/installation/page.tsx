@@ -15,6 +15,7 @@ import { FrameworkLogo } from '../../../../components/framework-logo';
 import { FRAMEWORKS, GUIDE } from '../../../../lib/guide';
 import { isLang, STRINGS } from '../../../../lib/i18n';
 import { pageMetadata } from '../../../../lib/seo';
+import { WHEN } from '../../../../lib/when';
 
 export async function generateMetadata({
   params,
@@ -30,6 +31,13 @@ export default async function Page({ params }: PageProps<'/[lang]/installation'>
   if (!isLang(lang)) notFound();
   const t = STRINGS[lang];
   const g = GUIDE[lang];
+  const w = WHEN[lang];
+  // measured on a Vite 8 build of the packed packages, gzipped, minus a React-only app
+  const sizes = [
+    [g.oneButton, '54 KB', '3 KB'],
+    [g.oneIcon, '0 KB', '1 KB'],
+    [g.everything, '232 KB', '142 KB'],
+  ];
   const usage = `import { Button } from '@jiumaru-ui/react';
 
 export default function App() {
@@ -76,6 +84,80 @@ export default function App() {
             <ExternalLinkIcon className="external" />
           </a>
         </p>
+
+        <Heading id="when">{w.title}</Heading>
+        <p>{w.intro}</p>
+        {[
+          { id: 'yes', label: w.yes, list: w.yesList },
+          { id: 'no', label: w.no, list: w.noList },
+        ].map(({ id, label, list }) => (
+          <section key={id}>
+            <Heading as="h3" id={id}>
+              {label}
+            </Heading>
+            <ul>
+              {list.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <Heading as="h3" id="how">
+          {w.how}
+        </Heading>
+        <p>{w.howText}</p>
+
+        <Heading id="performance">{g.performance}</Heading>
+        <p>{g.intro}</p>
+        <Heading as="h3" id="sizes">
+          {g.sizes}
+        </Heading>
+        <p>{g.sizesText}</p>
+        <div className="props">
+          <table>
+            <thead>
+              <tr>
+                <th>{g.what}</th>
+                <th>CSS</th>
+                <th>JS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sizes.map(([what, css, js]) => (
+                <tr key={what}>
+                  <td>{what}</td>
+                  <td>{css}</td>
+                  <td>{js}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Heading as="h3" id="art">
+          {g.art}
+        </Heading>
+        <p>{g.artText}</p>
+        <Heading as="h3" id="fonts">
+          {g.fonts}
+        </Heading>
+        <p>{g.fontsText}</p>
+        <ul>
+          {g.fontsList.map((item) => (
+            <li key={item}>
+              <InlineCode text={item} />
+            </li>
+          ))}
+        </ul>
+        <Heading as="h3" id="limits">
+          {g.limits}
+        </Heading>
+        <ul>
+          {g.limitsList.map((item) => (
+            <li key={item}>
+              <InlineCode text={item} />
+            </li>
+          ))}
+        </ul>
       </article>
       <Toc
         lang={lang}
@@ -84,6 +166,8 @@ export default function App() {
           { id: 'theme', label: g.customize },
           { id: 'frameworks', label: g.frameworks },
           { id: 'ai', label: t.ai },
+          { id: 'when', label: w.title },
+          { id: 'performance', label: g.performance },
         ]}
       />
     </div>
