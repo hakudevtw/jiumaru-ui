@@ -1252,9 +1252,15 @@ a.scroll-hint {
   align-items: center;
 }
 .home__choice {
+  position: relative;
   display: flex;
   gap: 12px;
   align-items: center;
+}
+/* Base UI's hidden input is fixed at the top. Inside a section with content-visibility that means the
+   section's top, and pressing the words would scroll the page up to it */
+.home__choice input {
+  position: absolute !important;
 }
 .sk-card.home__icons {
   display: flex;
@@ -3572,9 +3578,21 @@ body:has(> .magic--on:not(.magic--open, .magic--skipped)) > :not(.magic) {
     right: 24px;
     bottom: 79px;
   }
-  /* and the page ends above it */
+  /* the credits run level with the button: centred, they end well before it */
   .site-footer {
-    padding-bottom: 79px;
+    padding-bottom: 20px;
+  }
+}
+/* narrower, the last column reaches under the two buttons: the room for them goes above the credits */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .site-footer__body {
+    margin-bottom: 60px;
+  }
+}
+/* and here the longer languages would run under the pill */
+@media (min-width: 761px) and (max-width: 880px) {
+  .site-footer__end {
+    justify-content: flex-start;
   }
 }
 @media (max-width: 760px) {
