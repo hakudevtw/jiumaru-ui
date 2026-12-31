@@ -327,7 +327,12 @@ export const PROPS: Record<string, Prop[]> = {
     badge('variant', "'primary' | 'secondary' | 'outline' | 'destructive'", "'primary'"),
     badge('rough', ROUGH),
   ],
-  avatar: [avatar('alt', 'string'), avatar('src', 'string'), avatar('rough', ROUGH)],
+  avatar: [
+    avatar('alt', 'string'),
+    avatar('src', 'string'),
+    avatar('variant', "'circle' | 'sticker'", "'circle'"),
+    avatar('rough', ROUGH),
+  ],
   separator: [
     separator('variant', "'solid' | 'dashed' | 'dotted'", "'solid'"),
     separator('orientation', "'horizontal' | 'vertical'", "'horizontal'"),

@@ -43,8 +43,11 @@ export default function Example() {
           </SidebarItem>
         </SidebarGroup>
       </Sidebar>
-      <SidebarInset>
-        <SidebarTrigger spare aria-label="開關側邊欄" />
+      {/* in the middle, and in words: on a phone it is all there is to see */}
+      <SidebarInset style={{ display: 'grid', placeItems: 'center' }}>
+        <SidebarTrigger spare variant="outline" size="default" aria-label={undefined}>
+          打開選單
+        </SidebarTrigger>
       </SidebarInset>
     </SidebarProvider>
   );

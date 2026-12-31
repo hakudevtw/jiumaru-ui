@@ -43,8 +43,11 @@ export default function Example() {
           </SidebarItem>
         </SidebarGroup>
       </Sidebar>
-      <SidebarInset>
-        <SidebarTrigger spare aria-label="사이드바 열기/닫기" />
+      {/* in the middle, and in words: on a phone it is all there is to see */}
+      <SidebarInset style={{ display: 'grid', placeItems: 'center' }}>
+        <SidebarTrigger spare variant="outline" size="default" aria-label={undefined}>
+          메뉴 열기
+        </SidebarTrigger>
       </SidebarInset>
     </SidebarProvider>
   );

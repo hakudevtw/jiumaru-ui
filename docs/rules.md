@@ -62,7 +62,8 @@ here.
 - Date range: the third press starts a new range, the fourth ends it; two months side by side, one on
   phones.
 - A slider marks the selected part with her thicker line.
-- Avatar at roughness 3 is a square frame on purpose.
+- Avatar is a circle at every roughness; the third stroke is her second circle turned half way
+  round. The square with a folded corner is `variant="sticker"`, with one roughness for now (12/31).
 - Sticky note: 1 is her open drawing, 2 and 3 are what 1 and 2 were.
 - Kbd: 1 the frame, 2 strokes on its side, 3 the top filled in black.
 - Popover's arrow is made from her `diamond-1`; a Venn diagram's sets are her circle, gap included.

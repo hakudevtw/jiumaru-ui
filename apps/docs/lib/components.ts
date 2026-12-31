@@ -512,10 +512,10 @@ export const COMPONENTS: Component[] = [
     name: 'Context Menu',
     group: 'overlays',
     text: {
-      'zh-Hant': '右鍵選單',
-      en: 'The menu on right-click',
-      ja: '右クリックメニュー',
-      ko: '마우스 오른쪽 클릭 메뉴',
+      'zh-Hant': '按右鍵或在手機上長按打開的選單',
+      en: 'The menu on right-click, or long-press on a phone',
+      ja: '右クリックやスマホの長押しで開くメニュー',
+      ko: '마우스 오른쪽 클릭이나 휴대폰에서 길게 눌러 여는 메뉴',
     },
   },
   {

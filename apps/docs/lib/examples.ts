@@ -69,7 +69,7 @@ export const EXAMPLES: Record<string, string[]> = {
   'sticky-note': ['basic'],
   tape: ['basic', 'variants'],
   badge: ['basic', 'variants', 'icon'],
-  avatar: ['basic', 'user'],
+  avatar: ['basic', 'shapes', 'user'],
   separator: ['basic', 'variants', 'vertical'],
   skeleton: ['basic', 'profile'],
   progress: ['basic', 'label'],

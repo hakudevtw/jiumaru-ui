@@ -74,7 +74,14 @@ export function DatePicker({
             : placeholder}
         </span>
       </PopoverTrigger>
-      <PopoverContent sideOffset={10} rough={rough} className="sk-date-popover">
+      <PopoverContent
+        sideOffset={10}
+        // the calendar is tall: keeping the top clear of a sticky header also makes it open
+        // downwards when it fits on neither side of a phone
+        collisionPadding={{ top: 64, right: 5, bottom: 5, left: 5 }}
+        rough={rough}
+        className="sk-date-popover"
+      >
         <Calendar
           {...{ captionLayout, startMonth, endMonth }}
           mode="single"

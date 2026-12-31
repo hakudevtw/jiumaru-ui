@@ -81,7 +81,8 @@
   min-width: 0;
 }
 /* at the far end of the header; shrunk to icons, it stands alone above them */
-.sk-btn.sk-sidebar__trigger {
+/* the icon alone is kept small; one with words is an ordinary button */
+.sk-btn.sk-sidebar__trigger:has(> svg) {
   height: 36px;
   padding: 0 7px;
 }

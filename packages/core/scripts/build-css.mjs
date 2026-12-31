@@ -50,7 +50,7 @@ const FALLBACKS = [
   [/^--sk-(line|solid)[23]/, '--sk-$1'],
   [/^--sk-(in|card|progress|tail|checkbox-|radio-|switch-|close-)[23]/, '--sk-$11'],
   [/^--sk-badge[23](?!-inner)/, '--sk-badge1'],
-  [/^--sk-avatar-(line|mask)[23]/, '--sk-avatar-$11'],
+  [/^--sk-avatar-line2/, '--sk-avatar-line1'],
   [/^--sk-calendar[23]/, '--sk-calendar1'],
   [/^--sk-bar2/, '--sk-bar1'],
   [/^--sk-note[23]/, '--sk-note1'],
@@ -221,9 +221,9 @@ emit(
   Object.entries({
     line1: 'avatar-1',
     line2: 'avatar-1-rough-1',
-    line3: 'avatar-1-rough-2',
     mask1: 'avatar-1-mask',
-    mask3: 'avatar-1-rough-2-mask',
+    sticker: 'avatar-1-rough-2',
+    'sticker-mask': 'avatar-1-rough-2-mask',
   }).map(([name, file]) => `--sk-avatar-${name}:${uri(toSvg(read(file)))};`),
   [],
 );

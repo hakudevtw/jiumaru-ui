@@ -374,7 +374,7 @@ ${PLANS.map(
     code: (p, t) => `<Progress aria-label="${t('Upload')}"${p} />`,
   },
   avatar: {
-    controls: [rough],
+    controls: [pick('variant', 'circle', 'sticker'), rough],
     render: (v, t) => <ui.Avatar {...v} src="/mascot-avatar.svg" alt={t('Ming')} />,
     code: (p, t) => `<Avatar src="/mascot-avatar.svg" alt="${t('Ming')}"${p} />`,
   },
@@ -803,7 +803,7 @@ ${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}
     render: (v, t) => (
       <ui.ContextMenu>
         <ui.ContextMenuTrigger style={{ padding: '24px 40px', border: '1px dashed' }}>
-          {t('Right-click here')}
+          {t('Right-click or long-press')}
         </ui.ContextMenuTrigger>
         <ui.ContextMenuContent {...v}>
           <ui.DropdownMenuItem>{t('Rename')}</ui.DropdownMenuItem>
@@ -813,7 +813,7 @@ ${PRODUCTS.map(([id, name, stock, price]) => `  { id: '${id}', name: '${t(name)}
     ),
     code: (p, t) => `<ContextMenu>
   <ContextMenuTrigger style={{ padding: '24px 40px', border: '1px dashed' }}>
-    ${t('Right-click here')}
+    ${t('Right-click or long-press')}
   </ContextMenuTrigger>
   <ContextMenuContent${p}>
     <DropdownMenuItem>${t('Rename')}</DropdownMenuItem>

@@ -17,3 +17,10 @@
 .sk-meter__value {
   margin-inline-start: auto;
 }
+/* an amount that is measured, not a task under way: the pattern stands still and the fill ends round */
+.sk-meter .sk-progress__indicator {
+  clip-path: inset(2.5px 0 6px round 0 9px 9px 0);
+}
+.sk-meter .sk-progress__indicator::before {
+  animation: none;
+}
