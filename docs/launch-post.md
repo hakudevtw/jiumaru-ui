@@ -3,11 +3,11 @@
 For the engineer to read: change anything here directly. Nothing is posted until both agree. It goes
 out on 2027/1/1, once `ui.jiumaru.com` opens for everyone.
 
-## 中文（Threads、IG、Facebook）
+## 中文（Threads、IG、Facebook、LinkedIn）
 
 我把網頁的按鈕全部用手畫了一遍 🐥
 
-一開始只是覺得網站都長得好像，想要線會歪、會抖的那種。結果畫著畫著，按鈕、表單、日曆、圖表都畫完了，還多了一百多個同樣筆觸的 icon。
+一開始只是覺得網站都長得好像，想要線會歪、會抖的那種。結果畫著畫著，按鈕、表單、日曆、圖表都畫完了，還多了一整套同樣筆觸的 icon。
 
 我負責畫，工程師 maomaru 負責讓它們真的能用。
 
@@ -19,18 +19,18 @@ ui.jiumaru.com
 
 ### 短版
 
-我把網頁的按鈕、表單、圖表都用手畫了一遍，還有一百多個手繪風格的 icon，工程師把它們變成真的能用的元件。
+我把網頁的按鈕、表單、圖表都用手畫了一遍，還有一整套手繪風格的 icon，工程師把它們變成真的能用的元件。
 
 JIUMARU UI 今天公開，免費，商用也可以。
 
 ui.jiumaru.com
 
-## English (X, Reddit, Hacker News)
+## English (X, Reddit, Hacker News, LinkedIn)
 
 I drew a whole React UI library by hand.
 
-Buttons, forms, a calendar, charts, even Mermaid diagrams, plus 100+ icons in the same style. The
-drawings started as brush strokes in Procreate, and maomaru turned them into 59 working components
+Buttons, forms, a calendar, charts, even Mermaid diagrams, plus a whole icon set in the same style. The
+drawings started as brush strokes in Procreate, and maomaru turned them into working components
 built on Base UI.
 
 JIUMARU UI is out today. Free, commercial use included, with a credit line.

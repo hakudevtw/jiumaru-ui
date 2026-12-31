@@ -32,6 +32,7 @@ export function Histogram({ data, bins, label, locale = 'en-US', ...props }: His
     <BarChart
       barWidth={400}
       {...props}
+      className={['sk-chart--histogram', props.className].filter(Boolean).join(' ')}
       locale={locale}
       data={rows}
       x="range"

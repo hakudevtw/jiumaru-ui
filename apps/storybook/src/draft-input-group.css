@@ -1,0 +1,55 @@
+/* Draft: the addons stand on the input's own line, inside its focus frame. */
+.sk-input.draft-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 6px;
+}
+.draft-line > .sk-input__control {
+  position: static;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.draft-line .sk-btn {
+  flex: none;
+}
+/* the whole key at half size, so its lines shrink with it: as tall as the placeholder */
+.draft-line .sk-kbd {
+  zoom: 0.5;
+  font-size: 24px;
+}
+/* as wide as its icon, so it ends where the words of other addons do */
+.draft-line .sk-btn {
+  position: relative;
+  top: -3px;
+  width: 22px;
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+}
+.draft-line .sk-btn svg {
+  width: 22px;
+  height: 22px;
+}
+/* the ruled lines stop above the row, which has room of its own inside the same frame */
+.sk-textarea.draft-note {
+  display: block;
+  padding-bottom: 8px;
+}
+.sk-textarea.draft-note::after {
+  bottom: auto;
+  height: 96px;
+}
+.draft-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 4px;
+}
+/* a small button inside the field: no strokes popping up over it */
+.draft-line .sk-spark {
+  display: none;
+}
