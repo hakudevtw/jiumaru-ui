@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment } from 'react';
 import { WHEN } from '../lib/when';
+import { BLOCKS } from '../lib/blocks';
+import { SHOWCASE } from '../lib/showcase';
 import { CHANGELOG } from '../lib/changelog';
 import { CHARTS, COMPONENTS, GROUPS, isNew, sectionOf, type Component } from '../lib/components';
 import { GUIDE } from '../lib/guide';
@@ -21,6 +23,8 @@ export const chartPages = (lang: Lang) => [
 export const guidePages = (lang: Lang) => [
   ['installation', STRINGS[lang].start],
   ['when', WHEN[lang].title],
+  ['examples', BLOCKS[lang].title],
+  ['showcase', SHOWCASE[lang].title],
   ['performance', GUIDE[lang].performance],
   ['changelog', CHANGELOG[lang].title],
   ['license', LICENSE_PAGE[lang].title],

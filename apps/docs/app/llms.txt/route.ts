@@ -33,6 +33,8 @@ Install: \`npm install @jiumaru-ui/react @jiumaru-ui/icons\` (or pnpm add). Add 
     ['Installation', 'installation'],
     ['Performance', 'performance'],
     ['When to use a hand-drawn style', 'when'],
+    ['Page examples', 'examples'],
+    ['Showcase', 'showcase'],
     ['License', 'license'],
     ['Mermaid diagrams', 'mermaid'],
     ['Icons', 'icons'],

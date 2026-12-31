@@ -3675,3 +3675,26 @@ html:not(.open) {
 html.open .countdown {
   display: none;
 }
+
+/* the showcase's chick sits in a text column, so its bubble goes above, as on a narrow screen */
+.showcase .lost__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.showcase .sk-tooltip.lost__says[data-rough] {
+  position: relative;
+  top: 0;
+  right: 0;
+  max-width: 100%;
+  margin-bottom: 28px;
+}
+.showcase .lost__says .lost__tail[data-side='left'] {
+  display: none;
+}
+.showcase .lost__says .lost__tail[data-side='top'] {
+  display: block;
+}
+.showcase .showcase__send {
+  text-align: center;
+}
