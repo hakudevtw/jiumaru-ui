@@ -18,6 +18,8 @@ import { STRINGS, type Lang } from '../lib/i18n';
 import { findIcons } from '../lib/icon-search';
 import { iconSlug } from '../lib/icon-slug';
 import { LICENSE_PAGE } from '../lib/license';
+import { BLOCKS } from '../lib/blocks';
+import { SHOWCASE } from '../lib/showcase';
 import { GROUPS, KIND_NAMES } from '../lib/mermaid-kinds';
 
 type Entry = {
@@ -76,6 +78,8 @@ export function siteGroups(lang: Lang): Group[] {
         { name: LICENSE_PAGE[lang].title, path: '/license', words: 'license credit commercial' },
         { name: GUIDE[lang].performance, path: '/performance', words: 'performance cdn size' },
         { name: CHANGELOG[lang].title, path: '/changelog', words: 'changelog release new' },
+        { name: BLOCKS[lang].title, path: '/examples', words: 'examples templates blocks' },
+        { name: SHOWCASE[lang].title, path: '/showcase', words: 'showcase made with' },
         { name: t.components, path: '/components', words: 'components' },
         { name: t.dataCharts, path: '/charts', words: 'charts' },
         { name: t.icons, path: '/icons', words: 'icons' },

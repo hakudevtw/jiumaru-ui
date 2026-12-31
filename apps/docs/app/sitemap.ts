@@ -17,6 +17,8 @@ const PATHS = [
   '/theme',
   '/performance',
   '/when',
+  '/examples',
+  '/showcase',
   // an empty page until something is released
   ...(RELEASES.length ? ['/changelog'] : []),
   '/license',
