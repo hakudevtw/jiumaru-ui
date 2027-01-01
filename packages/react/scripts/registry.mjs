@@ -1,8 +1,10 @@
 // A shadcn registry: one JSON per component, chart and the Mermaid diagram, holding its source, the files it imports and their
-// CSS (drawings inlined), to be copied into another project. The docs build also writes it to
+// CSS (drawings inlined), to be copied into another project, and registry.json listing them so that
+// shadcn and its MCP server can search them. The docs build also writes it to
 // its public/r/, so the site serves it.
 // Run after `pnpm build`, then in that project: npx shadcn add /path/to/dist-registry/button.json
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { CHARTS, COMPONENTS } from '../../../apps/docs/lib/components.ts';
 
 const root = new URL('..', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -118,13 +120,21 @@ const offered = [
 ].filter((name) => name !== 'chart');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-let count = 0;
+// names and one-line descriptions are the docs site's; what it has no page for goes by its name
+const pages = new Map([...COMPONENTS, ...CHARTS].map((page) => [page.slug, page]));
+pages.set('label', { name: 'Label', text: { en: 'The name of a form control' } });
+pages.set('mermaid', { name: 'Mermaid', text: { en: 'Hand-drawn diagrams from Mermaid syntax' } });
+const index = [];
 for (const name of offered) {
   const { files, dependencies } = collect(name);
   const item = {
     $schema: 'https://ui.shadcn.com/schema/registry-item.json',
     name,
     type: 'registry:ui',
+    ...(pages.has(name) && {
+      title: pages.get(name).name,
+      description: pages.get(name).text.en,
+    }),
     dependencies,
     ...(dependencies.includes('d3-scale') && { devDependencies: ['@types/d3-scale'] }),
     files: [...files].map(([path, content]) => ({
@@ -135,6 +145,20 @@ for (const name of offered) {
     })),
   };
   writeFileSync(new URL(`${name}.json`, out), JSON.stringify(item));
-  count++;
+  // the index lists the same items without their source
+  index.push({
+    ...item,
+    $schema: undefined,
+    files: item.files.map(({ path, type, target }) => ({ path, type, target })),
+  });
 }
-console.log(`${count} components in ${out.pathname}`);
+writeFileSync(
+  new URL('registry.json', out),
+  JSON.stringify({
+    $schema: 'https://ui.shadcn.com/schema/registry.json',
+    name: 'jiumaru-ui',
+    homepage: 'https://ui.jiumaru.com',
+    items: index,
+  }),
+);
+console.log(`${index.length} components in ${out.pathname}`);

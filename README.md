@@ -65,6 +65,13 @@ house rules for looks:
 npx skills add hakudevtw/jiumaru-ui --skill jiumaru-ui
 ```
 
+To let shadcn's CLI and MCP server search and install the components, name the registry in your
+`components.json`:
+
+```json
+{ "registries": { "@jiumaru": "https://ui.jiumaru.com/r/{name}.json" } }
+```
+
 ## Development
 
 ```bash
